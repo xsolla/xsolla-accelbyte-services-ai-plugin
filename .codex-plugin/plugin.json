@@ -1,0 +1,18 @@
+{
+  "name": "xsolla-ai-plugins",
+  "version": "0.3.0",
+  "description": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services.",
+  "displayName": "xsolla",
+  "shortDescription": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services.",
+  "author": {
+    "name": "Xsolla",
+    "url": "https://gamingservices.xsolla.com"
+  },
+  "interface": {
+    "displayName": "xsolla-ai-plugins",
+    "developerName": "Xsolla"
+  },
+  "homepage": "https://github.com/xsolla/xsolla-gaming-services-ai-plugin",
+  "repository": "https://github.com/xsolla/xsolla-gaming-services-ai-plugin",
+  "skills": "./skills/"
+}

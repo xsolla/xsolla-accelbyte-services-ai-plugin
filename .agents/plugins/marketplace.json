@@ -1,0 +1,21 @@
+{
+  "name": "xsolla",
+  "interface": {
+    "displayName": "xsolla"
+  },
+  "plugins": [
+    {
+      "name": "xsolla-ai-plugins",
+      "description": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services.",
+      "source": {
+        "source": "local",
+        "path": "./.codex-temp"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

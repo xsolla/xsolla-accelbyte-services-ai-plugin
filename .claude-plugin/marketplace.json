@@ -1,0 +1,15 @@
+{
+  "name": "xsolla",
+  "description": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services.",
+  "owner": {
+    "name": "Xsolla",
+    "url": "https://gamingservices.xsolla.com"
+  },
+  "plugins": [
+    {
+      "name": "xsolla-ai-plugins",
+      "source": "./",
+      "description": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services."
+    }
+  ]
+}
