@@ -6,7 +6,7 @@ description: 'Run a game / app locally against XGS and trace integration failure
   whether it''s their code, the SDK, or XGS-side.'
 allowed-tools: Read Bash Glob Edit Write
 model: sonnet
-last-verified: 2026-05-09
+last-verified: 2026-06-24
 sources:
 - https://docs.gamingservices.xsolla.com/
 see-also:
@@ -16,6 +16,7 @@ see-also:
 - '[matchmaking-timeouts.md](../references/debug/matchmaking-timeouts.md)'
 - '[cli-commands.md](../references/observe/cli-commands.md)'
 - '[doctor.md](doctor.md)'
+- '[manage-permissions.md](manage-permissions.md)'
 - '[observe.md](observe.md)'
 ---
 
@@ -67,7 +68,7 @@ Edits user code and config. Specifically:
 
 - For each candidate fix, show the diff and confirm with the user before applying.
 - Don't restart / kill long-running processes (game servers, dev servers) without confirmation.
-- If a fix changes IAM client config or `.env`, route to `/xgs connect-portal` for the change rather than editing here.
+- If a fix is a permission change on an existing, correctly-typed IAM client, tell the user `/xgs manage-permissions` can apply it and route there. If a fix changes the IAM client kind, creates a client, or edits `.env`, route to `/xgs connect-portal`. Either way, advise and confirm before changing XGS state.
 
 </action_safety>
 
@@ -140,7 +141,7 @@ Apply the reference's diagnosis tree to the user's specific symptom. Generate hy
 
 For auth/login failures after SDK install and code integration are complete, classify backend configuration before editing code again. In particular, if login code compiles and runtime login returns HTTP 400 `invalid_request`, check IAM client kind, namespace, and whether the attempted login method is enabled/implemented via XGS CLI read-only discovery. If the backend setting is missing or unclear, route to `/xgs connect-portal`; do not keep adding client-side error guards as the main fix.
 
-For permission-shaped failures after login succeeds, run the authorization preflight before editing code. Identify caller type, token source, IAM client type, exact SDK method or REST endpoint, and secondary calls. Use XGS CLI discovery to query the generated command/API permission when exposed. If the configured client lacks the permission, route to `/xgs connect-portal` or the Admin Portal owner instead of retrying code changes.
+For permission-shaped failures after login succeeds, run the authorization preflight before editing code. Identify caller type, token source, IAM client type, exact SDK method or REST endpoint, and secondary calls. Use XGS CLI discovery to query the generated command/API permission when exposed. If the client is the right kind but lacks the permission, tell the user you can add it via `/xgs manage-permissions` and route there instead of retrying code changes. If the client *kind* is wrong (e.g. a public client doing server-side work), route to `/xgs connect-portal`. Don't reflexively add a permission to fix a wrong-client-kind problem.
 
 For leaderboard, ranking, friends, party, or session UI that only shows `userId` when it should show display name, treat the display-name/profile lookup as a separate XGS call. Verify that the code actually performs the lookup and that the caller has permission for that lookup; do not assume leaderboard/query permission also covers profile enrichment.
 
@@ -252,6 +253,7 @@ Skill: Evidence:    No background-foreground reconnect logic.
 ## Error handling
 
 - **Symptom is intermittent / can't reproduce** — route to `subskills/observe.md` to look at namespace-level events; without a reproducer, debugging is observation rather than fix-and-verify.
+- **A permission is missing on an existing, correctly-typed client** — let the user know `/xgs manage-permissions` can add or update it, and route there.
 - **Fix exceeds local debug scope** (e.g. an IAM client kind or login method needs to change) — route to `/xgs connect-portal`.
 - **Xsolla-side incident suspected** — check Xsolla support channels or the Admin Portal for incident notifications; open a support ticket if confirmed.
 - **User insists the cause is something the diagnosis doesn't support** — surface the inconsistency. Don't apply a fix you can't justify.

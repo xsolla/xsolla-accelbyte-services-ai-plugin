@@ -1,11 +1,14 @@
 ---
-last-verified: 2026-06-09
+last-verified: 2026-06-24
 sources:
 - https://docs.gamingservices.xsolla.com/
+- https://github.com/AccelByte/xgs-api-mcp-server
 see-also:
 - '[iam.md](../modules/iam.md)'
 - '[auth-flow.md](../integrate/auth-flow.md)'
 - '[cli-commands.md](../observe/cli-commands.md)'
+- '[manage-permissions.md](../../subskills/manage-permissions.md)'
+- '[install-mcp.md](../../subskills/install-mcp.md)'
 - '[shared-cloud-client-permission-groups.md](../synthetic/shared-cloud-client-permission-groups.md)'
 ---
 
@@ -55,12 +58,14 @@ Before implementation or diagnosis, produce an authorization preflight:
 
 1. Identify the caller type.
 2. Identify the SDK method or REST endpoint for every XGS API call the flow will make. Include secondary lookups such as user profile, display name, entitlement, or statistic readback calls.
-3. Use the XGS CLI first to discover the generated command/API metadata and required permission when the current CLI exposes it. Follow `../observe/cli-commands.md`: use `xgs describe`, generated command `--help`, `--skeleton`, `--dry-run`, and JSON output rather than guessed service/resource/method names.
+3. Discover the generated command/API metadata and required permission rather than guessing service/resource/method names. Two equivalent discovery paths:
+   - **XGS CLI** — follow `../observe/cli-commands.md`: `xgs describe`, generated command `--help`, `--skeleton`, `--dry-run`, and JSON output.
+   - **XGS API MCP server** — when it is configured for this environment, its `search-apis` and `describe-apis` tools return the matching operation and its auth requirements straight from the live API spec, with no local CLI install. See `../../subskills/install-mcp.md`.
 4. Verify the configured IAM client or user-token flow can access those operations. For Confidential clients, check the client has the required permission. For game-client calls, check the Public client/login flow can issue the player token used by the SDK and that the user-token call is expected for that API.
-5. If the CLI does not expose permission metadata for the operation, say that explicitly and fall back to official docs, SDK/OpenAPI references, or Xsolla support. Do not invent permission strings.
-6. If required permission is missing or uncertain, stop before code edits and report the exact permission or evidence gap.
+5. If neither the CLI nor the MCP server exposes permission metadata for the operation, say that explicitly and fall back to official docs, SDK/OpenAPI references, or Xsolla support. Do not invent permission strings.
+6. If required permission is missing or uncertain, stop before code edits and report the exact permission or evidence gap. To remediate a confirmed gap on an existing client, route to `/xgs manage-permissions` (add/update/delete a client permission via the CLI or MCP server). For a missing client or first-time namespace setup, route to `/xgs connect-portal`.
 
-Use XGS CLI as the preferred permission query path because the generated command surface tracks the API shape for the installed CLI/environment. Do not hardcode permission strings from another XGS version when the CLI can discover them.
+Prefer a live discovery path — XGS CLI or the XGS API MCP server — because both track the actual API shape for the target environment. Do not hardcode permission strings from another XGS version or from memory when either can discover them.
 
 ## Shared Cloud Permission Group Discovery
 

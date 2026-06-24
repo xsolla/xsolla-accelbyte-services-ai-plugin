@@ -5,7 +5,7 @@ description: Read-only symptom → cause diagnosis. Use when something is off bu
   via the diagnosis trees, then hands off to the subskill that owns the fix.
 allowed-tools: Read Glob Bash
 model: sonnet
-last-verified: 2026-05-09
+last-verified: 2026-06-24
 sources:
 - https://docs.gamingservices.xsolla.com/
 see-also:
@@ -15,6 +15,7 @@ see-also:
 - '[matchmaking-timeouts.md](../references/debug/matchmaking-timeouts.md)'
 - '[cli-commands.md](../references/observe/cli-commands.md)'
 - '[debug.md](debug.md)'
+- '[manage-permissions.md](manage-permissions.md)'
 - '[observe.md](observe.md)'
 ---
 
@@ -52,7 +53,8 @@ Don't fabricate causes. If the symptom doesn't fit a known signature, say so and
 Doctor is read-only by contract. **No edits, no installs, no API mutations.** If a fix is needed, hand off:
 
 - Auth fix → `/xgs debug` (which is allowed to mutate).
-- IAM client fix → `/xgs connect-portal`.
+- IAM client *permission* fix (add/update/delete a permission on an existing, correctly-typed client) → `/xgs manage-permissions`.
+- IAM client *kind* / new client / login-method fix → `/xgs connect-portal`.
 - SDK config fix → `/xgs install-sdk` or `/xgs integrate`.
 - Observability lookup → `/xgs observe`.
 - AMS / Matchmaking / Extend / ADT operations → the matching peer skill.
@@ -142,8 +144,8 @@ Name the subskill / peer skill that owns the fix:
 | Cause | Hand off |
 |---|---|
 | Wrong IAM client kind | `/xgs connect-portal` |
-| Missing IAM client permission | `/xgs connect-portal` |
-| Missing display-name/profile lookup permission | `/xgs connect-portal` |
+| Missing IAM client permission (client kind is correct) | `/xgs manage-permissions` |
+| Missing display-name/profile lookup permission | `/xgs manage-permissions` |
 | Login method disabled/missing/unimplemented (`400 invalid_request`) | `/xgs connect-portal` |
 | Namespace mismatch in `.env` | `/xgs connect-portal` |
 | SDK version drift | `/xgs install-sdk` |

@@ -1,7 +1,10 @@
 ---
-last-verified: 2026-06-08
+last-verified: 2026-06-24
+sources:
+- https://github.com/AccelByte/xgs-api-mcp-server
 see-also:
 - '[install-cli.md](../../subskills/install-cli.md)'
+- '[install-mcp.md](../../subskills/install-mcp.md)'
 - '[observe.md](../../subskills/observe.md)'
 - '[shared-cloud-client-permission-groups.md](../synthetic/shared-cloud-client-permission-groups.md)'
 ---
@@ -89,6 +92,15 @@ The actual command surface depends on the bundled OpenAPI specs. Run `xgs --help
 - **Visual debugging** - when you want to see relationships (player to entitlements to orders) at a glance.
 - **Live event streams or dashboards** - when the desired signal is not exposed by the current `xgs` command surface.
 - **Unfamiliar territory** - the Admin Portal has UI that disambiguates options the CLI lists as flags.
+
+## When the XGS API MCP server is an alternative
+
+If the XGS API MCP server is configured for the target environment, it runs the same discover-then-execute flow as the CLI — against the same live XGS API — without a local CLI install:
+
+- `search-apis` / `describe-apis` to find an operation and its parameters, request/response shapes, and auth requirements (the MCP equivalent of `xgs describe`).
+- `run-apis` to execute it. Write operations (`POST` / `PUT` / `PATCH` / `DELETE`) prompt for consent before running, so the "confirm mutations" rule above still holds.
+
+Good fit when the CLI is not installed or authenticated, or when the work is already happening inside an MCP-host IDE. The IAM admin client and permission endpoints (`/iam/v3/admin/namespaces/{namespace}/clients/...`) are reachable this way, so permission discovery *and* permission configuration can both run through the MCP server. Set its URL with `/xgs install-mcp`. The rules of engagement above apply unchanged: discover before executing, and confirm every mutation.
 
 ## When Extend's CLI is the right answer instead
 

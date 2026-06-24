@@ -6,7 +6,7 @@ description: Knowledge-base entrypoint for Xsolla Gaming Services. Use when the
   and doesn't include.
 allowed-tools: Read Glob Bash
 model: sonnet
-last-verified: 2026-06-09
+last-verified: 2026-06-24
 sources:
 - https://docs.gamingservices.xsolla.com/
 see-also:
@@ -17,6 +17,7 @@ see-also:
 - '[sdks.md](../references/catalogs/sdks.md)'
 - '[marketing-to-service.md](../references/catalogs/marketing-to-service.md)'
 - '[iam-authorization-preflight.md](../references/security/iam-authorization-preflight.md)'
+- '[manage-permissions.md](manage-permissions.md)'
 - '[shared-cloud-client-permission-groups.md](../references/synthetic/shared-cloud-client-permission-groups.md)'
 ---
 
@@ -50,6 +51,7 @@ Permission-shaped questions are not purely conceptual. Any answer about IAM clie
 - Read `references/catalogs/marketing-to-service.md` whenever the user mixes marketing names (Foundations / Online / Multiplayer / "Identity & Access" / "Wallets & Payments" / etc.) with SDK or spec names (`iam`, `platform`, `lobby`, `social.json`, etc.), or asks which spec backs a given module/feature, or is confused by a filename like `social.json` or `platform.json`.
 - Read `references/ecosystem/<name>.md` when the question is about when to bring in a peer skill / product (Extend / AMS / ADT / Matchmaking / Access).
 - For permission-shaped questions, read `references/security/iam-authorization-preflight.md` before any module or synthetic permission reference. Use `Bash` only for read-only evidence gathering: locating project runtime config, reading XGS base URLs, checking `xgs config`, `xgs profile`, `xgs auth status`, `xgs describe`, generated command help, and `xgs iam client-config list-permissions --exclude-permissions false --output -`. Do not run `xgs auth login`, create, update, delete, grant, revoke, or any other mutation from `ask`.
+- If the user actually wants to **apply** a permission change (add / update / delete a permission on an existing IAM or OAuth client) rather than understand one, scope it with the preflight as usual, then hand off: tell them to run `/xgs manage-permissions` to apply it. `ask` explains and scopes; it never mutates.
 - Never read subskill files. Those are for other subskills.
 - Never read peer skill files directly, including `content/skills/xgs-extend/`. For deep Matchmaking or AMS questions, route to `capabilities/matchmaking/router.md` or `capabilities/ams/router.md` rather than answering from memory. For ADT operations, hand off to `/adt`.
 

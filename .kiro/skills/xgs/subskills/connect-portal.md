@@ -6,9 +6,10 @@ description: Bootstrap or repair XGS namespace/IAM client/login-method config fo
   / engine config.
 allowed-tools: Read Write Edit Bash Glob
 model: sonnet
-last-verified: 2026-06-08
+last-verified: 2026-06-24
 sources:
 - https://docs.gamingservices.xsolla.com/
+- https://github.com/AccelByte/xgs-api-mcp-server
 - https://github.com/AccelByte/accelbyte-unreal-oss
 see-also:
 - '[iam.md](../references/modules/iam.md)'
@@ -16,7 +17,9 @@ see-also:
 - '[iam-authorization-preflight.md](../references/security/iam-authorization-preflight.md)'
 - '[auth-provider-configuration.md](../references/platforms/auth-provider-configuration.md)'
 - '[cli-commands.md](../references/observe/cli-commands.md)'
+- '[manage-permissions.md](manage-permissions.md)'
 - '[install-cli.md](install-cli.md)'
+- '[install-mcp.md](install-mcp.md)'
 - '[install-sdk.md](install-sdk.md)'
 ---
 
@@ -39,6 +42,7 @@ When the handoff comes from an authorization preflight, follow `references/secur
 - `Read` / `Glob` to find existing config files.
 - `Write` / `Edit` only for project-side files (`.env`, SDK config, `.gitignore` updates).
 - `Bash` for the XGS CLI when it's installed and authenticated. Use read-only discovery freely; use state-changing commands only after showing the command/body and receiving explicit confirmation.
+- When the XGS API MCP server is configured for this environment, its `search-apis` / `describe-apis` / `run-apis` tools are an alternative to the XGS CLI for discovering and applying IAM client and permission changes — useful when the CLI is not installed or authenticated. Treat `run-apis` write operations (`POST` / `PUT` / `PATCH` / `DELETE`) as mutations under the same confirmation gate as CLI mutations; the tool itself also prompts for consent.
 - `Read` `references/platforms/auth-provider-configuration.md` before configuring any platform/login provider such as Steam, Epic, PSN, Xbox, Apple, Google, Google Play Games, Facebook, Discord, Twitch, Snapchat, Oculus, Microsoft, OIDC, AWS Cognito, Nintendo, or Device ID.
 - Don't read other subskills.
 
@@ -71,7 +75,7 @@ This subskill writes to disk and can call Xsolla Gaming Services APIs. Specifica
 - **Never creates a namespace** — that's an Admin Portal operation with a human in the loop.
 - **Never creates production IAM clients** without explicit confirmation that the target is intentionally production.
 
-If the CLI isn't available or the user doesn't want to script it, fall back to the Admin Portal: print the manual steps and stop.
+If the CLI isn't available or the user doesn't want to script it, the XGS API MCP server's `run-apis` tool can perform the same IAM client and permission mutations when it's configured for this environment (under the same confirmation gate). If neither is available, fall back to the Admin Portal: print the manual steps and stop.
 
 For Unreal projects, treat `Config/DefaultEngine.ini` as a project config file covered by these write-safety rules. `.env` is optional for Unreal local tooling and does not replace the engine runtime config.
 
@@ -192,14 +196,14 @@ If a required platform/login method is disabled or missing and the CLI exposes t
 
 If the CLI does not expose the needed mutation, stop and give the exact Admin Portal action. Do not leave placeholder config and continue as if runtime verification can succeed.
 
-If the authorization preflight identified missing permissions for an XGS API call:
+If the authorization preflight identified missing permissions for an XGS API call during this bootstrap, apply the fix here. For a standalone permission change on a client that already exists outside a setup flow, `/xgs manage-permissions` is the dedicated path; this in-flow handling mirrors it.
 
-1. Discover the exact IAM client read/update command surface with `xgs describe` and generated help.
+1. Discover the exact IAM client read/update operation and its request body. Use `xgs describe` and generated help, or — when the XGS API MCP server is configured for this environment — its `search-apis` / `describe-apis` tools against the IAM admin client and permission endpoints (`POST` / `PUT` `/iam/v3/admin/namespaces/{namespace}/clients/{clientId}/permissions`, `DELETE .../permissions/{resource}/{action}`).
 2. Show the current client kind and permission gap.
 3. For game server / backend / trusted tooling, require a confidential IAM client before any permission update.
-4. Show the permission change and request body. Use `--skeleton` and `--dry-run` where available.
-5. Get explicit user confirmation before running any client update or permission grant.
-6. If the CLI does not expose the needed permission mutation, stop and give the Admin Portal owner the exact permission/evidence to add.
+4. Show the permission change and request body. Use `--skeleton` and `--dry-run` (CLI) where available.
+5. Get explicit user confirmation before running any client update or permission grant — whether the mutation runs through the CLI or through the MCP server's `run-apis` tool. This subskill's confirmation gate applies regardless of which path executes it.
+6. If neither the CLI nor the MCP server is available, or neither exposes the needed permission mutation, stop and give the Admin Portal owner the exact permission/evidence to add.
 
 #### Platform credential runbook
 

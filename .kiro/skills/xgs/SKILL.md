@@ -65,6 +65,7 @@ Matchmaking, Session, AMS, Statistics, and engine-specific references are suppor
 | 12 | `subskills/observe.md` | operate | Pull logs, metrics, and event signals from a deployed namespace | connect-portal |
 | 13 | `subskills/doctor.md` | operate | Read-only symptom → likely cause diagnosis; hands off to the subskill that owns the fix | — |
 | 14 | `subskills/handoff.md` | any | Decide when XGS isn't the right tool, when to add Extend or ADT, when to use the internal `/xgs ams ...` capability, whether Access packaging fits, or whether Xsolla support is needed | — |
+| 15 | `subskills/manage-permissions.md` | operate | Add, update, or delete IAM/OAuth client permissions on an existing client via the XGS CLI or XGS API MCP, under a confirmation gate | connect-portal (typically) |
 
 Phases run roughly in order but loop (scaffold → build → operate → back to build). `ask`, `explore`, `doctor`, and `handoff` are phase-free: they answer questions or diagnose without mutating anything.
 
@@ -105,7 +106,9 @@ Apply these checks in order. Stop at the first match.
    - Login -> matchmaking -> session/DS travel, Play Online, online play end-to-end, or "make the game join a dedicated server through the UI" → `workflows/online-game-flow.md`.
 8. **Is the message a decision about adding or leaving XGS capability scope?** ("should I add Extend", "should I add ADT", "should I add AMS", "should I use Access", "should I move to Private Cloud", "is XGS right for this", "is XGS even right", "do I need AMS", "do I need Extend".) → Route to `subskills/handoff.md`. This check runs before generic conceptual `ask`.
 9. **Is there a direct subskill cue?** (Table below.) → Route to that subskill.
-10. **Is the message permission-shaped?** ("what permission", "which permission", "client permission", "OAuth permission", "IAM permission", "permission group", `groupId`, "resource/action", "scope", `401`, `403`, `insufficient_permission`, "forbidden".) → Route to `subskills/ask.md` and apply the Authorization preflight gate above before answering.
+10. **Is the message permission-shaped?** ("what permission", "which permission", "client permission", "OAuth permission", "IAM permission", "permission group", `groupId`, "resource/action", "scope", `401`, `403`, `insufficient_permission`, "forbidden".) Split by intent, and apply the Authorization preflight gate above before answering or mutating:
+    - **Change request** — add, grant, give, remove, revoke, delete, edit, update, change, configure, set, or assign a permission / scope / permission group on an *existing* IAM or OAuth client → Route to `subskills/manage-permissions.md`.
+    - **Question or diagnosis** — "what/which permission", a `401`/`403`/forbidden failure, or any other read-only permission question → Route to `subskills/ask.md`.
 11. **Is the message conceptual** ("what", "how does", "which module", "should I use" after the handoff decisions above, "vs", "compared to")? → Route to `subskills/ask.md`.
 12. **Does the message span multiple phases?** → Route to the earliest phase; announce the later steps as follow-ups.
 13. **No match** → Ask the disambiguation question.
@@ -124,6 +127,7 @@ First match wins. Cues are case-insensitive substring matches unless noted.
 | Cue | Route |
 |---|---|
 | `handoff`, "should I add Extend", "should I add ADT", "should I add AMS", "should I use Access", "should I move to private cloud", "do I need AMS", "is XGS even right", "is XGS right for this" | `subskills/handoff.md` |
+| `manage-permissions`, "add permission", "grant permission", "remove permission", "revoke permission", "delete permission", "edit permission", "update permission", "change permission", "configure permission", "set permission", "assign permission", "grant scope", "add scope", "edit client permissions", "update client permissions", "manage permissions" | `subskills/manage-permissions.md` with `references/security/iam-authorization-preflight.md` |
 | "what permission", "which permission", "client permission", "OAuth permission", "IAM permission", "permission group", `groupId`, "resource/action", "scope", `401`, `403`, `insufficient_permission`, "forbidden" | `subskills/ask.md` with `references/security/iam-authorization-preflight.md` |
 | `ask`, "what is", "what does XGS", "which module", "how does", "should I use" without an add / leave-scope decision, "vs", "compared to", "explain" | `subskills/ask.md` |
 | `explore`, "what's in my namespace", "show me my setup", "what modules am I using", "which clients exist" | `subskills/explore.md` |
