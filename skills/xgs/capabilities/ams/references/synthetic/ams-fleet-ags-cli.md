@@ -11,13 +11,13 @@ sources:
 Use this synthetic reference for terminal-driven AMS fleet configuration with the `xgs` CLI.
 This is separate from the AMS binary (`ams`) and is not a replacement for SDK build steps.
 
-This reference includes observed XGS CLI command help and discovery output (`xgs --help`, `xgs describe`, and `xgs ams ... --help`) from May 26, 2026. Re-run discovery in the user's environment before mutating fleet state.
+This reference includes observed XGS CLI structured discovery output (`xgs describe`) and fallback command help from May 26, 2026. Re-run discovery in the user's environment before mutating fleet state.
 
 ## Scope and Constraints
 
 - `xgs` is the XGS CLI (`xgs <service> <resource> <method>`). It can create and update fleets through `ams` service commands.
 - Use this when a user wants CLI commands for fleet lifecycle operations and not only portal clicks.
-- Do not rely on memory for flags or payload fields. Use `xgs describe` and command help in the user environment before mutating anything.
+- Do not rely on memory for flags or payload fields. Use `xgs describe` in the user environment before mutating anything; fall back to command help only when `describe` does not expose the needed detail.
 - If a method is missing in discovery output, stop and switch to Admin Portal-guided steps.
 
 ## Discovery-First Workflow
@@ -25,7 +25,6 @@ This reference includes observed XGS CLI command help and discovery output (`xgs
 Run discovery first in this order:
 
 ```bash
-xgs --help
 xgs auth status --format json
 xgs describe ams --format json
 xgs describe ams fleets --format json
@@ -72,9 +71,9 @@ Ensure QoS is enabled for at least one region before creating or updating fleets
 4. Verify the command surface you will use:
 
 ```bash
-xgs ams fleets create --help
-xgs ams fleets update --help
-xgs ams fleets get --help
+xgs describe ams fleets create --format json
+xgs describe ams fleets update --format json
+xgs describe ams fleets get --format json
 ```
 
 ## Fleet Create Payload Template

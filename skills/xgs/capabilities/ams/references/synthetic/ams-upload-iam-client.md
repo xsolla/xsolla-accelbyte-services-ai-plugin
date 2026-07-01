@@ -50,8 +50,7 @@ Rules for CLI-based setup:
 ```bash
 xgs auth status --format json
 xgs describe iam
-xgs iam --help
-xgs iam clients --help
+xgs describe iam clients
 xgs describe iam clients list
 ```
 

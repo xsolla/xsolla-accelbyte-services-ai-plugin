@@ -241,7 +241,7 @@ For specific cross-module flows (Lobby → Matchmaking → Session → AMS), see
 
 When the requested module is IAM/auth/login, treat it as a focused auth integration inside this subskill:
 
-1. **Confirm required tool** — use the approved Game Flow Plan's XGS config/tooling result. The XGS CLI binary `xgs` must be available (`xgs --version` or `xgs --help`) before relying on CLI-backed IAM checks; route to `/xgs install-cli` when the CLI is missing.
+1. **Confirm required tool** — use the approved Game Flow Plan's XGS config/tooling result. The XGS CLI binary `xgs` must be available (`xgs --version` or `xgs describe`; use `xgs --help` only as a fallback) before relying on CLI-backed IAM checks; route to `/xgs install-cli` when the CLI is missing.
 2. **Confirm related service** — IAM is the only XGS service in scope for the first auth slice. Defer Lobby, Matchmaking, Store, and other module wiring until login is verified.
 3. **Confirm SDK prerequisite** — use `/xgs install-sdk` for Unreal, Unity, Godot, Roblox, Web SDK, and custom-engine REST fallback. Do not call the Unreal SDK MCP `install_unreal_sdk` tool from this integration flow.
 4. **Read the auth docs** — read `references/modules/iam.md` and `references/integrate/auth-flow.md` before editing. If a login attempt already fails, also read `references/debug/auth-failures.md`.

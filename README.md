@@ -1,6 +1,6 @@
 # xsolla-ai-plugins
 
-![version](https://img.shields.io/badge/version-0.6.0-blue)
+![version](https://img.shields.io/badge/version-0.6.1-blue)
 
 AI coding agents, skills, and MCP servers for Xsolla Gaming Services.
 
@@ -13,7 +13,23 @@ For connecting your assistant to a live Xsolla Gaming Services environment, each
 
 ## Skills
 
-- **xsolla** — Use before working with Xsolla skills or when a request mentions Xsolla, XGS, AMS, Extend, Matchmaking, ADT, IAM, namespaces, SDKs, Xsolla CLI, or Xsolla MCP servers. Establishes Xsolla skill routing, grounding rules, and host-native progress tracking across harnesses.
+### xsolla
+
+The `xsolla` skill is the lightweight entry point for the Xsolla plugin. It helps your assistant recognize Xsolla-related prompts, choose the right XGS or Extend workflow, and keep answers grounded in the plugin's bundled references.
+
+#### When it activates
+
+You usually do not need to call this skill directly. It activates when your prompt mentions Xsolla, XGS, AMS, Matchmaking, IAM, namespaces, SDKs, the Xsolla CLI, or Xsolla MCP servers.
+
+#### What it does
+
+- Routes XGS game and backend work to `/xgs`.
+- Routes custom server-side logic and Extend SDK work to `/xgs-extend`.
+- Keeps product claims grounded in bundled references.
+- Uses the host assistant's native progress tracking when work has multiple steps.
+
+For most hands-on work, start with `/xgs init`, `/xgs <your goal>`, or `/xgs-extend <your goal>`.
+
 ### xgs
 
 Xsolla Gaming Services (XGS) is the managed backend that handles player accounts, sessions, matchmaking, leaderboards, achievements, the item store, wallet, and more — so you can focus on building your game.
@@ -25,46 +41,47 @@ The full XGS platform: player authentication (IAM), real-time lobby and presence
 #### Examples
 
 ```
-/xgs matchmaking plan
+/xgs what XGS modules do I need for a co-op shooter?
 ```
 ```
-/xgs matchmaking debug
+/xgs init
 ```
 ```
-/xgs ams fleet
+/xgs help me add login and matchmaking to this Unreal project
 ```
 ```
-/xgs ams debug
+/xgs debug why matchmaking tickets are timing out
 ```
 ```
-/xgs integrate
+/xgs check my namespace setup before I change anything
 ```
 ```
-/xgs doctor
+/xgs do I need AMS or Extend for this?
+```
+```
+/xgs add XGS login to this game
+```
+```
+/xgs set up matchmaking for a 4-player co-op mode
+```
+```
+/xgs help me add achievements and leaderboards
 ```
 
-#### What you can do
+#### Start here
 
-- **Set up a new project** — `/xgs init` walks you through namespace setup, SDK install, and IAM client config from scratch.
-- **Integrate a feature** — `/xgs integrate` guides you module by module: auth, lobby, matchmaking, store, achievements, and more.
-- **Install the SDK** — `/xgs install-sdk` detects your engine (Unreal, Unity, Godot, web) and runs the right installer.
-- **Debug a live issue** — `/xgs debug` traces auth errors, lobby disconnects, matchmaking timeouts, and store failures.
-- **Diagnose without touching anything** — `/xgs doctor` walks from symptom to root cause, then hands off to the right fix.
-- **Explore your namespace** — `/xgs explore` gives you a read-only overview of what's configured in your XGS environment.
-- **Plan your next feature** — `/xgs wizard` helps you decide what to build next and produces an implementation plan.
-- **Plan and debug matchmaking** — `/xgs matchmaking plan` and `/xgs matchmaking debug` cover rules, tickets, MMR, pools, and X-Ray.
-- **Operate dedicated servers** — `/xgs ams fleet` and `/xgs ams debug` cover fleet sizing, uploads, AMS Simulator, and claimability.
+- **New project** - run `/xgs init` from your project directory. It scans the current project, detects the engine or app type, and guides the setup for XGS configuration, SDKs, the XGS CLI, MCP servers, namespace access, and IAM client settings.
+- **Anything else** - run `/xgs` with your goal, question, or symptom. The skill routes the request to the right XGS workflow.
 
-Legacy Matchmaking and AMS compatibility shims remain for one release. New prompts should use `/xgs matchmaking ...` and `/xgs ams ...`.
+#### What `/xgs` can help with
 
-#### Intended workflow
-
-1. **New to XGS?** `/xgs ask` explains what XGS is and which modules cover your needs.
-2. **Starting a project** — `/xgs init` does the full setup: picks modules, bootstraps your namespace and IAM client, installs the SDK and CLI. Or step through it manually: `/xgs wizard` → `/xgs connect-portal` → `/xgs install-sdk` → `/xgs install-cli`.
-3. **Taking stock of an existing namespace** — `/xgs explore` gives you a read-only overview of what's already configured before you touch anything.
-4. **Wiring XGS into your game** — `/xgs integrate` walks you module by module: auth, lobby, matchmaking, store, achievements, and more.
-5. **Something broken?** `/xgs doctor` narrows the symptom to a cause, then `/xgs debug` traces the failure in your running game.
-6. **Checking live state** — `/xgs observe` pulls logs and signals from a deployed namespace. Pair it with the XGS API MCP server for real-time data.
+- **Understand XGS** - choose the right modules for auth, lobby, matchmaking, sessions, store, achievements, live ops, and more.
+- **Set up a project** - bootstrap namespace access, IAM client config, SDK install, CLI setup, and optional MCP configuration.
+- **Integrate game features** - wire XGS into Unreal, Unity, Godot, Roblox, web, or a custom engine.
+- **Debug issues** - trace auth failures, lobby disconnects, matchmaking timeouts, store problems, and namespace/config mistakes.
+- **Review safely** - inspect an existing namespace or diagnose a symptom before changing anything.
+- **Plan multiplayer depth** - design or troubleshoot matchmaking rules, ticket flow, region routing, sessions, and dedicated-server use.
+- **Decide boundaries** - know when to stay in XGS, use AMS, add Extend, consider ADT, or involve Xsolla support.
 
 ### xgs-extend
 

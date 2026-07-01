@@ -104,7 +104,7 @@ Next step: /xgs connect-portal (if you haven't done it yet)
 The install is complete when:
 
 1. The user can run `xgs` from `PATH`, or knows the exact binary path and the exact PATH step still needed.
-2. `xgs --version` returns a version string, or `xgs --help` prints the XGS CLI help.
+2. `xgs --version` returns a version string, or `xgs describe` returns structured XGS CLI discovery output. Use `xgs --help` only as a final fallback if `describe` is unavailable.
 3. The user knows the next step: authenticate via `xgs auth login` (interactive; don't run the browser flow for them) or use `xgs auth login --grant client-credentials` for headless environments.
 4. The "installed" block is printed.
 
