@@ -1,6 +1,6 @@
 # xsolla-ai-plugins
 
-![version](https://img.shields.io/badge/version-0.6.1-blue)
+![version](https://img.shields.io/badge/version-0.6.4-blue)
 
 AI coding agents, skills, and MCP servers for Xsolla Gaming Services.
 
@@ -217,4 +217,4 @@ Fetch and follow instructions from https://raw.githubusercontent.com/xsolla/xsol
 
 ---
 
-Built with Xsolla External Marketplace compiler `v0.3.0`.
+Built with Xsolla External Marketplace compiler `v0.4.1`.
