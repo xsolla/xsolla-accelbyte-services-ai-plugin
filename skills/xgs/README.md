@@ -18,6 +18,14 @@ For new Matchmaking and AMS work, use `/xgs matchmaking ...` and `/xgs ams ...`.
 
 ---
 
+## Quick Start
+
+> [!NOTE]
+> - **/xgs init** - start here for a clean-slate setup. It scans the current project, detects the engine or app type, and guides the setup for XGS configuration, SDKs, the XGS CLI, MCP servers, namespace access, and IAM client settings
+> - **/xgs <prompt>** - use this for every question, goal, or symptom after that, such as `/xgs help me add login and matchmaking` or `/xgs debug why tickets are timing out`.
+
+---
+
 ## Intended Workflow
 
 ```

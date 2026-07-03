@@ -1,6 +1,6 @@
 # xsolla-ai-plugins
 
-![version](https://img.shields.io/badge/version-0.6.5-blue)
+![version](https://img.shields.io/badge/version-0.6.6-blue)
 
 AI coding agents, skills, and MCP servers for Xsolla Gaming Services.
 
@@ -15,24 +15,17 @@ For connecting your assistant to a live Xsolla Gaming Services environment, each
 
 ### xsolla
 
-The `xsolla` skill is the lightweight entry point for the Xsolla plugin. It helps your assistant recognize Xsolla-related prompts, choose the right XGS or Extend workflow, and keep answers grounded in the plugin's bundled references.
+The `xsolla` skill is the main router for this plugin. It recognizes Xsolla-related prompts, sends XGS work to `/xgs`, sends Extend work to `/xgs-extend`, and keeps answers grounded in bundled references.
 
-#### When it activates
-
-You usually do not need to call this skill directly. It activates when your prompt mentions Xsolla, XGS, AMS, Matchmaking, IAM, namespaces, SDKs, the Xsolla CLI, or Xsolla MCP servers.
-
-#### What it does
-
-- Routes XGS game and backend work to `/xgs`.
-- Routes custom server-side logic and Extend SDK work to `/xgs-extend`.
-- Keeps product claims grounded in bundled references.
-- Uses the host assistant's native progress tracking when work has multiple steps.
-
-For most hands-on work, start with `/xgs init`, `/xgs <your goal>`, or `/xgs-extend <your goal>`.
+Use the XGS and Extend sections below for the actual start commands and workflow details.
 
 ### xgs
 
 Xsolla Gaming Services (XGS) is the managed backend that handles player accounts, sessions, matchmaking, leaderboards, achievements, the item store, wallet, and more — so you can focus on building your game.
+
+> [!NOTE]
+> - **/xgs init** - start here for a clean-slate setup. It scans the current project, detects the engine or app type, and guides the setup for XGS configuration, SDKs, the XGS CLI, MCP servers, namespace access, and IAM client settings
+> - **/xgs <prompt>** - use this for every question, goal, or symptom after that, such as `/xgs help me add login and matchmaking` or `/xgs debug why tickets are timing out`.
 
 #### What it covers
 
@@ -67,11 +60,6 @@ The full XGS platform: player authentication (IAM), real-time lobby and presence
 ```
 /xgs help me add achievements and leaderboards
 ```
-
-#### Start here
-
-- **New project** - run `/xgs init` from your project directory. It scans the current project, detects the engine or app type, and guides the setup for XGS configuration, SDKs, the XGS CLI, MCP servers, namespace access, and IAM client settings.
-- **Anything else** - run `/xgs` with your goal, question, or symptom. The skill routes the request to the right XGS workflow.
 
 #### What `/xgs` can help with
 
