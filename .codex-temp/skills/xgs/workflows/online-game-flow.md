@@ -107,6 +107,7 @@ After the user confirms the first slice, perform codebase and XGS tooling discov
 - Find the engine, SDK/plugin, XGS config source, existing game path, and target files relevant to the confirmed slice.
 - Run read-only XGS CLI checks only when they affect the confirmed slice.
 - Run the authorization preflight from `../references/security/iam-authorization-preflight.md` for the confirmed slice. Classify caller type, token source, IAM client type, planned XGS calls, and required permissions. Use XGS CLI discovery first when the current CLI exposes operation or permission metadata.
+- Run the service-selection check from `../subskills/integrate.md` for any slice that stores or updates player/game data. Prefer purpose-built XGS services over Cloud Save and record Cloud Save only when the data is generic save/blob/preference/custom JSON, or when a native service cannot model the requirement.
 - Read supporting module/capability files only for the confirmed slice.
 
 After observation, write a plan file under:
@@ -121,6 +122,7 @@ The plan file should follow the existing XGS wizard/integration plan shape and i
 - Non-goals.
 - Affected areas.
 - XGS modules.
+- Service Selection: chosen XGS service(s), rejected native alternatives, and Cloud Save justification if Cloud Save is selected.
 - Authorization Plan.
 - Required XGS Admin Portal setup when a requested third-party login provider
   is not already active.
@@ -158,6 +160,7 @@ Before drafting the Game Flow Plan, perform codebase and XGS tooling discovery. 
 
 - Find the engine, SDK/plugin, XGS config source, existing login/bootstrap/menu/gameplay path, and target files/classes/functions.
 - Run read-only XGS CLI checks when XGS-side config affects the request. Start with `Get-Command xgs` on Windows or `command -v xgs` on macOS/Linux, then use `xgs --version`, `xgs auth status`, `xgs doctor`, and `xgs describe` when available.
+- If using the XGS API MCP server for live namespace evidence, make a lightweight read-only MCP call before deeper local discovery or plan drafting. If MCP auth is expired, unauthenticated, consent-blocked, or requires re-auth, stop and ask the user to re-authenticate/reload the MCP server before continuing.
 - Follow `../references/observe/cli-commands.md` for generated command discovery. Use `xgs describe` before unfamiliar service/resource commands and prefer JSON output when the CLI exposes it.
 - Do not create, update, delete, enable, grant, revoke, or otherwise mutate XGS state before the Game Flow Plan is approved.
 - If CLI is unavailable, unauthenticated, or cannot verify the namespace/client/login method, record that blocker or gap in the Game Flow Plan instead of silently skipping it.
@@ -170,7 +173,7 @@ Before any code edit, inspect the codebase and maintain a `Game Flow Plan` insid
 
 The plan gate is user-facing, but the full field list is internal. Present approvals progressively instead of listing every field at once.
 
-Use the `Game Flow Plan` as internal planning state before game-code edits. Track: In-game trigger, Requested end state, XGS modules involved, Existing code path, XGS config/tooling, Authorization Plan, UI surface, Work scope, Success state, Error/cancel state, Service evidence, and Game-flow evidence.
+Use the `Game Flow Plan` as internal planning state before game-code edits. Track: In-game trigger, Requested end state, XGS modules involved, Service Selection, Existing code path, XGS config/tooling, Authorization Plan, UI surface, Work scope, Success state, Error/cancel state, Service evidence, and Game-flow evidence.
 
 Treat these fields as a planning scaffold, not a fixed questionnaire or hardcoded option list. Adapt, rename, combine, omit, or add fields based on what the codebase, XGS config, and requested feature actually reveal.
 
