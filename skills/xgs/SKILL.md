@@ -11,6 +11,8 @@ Single entry point for Xsolla Gaming Services — concept questions, namespace s
 
 Before running this skill, apply `xsolla` when it is available.
 
+Use the tool selection and fallback policy from `xsolla` after routing to a subskill; do not redefine it here.
+
 Never answer XGS concept questions, scaffold projects, run CLI commands, or describe Admin Portal flows from this file. All of that belongs inside a subskill, workflow, or capability router.
 
 This is the single canonical XGS entry point. Do not decline deep Matchmaking or AMS work just because it is deep; route it inside this skill.

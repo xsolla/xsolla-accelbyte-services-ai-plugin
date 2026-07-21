@@ -4,10 +4,9 @@ description: Set up XGS-related MCP entries in the user's AI IDE. Handles the en
   XGS API MCP URL workflow and routes engine SDK MCP requests to engine-specific references.
 allowed-tools: Read Edit Bash Glob
 model: sonnet
-last-verified: 2026-06-17
+last-verified: 2026-07-21
 sources:
 - https://github.com/AccelByte/xgs-api-mcp-server
-- https://gamingservices.xsolla.com/mcp
 see-also:
 - '[install-cli.md](install-cli.md)'
 - '[unreal-mcp.md](../references/sdks/game-engine/unreal/mcp.md)'
@@ -31,13 +30,12 @@ The XGS API MCP server source of truth is `content/mcps/xgs-api.yaml`. Engine SD
 
 <grounding_rules>
 
-For the XGS API MCP Server, the URL patterns are exactly what `content/mcps/xgs-api.yaml` declares:
+For the XGS API MCP Server, the URL patterns are exactly what `content/mcps/xgs-api.yaml` declares. There is no shared default endpoint — every deployment has its own host:
 
-- **Default Shared Cloud:** `https://gamingservices.xsolla.com/mcp`
-- **Shared Cloud, per-studio:** `https://gamingservices.xsolla.com/mcp`
+- **Shared Cloud:** `https://gamingservices.xsolla.com/mcp/{studio}-{game}` — the `{studio}-{game}` namespace appears in both the host and the path.
 - **Private Cloud / BYOC:** `https://gamingservices.xsolla.com/mcp`
 
-Do not invent other XGS API MCP URL shapes. If the user's environment does not fit one of those three, point at Xsolla support or their Delivery Manager.
+Do not invent other XGS API MCP URL shapes. If the user's environment does not fit one of those, point at Xsolla support or their Delivery Manager.
 
 For Game Engine SDK MCP requests:
 
@@ -99,7 +97,7 @@ For XGS API MCP URL setup, end with:
 XGS API MCP URL set
 
   IDE:               <Claude Code / Codex / Cursor / VS Code / Kiro / OpenCode>
-  Deployment:        Shared Cloud (default) | Shared Cloud (per-studio) | Private Cloud / BYOC
+  Deployment:        Shared Cloud | Private Cloud / BYOC
   URL:               <URL>
   Config file:       <path>
   Reachability:      OK / unreachable (note details)
@@ -179,25 +177,22 @@ Determine the requested MCP setup before editing anything:
 
 #### Step 2: Confirm deployment
 
-Ask which XGS deployment the user is on:
+Ask which XGS deployment the user is on. There is no shared default endpoint — each deployment has its own host:
 
-1. **Shared Cloud default** - `https://gamingservices.xsolla.com/mcp`.
-2. **Shared Cloud per-studio** - `https://gamingservices.xsolla.com/mcp`.
-3. **Private Cloud / BYOC** - `https://gamingservices.xsolla.com/mcp`.
+1. **Shared Cloud** - `https://gamingservices.xsolla.com/mcp/{studio}-{game}`. The `{studio}-{game}` namespace appears in both the host and the path.
+2. **Private Cloud / BYOC** - `https://gamingservices.xsolla.com/mcp`.
 
-If they do not know, tell them their Delivery Manager or Xsolla sales contact can confirm.
+If they do not know their namespace or host, tell them their Delivery Manager or Xsolla sales contact can confirm.
 
 #### Step 3: Apply the URL
 
-If the user picked the default and the config already matches, no change is needed.
-
-For per-studio or private/BYOC URLs, show the diff in the IDE config before applying:
+Show the diff in the IDE config before applying the user's deployment URL:
 
 ```diff
    "XGS API MCP Server": {
      "type": "http",
--    "url": "https://gamingservices.xsolla.com/mcp"
-+    "url": "<the user's URL>"
+-    "url": "https://gamingservices.xsolla.com/mcp/{studio}-{game}"
++    "url": "<the user's deployment URL>"
    }
 ```
 
