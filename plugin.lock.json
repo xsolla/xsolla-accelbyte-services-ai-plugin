@@ -1,10 +1,10 @@
 {
   "lockfileVersion": 1,
-  "version": "0.6.12",
+  "version": "0.6.13",
   "agents": {},
   "skills": {
     "xgs": {
-      "computedHash": "6bc00d716e1d217383cb9238e1a51a1ed30800594878bef16815f30c9b86263d"
+      "computedHash": "7acfc75df9d88c844a6cf5fca7df15f04575981fabb5f9cf914b487bcb57be16"
     },
     "xgs-extend": {
       "computedHash": "0008fa16f049cd73518b251290ff711756a81ab77ba3892cac63d3aae9ec3c28"
@@ -18,6 +18,6 @@
   "generated": {
     ".gitignore": "139364e09a0807fb41d15b8eecbd7b898ec5ac31ed1b520845a2eb4a35ecd321",
     "INSTALL.md": "49e12f75f9a43e7cb8b60f5daec172f412f86c84ea191931a884b61356844082",
-    "README.md": "2ecf79044e05b301011249fc0f45aa8788333f1f594b8764809273de4ae6f6ff"
+    "README.md": "f1aa053b20c2abbca150e373f839f17646ecbb6b061822106dee4cd99137bfc5"
   }
 }

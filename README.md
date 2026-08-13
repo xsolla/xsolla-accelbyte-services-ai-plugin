@@ -1,6 +1,6 @@
 # xsolla-ai-plugins
 
-![version](https://img.shields.io/badge/version-0.6.12-blue)
+![version](https://img.shields.io/badge/version-0.6.13-blue)
 
 AI coding agents, skills, and MCP servers for Xsolla Gaming Services.
 
