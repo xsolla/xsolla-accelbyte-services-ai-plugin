@@ -50,7 +50,7 @@ Soft signals:
 - Studio mentions the cost of integrating multiple platform IdPs themselves.
 - Compliance / regulatory pressure on identity (data residency, age verification).
 
-> **Shared Cloud caveat:** GDPR processes are not yet supported in XGS Shared Cloud. Studios with GDPR requirements should confirm deployment type (Private Cloud or BYOC) with Xsolla sales before committing.
+> **Public Cloud caveat:** GDPR processes are not yet supported in XGS Public Cloud. Studios with GDPR requirements should confirm deployment type (Private Cloud or BYOC) with Xsolla sales before committing.
 
 ---
 

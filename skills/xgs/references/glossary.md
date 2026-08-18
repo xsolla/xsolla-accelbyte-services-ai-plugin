@@ -1,5 +1,5 @@
 ---
-last-verified: 2026-07-21
+last-verified: 2026-08-17
 sources:
 - https://docs.gamingservices.xsolla.com/
 - https://docs.gamingservices.xsolla.com/gaming-services/getting-started/
@@ -28,7 +28,9 @@ Terms that come up repeatedly across Xsolla Gaming Services. One line where poss
 
 **Studio namespace.** A middle-tier namespace between Publisher and Game, used when a publisher manages multiple independent studios. Not required in simple single-studio setups.
 
-**Region.** Geographic deployment. XGS shared cloud runs in multiple regions; private cloud is single-region by default. Matchmaking and AMS use region for latency optimization.
+**Region.** Geographic deployment. XGS public cloud runs in multiple regions; private cloud is single-region by default. Matchmaking and AMS use region for latency optimization.
+
+**Public Cloud** *(formerly **Shared Cloud**)*. The default deployment tier — Xsolla-managed, multi-tenant. Renamed; the old name still appears in older Xsolla documentation, screenshots, and support threads, and means exactly this. Distinct from Private Cloud (single-tenant, Xsolla-managed) and BYOC (your infrastructure). See `../deployment/public-cloud.md`.
 
 ---
 
@@ -149,7 +151,7 @@ Terms that come up repeatedly across Xsolla Gaming Services. One line where poss
 
 **MCP server.** Model Context Protocol server. Xsolla ships **two** MCP servers that connect AI IDEs to XGS context:
 
-- **`XGS API MCP`** (`xgs-api-mcp-server`) — exposes Xsolla Gaming Services API operations as MCP tools so AI assistants can search and call XGS endpoints from inside the editor. There is no shared default endpoint: Shared Cloud uses `https://gamingservices.xsolla.com/mcp/{studio}-{game}` (the `{studio}-{game}` namespace appears in both the host and the path); Private Cloud uses `https://gamingservices.xsolla.com/mcp`. Owned by `/xgs install-mcp`. Source: `content/mcps/xgs-api.yaml`.
+- **`XGS API MCP`** (`xgs-api-mcp-server`) — exposes Xsolla Gaming Services API operations as MCP tools so AI assistants can search and call XGS endpoints from inside the editor. There is no shared default endpoint: Public Cloud uses `https://gamingservices.xsolla.com/mcp/{studio}-{game}` (the `{studio}-{game}` namespace appears in both the host and the path); Private Cloud uses `https://gamingservices.xsolla.com/mcp`. Owned by `/xgs install-mcp`. Source: `content/mcps/xgs-api.yaml`.
 - **`XGS Extend SDK MCP`** (`xgs-extend-sdk-mcp-server`) — exposes Extend SDK symbols and code-gen tooling to AI assistants for Extend app development. Owned by `/xgs-extend install-mcp`. Source: `content/mcps/xgs-extend-sdk.yaml`.
 
 Both ship as part of the plugin via the MCP configuration the compiler emits to `plugins/<target>/.mcp.json` (or the platform-equivalent file). Optional but high-leverage for AI-assisted workflows.

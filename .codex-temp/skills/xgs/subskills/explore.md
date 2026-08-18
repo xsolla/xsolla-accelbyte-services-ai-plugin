@@ -146,7 +146,7 @@ Skill: [reads .env, xsolla.config.json, runs xgs auth status and a read-only IAM
        Next-step pointers:
          • PSN IdP setup: /xgs connect-portal
          • SDK upgrade: /xgs install-sdk (will detect the upgrade path)
-         • Customize MCP URL (optional, only if not on Shared Cloud default): /xgs install-mcp
+         • Customize MCP URL (optional, only if not on Public Cloud default): /xgs install-mcp
 ```
 
 ### Limited info (CLI not installed)
