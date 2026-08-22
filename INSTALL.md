@@ -42,7 +42,7 @@ claude --plugin-dir /path/to/xsolla-ai-plugins
 | Status | Source path | Destination path | Notes |
 |--------|-------------|------------------|-------|
 | `copy` | `/path/to/xsolla-ai-plugins/skills/` | `~/.claude/skills/` or `<project>/.claude/skills/` | Copy the directory contents. |
-| `left-alone` | `/path/to/xsolla-ai-plugins/.claude-plugin/plugin.json` | no pre-configured MCP entries | Plugin manifest has no pre-configured MCP servers. Some MCP servers in this bundle are intended to be installed via a skill included in this plugin. |
+| `left-alone` | `/path/to/xsolla-ai-plugins/.claude-plugin/plugin.json` | not usable outside plugin mode | The manifest's `mcpServers` URLs are `${user_config.*}` references, which only resolve when Claude Code loads this as a plugin — copied into `~/.claude.json` or `<project>/.mcp.json` they stay unsubstituted. Add those servers by hand with your own URLs, or use a skill included in this plugin. |
 
 ## 2. Claude Desktop
 
@@ -206,7 +206,7 @@ Requires Docker. Set `CONFIG_DIR` to your SDK language:
 
 Use when integrating Xsolla into a Unity project. Provides Unity-specific XGS UI prefab generation now and is structured for Unity SDK symbols, snippets, and installer assistance as the server evolves.
 
-```
+````
 Requires `uvx` (https://docs.astral.sh/uv/) and a matching Unity editor installation.
 Add the embedded UI tools package to your Unity project's `Packages/manifest.json`:
 
@@ -215,7 +215,7 @@ Add the embedded UI tools package to your Unity project's `Packages/manifest.jso
 ```
 
 Unity Package Manager resolves and downloads the package automatically on next editor open.
-```
+````
 
 ### Xsolla Unreal SDK MCP Server
 
