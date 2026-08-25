@@ -15,6 +15,7 @@ Use this as the Xsolla skill-family preflight. Keep it small: route to the right
 - AMS, dedicated server fleet, server binary upload, watchdog, warmed pool, claim keys, or local DS lifecycle route to `/xgs ams`.
 - Extend, Override, Event Handler, Service Extension, Extend App UI, or Extend SDK work -> `/xgs-extend`.
 - Reviewing an Xsolla integration that already exists — "check my integration", "any deprecated APIs", "what breaks if we upgrade the SDK", "is this AMS fleet or Extend app sized right" — routes to `/teammate`. It scans and reports; it does not teach a module or wire one up, so a "how do I add X" question stays with `/xgs`.
+- Handing over a document to keep — a technical design, a milestone plan, meeting notes, a postmortem — "remember this technical design", "add these notes to memory" — also routes to `/teammate`. It files the text as given and never summarises it, and it needs the teammate memory server.
 
 ## Tool Selection and Fallback
 
