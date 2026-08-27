@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "xsolla-ai-plugins",
+  "version": "0.7.7",
+  "description": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services.",
+  "author": {
+    "name": "Xsolla",
+    "url": "https://gamingservices.xsolla.com"
+  },
+  "homepage": "https://github.com/xsolla/xsolla-gaming-services-ai-plugin",
+  "repository": "https://github.com/xsolla/xsolla-gaming-services-ai-plugin"}
