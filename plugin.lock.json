@@ -1,19 +1,19 @@
 {
   "lockfileVersion": 1,
-  "version": "0.7.7",
+  "version": "0.7.19",
   "agents": {},
   "skills": {
     "teammate": {
-      "computedHash": "0ae8b146e73452e7111eaeead362a557efab2dc9d1d7219574f42b62e8953fa2"
+      "computedHash": "98dd076ae4276f533422f398df9c208864ed92abf04831ade438a25c6ef56162"
     },
     "xgs": {
-      "computedHash": "56b903c0f12ffd95f2f7f23880dccbd2ecd7e111692ce2988aceca76aa990c45"
+      "computedHash": "b1133b76800518b14430add3f18da90bf71e1dfee88b6416fe55101ace63b903"
     },
     "xgs-extend": {
       "computedHash": "f3bebe001f098908126089d346f6246705bc73baa4d53cad0282d114dbf6c20b"
     },
     "xsolla": {
-      "computedHash": "5081673dd099175cf9d72efc0d543b95c93d3ceebb2db404ac218f5c46e6b88d"
+      "computedHash": "aa6a7892c07b3d0cb94be73858eaf72c41556876f27548c3bd89590dbb25b939"
     }
   },
   "mcps": {},
@@ -21,6 +21,6 @@
   "generated": {
     ".gitignore": "139364e09a0807fb41d15b8eecbd7b898ec5ac31ed1b520845a2eb4a35ecd321",
     "INSTALL.md": "aff8735cd7b47d16a677a8c45b5f44277e52902af4ea1fad0828bff88327c2c7",
-    "README.md": "a7e459b16d1c5459fba7fa0bdf77ad3cf7d671a239a08b43ec9f71186fe63667"
+    "README.md": "d11e3a86c1429165769ed4d03675e28f45a1aa1164811780882359705bd3917e"
   }
 }
