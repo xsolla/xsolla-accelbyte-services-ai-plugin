@@ -1,6 +1,6 @@
 ---
 name: xgs
-description: "Xsolla Gaming Services (XGS) — managed game backend. Covers player auth (IAM), lobby, sessions, matchmaking, leaderboards, achievements, store, wallet, entitlements, analytics, social, and more. Default landing skill for any Xsolla question not pinned to xgs-extend. Use whenever the user mentions Xsolla, XGS, IAM, OAuth clients, PCCU, namespaces, or any XGS module — even without saying 'XGS' explicitly."
+description: "Xsolla Gaming Services (XGS) — managed game backend. Covers player auth (IAM), lobby, sessions, matchmaking, leaderboards, achievements, rewards, store, wallet, entitlements, analytics, social, and more. Default landing skill for any Xsolla question not pinned to xgs-extend. Use whenever the user mentions Xsolla, XGS, IAM, OAuth clients, PCCU, namespaces, or any XGS module — even without saying 'XGS' explicitly."
 ---
 
 # XGS
