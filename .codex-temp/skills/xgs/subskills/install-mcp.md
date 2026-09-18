@@ -34,12 +34,11 @@ The XGS API MCP server source of truth is `content/mcps/xgs-api.yaml`. Engine SD
 
 <grounding_rules>
 
-For the XGS API MCP Server, the URL patterns are exactly what `content/mcps/xgs-api.yaml` declares. There is no shared default endpoint — every deployment has its own host:
+For the XGS API MCP Server, the URL is exactly what `content/mcps/xgs-api.yaml` declares — one shape, carrying no namespace:
 
-- **Public Cloud:** `https://gamingservices.xsolla.com/mcp/{studio}-{game}` — the `{studio}-{game}` namespace appears in both the host and the path.
-- **Private Cloud / BYOC:** `https://gamingservices.xsolla.com/mcp`
+- `https://gamingservices.xsolla.com/mcp`
 
-Do not invent other XGS API MCP URL shapes. If the user's environment does not fit one of those, point at Xsolla support or their Delivery Manager.
+An admin's access can span more than one namespace, so the endpoint is not scoped to a single one. Never append a namespace to the path, and do not invent other XGS API MCP URL shapes. If the user's environment does not fit one of those, point at Xsolla support or their Delivery Manager.
 
 For Game Engine SDK MCP requests:
 
@@ -85,7 +84,7 @@ Before changing anything:
 
 1. Identify which MCP the user means: XGS API MCP Server, Game Engine SDK MCP, Grafana MCP, XGS Extend SDK MCP, or multiple.
 2. For XGS API MCP Server, confirm the plugin is installed and the XGS API MCP entry exists in the user's IDE config. If not, route them to the plugin `INSTALL.md` first.
-3. For XGS API MCP Server, confirm which deployment the user is on: Public Cloud, Private Cloud, or BYOC. If they do not know, ask their Delivery Manager or Xsolla sales contact; do not guess.
+3. For XGS API MCP Server, do not ask which namespace to use — the endpoint is the same whatever the admin's access covers. If they cannot reach the host, their Delivery Manager or Xsolla sales contact can confirm it.
 4. For Game Engine SDK MCP, detect or ask for the engine and read the matching engine MCP reference.
 5. For Grafana MCP, confirm the deployment is Private Cloud and that `uvx` is on PATH (`command -v uvx`). Check these independently — they gate only this path, and neither should block another MCP the user also asked for.
 
@@ -112,7 +111,6 @@ For XGS API MCP URL setup, end with:
 XGS API MCP URL set
 
   IDE:               <Claude Code / Codex / Cursor / VS Code / Kiro / OpenCode>
-  Deployment:        Public Cloud | Private Cloud / BYOC
   URL:               <URL>
   Config file:       <path>
   Reachability:      OK / unreachable (note details)
@@ -238,14 +236,13 @@ Read `references/observe/grafana-mcp.md` first. It owns the procedure; this sect
 
 > The plugin's MCP config does not appear to be wired into your IDE yet. Follow the plugin's `INSTALL.md` first to merge the IDE-specific MCP config, then re-run `/xgs install-mcp` to customize the URL.
 
-#### Step 2: Confirm deployment
+#### Step 2: Confirm the endpoint
 
-Ask which XGS deployment the user is on. There is no shared default endpoint — each deployment has its own host:
+There is one endpoint shape, and it carries no namespace:
 
-1. **Public Cloud** - `https://gamingservices.xsolla.com/mcp/{studio}-{game}`. The `{studio}-{game}` namespace appears in both the host and the path.
-2. **Private Cloud / BYOC** - `https://gamingservices.xsolla.com/mcp`.
+`https://gamingservices.xsolla.com/mcp`
 
-If they do not know their namespace or host, tell them their Delivery Manager or Xsolla sales contact can confirm.
+An admin's access can span more than one namespace, so do not ask which namespace to use and never append one to the path. If the user cannot reach the host, their Delivery Manager or Xsolla sales contact can confirm it.
 
 #### Step 3: Apply the URL
 
@@ -254,7 +251,7 @@ Show the diff in the IDE config before applying the user's deployment URL:
 ```diff
    "XGS API MCP Server": {
      "type": "http",
--    "url": "https://gamingservices.xsolla.com/mcp/{studio}-{game}"
+-    "url": "https://gamingservices.xsolla.com/mcp"
 +    "url": "<the user's deployment URL>"
    }
 ```

@@ -1,7 +1,7 @@
 {
   "name": "xsolla-ai-plugins",
   "description": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services.",
-  "version": "0.7.22",
+  "version": "0.8.0",
   "author": {
     "name": "Xsolla",
     "url": "https://gamingservices.xsolla.com"
@@ -11,7 +11,7 @@
       "type": "string",
       "title": "XGS API MCP Server URL",
       "required": true,
-      "description": "Your XGS environment\u0027s MCP endpoint. There is no shared default \u2014 set the URL for your own deployment.\nPublic Cloud: https://gamingservices.xsolla.com/mcp/{studio}-{game} (the {studio}-{game} namespace appears in both the host and the path).\nPrivate Cloud: https://gamingservices.xsolla.com/mcp."
+      "description": "Your XGS environment\u0027s MCP endpoint: https://gamingservices.xsolla.com/mcp\nIt carries no namespace \u2014 your admin access can span more than one, so the endpoint is not scoped to a single namespace."
     }
   },
   "mcpServers": {

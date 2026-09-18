@@ -163,7 +163,7 @@ Terms that come up repeatedly across Xsolla Gaming Services. One line where poss
 
 **MCP server.** Model Context Protocol server. Xsolla ships **two** MCP servers that connect AI IDEs to XGS context:
 
-- **`XGS API MCP`** (`xgs-api-mcp-server`) — exposes Xsolla Gaming Services API operations as MCP tools so AI assistants can search and call XGS endpoints from inside the editor. There is no shared default endpoint: Public Cloud uses `https://gamingservices.xsolla.com/mcp/{studio}-{game}` (the `{studio}-{game}` namespace appears in both the host and the path); Private Cloud uses `https://gamingservices.xsolla.com/mcp`. Owned by `/xgs install-mcp`. Source: `content/mcps/xgs-api.yaml`.
+- **`XGS API MCP`** (`xgs-api-mcp-server`) — exposes Xsolla Gaming Services API operations as MCP tools so AI assistants can search and call XGS endpoints from inside the editor. The endpoint is `https://gamingservices.xsolla.com/mcp` and carries no namespace — an admin's access can span more than one namespace, so it is not scoped to a single one. Owned by `/xgs install-mcp`. Source: `content/mcps/xgs-api.yaml`.
 - **`XGS Extend SDK MCP`** (`xgs-extend-sdk-mcp-server`) — exposes Extend SDK symbols and code-gen tooling to AI assistants for Extend app development. Owned by `/xgs-extend install-mcp`. Source: `content/mcps/xgs-extend-sdk.yaml`.
 
 Both ship as part of the plugin via the MCP configuration the compiler emits to `plugins/<target>/.mcp.json` (or the platform-equivalent file). Optional but high-leverage for AI-assisted workflows.

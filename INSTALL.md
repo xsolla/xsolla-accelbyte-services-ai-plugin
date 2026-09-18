@@ -178,12 +178,11 @@ These MCP servers are intended to be installed via a skill included in this plug
 
 ### XGS API MCP Server
 
-Use when the user needs answers specific to their live XGS environment — namespace config, IAM client state, API responses, or session state. Provides real data instead of general guidance. Requires the MCP URL to be configured for the user's own deployment (Public Cloud or Private Cloud) — there is no shared default endpoint.
+Use when the user needs answers specific to their live XGS environment — namespace config, IAM client state, API responses, or session state. Provides real data instead of general guidance. Requires the MCP URL to be configured for the user's own XGS environment. The endpoint carries no namespace.
 
 ```
-Set the URL for the user's own XGS deployment. There is no shared default endpoint — every deployment has its own host, so ask which one they are on:
-Public Cloud:  https://gamingservices.xsolla.com/mcp/{studio}-{game}  (the {studio}-{game} namespace appears in both the host and the path)
-Private Cloud: https://gamingservices.xsolla.com/mcp
+Set the URL for the user's own XGS environment: https://gamingservices.xsolla.com/mcp
+The endpoint carries no namespace. An admin's access can span more than one namespace, so do not ask which namespace to use and do not append one to the path.
 ```
 
 ### XGS Extend SDK MCP Server

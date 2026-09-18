@@ -1,13 +1,13 @@
 {
   "lockfileVersion": 1,
-  "version": "0.7.22",
+  "version": "0.8.0",
   "agents": {},
   "skills": {
     "teammate": {
       "computedHash": "98dd076ae4276f533422f398df9c208864ed92abf04831ade438a25c6ef56162"
     },
     "xgs": {
-      "computedHash": "2698b9a9802f99955f5fb701c07a980f35a94341a260792922b7dc70ea5fbfaa"
+      "computedHash": "73dc6586cc747907b4bcc58e06dee5d39f3d46d29bc436d7a9cc42258fb390b2"
     },
     "xgs-extend": {
       "computedHash": "1a31b184772676cc8c7cd869600bf2be9ad8e10c450f9eb32d12c3197191539c"
@@ -20,7 +20,7 @@
   "rules": {},
   "generated": {
     ".gitignore": "139364e09a0807fb41d15b8eecbd7b898ec5ac31ed1b520845a2eb4a35ecd321",
-    "INSTALL.md": "aff8735cd7b47d16a677a8c45b5f44277e52902af4ea1fad0828bff88327c2c7",
-    "README.md": "d6631ba1a37916975c62e03b85655d339bec97487fa96d59e493e4bf80c37e0d"
+    "INSTALL.md": "4376e45df392242c8911d159449d2534ce231f96490813f633fa541906def936",
+    "README.md": "4f33b4d860bd1cd7245ea2282d7ad91aba5056217c325df39fbddef457d68432"
   }
 }
