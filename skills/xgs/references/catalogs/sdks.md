@@ -45,4 +45,4 @@ Ambiguous. Disambiguate by context:
 
 ## Cross-reference
 
-- For Extend SDK details (Go / Python / C# / Java install, idioms, versions), invoke `/xgs-extend ask` or read `content/skills/xgs-extend/`.
+- For Extend SDK details (Go / Python / C# / Java install, idioms, versions), invoke `/xgs-extend ask` or read the `xgs-extend` skill.

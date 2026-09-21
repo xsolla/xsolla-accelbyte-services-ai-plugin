@@ -163,10 +163,10 @@ Terms that come up repeatedly across Xsolla Gaming Services. One line where poss
 
 **MCP server.** Model Context Protocol server. Xsolla ships **two** MCP servers that connect AI IDEs to XGS context:
 
-- **`XGS API MCP`** (`xgs-api-mcp-server`) — exposes Xsolla Gaming Services API operations as MCP tools so AI assistants can search and call XGS endpoints from inside the editor. The endpoint is `https://gamingservices.xsolla.com/mcp` and carries no namespace — an admin's access can span more than one namespace, so it is not scoped to a single one. Owned by `/xgs install-mcp`. Source: `content/mcps/xgs-api.yaml`.
-- **`XGS Extend SDK MCP`** (`xgs-extend-sdk-mcp-server`) — exposes Extend SDK symbols and code-gen tooling to AI assistants for Extend app development. Owned by `/xgs-extend install-mcp`. Source: `content/mcps/xgs-extend-sdk.yaml`.
+- **`XGS API MCP`** (`xgs-api-mcp-server`) — exposes Xsolla Gaming Services API operations as MCP tools so AI assistants can search and call XGS endpoints from inside the editor. The endpoint is `https://gamingservices.xsolla.com/mcp` and carries no namespace — an admin's access can span more than one namespace, so it is not scoped to a single one. Owned by `/xgs install-mcp`.
+- **`XGS Extend SDK MCP`** (`xgs-extend-sdk-mcp-server`) — exposes Extend SDK symbols and code-gen tooling to AI assistants for Extend app development. Owned by `/xgs-extend install-mcp`.
 
-Both ship as part of the plugin via the MCP configuration the compiler emits to `plugins/<target>/.mcp.json` (or the platform-equivalent file). Optional but high-leverage for AI-assisted workflows.
+Both ship with this plugin's MCP configuration, in whichever file your IDE reads (`.mcp.json` or the platform equivalent). Optional but high-leverage for AI-assisted workflows.
 
 **SDK (Game Engine).** The XGS client library for a specific game engine. Currently: **Unreal, Unity, Godot, Roblox**. Used by game clients and dedicated game servers. Each Game Engine SDK wraps the same underlying REST + OpenAPI surface.
 

@@ -28,13 +28,13 @@ It has four paths:
 3. **Grafana MCP** - read-only querying of the tenant's Grafana (XGS service metrics and logs). **Private Cloud only.** Owned here, and used by `/xgs-extend` too.
 4. **XGS Extend SDK MCP** - owned by `/xgs-extend install-mcp`; redirect there.
 
-The XGS API MCP server source of truth is `content/mcps/xgs-api.yaml`. Engine SDK MCP behavior lives in `references/sdks/game-engine/<engine>/mcp.md`. Grafana MCP behavior lives in `references/observe/grafana-mcp.md`.
+The XGS API MCP server ships with this plugin as the `XGS API MCP Server` entry. Engine SDK MCP behavior lives in `references/sdks/game-engine/<engine>/mcp.md`. Grafana MCP behavior lives in `references/observe/grafana-mcp.md`.
 
 ## Behavior Constraints
 
 <grounding_rules>
 
-For the XGS API MCP Server, the URL is exactly what `content/mcps/xgs-api.yaml` declares — one shape, carrying no namespace:
+For the XGS API MCP Server, the URL is exactly what the `XGS API MCP Server` entry declares — one shape, carrying no namespace:
 
 - `https://gamingservices.xsolla.com/mcp`
 
