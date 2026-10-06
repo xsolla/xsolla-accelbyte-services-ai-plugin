@@ -1,11 +1,11 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configure-match-rulesets/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configure-match-pools/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/integrate-matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/matchmaking-x-ray-guide/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-match-rulesets/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-match-pools/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/integrate-matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/matchmaking-x-ray-guide/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[faq.md](references/faq.md)'
@@ -20,7 +20,7 @@ Answer conceptual questions about XGS Matchmaking — what it is, how the ticket
 
 <grounding_rules>
 
-Every claim must trace to `references/overview.md`, `references/faq.md`, or `references/glossary.md`. Do not describe behaviors, limits, API signatures, Admin Portal flows, or SDK calls that aren't covered in those files. If the question needs something not covered there, say so and point to `https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/` or Xsolla support.
+Every claim must trace to `references/overview.md`, `references/faq.md`, or `references/glossary.md`. Do not describe behaviors, limits, API signatures, Admin Portal flows, or SDK calls that aren't covered in those files. If the question needs something not covered there, say so and point to `https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/` or Xsolla support.
 
 Do not invent matchmaking attributes, criteria types, or rebalance algorithms. Name only what the reference files define.
 
@@ -69,7 +69,7 @@ If the question is completely outside the references:
 
 1. Say the reference doesn't cover it.
 2. List what was checked (overview.md, faq.md, glossary.md as relevant).
-3. Point to `https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/` or Xsolla support.
+3. Point to `https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/` or Xsolla support.
 
 Do not fabricate. An honest "I don't know from the docs" is the right answer.
 

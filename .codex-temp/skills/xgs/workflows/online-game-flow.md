@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-09-10
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 ---
 
 # Online Game Flow Workflow
@@ -162,9 +162,9 @@ Before drafting the Game Flow Plan, perform codebase and XGS tooling discovery. 
 
 - Find the engine, SDK/plugin, XGS config source, existing login/bootstrap/menu/gameplay path, and target files/classes/functions.
 - Select the live path using the shared `xsolla` policy. Prefer XGS API MCP for overlapping remote namespace/API evidence. Use XGS CLI when MCP is unavailable or lacks the required capability, or for CLI health and diagnostics.
-- Check the selected path before deeper local discovery or plan drafting. For MCP, make a lightweight read-only call. For CLI, start with `Get-Command xgs` on Windows or `command -v xgs` on macOS/Linux, then use `xgs --version`, `xgs auth status`, `xgs doctor`, and `xgs describe` as relevant.
+- Check the selected path before deeper local discovery or plan drafting. For MCP, make a lightweight read-only call. For CLI, start with `Get-Command xgs` on Windows or `command -v ags` on macOS/Linux, then use `ags --version`, `ags auth status`, `ags doctor`, and `ags describe` as relevant.
 - If the selected path reports expired or missing authentication, authorization failure, missing consent, or required confirmation, stop and resolve that gate. Do not switch tools to bypass it.
-- When CLI is selected, follow `../references/observe/cli-commands.md` for generated command discovery, use `xgs describe` before unfamiliar service/resource commands, and prefer JSON output when exposed.
+- When CLI is selected, follow `../references/observe/cli-commands.md` for generated command discovery, use `ags describe` before unfamiliar service/resource commands, and prefer JSON output when exposed.
 - Do not create, update, delete, enable, grant, revoke, or otherwise mutate XGS state before the Game Flow Plan is approved.
 - If the preferred path is unavailable or lacks the required capability, use the allowed fallback. If neither path can verify the namespace/client/login method, record that gap in the Game Flow Plan instead of silently skipping it.
 - For third-party login providers, read `../references/platforms/auth-provider-configuration.md` before asking for plan approval. If the provider is missing or inactive, construct the manual Admin Portal URL from the discovered XGS base URL and namespace and include the provider-specific field checklist from that reference.

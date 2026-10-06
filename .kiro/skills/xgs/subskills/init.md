@@ -7,8 +7,8 @@ allowed-tools: Read Write Edit Bash Glob
 model: sonnet
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://docs.gamingservices.xsolla.com/gaming-services/getting-started/setup-game-sdk/unreal-sdk/
+- https://docs.accelbyte.io/
+- https://docs.gamingservices.xsolla.com/gaming-services/services/getting-started/unreal-sdk/
 see-also:
 - '[connect-portal.md](connect-portal.md)'
 - '[install-sdk.md](install-sdk.md)'
@@ -175,7 +175,7 @@ Set up required and optional tools:
 
 For XGS CLI:
 
-- Check `xgs --version`.
+- Check `ags --version`.
 - If present, record "already present".
 - If missing, read and run `subskills/install-cli.md`.
 - If the user declines installation, record "declined" and continue only if the next stage can proceed with user-provided values.

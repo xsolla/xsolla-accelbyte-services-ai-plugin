@@ -1,8 +1,8 @@
 ---
 last-verified: 2026-08-17
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/matchmaking-x-ray-guide/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/matchmaking-x-ray-guide/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[faq.md](references/faq.md)'

@@ -1,9 +1,9 @@
 ---
 last-verified: 2026-09-15
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/
-- https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk
-- https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk
+- https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/
+- https://github.com/AccelByte/accelbyte-unreal-sdk-plugin
+- https://github.com/AccelByte/accelbyte-unity-sdk
 - https://github.com/AccelByte/accelbyte-typescript-sdk
 - https://github.com/AccelByte/accelbyte-go-sdk
 - https://github.com/AccelByte/accelbyte-python-sdk

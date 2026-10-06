@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-26
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/
 ---
 
 # AMS Simulator Command Reference

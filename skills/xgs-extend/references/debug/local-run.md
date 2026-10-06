@@ -5,7 +5,7 @@ note: Commands are per the template repo README. Verify against the app's own RE
   — templates may update startup steps.
 sources:
 - https://github.com/AccelByte/extend-service-extension-go
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/services/extend/
 see-also:
 - '[test-guide.md](test-guide.md)'
 - '[templates.md](../init/templates.md)'

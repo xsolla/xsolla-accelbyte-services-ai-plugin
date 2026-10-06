@@ -6,12 +6,12 @@ description: The cause classes `why-did-it-die` names for one Extend app deploym
   stage.
 last-verified: 2026-09-04
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-lifecycle/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-usage-limits/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/observability/manage-extend-app-notifs-and-subscribers/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/local-debugging/local-debugging-remote/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/performance-and-security/vulnerability-scanning/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/observability/extend-dashboards/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-lifecycle/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-usage-limits/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/observability/manage-extend-app-notifs-and-subscribers/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/local-debugging/local-debugging-remote/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/performance-and-security/vulnerability-scanning/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/observability/extend-dashboards/
 see-also:
 - '[why-did-it-die.md](../../subskills/why-did-it-die.md)'
 - '[extend-app.md](extend-app.md)'
@@ -175,7 +175,7 @@ row, because one page settles several rows and every one of the six is named in
 the bullet that covers it.
 
 - **What a failed or timed-out deployment means, and what to do about it.**
-  [extend-app-lifecycle](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-lifecycle/)
+  [extend-app-lifecycle](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-lifecycle/)
   names both outcomes: "deployment failed: Signifies that an error occurred
   during the deployment process" and "timeout: Indicates that the deployment
   exceeded the configured timeout period". The remedy is the same for both and
@@ -198,7 +198,7 @@ the bullet that covers it.
   One state this page does not name is `deployment-down`, and it is the one row
   that must not cite it.
 - **What *down* is, and who was told.**
-  [manage-extend-app-notifs-and-subscribers](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/observability/manage-extend-app-notifs-and-subscribers/):
+  [manage-extend-app-notifs-and-subscribers](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/observability/manage-extend-app-notifs-and-subscribers/):
   "Downtime: If the app experiences any outages or downtime, you'll receive an
   email alert. This keeps you informed about the app's operational status and
   allows you to take any necessary actions or make adjustments in your workflow."
@@ -209,7 +209,7 @@ the bullet that covers it.
   beside a down deployment; the row for that is `extend-app-check`'s
   `no-alert-subscribers`, not one here.
 - **At the image cap the oldest image is replaced, silently.**
-  [extend-usage-limits](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-usage-limits/):
+  [extend-usage-limits](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-usage-limits/):
   "Up to 100 images can be uploaded for each Extend App by XGS Private Cloud
   customers, and up to 50 images can be uploaded by XGS Public Cloud customers.
   When this limit is reached, the oldest image will be replaced with the new
@@ -222,7 +222,7 @@ the bullet that covers it.
   choosing between them. `medium` confidence for exactly that: the absence is
   certain, the reason for it is not.
 - **Enabling or disabling remote debug restarts the app.**
-  [local-debugging-remote](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/local-debugging/local-debugging-remote/)
+  [local-debugging-remote](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/local-debugging/local-debugging-remote/)
   carries three sentences saying so: the standing note "Enabling or disabling
   Remote Debug restarts the app", and a warning on each path — "Enabling Remote
   Debug restarts the app" and "Disabling Remote Debug restarts the app". It also
@@ -238,7 +238,7 @@ the bullet that covers it.
   is **not** live traffic leaving the cluster, and a finding that says it is has
   quoted half a page.
 - **Usage lives in Grafana, and this check does not reach it.**
-  [extend-dashboards](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/observability/extend-dashboards/)
+  [extend-dashboards](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/observability/extend-dashboards/)
   is where the numbers behind a deployment that went down are read — its "CPU
   Usage (service)" and "Memory Usage (service)" panels, and, for an event
   handler, "EH Container OOMKilled per Replica": "Out of Memory Killed
@@ -270,7 +270,7 @@ severity above.
 ## What not to flag
 
 - **A critical scan finding does not block a deployment.**
-  [vulnerability-scanning](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/performance-and-security/vulnerability-scanning/)
+  [vulnerability-scanning](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/performance-and-security/vulnerability-scanning/)
   states what XGS does with one: "If XGS detects critical vulnerabilities in the
   current (latest deployed) image of an Extend app, a banner appears at the top
   of the app's details page", and an email where somebody subscribed. A banner

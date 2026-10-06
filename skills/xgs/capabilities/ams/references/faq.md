@@ -1,11 +1,11 @@
 ---
 last-verified: 2026-05-08
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-launch-preparation/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/register-local-dedicated-servers/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-launch-preparation/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/register-local-dedicated-servers/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/
 see-also:
 - '[overview.md](overview.md)'
 - '[glossary.md](glossary.md)'

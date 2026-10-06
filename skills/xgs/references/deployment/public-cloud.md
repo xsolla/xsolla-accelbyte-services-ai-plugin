@@ -1,8 +1,8 @@
 ---
 last-verified: 2026-08-25
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/
+- https://docs.accelbyte.io/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/
 see-also:
 - '[private-cloud.md](private-cloud.md)'
 - '[byoc.md](byoc.md)'
@@ -55,4 +55,4 @@ PCCU-based, with starter / free tiers covering early development. See `reference
 
 ## Where to look in the docs
 
-- Xsolla deployment docs: `https://docs.gamingservices.xsolla.com/`
+- Xsolla deployment docs: `https://docs.accelbyte.io/`

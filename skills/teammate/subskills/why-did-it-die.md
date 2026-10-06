@@ -173,7 +173,7 @@ a recorded fact; a read nobody made is a gap, and the two must not look alike in
 the output.
 
 **The per-step progress of a deployment in flight is readable, and it is read
-here.** `xgs csm apps get-status-progress` binds `GetAppStatusProgressV4` and
+here.** `ags csm apps get-status-progress` binds `GetAppStatusProgressV4` and
 answered 200 on a token holding `EXTEND:APP` and `EXTEND:DEPLOYMENT`, returning
 an `operation_id` and an ordered `steps[]` of `step`, `step_order`, `status`,
 `status_message`, `started_at` and `finished_at` — measured 2026-09-05, § 9.3.

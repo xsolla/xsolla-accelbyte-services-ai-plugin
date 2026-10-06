@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-09-15
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[deprecation-check.md](../deprecation-check.md)'
 - '[unreal.md](unreal.md)'
@@ -15,7 +15,7 @@ see-also:
 
 The XGS **Roblox SDK** for experiences built on Roblox. Note: the Roblox SDK is not listed in the main XGS docs portal (setup-game-sdk page) — confirm SDK status and GitHub URL before recommending it to a studio. Wraps the XGS REST + OpenAPI surface adapted to Roblox's runtime model — Lua-based scripting, Roblox-managed servers, Roblox identity as the platform identity provider.
 
-> **Versions move.** Check `https://docs.gamingservices.xsolla.com/` and the SDK's GitHub release notes for the current capability matrix.
+> **Versions move.** Check `https://docs.accelbyte.io/` and the SDK's GitHub release notes for the current capability matrix.
 
 ---
 
@@ -45,5 +45,5 @@ The deprecation marking convention for the Roblox SDK is not established here. T
 
 ## Where to look in the docs
 
-- Xsolla Roblox SDK docs: `https://docs.gamingservices.xsolla.com/`
+- Xsolla Roblox SDK docs: `https://docs.accelbyte.io/`
 - SDK source / releases: Xsolla's GitHub.

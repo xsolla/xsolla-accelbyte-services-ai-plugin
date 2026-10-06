@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-06-08
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/steam-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/epic-identity/
+- https://docs.accelbyte.io/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/
+- https://docs.gamingservices.xsolla.com/gaming-services/services/login-integration/steam-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/epic-identity/
 - https://gamingservices.xsolla.com/xgs-eos
 see-also:
 - '[iam.md](../modules/iam.md)'
@@ -53,6 +53,6 @@ For end-to-end details, see `references/cookbook/eos-coexistence.md` and `refere
 
 ## Where to look in the docs
 
-- AccelByte IAM platform-provider docs: `https://docs.gamingservices.xsolla.com/`
+- AccelByte IAM platform-provider docs: `https://docs.accelbyte.io/`
 - Provider configuration matrix: `references/platforms/auth-provider-configuration.md`
 - XGS + EOS positioning: `https://gamingservices.xsolla.com/xgs-eos`

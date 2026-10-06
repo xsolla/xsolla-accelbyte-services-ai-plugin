@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-26
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/upload-a-dedicated-server-build/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/upload-a-dedicated-server-build/
 see-also:
 - '[cli-commands.md](../cli-commands.md)'
 - '[connect-portal.md](../../../../subskills/connect-portal.md)'
@@ -48,13 +48,13 @@ Rules for CLI-based setup:
 1. Discover the command shape before mutating anything:
 
 ```bash
-xgs auth status --format json
-xgs describe iam
-xgs describe iam clients
-xgs describe iam clients list
+ags auth status --format json
+ags describe iam
+ags describe iam clients
+ags describe iam clients list
 ```
 
-2. If creating or updating a client is needed, use `xgs describe <service> <resource> <method>` and `--skeleton` / `--dry-run` when available to discover the exact request body. Do not hardcode guessed IAM command names or JSON fields.
+2. If creating or updating a client is needed, use `ags describe <service> <resource> <method>` and `--skeleton` / `--dry-run` when available to discover the exact request body. Do not hardcode guessed IAM command names or JSON fields.
 
 3. Show the planned client config before running a state-changing command:
 

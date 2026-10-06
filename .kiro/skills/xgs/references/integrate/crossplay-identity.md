@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[auth-flow.md](auth-flow.md)'
 - '[headless-account-linking.md](../cookbook/headless-account-linking.md)'
@@ -56,7 +56,7 @@ The specific verification UX in step 7 is implemented by the studio using IAM li
 |---|---|
 | Two players started independently on PC and PS5 with different progress | XGS has no built-in merge flow; the two accounts remain separate. The player must manually re-link credentials, accepting that one account's progression won't carry over. |
 | Player wants to unlink a platform identity | Supported via IAM API; if the last credential is unlinked from a headless account, the account becomes permanently unreachable — promote to a full account (add email/password) before unlinking the last IdP |
-| Player's PSN account is a child account / family-linked | Platform-policy constraints may apply; check IAM platform-binding docs at https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/account-integration/ |
+| Player's PSN account is a child account / family-linked | Platform-policy constraints may apply; check IAM platform-binding docs at https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/account-integration/ |
 | Crossplay disabled at platform level (e.g. Sony policy on a particular title) | XGS doesn't override platform crossplay rules; matchmaking respects platform constraints (platform-level constraint, not XGS-documented — verify with platform requirements) |
 
 ## Where this hands off

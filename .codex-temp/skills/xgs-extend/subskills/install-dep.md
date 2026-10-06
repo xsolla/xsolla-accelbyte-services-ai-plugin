@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/
 - https://github.com/AccelByte/extend-service-extension-go
 - https://github.com/AccelByte/extend-service-extension-java
 - https://github.com/AccelByte/extend-service-extension-csharp

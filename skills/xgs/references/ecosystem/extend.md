@@ -1,8 +1,8 @@
 ---
-last-verified: 2026-09-09
+last-verified: 2026-09-23
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/
+- https://docs.accelbyte.io/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/modules/online/statistics/
 - https://xsolla.github.io/extend-apps-directory/
 see-also:
 - '[handoff.md](../../subskills/handoff.md)'
@@ -14,7 +14,7 @@ see-also:
 
 Pointer reference. Extend is **part of XGS architecturally** — the extensibility layer inside the platform — but its lifecycle is deep enough to live in its own peer skill, `/xgs-extend`. This file describes when an XGS conversation should hand off to that skill.
 
-**Routing rule.** Anything Extend-specific (Override / Event Handler / Service Extension / App UI / `extend-helper-cli` / Extend SDKs in Go/Python/C#/Java / Extend Apps Directory) belongs in `/xgs-extend`. `/xgs` only covers conceptual "what is Extend?" / "should I use Extend?" questions.
+**Routing rule.** Anything Extend-specific (Override / Event Handler / Service Extension / App UI / `ags extend` / Extend SDKs in Go/Python/C#/Java / Extend Apps Directory) belongs in `/xgs-extend`. `/ags` only covers conceptual "what is Extend?" / "should I use Extend?" questions.
 
 ---
 
@@ -44,18 +44,18 @@ The user mentions any of these (case-insensitive):
 - "react when X happens" only after the relevant native XGS module has been
   considered and cannot express the workflow
 - "we need an API XGS doesn't have"
-- `extend-helper-cli`, "deploy a custom service to XGS", "build a custom service"
+- `ags extend`, "deploy a custom service to XGS", "build a custom service"
 - "Extend Apps Directory"
 - gRPC service in the XGS context
 - Override / EAC / Vivox / Discord / Tournament integration apps
 
 The handoff message — given verbatim by `subskills/handoff.md`:
 
-> That's an Extend question. Run `/xgs-extend` to invoke the Extend skill — it owns the full lifecycle (concept questions, scaffolding, deploying, debugging, observability). I can come back to `/xgs` afterwards if you need help wiring the rest of XGS to your Extend app.
+> That's an Extend question. Run `/xgs-extend` to invoke the Extend skill — it owns the full lifecycle (concept questions, scaffolding, deploying, debugging, observability). I can come back to `/ags` afterwards if you need help wiring the rest of XGS to your Extend app.
 
 ---
 
-## Stay in `/xgs` when…
+## Stay in `/ags` when…
 
 The question is about Extend *adjacency* but the real work is still on the XGS side:
 

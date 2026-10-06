@@ -8,7 +8,7 @@ allowed-tools: Read Bash Glob Edit Write
 model: sonnet
 last-verified: 2026-06-24
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[auth-failures.md](../references/debug/auth-failures.md)'
 - '[iam-authorization-preflight.md](../references/security/iam-authorization-preflight.md)'
@@ -157,8 +157,8 @@ Common testing patterns:
 - **Hit an XGS endpoint with curl** — bypass the SDK to confirm whether the failure is SDK-side or XGS-side.
 - **Tail logs** during a reproducer run.
 - **Use the CLI** to confirm namespace / IAM client state matches what the SDK is sending.
-- **Use CLI command discovery** — `xgs describe iam`, `xgs describe iam clients list`, and generated read-only IAM/login-method queries with `--format json`.
-- **Use CLI permission discovery** — start from the planned XGS service/resource/method, run `xgs describe` first, use generated command help only as a fallback, and capture the required permission when the current CLI exposes it.
+- **Use CLI command discovery** — `ags describe iam`, `ags describe iam clients list`, and generated read-only IAM/login-method queries with `--format json`.
+- **Use CLI permission discovery** — start from the planned XGS service/resource/method, run `ags describe` first, use generated command help only as a fallback, and capture the required permission when the current CLI exposes it.
 
 ### Step 4: Apply the fix
 

@@ -1,9 +1,9 @@
 ---
 last-verified: 2026-05-08
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/using-ams-with-session/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/dedicated-server-claim-flow/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/using-ams-with-session/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/dedicated-server-claim-flow/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[fleet.md](fleet.md)'

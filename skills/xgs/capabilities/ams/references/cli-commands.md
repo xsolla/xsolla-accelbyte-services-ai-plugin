@@ -1,9 +1,9 @@
 ---
 last-verified: 2026-05-08
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/upload-a-dedicated-server-build/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/download-cli-tools-from-admin-portal/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/register-local-dedicated-servers/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/upload-a-dedicated-server-build/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/download-cli-tools-from-admin-portal/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/register-local-dedicated-servers/
 see-also:
 - '[overview.md](overview.md)'
 - '[amssim-command-reference.md](synthetic/amssim-command-reference.md)'

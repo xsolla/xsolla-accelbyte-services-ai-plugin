@@ -1,6 +1,6 @@
 {
   "name": "xsolla-ai-plugins",
-  "version": "0.8.1",
+  "version": "0.9.0",
   "description": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services.",
   "displayName": "xsolla",
   "shortDescription": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services.",

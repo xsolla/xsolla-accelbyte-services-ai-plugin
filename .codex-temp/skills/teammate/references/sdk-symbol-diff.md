@@ -5,11 +5,11 @@ description: How an engine SDK version bump is checked against a project's own c
   on Unity and on Unreal.
 last-verified: 2026-08-07
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/older-release-notes/xgs-3.78.0/
-- https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk
-- https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk
-- https://docs.gamingservices.xsolla.com/gaming-services/getting-started/setup-game-sdk/unreal-sdk/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/older-release-notes/ags-3.78.0/
+- https://github.com/AccelByte/accelbyte-unity-sdk
+- https://github.com/AccelByte/accelbyte-unreal-sdk-plugin
+- https://docs.gamingservices.xsolla.com/gaming-services/services/getting-started/unreal-sdk/
 see-also:
 - '[upgrade-check.md](../subskills/upgrade-check.md)'
 - '[grounding-rules.md](grounding-rules.md)'
@@ -65,11 +65,11 @@ say it plainly:
 In the SDK the marker is present from 17.0.0 through 17.4.0, and at no tag
 outside that range. At 16.25.4 — the tag immediately before 17.0.0 — the method
 is declared and unmarked. From 17.0.0 it is declared *and* carries
-[an `[Obsolete]`](https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk/blob/17.0.0/Runtime/Api/TurnManager.cs#L96)
+[an `[Obsolete]`](https://github.com/AccelByte/accelbyte-unity-sdk/blob/17.0.0/Runtime/Api/TurnManager.cs#L96)
 reading "This method is deprecated and will be removed on 3.81 release. Please
 use" — the same deadline and the same migration route as the note. From 17.5.0
 the declaration is gone, and by 17.16.1
-[`Runtime/Api/TurnManager.cs`](https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk/blob/17.16.1/Runtime/Api/TurnManager.cs#L36)
+[`Runtime/Api/TurnManager.cs`](https://github.com/AccelByte/accelbyte-unity-sdk/blob/17.16.1/Runtime/Api/TurnManager.cs#L36)
 offers `public void GetTurnServers(ResultCallback<TurnServerList> callback)`
 instead.
 
@@ -103,7 +103,7 @@ name is exactly the thing a changelog is allowed to get wrong and source is not.
 **A name that survives may not be the same symbol.** `GetClosestTurnServer`
 still exists at 17.16.1 — as a method on the *result* of the call that replaced
 it,
-[`Runtime/Models/TurnManagerModels.cs`](https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk/blob/17.16.1/Runtime/Models/TurnManagerModels.cs#L43):
+[`Runtime/Models/TurnManagerModels.cs`](https://github.com/AccelByte/accelbyte-unity-sdk/blob/17.16.1/Runtime/Models/TurnManagerModels.cs#L43):
 `public AccelByteResult<TurnServer, Error> GetClosestTurnServer()`. That is
 exactly the migration the release note describes — "we recommend transitioning
 to the GetClosestTurnServer() method from the result of
@@ -154,7 +154,7 @@ spelling named below.
 exists to stop, and it is easy to make because `UE_DEPRECATED` is the marker an
 Unreal engineer would look for. The SDK uses the plain C++ attribute instead. Its
 one occurrence is on `GetInputValidations` in
-[`AccelByteUserApi.h`](https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteUserApi.h#L1364),
+[`AccelByteUserApi.h`](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteUserApi.h#L1364),
 and it first appears at **28.6.0** — the same release that first writes an
 `EngineVersion` into the `.uplugin`. At every tag before that the SDK carried no
 compiler-read deprecation at all.
@@ -166,7 +166,7 @@ backwards. Look for the attribute. Do not assume its absence.
 The prose markers come in at least five spellings. One header at 28.9.0 carries
 four of them by itself — `@deprecated`, `[DEPRECATED]`, `DEPRECATED:`, and a
 bracketed form carrying an XGS calendar version, the last at
-[`AccelByteUserApi.h:1352`](https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteUserApi.h#L1352),
+[`AccelByteUserApi.h:1352`](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteUserApi.h#L1352),
 whose `@brief` opens "[DEPRECATED - Will be removed in 2026.5]". A fifth is a
 trailing `// DEPRECATED` on the declaration line. None of those is the attribute:
 on that same symbol the attribute sits twelve lines below the comment, and it is
@@ -194,12 +194,12 @@ shows that call.
 
 **Both cases are real here, on the same symbol and on its neighbour.**
 `GetInputValidations` is declared at 26.0.0 with nothing on it
-([`AccelByteUserApi.h:1269`](https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/26.0.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteUserApi.h#L1269))
+([`AccelByteUserApi.h:1269`](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/26.0.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteUserApi.h#L1269))
 and at 28.9.0 with the attribute, so that bump is a genuine `warns`.
 Both `ForcedLinkOtherPlatform` overloads at 28.9.0 —
-[L1013](https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteUserApi.h#L1013)
+[L1013](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteUserApi.h#L1013)
 and
-[L1032](https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteUserApi.h#L1032)
+[L1032](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteUserApi.h#L1032)
 — carry an `@deprecated` naming `ForcePlatformLinkV3`, no attribute, and no
 `LogDeprecated` in the `.cpp`, so both are `notice`. Note the plural: the class is
 decided per overload, never per name.
@@ -209,7 +209,7 @@ window before removal, which is what makes the ordering in the first case above
 worth stating. On Unreal, symbols leave with nothing written anywhere in the
 source. `SendStartMatchmaking` is declared five times — five overloads, by
 `grep -c SendStartMatchmaking` on the header — in
-[`AccelByteLobbyApi.h`](https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/26.0.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteLobbyApi.h#L823)
+[`AccelByteLobbyApi.h`](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/26.0.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteLobbyApi.h#L823)
 at 26.0.0, not one of them carrying deprecation prose of any kind, and at 28.9.0
 the name is absent from every file under `Source/` — the only occurrence left in
 the checkout is in `CHANGELOG.md`. A run that looked for a marker and found none
@@ -224,9 +224,9 @@ exposes it to Blueprint.
 
 `Source/AccelByteUe4Sdk/Public/Core/AccelByteCredentials.h` at 26.0.0 declares
 `GetUserDisplayName` twice —
-[`const FString& GetUserDisplayName() const`](https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/26.0.0/Source/AccelByteUe4Sdk/Public/Core/AccelByteCredentials.h#L68)
+[`const FString& GetUserDisplayName() const`](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/26.0.0/Source/AccelByteUe4Sdk/Public/Core/AccelByteCredentials.h#L68)
 on `class Credentials`, and
-[`static FString GetUserDisplayName()`](https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/26.0.0/Source/AccelByteUe4Sdk/Public/Core/AccelByteCredentials.h#L119)
+[`static FString GetUserDisplayName()`](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/26.0.0/Source/AccelByteUe4Sdk/Public/Core/AccelByteCredentials.h#L119)
 under a `UFUNCTION(BlueprintCallable)` on
 `UAccelByteBlueprintsCredentials : public UBlueprintFunctionLibrary`.
 
@@ -240,13 +240,13 @@ Grepping the target for the class name does not rescue it either:
 in `AccelByteHttpRetrySchedulerBase.h`. The blunter version of the same trap is a
 header that goes entirely — `Api/AccelByteSessionBrowserApi.h` is present at
 26.0.0 and gone at 28.9.0, while `SessionBrowserServerUrl` survives in
-[`AccelByteSettings.h`](https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Core/AccelByteSettings.h#L139),
+[`AccelByteSettings.h`](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Core/AccelByteSettings.h#L139),
 so a search for `SessionBrowser` at the target still finds something.
 
 `AccelByteCredentials.h` shows one more thing, and it is why presence is
 necessary in C++ without being sufficient. The `Credentials` declaration that
 survives is
-[`FString GetUserDisplayName() const`](https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Core/AccelByteCredentials.h#L59):
+[`FString GetUserDisplayName() const`](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Core/AccelByteCredentials.h#L59):
 the return type moved from `const FString&`. Same name, same declaring class,
 same file, different signature. Whether that breaks a particular call site
 depends on what the caller does with the result, and this run compiles nothing —
@@ -267,8 +267,28 @@ the same string in every project, and matching on it silently finds nothing. A
 version: there is no fixed current surface to compare against, so there is no
 diff to take. Say that, and stop; do not substitute the newest tag for it.
 
+**Current, when the SDK is embedded.** Some projects never name the SDK repo in
+their manifest at all: they depend on a wrapper package — a partner or studio
+distribution — referenced by a local `file:` path, and the wrapper carries the
+SDK inside it, usually as a git submodule. No manifest entry has the SDK's git
+URL, and that is not "no SDK". Find the SDK by what it is, not where it is: the
+nested `package.json` whose `name` is `com.accelbyte.unitysdk` (on Unreal, the
+nested `AccelByteUe4Sdk.uplugin`), at any depth under the wrapper. Then:
+
+- If that folder is a git submodule, its checked-out commit **is** a pin. Read it
+  with `git -C <sdk-folder> describe --tags --exact-match HEAD`. A tag there is
+  the current version; cite at that tag. No exact tag means the wrapper pinned a
+  commit between releases — cite at the commit sha, which is as stable as a tag,
+  and say it is not a release.
+- If it is a plain copy, the version is self-reported, exactly as on Unreal: read
+  `version` from the nested `package.json` (on Unreal, the `VersionName`), and say
+  it came from the copy.
+
+Name the wrapper in the output — which package embeds the SDK and where — so a
+reader can see why the manifest held no SDK entry.
+
 **Current, on Unreal, is not a ref at all.** Xsolla's
-[install instructions](https://docs.gamingservices.xsolla.com/gaming-services/getting-started/setup-game-sdk/unreal-sdk/)
+[install instructions](https://docs.gamingservices.xsolla.com/gaming-services/services/getting-started/unreal-sdk/)
 have you download a release, extract it, and copy the folder into
 `[YourProject]/Plugins/`; the `.uproject` then names the module and nothing else
 — `{ "Name": "AccelByteUe4Sdk", "Enabled": true }` carries no version. So there
@@ -289,7 +309,11 @@ What neither is, is *evidence*: a vendored copy is writable, and a project that
 patched one file still reads `28.9.0`. Say the current version is self-reported;
 where the three disagree, report the disagreement instead of picking one. A
 plugin folder that is a git checkout or a submodule is the one Unreal case with a
-real pin — use it, and say that is what you used.
+real pin — use it, and say that is what you used. The folder may also sit a
+level down, inside a wrapper plugin that embeds it as a submodule
+(`Plugins/<wrapper>/AccelByteUe4Sdk/`); locate it by its `.uplugin`, not by a
+fixed path, and read the submodule commit the same way (see *Current, when the
+SDK is embedded* above).
 
 Do not read `EngineVersion` out of the `.uplugin` as the supported engine range.
 The key is **absent** at every tag sampled before 28.6.0 — 24.0.0, 26.0.0, 27.0.0,
@@ -335,7 +359,7 @@ compiles".
 
 An `[Obsolete]` message is the SDK author speaking, and it is usually the best
 statement of the replacement available anywhere — for example
-[`Runtime/Api/UserProfiles.cs`](https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk/blob/17.16.1/Runtime/Api/UserProfiles.cs#L290),
+[`Runtime/Api/UserProfiles.cs`](https://github.com/AccelByte/accelbyte-unity-sdk/blob/17.16.1/Runtime/Api/UserProfiles.cs#L290),
 whose message says to "use GetUserProfilePublicInfo instead". Quote it and offer
 it as the fix direction.
 
@@ -348,7 +372,7 @@ Two limits on that:
   of those schemes name no version at all. At one tag the removal deadlines
   include an XGS calendar version, a bare service name with no version attached,
   and
-  [`ISwitchImp.cs`](https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk/blob/17.16.1/Runtime/ThirdParties/Nintendo%20Switch/ISwitchImp.cs#L12),
+  [`ISwitchImp.cs`](https://github.com/AccelByte/accelbyte-unity-sdk/blob/17.16.1/Runtime/ThirdParties/Nintendo%20Switch/ISwitchImp.cs#L12),
   which says "This interface will be removed on August release." — a month with
   no year, which resolves to nothing at all. Quote a deadline; never convert one
   into a comparison against the target ref. Whether a symbol survives the bump

@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-08-25
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[matchmaking.md](../modules/matchmaking.md)'
 - '[matchmaking.md](../ecosystem/matchmaking.md)'

@@ -1,9 +1,9 @@
 ---
 last-verified: 2026-06-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/accounts/how-account-works/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/accounts/how-account-works/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/
 see-also:
 - '[iam.md](../modules/iam.md)'
 - '[headless-account-linking.md](../cookbook/headless-account-linking.md)'

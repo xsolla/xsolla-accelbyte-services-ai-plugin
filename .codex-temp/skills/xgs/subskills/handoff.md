@@ -8,7 +8,7 @@ allowed-tools: Read Glob
 model: sonnet
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[extend.md](../references/ecosystem/extend.md)'
 - '[ams.md](../references/ecosystem/ams.md)'

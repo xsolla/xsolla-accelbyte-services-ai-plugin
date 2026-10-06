@@ -1,13 +1,13 @@
 ---
 last-verified: 2026-07-02
 sources:
-- https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/main/Source/AccelByteUe4Sdk/Private/GameServerApi/AccelByteServerAMSApi.cpp
-- https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/main/Source/AccelByteUe4Sdk/Public/GameServerApi/AccelByteServerAMSApi.h
-- https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/main/Source/AccelByteUe4Sdk/Private/Core/AccelByteServerSettings.cpp
-- https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/main/Source/AccelByteUe4Sdk/Private/GameServerApi/AccelByteServerDSHubApi.cpp
-- https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk/blob/main/Source/AccelByteUe4Sdk/Public/Models/AccelByteDSHubModels.h
+- https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/main/Source/AccelByteUe4Sdk/Private/GameServerApi/AccelByteServerAMSApi.cpp
+- https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/main/Source/AccelByteUe4Sdk/Public/GameServerApi/AccelByteServerAMSApi.h
+- https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/main/Source/AccelByteUe4Sdk/Private/Core/AccelByteServerSettings.cpp
+- https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/main/Source/AccelByteUe4Sdk/Private/GameServerApi/AccelByteServerDSHubApi.cpp
+- https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/main/Source/AccelByteUe4Sdk/Public/Models/AccelByteDSHubModels.h
 - https://github.com/AccelByte/accelbyte-unreal-oss/blob/main/Source/OnlineSubsystemAccelByte/Private/AsyncTasks/Server/OnlineAsyncTaskAccelByteSendReadyToAMS.cpp
-- https://github.com/AccelByte/accelbyte-unreal-oss/blob/main/Source/OnlineSubsystemAccelByte/Private/OnlineSessionInterfaceV2Xsolla.cpp
+- https://github.com/AccelByte/accelbyte-unreal-oss/blob/main/Source/OnlineSubsystemAccelByte/Private/OnlineSessionInterfaceV2AccelByte.cpp
 ---
 
 # Engine-Agnostic AMS Connection Flow
@@ -19,7 +19,7 @@ Public Unreal source files:
 - `AccelByteServerAMSApi.cpp` and `.h` for watchdog connect, ready, heartbeat, claim, drain, and timeout messages.
 - `AccelByteServerSettings.cpp` for `-dsid`, `-watchdog_url`, `-WatchdogUrl`, and heartbeat launch parsing.
 - `AccelByteServerDSHubApi.cpp` and `AccelByteDSHubModels.h` for the DSHub `serverClaimed` topic and payload model.
-- `OnlineAsyncTaskAccelByteSendReadyToAMS.cpp` and `OnlineSessionInterfaceV2Xsolla.cpp` for the OSS ordering: AMS connect, DSHub connect, bind session delegates, then send AMS ready.
+- `OnlineAsyncTaskAccelByteSendReadyToAMS.cpp` and `OnlineSessionInterfaceV2AccelByte.cpp` for the OSS ordering: AMS connect, DSHub connect, bind session delegates, then send AMS ready.
 
 ## What AMS Expects From the Dedicated Server
 

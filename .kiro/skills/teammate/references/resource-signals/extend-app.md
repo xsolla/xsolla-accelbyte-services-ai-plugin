@@ -5,17 +5,17 @@ description: The signals `extend-app-check` looks for on one Extend app — what
   claim about Xsolla. Read before Stage 3.
 last-verified: 2026-09-04
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-lifecycle/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-cpu-memory-replicas/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-autoscaling/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-usage-limits/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-pricing/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-vm-configurations/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/configuring-envars/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/performance-and-security/vulnerability-scanning/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/observability/manage-extend-app-notifs-and-subscribers/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/local-debugging/local-debugging-remote/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/observability/extend-dashboards/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-lifecycle/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-cpu-memory-replicas/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-autoscaling/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-usage-limits/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-pricing/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-vm-configurations/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/configuring-envars/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/performance-and-security/vulnerability-scanning/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/observability/manage-extend-app-notifs-and-subscribers/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/local-debugging/local-debugging-remote/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/observability/extend-dashboards/
 see-also:
 - '[extend-app-check.md](../../subskills/extend-app-check.md)'
 - '[ams-fleet.md](ams-fleet.md)'
@@ -254,7 +254,7 @@ uses *is* published, and the finding cites those pages in its own text; what it
 may not do is present the sum as a figure Xsolla states.
 
 - **What a failed or timed-out app means, and what to do about it.**
-  [extend-app-lifecycle](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-lifecycle/)
+  [extend-app-lifecycle](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-lifecycle/)
   names each outcome: "deployment failed: Signifies that an error occurred during
   the deployment process", "timeout: Indicates that the deployment exceeded the
   configured timeout period", and for creation "provisioning failed: Signifies an
@@ -271,7 +271,7 @@ may not do is present the sum as a figure Xsolla states.
   experiences any outages or downtime" — so a `deployment-down` finding cites
   that page for what *down* is, and the lifecycle page for nothing.
 - **Critical findings are scanned for, and surfaced, by XGS itself.**
-  [vulnerability-scanning](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/performance-and-security/vulnerability-scanning/):
+  [vulnerability-scanning](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/performance-and-security/vulnerability-scanning/):
   "XGS scans each image immediately after upload, then runs periodic scans every
   Sunday at 00:00 UTC", and "If XGS detects critical vulnerabilities in the
   current (latest deployed) image of an Extend app, a banner appears at the top of
@@ -285,7 +285,7 @@ may not do is present the sum as a figure Xsolla states.
   no scan result yet and that its security status is therefore unknown, and it
   does not translate a status string into a diagnosis.
 - **A variable or secret change is not in force until the app is restarted.**
-  [configuring-envars](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/configuring-envars/)
+  [configuring-envars](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/configuring-envars/)
   ends every add, update and delete the same way: "Click on the Restart and Apply
   button to apply the changes to the Extend app." extend-app-lifecycle says what
   that restart does: "When you trigger deployment, the app status changes to
@@ -295,7 +295,7 @@ may not do is present the sum as a figure Xsolla states.
   unrounded fleet count, and just as silent.
 - **Debug mode has three consequences and one of them is not what it looks
   like.**
-  [local-debugging-remote](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/local-debugging/local-debugging-remote/):
+  [local-debugging-remote](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/local-debugging/local-debugging-remote/):
   "Only one pod replica is supported while a debug session is active", "When
   Remote Debug is enabled, a sidecar container is injected into your Extend App's
   pod", and "Enabling or disabling Remote Debug restarts the app." Those three are
@@ -310,7 +310,7 @@ may not do is present the sum as a figure Xsolla states.
   somebody turns it off. `medium`, and the wording says which of the two states
   `isDebugSessionConnected` reported.
 - **Nobody is told when the app goes down.**
-  [manage-extend-app-notifs-and-subscribers](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/observability/manage-extend-app-notifs-and-subscribers/):
+  [manage-extend-app-notifs-and-subscribers](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/observability/manage-extend-app-notifs-and-subscribers/):
   "Downtime: If the app experiences any outages or downtime, you'll receive an
   email alert", and the three options are "All", "Down Status" and "Image
   Vulnerability". That is `no-alert-subscribers` — an empty list means the two
@@ -318,7 +318,7 @@ may not do is present the sum as a figure Xsolla states.
   is worth saying because the app's own monitoring is switched off by omission
   rather than by choice.
 - **At the image cap the oldest image is replaced, silently.**
-  [extend-usage-limits](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-usage-limits/):
+  [extend-usage-limits](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-usage-limits/):
   "Up to 100 images can be uploaded for each Extend App by XGS Private Cloud
   customers, and up to 50 images can be uploaded by XGS Public Cloud customers.
   When this limit is reached, the oldest image will be replaced with the new one."
@@ -334,7 +334,7 @@ may not do is present the sum as a figure Xsolla states.
   `medium`.
 - **Horizontal scaling is the only scaling there is, and it needs room to
   move.**
-  [extend-autoscaling](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-autoscaling/):
+  [extend-autoscaling](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-autoscaling/):
   "Hosted Extend services use horizontal scaling as the strategy to match demand.
   Horizontal scaling works by adjusting the number of the running Extend app
   replicas", against the published algorithm "desiredAppReplicas =
@@ -349,7 +349,7 @@ may not do is present the sum as a figure Xsolla states.
   outside that range is not a target in force. `low`, because a default exists —
   the finding is that the app is running on somebody else's number.
 - **The replica and resource ranges, and the ceiling that actually binds.**
-  [extend-app-cpu-memory-replicas](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-cpu-memory-replicas/)
+  [extend-app-cpu-memory-replicas](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-cpu-memory-replicas/)
   publishes the ranges per app type — 1 to 1,415 millicores and 1 to 2,382 MB for
   Override and Service Extension, 1 to 1,215 millicores and 1 to 1,358 MB for
   Event Handler — and "Each Extend app can have between one and 60 replicas."
@@ -364,7 +364,7 @@ may not do is present the sum as a figure Xsolla states.
   Handler), and the tie-break "If the CPU and memory have different calculations
   on how many replicas a VM can host, the system will always follow the lower
   limit." The VM it divides by is on
-  [extend-pricing](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-pricing/):
+  [extend-pricing](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-pricing/):
   "Hosted Extend services run in standardized VM with 2 cores and 4 GB, each
   priced at $0.198 per hour", with "a one-hour minimum charge per VM". That is
   why the row is about VM count and not about millicores: the same page's own
@@ -374,7 +374,7 @@ may not do is present the sum as a figure Xsolla states.
   the packing row turns on which is right.** extend-pricing carries a callout
   saying "each namespace with Extend apps will have its own VM, as VMs cannot be
   shared between namespaces", while
-  [extend-app-vm-configurations](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-vm-configurations/)
+  [extend-app-vm-configurations](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-vm-configurations/)
   documents an "All-Namespaces VMs" host that "Hosts your app on a VM shared
   across all namespaces", against a "Current-Namespace VMs" host that "Hosts your
   app on a VM dedicated to the current namespace" — and works an example where
@@ -383,7 +383,7 @@ may not do is present the sum as a figure Xsolla states.
   setting per app rather than assuming the namespace is uniform, and never cite
   extend-pricing for anything but the machine's shape and its rate.
 - **Usage lives in Grafana, and this check does not reach it.**
-  [extend-dashboards](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/observability/extend-dashboards/)
+  [extend-dashboards](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/observability/extend-dashboards/)
   is where CPU usage, memory usage, replica count over time and the failed and
   timed-out deployment counts are read — its "CPU Usage (service)", "Memory Usage
   (service)" and "Replica Count & Limit" panels. Cite it on the `no-operation`

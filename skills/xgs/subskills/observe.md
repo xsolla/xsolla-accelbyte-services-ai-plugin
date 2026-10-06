@@ -8,7 +8,7 @@ model: sonnet
 last-verified: 2026-08-17
 sources:
 - https://github.com/AccelByte/accelbyte-ags-cli/releases/latest
-- https://github.com/AccelByte/xgs-api-mcp-server
+- https://github.com/AccelByte/ags-api-mcp-server
 see-also:
 - '[cli-commands.md](../references/observe/cli-commands.md)'
 - '[event-catalog.md](../references/observe/event-catalog.md)'
@@ -28,13 +28,13 @@ This subskill **never modifies state**. For mutating fixes based on what observa
 
 <grounding_rules>
 
-CLI commands trace to `references/observe/cli-commands.md`. Event-catalog claims trace to `references/observe/event-catalog.md`. Don't fabricate command or API names. When MCP is selected, use `search-apis` / `describe-apis` before `run-apis`. When CLI is selected, use `xgs describe` before service-specific commands and `--help` only when `describe` does not cover the command family.
+CLI commands trace to `references/observe/cli-commands.md`. Event-catalog claims trace to `references/observe/event-catalog.md`. Don't fabricate command or API names. When MCP is selected, use `search-apis` / `describe-apis` before `run-apis`. When CLI is selected, use `ags describe` before service-specific commands and `--help` only when `describe` does not cover the command family.
 
 </grounding_rules>
 
 <tool_usage_rules>
 
-- `Bash` for the XGS CLI's read-only commands (`xgs auth status`, `xgs doctor`, `xgs describe`, generated list/get/show commands). Never use it for state-changing operations here.
+- `Bash` for the XGS CLI's read-only commands (`ags auth status`, `ags doctor`, `ags describe`, generated list/get/show commands). Never use it for state-changing operations here.
 - XGS API MCP `search-apis` / `describe-apis` / `run-apis` for read-only remote operations. Never use write methods here.
 - `Read` for `references/observe/*.md`.
 - Don't read other subskills.
@@ -96,15 +96,15 @@ Per `dependency_checks`. If the selected path is unavailable or lacks the requir
 
 What does the user want to know?
 
-| Signal | CLI shape (verify with `xgs describe` before running) |
+| Signal | CLI shape (verify with `ags describe` before running) |
 |---|---|
-| CLI health / connectivity | `xgs doctor` |
-| Auth state | `xgs auth status` |
-| Active sessions | `xgs session game-sessions list --namespace <ns>` if exposed by the current specs |
-| IAM client list | `xgs iam clients list --namespace <ns>` if exposed by the current specs |
-| Command discovery | `xgs describe <service> <resource> <method>` |
+| CLI health / connectivity | `ags doctor` |
+| Auth state | `ags auth status` |
+| Active sessions | `ags session game-sessions list --namespace <ns>` if exposed by the current specs |
+| IAM client list | `ags iam clients list --namespace <ns>` if exposed by the current specs |
+| Command discovery | `ags describe <service> <resource> <method>` |
 | Event activity | Admin Portal event browser, or a generated CLI event command if exposed |
-| Specific player's recent activity | discover with `xgs describe iam users` and run the matching read-only user lookup command |
+| Specific player's recent activity | discover with `ags describe iam users` and run the matching read-only user lookup command |
 | Service metrics over time (matchmaking throughput, wait times, error rates) | Not a CLI signal — query the tenant Grafana. See `references/observe/grafana-mcp.md`. Private Cloud only. |
 
 If the signal isn't supported through the selected path, use the allowed fallback. If neither tool exposes it, point at the Admin Portal.
@@ -143,8 +143,8 @@ If observation reveals an issue:
 ```
 User: /xgs observe - check whether my CLI can reach myteam-prod.
 
-Skill: OK xgs auth status
-       OK xgs doctor
+Skill: OK ags auth status
+       OK ags doctor
 
        CLI health
 
@@ -156,7 +156,7 @@ Skill: OK xgs auth status
            Network:     reachable
 
        Notes:
-         - CLI prerequisites are healthy. Use `xgs describe` to find the
+         - CLI prerequisites are healthy. Use `ags describe` to find the
            exact read-only service command for the signal you want next.
 ```
 
@@ -165,8 +165,8 @@ Skill: OK xgs auth status
 ```
 User: /xgs observe - how many active sessions right now?
 
-Skill: OK xgs describe session game-sessions list
-       OK xgs session game-sessions list --namespace myteam-prod
+Skill: OK ags describe session game-sessions list
+       OK ags session game-sessions list --namespace myteam-prod
 
        Active sessions
 

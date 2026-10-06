@@ -8,8 +8,8 @@ allowed-tools: Read Write Edit Bash Glob
 model: sonnet
 last-verified: 2026-07-20
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://github.com/AccelByte/xgs-api-mcp-server
+- https://docs.accelbyte.io/
+- https://github.com/AccelByte/ags-api-mcp-server
 - https://github.com/AccelByte/accelbyte-unreal-oss
 see-also:
 - '[iam.md](../references/modules/iam.md)'
@@ -31,7 +31,7 @@ Bootstrap the connection between an Xsolla namespace and a project on disk: disc
 
 <grounding_rules>
 
-Operate against information the user provides, files on disk, selected live-tool results, and `references/platforms/auth-provider-configuration.md`. Don't fabricate namespace names, IAM client IDs, secrets, XGS URLs, login-method state, command shapes, platform App IDs, platform client secrets, platform keys, redirect URIs, issuer URLs, or platform-holder configuration. Select the live path with the shared `xsolla` policy. For MCP, use `search-apis` / `describe-apis` before `run-apis`. For CLI, follow `references/observe/cli-commands.md#rules-of-engagement-for-llms`: use `xgs describe`, plus `--skeleton` / `--dry-run` where available, before mutating XGS; use `--help` only when `describe` does not cover the command family.
+Operate against information the user provides, files on disk, selected live-tool results, and `references/platforms/auth-provider-configuration.md`. Don't fabricate namespace names, IAM client IDs, secrets, XGS URLs, login-method state, command shapes, platform App IDs, platform client secrets, platform keys, redirect URIs, issuer URLs, or platform-holder configuration. Select the live path with the shared `xsolla` policy. For MCP, use `search-apis` / `describe-apis` before `run-apis`. For CLI, follow `references/observe/cli-commands.md#rules-of-engagement-for-llms`: use `ags describe`, plus `--skeleton` / `--dry-run` where available, before mutating XGS; use `--help` only when `describe` does not cover the command family.
 
 When the handoff comes from an authorization preflight, follow `references/security/iam-authorization-preflight.md`: game clients use Public IAM clients for login/bootstrap and user-token calls; game server / backend / trusted tooling uses a Confidential IAM client; permission changes must be based on selected live-tool discovery or explicit user/Admin Portal evidence, not guessed strings.
 
@@ -56,7 +56,7 @@ Before writing anything, confirm:
 
 1. Select the live access path with the shared `xsolla` policy, then confirm it is healthy before deeper work:
    - Prefer MCP for overlapping remote IAM operations. Use CLI when MCP is unavailable or lacks the required capability, or for CLI-specific diagnostics.
-   - CLI path: XGS CLI is installed (`xgs --version` or `xgs describe`; use `xgs --help` only as a fallback) and authenticated to the right Admin Portal (`xgs auth status`). If not, route to `/xgs install-cli` or point at `xgs auth login` and stop here.
+   - CLI path: XGS CLI is installed (`ags --version` or `ags describe`; use `ags --help` only as a fallback) and authenticated to the right Admin Portal (`ags auth status`). If not, route to `/xgs install-cli` or point at `ags auth login` and stop here.
    - MCP path: XGS API MCP server is configured for the environment and a cheap read-only MCP call succeeds. If it reports expired auth, unauthenticated, consent required, or re-auth needed, stop and ask the user to re-authenticate/reload the MCP server.
 2. The target namespace and base URL are known from the project runtime config when this is a game project. For Unreal, read `Config/DefaultEngine.ini` first. For Unity, read the Xsolla Gaming Services SDK config asset/json first. For Web/custom projects, read `.env` or app config first. Use CLI profile/config only to verify or fill missing values; do not let CLI defaults override project config.
 3. The project target is known (game client, dedicated server, web/admin tool) so the IAM client kind and login methods can be chosen.
@@ -130,10 +130,10 @@ Run dependency checks. If any fail, surface the gap.
 When CLI is the selected path, inspect what is already configured with:
 
 ```bash
-xgs auth status --format json
-xgs doctor --format json
-xgs describe config
-xgs describe iam clients list
+ags auth status --format json
+ags doctor --format json
+ags describe config
+ags describe iam clients list
 ```
 
 Use the actual CLI command surface. For existing game projects, inspect project runtime config before choosing a namespace:
@@ -142,7 +142,7 @@ Use the actual CLI command surface. For existing game projects, inspect project 
 - Unity: the project's Xsolla Gaming Services SDK settings asset/json.
 - Web/custom: `.env` or app config.
 
-If `xgs config get base-url` / `xgs config get namespace` or equivalent is available, use it only as a consistency check against project config. If project config and CLI profile disagree, stop and ask which target to use before running namespace-scoped commands.
+If `ags config get base-url` / `ags config get namespace` or equivalent is available, use it only as a consistency check against project config. If project config and CLI profile disagree, stop and ask which target to use before running namespace-scoped commands.
 
 ### Step 2: Decide on the IAM client kind and login methods
 
@@ -165,18 +165,18 @@ For any third-party platform or social login method, read `references/platforms/
 
 ### Step 3: Discover existing namespace and IAM state
 
-Use the selected live tool to inspect existing state. For MCP, discover the operation with `search-apis` / `describe-apis` and execute the read with `run-apis`. When CLI is selected, use `xgs describe` before service commands, then run JSON output commands where exposed:
+Use the selected live tool to inspect existing state. For MCP, discover the operation with `search-apis` / `describe-apis` and execute the read with `run-apis`. When CLI is selected, use `ags describe` before service commands, then run JSON output commands where exposed:
 
 ```bash
-xgs describe iam clients list
-xgs iam clients list --namespace <namespace> --format json
+ags describe iam clients list
+ags iam clients list --namespace <namespace> --format json
 ```
 
 Discover login-method / identity-provider commands rather than guessing names:
 
 ```bash
-xgs describe iam
-xgs describe iam clients
+ags describe iam
+ags describe iam clients
 ```
 
 If the generated CLI exposes login-method, platform, identity-provider, or namespace auth-settings resources, inspect them with `--format json` before deciding to create/update anything.
@@ -186,14 +186,14 @@ If the generated CLI exposes login-method, platform, identity-provider, or names
 If the user wants to create a new client and the selected live path is authenticated:
 
 1. Show the client config that will be created (name, kind, scopes).
-2. Use MCP `describe-apis`, or CLI `xgs describe <service> <resource> <method>` and `--skeleton` when CLI is selected, to get the exact request body.
+2. Use MCP `describe-apis`, or CLI `ags describe <service> <resource> <method>` and `--skeleton` when CLI is selected, to get the exact request body.
 3. Show the command/body, including `--namespace`, `--api-scope`, and `--api-version` if required.
 4. Confirm with the user.
 5. Run the selected tool's confirmed mutation. Capture the new client ID (and secret, for confidential).
 
 If a required platform/login method is disabled or missing and the selected live tool exposes the update operation:
 
-1. Use MCP `describe-apis`, or CLI `xgs describe` / `--skeleton` when CLI is selected, to build the request body.
+1. Use MCP `describe-apis`, or CLI `ags describe` / `--skeleton` when CLI is selected, to build the request body.
 2. Show a minimal diff from current state to desired state.
 3. Confirm with the user.
 4. Run the selected tool's update.
@@ -202,7 +202,7 @@ If the selected path lacks the needed mutation, use the allowed capability fallb
 
 If the authorization preflight identified missing permissions for an XGS API call during this bootstrap, apply the fix here. For a standalone permission change on a client that already exists outside a setup flow, `/xgs manage-permissions` is the dedicated path; this in-flow handling mirrors it.
 
-1. Discover the exact IAM client read/update operation and its request body. Use `xgs describe` first and generated help only as a fallback, or — when the XGS API MCP server is configured for this environment — its `search-apis` / `describe-apis` tools against the IAM admin client and permission endpoints (`POST` / `PUT` `/iam/v3/admin/namespaces/{namespace}/clients/{clientId}/permissions`, `DELETE .../permissions/{resource}/{action}`).
+1. Discover the exact IAM client read/update operation and its request body. Use `ags describe` first and generated help only as a fallback, or — when the XGS API MCP server is configured for this environment — its `search-apis` / `describe-apis` tools against the IAM admin client and permission endpoints (`POST` / `PUT` `/iam/v3/admin/namespaces/{namespace}/clients/{clientId}/permissions`, `DELETE .../permissions/{resource}/{action}`).
 2. Show the current client kind and permission gap.
 3. For game server / backend / trusted tooling, require a confidential IAM client before any permission update.
 4. Show the permission change and request body. Use `--skeleton` and `--dry-run` (CLI) where available.
@@ -213,21 +213,21 @@ If the authorization preflight identified missing permissions for an XGS API cal
 
 Use this path when the integration reaches XGS and login returns HTTP 400 `invalid_request` with a platform-config error such as "platform client not found".
 
-First hypothesis: the attempted platform/login method is not configured in IAM. Identify the exact XGS platform ID from the SDK/OSS login path or CLI shape, such as `device`, `steam`, `epicgames`, `psn` (some XGS versions use `ps4`/`ps5` separately — verify the exact ID with `xgs describe iam`), or `xbox`.
+First hypothesis: the attempted platform/login method is not configured in IAM. Identify the exact XGS platform ID from the SDK/OSS login path or CLI shape, such as `device`, `steam`, `epicgames`, `psn` (some XGS versions use `ps4`/`ps5` separately — verify the exact ID with `ags describe iam`), or `xbox`.
 
 Then read `references/platforms/auth-provider-configuration.md` and use the matching provider's "ask the user for" list as a hard gate before any XGS-side mutation or game-code work.
 
 Do **not** use `check-availability` as the deciding check:
 
 ```bash
-xgs iam platform-credentials check-availability --platform-id <platform-id>
+ags iam platform-credentials check-availability --platform-id <platform-id>
 ```
 
 It can be a supportability/availability check rather than proof that the namespace has a configured credential. For `device`, it can report "third-party platform not supported" and send the agent down the wrong path. Check the configured credential directly:
 
 ```bash
-xgs iam platform-credentials get --namespace <namespace> --platform-id <platform-id> --format json
-xgs iam platform-credentials list --namespace <namespace> --format json
+ags iam platform-credentials get --namespace <namespace> --platform-id <platform-id> --format json
+ags iam platform-credentials list --namespace <namespace> --format json
 ```
 
 If the platform credential is missing, show the portal-equivalent action:
@@ -252,7 +252,7 @@ If the user approves CLI mutation:
 1. Discover the exact create command first:
 
    ```bash
-   xgs describe iam platform-credentials create
+   ags describe iam platform-credentials create
    ```
 
 2. Use `--skeleton` if available and create the platform-specific JSON body. Do not reuse the Device body for other platforms.
@@ -268,12 +268,12 @@ If the user approves CLI mutation:
 
    Other platforms require their own fields, such as client ID, client secret, app ID, publisher keys, organization IDs, issuer/JWKS URLs, or provider metadata. Get those fields from `references/platforms/auth-provider-configuration.md` and user/provider-console input before mutating.
 
-3. On PowerShell, write the body to a file and use `--json @file` rather than inline JSON to avoid quoting failures. Verify `--json @file` is a supported flag with `xgs describe iam platform-credentials create` before using it; use `--help` only if `describe` does not expose flag details.
+3. On PowerShell, write the body to a file and use `--json @file` rather than inline JSON to avoid quoting failures. Verify `--json @file` is a supported flag with `ags describe iam platform-credentials create` before using it; use `--help` only if `describe` does not expose flag details.
 4. Run the confirmed create command.
 5. Verify with:
 
    ```bash
-   xgs iam platform-credentials get --namespace <namespace> --platform-id <platform-id> --format json
+   ags iam platform-credentials get --namespace <namespace> --platform-id <platform-id> --format json
    ```
 
 6. Rerun the SDK/OSS smoke test.
@@ -288,7 +288,7 @@ Use the detected project type to choose the primary runtime configuration target
 
 | Project type | Primary config target | Notes |
 |---|---|---|
-| Unreal game client | `Config/DefaultEngine.ini` | Required for OnlineSubsystemXsolla / Unreal SDK runtime config. `.env` may be written as an auxiliary local tooling file, but it is not sufficient by itself. |
+| Unreal game client | `Config/DefaultEngine.ini` | Required for OnlineSubsystemAccelByte / Unreal SDK runtime config. `.env` may be written as an auxiliary local tooling file, but it is not sufficient by itself. |
 | Unreal dedicated server | `Config/DefaultEngine.ini` plus server-only secret handling | Do not put confidential client secrets in client builds. Confirm the target is server-only before writing a secret. |
 | Unity / Godot / Roblox / Web / custom engine | `.env` or the SDK config file used by that project | Prefer the existing local convention if one is already present. |
 
@@ -363,8 +363,8 @@ Per `output_contract`.
 User: /xgs connect-portal
 
 Skill: Confirming preconditions:
-       OK XGS CLI installed (xgs 0.1.0)
-       OK CLI authenticated (`xgs auth status`)
+       OK XGS CLI installed (ags 0.1.0)
+       OK CLI authenticated (`ags auth status`)
        ? Namespace name?
 
 User: myteam-dev

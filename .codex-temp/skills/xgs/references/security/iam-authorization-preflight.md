@@ -1,8 +1,8 @@
 ---
 last-verified: 2026-07-20
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://github.com/AccelByte/xgs-api-mcp-server
+- https://docs.accelbyte.io/
+- https://github.com/AccelByte/ags-api-mcp-server
 see-also:
 - '[iam.md](../modules/iam.md)'
 - '[auth-flow.md](../integrate/auth-flow.md)'
@@ -50,7 +50,7 @@ Detect the deployment model before reporting any permission, because the require
 - **Public Cloud** — the XGS base URL contains `gamingservices.xsolla.com` (e.g. `https://gamingservices.xsolla.com` or `https://gamingservices.xsolla.com`). IAM client permissions are exposed as predefined module/group entries, so the answer must be in permission-group format (module / group / `groupId` / actions) — not a bare resource string.
 - **Private Cloud / BYOC** — any XGS base URL *not* on `gamingservices.xsolla.com`. These run on a customer-managed host, which may be a fully custom domain or an `gamingservices.xsolla.com` host — so detect this branch by exclusion, not by matching a fixed pattern. Permissions are free-form resource strings, so the discovered resource permission and action *is* the final answer.
 
-The URL is a fast heuristic, and only the `gamingservices.xsolla.com` marker is reliable — a non-matching host alone does not prove Private Cloud, since custom domains vary. The authoritative check is behavioral: run `xgs iam client-config list-permissions --exclude-permissions false --output -`. If it returns a grouped catalog, treat the environment as the Public Cloud permission-group model regardless of hostname. If the host is not on `gamingservices.xsolla.com` and the catalog command is unavailable, report the environment as unknown rather than guessing the format.
+The URL is a fast heuristic, and only the `gamingservices.xsolla.com` marker is reliable — a non-matching host alone does not prove Private Cloud, since custom domains vary. The authoritative check is behavioral: run `ags iam client-config list-permissions --exclude-permissions false --output -`. If it returns a grouped catalog, treat the environment as the Public Cloud permission-group model regardless of hostname. If the host is not on `gamingservices.xsolla.com` and the catalog command is unavailable, report the environment as unknown rather than guessing the format.
 
 ## Permission Discovery Step
 
@@ -60,7 +60,7 @@ Before implementation or diagnosis, produce an authorization preflight:
 2. Identify the SDK method or REST endpoint for every XGS API call the flow will make. Include secondary lookups such as user profile, display name, entitlement, or statistic readback calls.
 3. Select live discovery with the shared `xsolla` policy, then discover the generated command/API metadata and required permission rather than guessing service/resource/method names:
    - **XGS API MCP server** — preferred for overlapping remote discovery when configured for this environment. Its `search-apis` and `describe-apis` tools return the matching operation and auth requirements from the live API spec. See `../../subskills/install-mcp.md`.
-   - **XGS CLI** — use when MCP is unavailable or lacks the required capability. Follow `../observe/cli-commands.md`: `xgs describe` first, generated command `--help` only as a fallback, `--skeleton`, `--dry-run`, and JSON output.
+   - **XGS CLI** — use when MCP is unavailable or lacks the required capability. Follow `../observe/cli-commands.md`: `ags describe` first, generated command `--help` only as a fallback, `--skeleton`, `--dry-run`, and JSON output.
    - If the selected path has an authentication or authorization failure, missing consent, or required confirmation, stop and resolve it on that path. Do not switch tools to bypass the gate.
 4. Verify the configured IAM client or user-token flow can access those operations. For Confidential clients, check the client has the required permission. For game-client calls, check the Public client/login flow can issue the player token used by the SDK and that the user-token call is expected for that API.
 5. If neither the CLI nor the MCP server exposes permission metadata for the operation, say that explicitly and fall back to official docs, SDK/OpenAPI references, or Xsolla support. Do not invent permission strings.
@@ -75,7 +75,7 @@ This step applies only when Environment Detection resolves to **Public Cloud**. 
 Public Cloud IAM client permissions are exposed as predefined module/group entries rather than free-form private-cloud resource strings. After discovering the required resource permission, use the IAM client configuration catalog to map that resource to the Public Cloud group shown in the Admin Portal. Through MCP, discover and call the equivalent IAM client-config permissions endpoint; through CLI, run:
 
 ```sh
-xgs iam client-config list-permissions --exclude-permissions false --output -
+ags iam client-config list-permissions --exclude-permissions false --output -
 ```
 
 Follow `../synthetic/public-cloud-client-permission-groups.md` for the observed catalog shape, action bit mapping, and ambiguity handling. That detail is synthetic because it is based on CLI/API discovery rather than public documentation.

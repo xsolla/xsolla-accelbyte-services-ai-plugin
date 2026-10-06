@@ -7,11 +7,11 @@ description: Usage of an XGS SDK API or module that is deprecated or far behind 
   comment — all authoritative, none hand-curated.
 last-verified: 2026-08-07
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/ais/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/
+- https://docs.accelbyte.io/gaming-services/modules/ais/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/
 - https://github.com/AccelByte/accelbyte-go-sdk
-- https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk
-- https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk
+- https://github.com/AccelByte/accelbyte-unity-sdk
+- https://github.com/AccelByte/accelbyte-unreal-sdk-plugin
 see-also:
 - '[health-check.md](../../subskills/health-check.md)'
 - '[grounding-rules.md](../grounding-rules.md)'
@@ -65,7 +65,13 @@ hand-maintained list ([grounding-sources.md](../grounding-sources.md)):
   (`…accelbyte-unity-sdk.git#17.16.1`) and cite
   `…/accelbyte-unity-sdk/blob/<pinned-ref>/Runtime/Api/<File>.cs`; if the repo
   floats the dependency on a branch instead of a tag, say so and drop the
-  confidence, because there is no stable ref to cite. Two things make the Unity
+  confidence, because there is no stable ref to cite. If no manifest entry names
+  the SDK's git URL, the SDK may be embedded in a wrapper package (a `file:`
+  dependency carrying it as a git submodule) — that is not a missing pin. Read
+  the embedded folder's commit and cite at its tag, or at the commit sha when no
+  tag matches; only a plain copy with a self-reported `version` lowers
+  confidence ([sdk-symbol-diff.md](../sdk-symbol-diff.md) § *Current, when the
+  SDK is embedded*). Two things make the Unity
   channel decisive. First, the engine **compiler** can confirm it mechanically: a
   C# `CS0612` / `CS0618` warning in `Logs/Editor.log` naming the exact member is
   the project's own toolchain agreeing, so quote it. Second, it catches what the
@@ -106,10 +112,10 @@ absence in all three.
 | Found in the call-site map | Finding | Grounded by |
 |---|---|---|
 | A server/admin SDK call whose operation the Extend SDK MCP flags `deprecated` (match the called method to a symbol `name` / `operationId`) | `deprecated-endpoint-called` — migrate to the substitute endpoint the MCP names | Extend SDK MCP symbol (its `files:` SDK source link) |
-| A Unity/Unreal SDK call named in an XGS release notes "Deprecated and removed features" section | `deprecated-sdk-call` — migrate before the named removal version | [XGS release notes](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/) (the version page that names it) |
+| A Unity/Unreal SDK call named in an XGS release notes "Deprecated and removed features" section | `deprecated-sdk-call` — migrate before the named removal version | [XGS release notes](https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/) (the version page that names it) |
 | A Unity SDK call binding to an overload the **pinned** SDK source marks `[Obsolete]` — often with no release-note entry at all, because the deprecation is in-place | `deprecated-sdk-call` — migrate to the non-obsolete overload | The SDK file at the repo's pinned ref (`blob/<tag>/Runtime/Api/…`), plus a `CS0612`/`CS0618` warning from the project's own compile if one exists |
 | An Unreal SDK call resolving to a declaration the SDK deprecates — a `[[deprecated]]` attribute, or far more often a doc comment alone | `deprecated-sdk-call` — migrate to the replacement the marker names, if it names one. Where the marker is a comment alone, say the build will not raise it, and check the `.cpp` for a `FReport::LogDeprecated` before calling it silent | The SDK header at the version the project has (`blob/<tag>/Source/AccelByteUe4Sdk/Public/…`), quoting the marker, plus the implementation where it logs. A comment-only deprecation has no build warning to corroborate it, and the absence of one is not evidence the call is fine |
-| XGS Analytics / AIS event calls (the AIS analytics client; `SendAnalyticsEvent` against AIS) | `ais-deprecated` — AIS is offered to existing customers only, so new telemetry does not belong on it | [AIS module docs](https://docs.gamingservices.xsolla.com/gaming-services/modules/ais/) — the only citable source; the `xgs` glossary AIS entry corroborates it when that skill is installed, but corroboration is not grounding |
+| XGS Analytics / AIS event calls (the AIS analytics client; `SendAnalyticsEvent` against AIS) | `ais-deprecated` — AIS is offered to existing customers only, so new telemetry does not belong on it | [AIS module docs](https://docs.accelbyte.io/gaming-services/modules/ais/) — the only citable source; the `xgs` glossary AIS entry corroborates it when that skill is installed, but corroboration is not grounding |
 | SDK package/plugin manifest pinned several releases behind current GA | `sdk-behind-ga` — schedule an upgrade | Needs a version source from the repo itself; suppress when none exists (see Grounding) |
 
 ## Findings
@@ -160,34 +166,34 @@ short of attention (Stage 5's walk).
   surfaced offline via the MCP, agreeing across the generated SDKs) is background —
   what a finding cites is the SDK source link the MCP itself returned.
 - `deprecated-sdk-call` is grounded in the specific
-  [XGS release notes](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/)
+  [XGS release notes](https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/)
   version page whose "Deprecated and removed features" section names the interface
   — cite that page and quote the named removal version. The
-  [Unity SDK repository](https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk) carries
+  [Unity SDK repository](https://github.com/AccelByte/accelbyte-unity-sdk) carries
   the matching `[Obsolete]` marker in source.
 
   **The announcing page is not the removal version.** A deprecation is announced in
   the release *before* removal, so the page to cite is the one whose text names the
   interface — not a page named after the removal version, which may not exist at
   all. Reach it by opening the
-  [release-notes index](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/)
+  [release-notes index](https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/)
   and following its
-  [older releases](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/older-release-notes/)
+  [older releases](https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/older-release-notes/)
   list; do not construct a per-version path by pattern. Worked example — the
   `Api.TurnManager.GetClosestTurnServer` deprecation is announced on
-  [xgs-3.78.0](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/older-release-notes/xgs-3.78.0/)
+  [xgs-3.78.0](https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/older-release-notes/ags-3.78.0/)
   ("which will be removed in XGS version 3.81"), and there is **no** `xgs-3.81`
   page — the older-release list runs 3.78.0, 3.79.0, 3.80.0 and then changes to
   calendar versioning. A missing page is not a missing release: the
-  [xgs-3.80.0](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/older-release-notes/xgs-3.80.0/)
+  [xgs-3.80.0](https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/older-release-notes/ags-3.80.0/)
   page states a deprecation was *"rescheduled to XGS version 3.81 (2025.1)"*, so
   **3.81 ≡ 2025.1**, which shipped as
-  [xgs-2025.1.0](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/older-release-notes/xgs-2025.1.0/)
+  [xgs-2025.1.0](https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/older-release-notes/ags-2025.1.0/)
   on 4 February 2025. When an announced removal version has no page of its own, look
   for its calendar equivalent before concluding it never landed — and never assert
   that it didn't; say the removal version could not be confirmed.
 - `ais-deprecated` is grounded in the
-  [AIS module docs](https://docs.gamingservices.xsolla.com/gaming-services/modules/ais/), which
+  [AIS module docs](https://docs.accelbyte.io/gaming-services/modules/ais/), which
   state that "AIS is only available to existing customers and is not offered to new
   customers" and direct analytics needs to the Analytics section. That page names
   **no** successor product, so the finding says only that AIS is closed to new

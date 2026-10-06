@@ -4,9 +4,9 @@ description: Secrets and tokens handled unsafely for a shipped XGS client. Stati
   signals, the finding each produces, severity, and grounding.
 last-verified: 2026-07-26
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/
+- https://docs.accelbyte.io/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/
 see-also:
 - '[health-check.md](../../subskills/health-check.md)'
 - '[grounding-rules.md](../grounding-rules.md)'
@@ -83,7 +83,7 @@ against the page at scan time, exactly as Grounding below describes it.
 
 - Confidential vs Public IAM clients — and with them "never ship a confidential
   secret in the client" — are grounded in the
-  [access-control docs](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/).
+  [access-control docs](https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/).
   Cite that page for the client-kind claim. The internal XGS overview pin backs the
   narrower game-client / game-server / admin **role split**, not the client-kind
   distinction — do not cite it for the secret rule. The `xgs` skill owns this rule in its security
@@ -94,11 +94,11 @@ against the page at scan time, exactly as Grounding below describes it.
   neither the pin nor the `xgs` reference in the citation set.
 - The server-authoritative-statistics requirement for competitive/economy stats is
   grounded in the
-  [server-authoritative statistics docs](https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/).
+  [server-authoritative statistics docs](https://docs.accelbyte.io/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/).
 - The web-SDK PKCE guidance is grounded at the product level (Web SDK exists per
   the internal pin; PKCE is the documented web flow) but has no deep public URL in
   the corpus yet — only the general
-  [authentication docs](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/).
+  [authentication docs](https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/).
   That is a **grounding** question, not a confidence one
   ([grounding-rules.md](../grounding-rules.md)): settle it against the page at scan
   time. If the authentication page states the web-storage guidance, cite it and

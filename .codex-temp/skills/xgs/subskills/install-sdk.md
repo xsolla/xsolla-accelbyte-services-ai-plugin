@@ -6,7 +6,7 @@ allowed-tools: Read Write Edit Bash Glob
 model: sonnet
 last-verified: 2026-06-24
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[_index.md](../references/sdks/_index.md)'
 - '[unreal.md](../references/sdks/game-engine/unreal.md)'
@@ -241,4 +241,4 @@ Skill: Installed packages, wrote the client initializer, and verified login.
 - **Engine version unsupported by SDK** - surface the gap and point at official release notes for a matching version range.
 - **`.env` missing required values** - name the missing keys and route to `/xgs connect-portal`.
 - **User asks for "Go SDK" / "Python SDK" / "C# SDK" / "Java SDK"** - these are Extend SDKs. Route to `/xgs-extend`. Do not install here.
-- **Custom engine** (not Unreal / Unity / Godot / Roblox / Web) - say there is no Game Engine SDK for that engine; integrate via REST + OpenAPI directly. From `https://docs.gamingservices.xsolla.com/`, navigate to SDK & Tools > SDK References > API Explorer for the OpenAPI specs.
+- **Custom engine** (not Unreal / Unity / Godot / Roblox / Web) - say there is no Game Engine SDK for that engine; integrate via REST + OpenAPI directly. From `https://docs.accelbyte.io/`, navigate to SDK & Tools > SDK References > API Explorer for the OpenAPI specs.

@@ -1667,7 +1667,7 @@ Health check complete (code-only).
   Report:       $RUNDIR/teammate-report.md  (+ .html)
   Grounded:     every shipped finding cites an openable https:// source; 1 suppressed by design
   Not run here: Stage 3 live cross-reference (needs XGS creds), Stage 7 fix PR (<declined | no eligible finding | no push credentials | dirty worktree>)
-  Next step:    Rotate the confidential client secret in Assets/Config/DefaultXsolla.ini
+  Next step:    Rotate the confidential client secret in Assets/Config/DefaultAccelByte.ini
                 and switch the client to Public (auth-token-safety, critical/high).
 ```
 
@@ -1703,7 +1703,7 @@ Health check complete (config-aware).
   Report:       $RUNDIR/teammate-report.md  (+ .html)
   Grounded:     every shipped finding cites an openable https:// source; 1 suppressed by design
   Not run here: Stage 7 fix PR (<declined | no eligible finding | no push credentials | dirty worktree>)
-  Next step:    Rotate the confidential client secret in Assets/Config/DefaultXsolla.ini
+  Next step:    Rotate the confidential client secret in Assets/Config/DefaultAccelByte.ini
                 (auth-token-safety, critical/high) — then move the ranked `wins`
                 stat write to a server client (client-authoritative-stats, high/high).
 ```

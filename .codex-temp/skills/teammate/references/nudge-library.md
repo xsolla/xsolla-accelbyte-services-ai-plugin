@@ -9,19 +9,19 @@ description: 'The closed set of rules a proactive nudge may be drawn from — wh
   decides whether a nudge fires at all.'
 last-verified: 2026-09-04
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/accounts/how-account-works/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/integrating-matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configure-matchmaking-for-a-specific-region/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/lobby-websocket-recovery/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/peer-to-peer/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/wallets-payments/sales/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/ais/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/local-debugging/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/accounts/how-account-works/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/integrating-matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-matchmaking-for-a-specific-region/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/lobby-websocket-recovery/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/
+- https://docs.accelbyte.io/gaming-services/modules/online/statistics/
+- https://docs.accelbyte.io/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/
+- https://docs.accelbyte.io/gaming-services/modules/online/wallets-payments/sales/
+- https://docs.accelbyte.io/gaming-services/modules/ais/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/local-debugging/
 see-also:
 - '[nudge-protocol.md](nudge-protocol.md)'
 - '[grounding-rules.md](grounding-rules.md)'
@@ -110,7 +110,7 @@ client's config, a committed `.env`, an engine `.ini`, a client-side constant.
 clients used by game clients be Public in most cases. Worth rotating it and
 moving whatever needs the confidential client behind a server you control.
 
-**Backed by** [Manage access control for applications](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/)
+**Backed by** [Manage access control for applications](https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/)
 — "configure IAM clients for game clients as Public in most cases".
 
 ### `headless-account-orphaned`
@@ -124,7 +124,7 @@ documented ordinary path.
 nobody can sign into it again. Promoting to a full account beforehand is what
 prevents that, so it is worth having before linking ships.
 
-**Backed by** [How account works](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/accounts/how-account-works/)
+**Backed by** [How account works](https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/accounts/how-account-works/)
 — "there is no way for that player to authenticate and sign into the XGS account anymore, unless it links with another third-party platform account or the player promotes it to a full XGS account".
 
 The trailing clause is why this rule is about the *last* link and about promotion
@@ -144,7 +144,7 @@ way to create an account here, so a rule that fires on the call sites alone fire
 on every correct integration — nothing in the code can tell you whether the
 backend half exists. Only the live comparison discriminates.
 
-**Backed by** [How account works](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/accounts/how-account-works/)
+**Backed by** [How account works](https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/accounts/how-account-works/)
 — "you need to create the necessary Identity Provider configurations".
 
 ## Multiplayer and realtime
@@ -158,7 +158,7 @@ subscribes to Lobby notifications.
 something subscribed to Lobby, tickets are created and nothing arrives to act
 on.
 
-**Backed by** [Integrating matchmaking](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/integrating-matchmaking/)
+**Backed by** [Integrating matchmaking](https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/integrating-matchmaking/)
 — "the service will send the following notifications to the game client through XGS Lobby".
 
 ### `matchmaking-one-region-per-ticket`
@@ -172,7 +172,7 @@ It is only when you want a *specific* region out of matchmaking that the ticket
 has to carry exactly that one latency. Worth checking which of the two you are
 actually doing.
 
-**Backed by** [Configure matchmaking for a specific region](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configure-matchmaking-for-a-specific-region/)
+**Backed by** [Configure matchmaking for a specific region](https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-matchmaking-for-a-specific-region/)
 — "To get a specific region during matchmaking results, the game client can only send one region (latency) when creating a match ticket."
 
 The condition at the front of that sentence is the whole rule. The same page
@@ -188,7 +188,7 @@ reconnection running out of time.
 where it gives up. The page names both halves: what the player should see, and
 the single error type a manual reconnect should be attempted on.
 
-**Backed by** [Lobby websocket recovery](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/lobby-websocket-recovery/)
+**Backed by** [Lobby websocket recovery](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/lobby-websocket-recovery/)
 — "When the lobby websocket reconnection reaches a timeout, the game must have some handling to ensure good experience for the player. The handling could be a notification popup, game level auto or manual connect, disable online feature, etc."
 and "make sure to run the lobby connect only when the WebSocket error type is DisconnectFromExternalReconnect".
 
@@ -207,11 +207,11 @@ for the drain signal.
 is terminated on a timeout either way — so the choice is between finishing what
 you are doing and exiting, or being killed part-way through it.
 
-**Backed by** [AMS watchdog protocol](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/)
+**Backed by** [AMS watchdog protocol](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/)
 — "would like to reclaim the node once existing game sessions hosted by the DSes on it have finished"
-— and [Send drain signal to the server](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/#send-drain-signal-to-the-server)
+— and [Send drain signal to the server](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/#send-drain-signal-to-the-server)
 — "Your dedicated server should respond to the drain signal by exiting cleanly as soon as it is not in session and has completed whatever work it needs to do."
-— and [Listening to the drain signal](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/#listening-to-the-drain-signal)
+— and [Listening to the drain signal](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/#listening-to-the-drain-signal)
 — "Unless the dedicated server is serving a game session, it will be set to the Draining state and be subject to the drain idle timeout; upon reaching the drain idle timeout, the watchdog will automatically terminate the dedicated server."
 and "Dedicated servers in the In Session state will remain subject to the session timeout after being sent a drain signal"
 
@@ -229,7 +229,7 @@ TURN/STUN, without any Lobby connection.
 **The nudge** P2P here still handshakes through signaling that lives inside XGS
 Lobby. Skipping Lobby means the peers never find each other.
 
-**Backed by** [Peer-to-peer](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/peer-to-peer/)
+**Backed by** [Peer-to-peer](https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/)
 — "a handshake will be performed via a Signaling Server implemented within XGS Lobby".
 
 ## Economy and progression
@@ -242,7 +242,7 @@ no branch for an order that never becomes paid.
 **The nudge** An unpaid order expires after ten minutes, so expiry is an outcome
 the code has to have a branch for.
 
-**Backed by** [Sales](https://docs.gamingservices.xsolla.com/gaming-services/modules/online/wallets-payments/sales/)
+**Backed by** [Sales](https://docs.accelbyte.io/gaming-services/modules/online/wallets-payments/sales/)
 — "Unpaid orders expire after 10 minutes".
 
 ### `client-authoritative-stats`
@@ -256,9 +256,9 @@ Setting the stat's **Set By** to `server` is the configuration that refuses a
 client write — that is the one described as helping against cheating. Worth
 checking you have both.
 
-**Backed by** [Implementing server-authoritative player statistics](https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/)
+**Backed by** [Implementing server-authoritative player statistics](https://docs.accelbyte.io/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/)
 — "Server authoritative statistics are suitable for multiplayer competitive gaming"
-— and [Statistics](https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/)
+— and [Statistics](https://docs.accelbyte.io/gaming-services/modules/online/statistics/)
 — "When it is set to server, additional server-side validation is enabled to prevent the statistic from getting updated directly from the game. This can help prevent cheating."
 
 The anti-cheat sentence belongs to **Set By**, not to the SDK path — the
@@ -275,7 +275,7 @@ reason to make that read.
 **The nudge** This configuration is tied to existing player data, so an edit here
 reaches further than the config.
 
-**Backed by** [Statistics](https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/)
+**Backed by** [Statistics](https://docs.accelbyte.io/gaming-services/modules/online/statistics/)
 — "configuration carries significant risks, as it directly impacts user statistics".
 
 ## Backend hygiene
@@ -290,7 +290,7 @@ and a dependency manifest — and its `.env` is tracked, or is missing from
 guidance is to keep it out and commit a template beside it instead, so the
 variable names travel and the values do not.
 
-**Backed by** [Local debugging](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/local-debugging/)
+**Backed by** [Local debugging](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/local-debugging/)
 — "Never commit your .env file. It contains credentials. Confirm it is listed in .gitignore. Do commit changes to .env.template so teammates know what variables are needed."
 
 Scope this to source control, which is what the page speaks to. Whether a secret
@@ -379,7 +379,7 @@ already one before building further on it.
 The page says *customers*, not namespaces, so this rule says nothing about which
 namespaces an existing customer can use it in.
 
-**Backed by** [Xsolla Intelligent Services](https://docs.gamingservices.xsolla.com/gaming-services/modules/ais/)
+**Backed by** [Xsolla Intelligent Services](https://docs.accelbyte.io/gaming-services/modules/ais/)
 — "AIS is only available to existing customers and is not offered to new customers".
 
 ### `xgs-tooling-missing`
@@ -397,7 +397,7 @@ knows what it is holding, so there is nothing to probe.
 **The nudge** Offer to connect it, and name what it unlocks — a live read of the
 namespace, and with it the config-aware half of a health check.
 
-**The `xgs` CLI is not part of the trigger, and the rule must not assert it is
+**The `ags` CLI is not part of the trigger, and the rule must not assert it is
 missing.** Nothing this family does establishes whether it is installed, and
 running a probe to find out is exactly the scan the protocol forbids
 ([nudge-protocol.md](nudge-protocol.md)). Offering it alongside the connection is
@@ -586,7 +586,7 @@ them is waiting on a citation.
 | A drained server is terminated at the drain idle timeout | True only when it is not serving a session; one that is stays under the *session* timeout. `ams-drain-handler` names neither and asserts only that both end in termination. |
 | The Lobby reconnect guidance covers Chat as well | The recovery page is about Lobby and never mentions Chat. |
 | Third-party sign-in call sites alone mean the provider is unconfigured | The code cannot see the backend half, so that trigger fires on every correct integration. `third-party-login-needs-idp-config` fires on a live comparison instead. |
-| The `xgs` CLI is not installed | Nothing this family does establishes it, and a PATH probe run to find something to say is the scan the protocol forbids. `xgs-tooling-missing` keeps the half that arrives free and offers the CLI without claiming anything about it. |
+| The `ags` CLI is not installed | Nothing this family does establishes it, and a PATH probe run to find something to say is the scan the protocol forbids. `xgs-tooling-missing` keeps the half that arrives free and offers the CLI without claiming anything about it. |
 | The memory server is not installed | Absence is the ordinary case, and the protocol's own instruction on an absent memory server is to bind "no colleague nudges" and say nothing to the user ([nudge-protocol.md](nudge-protocol.md)). A rule advertising it would fire on nearly every install, which is the definition of noise. |
 
 A reminder here is not wrong because it is here. What each row lacks is stated in

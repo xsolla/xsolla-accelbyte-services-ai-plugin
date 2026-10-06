@@ -2,7 +2,7 @@
 last-verified: 2026-05-09
 sources:
 - https://gamingservices.xsolla.com/xgs-eos
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[headless-account-linking.md](headless-account-linking.md)'
 - '[auth-flow.md](../integrate/auth-flow.md)'

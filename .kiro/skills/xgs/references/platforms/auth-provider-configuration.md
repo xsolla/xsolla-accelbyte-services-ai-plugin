@@ -1,24 +1,24 @@
 ---
 last-verified: 2026-09-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/steam-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/psn-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/xbox-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/epic-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/microsoft-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/facebook-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/snapchat-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/oculus-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/twitch-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/oidc-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/google-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/
+- https://docs.gamingservices.xsolla.com/gaming-services/services/login-integration/steam-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/psn-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/xbox-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/epic-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/microsoft-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/facebook-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/snapchat-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/oculus-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/twitch-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/oidc-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/google-identity/
 - https://developers.google.com/identity/oauth2/web/guides/use-code-model
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/discord-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/awscognito-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/device-id-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/apple-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/google-play-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/discord-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/awscognito-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/device-id-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/apple-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/google-play-identity/
 see-also:
 - '[auth-flow.md](../integrate/auth-flow.md)'
 - '[auth-failures.md](../debug/auth-failures.md)'
@@ -53,7 +53,7 @@ Example: `https://gamingservices.xsolla.com/admin/namespaces/gamestudio-bytewars
 
 If the portal version differs, look for IAM platform credentials or login
 methods. For CLI-backed mutation, still discover the exact command and body
-with `xgs describe` / `--skeleton`; use this file to decide which user-owned
+with `ags describe` / `--skeleton`; use this file to decide which user-owned
 values must already exist before any mutation.
 
 Use this handoff shape before plan approval:

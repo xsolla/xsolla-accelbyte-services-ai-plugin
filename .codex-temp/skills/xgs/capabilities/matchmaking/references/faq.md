@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
 ---
 
 # XGS Matchmaking — FAQ

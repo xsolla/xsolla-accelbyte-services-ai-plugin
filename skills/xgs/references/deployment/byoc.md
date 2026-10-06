@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[public-cloud.md](public-cloud.md)'
 - '[private-cloud.md](private-cloud.md)'
@@ -51,5 +51,5 @@ Custom — typically Enterprise tier. Customer has AWS bill plus Xsolla license.
 
 ## Where to look in the docs
 
-- Xsolla deployment / Enterprise tier docs: `https://docs.gamingservices.xsolla.com/`
+- Xsolla deployment / Enterprise tier docs: `https://docs.accelbyte.io/`
 - Xsolla sales for contract conversations.

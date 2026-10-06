@@ -1,11 +1,11 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configure-match-pools/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configure-match-rulesets/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/integrate-matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/matchmaking-x-ray-guide/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-match-pools/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-match-rulesets/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/integrate-matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/matchmaking-x-ray-guide/
 ---
 
 # XGS Matchmaking — Glossary

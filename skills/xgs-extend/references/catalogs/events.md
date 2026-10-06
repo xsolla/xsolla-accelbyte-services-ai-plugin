@@ -6,7 +6,7 @@ note: XGS emits events that Extend Event Handlers can subscribe to. The canonica
   in a specific namespace. This file is a STARTER TABLE, not exhaustive.
 sources:
 - https://github.com/AccelByte/accelbyte-api-proto
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/services/extend/
 see-also:
 - '[overridables.md](overridables.md)'
 - '[idempotency.md](../cookbook/idempotency.md)'

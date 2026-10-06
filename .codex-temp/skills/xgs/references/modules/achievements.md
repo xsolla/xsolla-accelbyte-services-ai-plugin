@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-09-15
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[statistics.md](statistics.md)'
 - '[leaderboards.md](leaderboards.md)'
@@ -49,8 +49,8 @@ Do not assume Achievements needs a separate custom counter when a Statistics inc
 
 If the achievement criteria can't be expressed in the Admin Portal's native definition (e.g. it requires aggregating across multiple events with custom weighting), the answer is **Extend Service Extension** for the criteria evaluator + **Event Handler** for XGS-emitted events. Route to `/xgs-extend ask`.
 
-For worked examples (e.g. daily missions, quests, achievements, seasonal events), check the current Extend Apps Directory — verify the app name and URL at https://docs.gamingservices.xsolla.com/ as names may change.
+For worked examples (e.g. daily missions, quests, achievements, seasonal events), check the current Extend Apps Directory — verify the app name and URL at https://docs.accelbyte.io/ as names may change.
 
 ## Where to look in the docs
 
-- Xsolla Achievements docs: `https://docs.gamingservices.xsolla.com/`
+- Xsolla Achievements docs: `https://docs.accelbyte.io/`

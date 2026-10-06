@@ -1,7 +1,7 @@
 ---
-last-verified: 2026-06-24
+last-verified: 2026-09-22
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/services/extend/
 - https://github.com/Xsolla
 - https://github.com/AccelByte/accelbyte-api-proto
 see-also:
@@ -213,7 +213,7 @@ Next steps:
     (most commonly: copy the right .proto from github.com/AccelByte/accelbyte-api-proto
      into pkg/proto/, then run /xgs-extend proto to regenerate)
   • /xgs-extend install-dep — install project dependencies
-  • /xgs-extend install-cli — install extend-helper-cli (before deploying)
+  • /xgs-extend install-cli — install the XGS CLI (before deploying)
   • /xgs-extend install-mcp — wire MCP servers into your AI IDE (optional)
   • /xgs-extend debug — run and test it locally
 ```

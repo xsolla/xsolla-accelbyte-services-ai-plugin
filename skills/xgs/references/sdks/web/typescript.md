@@ -1,8 +1,8 @@
 ---
 last-verified: 2026-09-15
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/developer-faq/#handling-cors-cross-origin-resource-sharing-in-web-development
+- https://docs.accelbyte.io/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/developer-faq/#handling-cors-cross-origin-resource-sharing-in-web-development
 see-also:
 - '[deprecation-check.md](../deprecation-check.md)'
 - '[unreal.md](../game-engine/unreal.md)'

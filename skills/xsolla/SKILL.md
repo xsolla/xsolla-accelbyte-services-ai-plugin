@@ -47,7 +47,7 @@ Route to the product skill before choosing a tool. Within that product skill:
 Before starting work that will depend on a live Xsolla environment, perform the cheapest read-only auth freshness check for the tool you intend to use. Do this before long codebase scans, generated plans, or multi-step edits so expired credentials do not waste the user's time.
 
 - If using an Xsolla MCP server, make one lightweight read-only MCP call first, such as a tool/capability discovery call or a harmless describe/search/read operation relevant to the task. If it returns an unauthenticated, expired token, login required, consent required, or re-auth needed response, stop immediately and ask the user to re-authenticate or reload/restart the MCP server before continuing.
-- If using the XGS CLI, run `xgs auth status` before other XGS CLI work. If it is unauthenticated, expired, pointed at the wrong portal/profile, or otherwise cannot prove a valid session, stop and ask the user to run `xgs auth login` or select the correct profile before continuing.
+- If using the XGS CLI, run `ags auth status` before other XGS CLI work. If it is unauthenticated, expired, pointed at the wrong portal/profile, or otherwise cannot prove a valid session, stop and ask the user to run `ags auth login` or select the correct profile before continuing.
 - If both MCP and CLI are available, check the one you plan to rely on for live data or mutations. Do not burn time gathering deep local context first when the next required live call would be blocked by auth.
 - For conceptual answers or local-only source edits that do not need live XGS data, skip this preflight and say when live verification was not required.
 

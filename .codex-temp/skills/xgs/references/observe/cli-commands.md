@@ -1,7 +1,7 @@
 ---
-last-verified: 2026-07-20
+last-verified: 2026-09-23
 sources:
-- https://github.com/AccelByte/xgs-api-mcp-server
+- https://github.com/AccelByte/ags-api-mcp-server
 see-also:
 - '[install-cli.md](../../subskills/install-cli.md)'
 - '[install-mcp.md](../../subskills/install-mcp.md)'
@@ -14,9 +14,9 @@ see-also:
 
 Operational commands via the **XGS CLI** (`xgs`) for namespace, IAM, auth, profile, diagnostics, and generated XGS API queries.
 
-> **Note on CLI families.** XGS uses `xgs` for namespace / IAM / operational API work. Extend uses a different CLI (`extend-helper-cli`) - those commands are owned by `/xgs-extend`, not `/xgs`. This file covers the XGS CLI only.
+> **Note on CLI families.** `ags` covers both namespace / IAM / operational API work and, via `ags extend`, the full Extend app lifecycle. This file covers namespace-level XGS CLI usage only — for Extend-specific commands (`ags extend create-app`, `deploy-app`, etc.), see `/xgs-extend`.
 
-> **Verify before relying.** The XGS CLI generates service commands from bundled OpenAPI specs. Use `xgs describe` as the primary, structured discovery mechanism for exact command shapes before running them. Use `--help` only as a fallback for non-generated commands or when `describe` is unavailable for that command family.
+> **Verify before relying.** The XGS CLI generates service commands from bundled OpenAPI specs. Use `ags describe` as the primary, structured discovery mechanism for exact command shapes before running them. Use `--help` only as a fallback for non-generated commands or when `describe` is unavailable for that command family.
 
 ---
 
@@ -24,12 +24,12 @@ Operational commands via the **XGS CLI** (`xgs`) for namespace, IAM, auth, profi
 
 When operating the XGS CLI on a user's behalf:
 
-1. Treat `xgs describe` as the source of truth for generated service commands. Run it before using unfamiliar service/resource/method commands.
+1. Treat `ags describe` as the source of truth for generated service commands. Run it before using unfamiliar service/resource/method commands.
 2. Use `--skeleton` where available to discover request body schemas before writing JSON. Do not invent model fields from memory or examples for another resource.
 3. Use `--dry-run` where available before mutating operations so the user can inspect the resolved command/body.
 4. Use `--format json` for automation and evidence gathering. Do not parse human-readable output when JSON output is available.
 5. Treat create, update, delete, kick, ban, grant, revoke, and similar operations as mutations. Show the discovered command/body and get explicit user confirmation before running them. (LLM safety layer — not in the CLI's source documentation; complements the four source-documented rules above.)
-6. Do not hardcode guessed service, resource, method, flag, `--api-scope`, or `--api-version` values. Discover them from `xgs describe` first; use CLI help only as a fallback when `describe` does not cover the command family, then report when the current CLI does not expose the needed operation.
+6. Do not hardcode guessed service, resource, method, flag, `--api-scope`, or `--api-version` values. Discover them from `ags describe` first; use CLI help only as a fallback when `describe` does not cover the command family, then report when the current CLI does not expose the needed operation.
 
 ### Executing a mutation once the command is resolved
 
@@ -37,10 +37,10 @@ Once a subskill has discovered the exact command/body for a mutation (rules 1-3 
 
 ### XGS CLI auth gate
 
-For any `/xgs` workflow that needs to refresh the XGS CLI token:
+For any `/ags` workflow that needs to refresh the XGS CLI token:
 
-1. Check the current session with `xgs auth status --format json`.
-2. Refresh the current profile with bare `xgs auth login`.
+1. Check the current session with `ags auth status --format json`.
+2. Refresh the current profile with bare `ags auth login`.
 
 Do not add client/profile/config flags or credentials from project/runtime files while refreshing
 the current CLI session.
@@ -51,39 +51,39 @@ For game projects, derive the target `--namespace` from the project's runtime co
 
 ## What you can do via the CLI
 
-- **Authenticate and inspect auth state** with `xgs auth login`, `xgs auth status`, and `xgs auth logout`.
-- **Manage profiles and config** with `xgs profile ...` and `xgs config ...`.
-- **Run local diagnostics** with `xgs doctor`.
+- **Authenticate and inspect auth state** with `ags auth login`, `ags auth status`, and `ags auth logout`.
+- **Manage profiles and config** with `ags profile ...` and `ags config ...`.
+- **Run local diagnostics** with `ags doctor`.
 - **List IAM clients, users, sessions, matchmaking objects, and other XGS resources** when the generated service command exposes that operation and the authenticated client has permission.
-- **Inspect command metadata** with `xgs describe` instead of parsing human-readable help.
-- **Map Public Cloud IAM client permission groups** with `xgs iam client-config list-permissions --exclude-permissions false --output -`; follow `../synthetic/public-cloud-client-permission-groups.md` for the permission group catalog shape and action-bit mapping.
+- **Inspect command metadata** with `ags describe` instead of parsing human-readable help.
+- **Map Public Cloud IAM client permission groups** with `ags iam client-config list-permissions --exclude-permissions false --output -`; follow `../synthetic/public-cloud-client-permission-groups.md` for the permission group catalog shape and action-bit mapping.
 - **Trigger admin actions** that the Admin Portal also supports - useful for scripts and automation, with explicit confirmation for mutations.
-- **Provision integration prerequisites** such as IAM clients and login-method settings when the generated IAM command surface exposes those operations. Use `xgs describe` and `--skeleton` / `--dry-run` where available; do not hardcode guessed command names or JSON body shapes.
+- **Provision integration prerequisites** such as IAM clients and login-method settings when the generated IAM command surface exposes those operations. Use `ags describe` and `--skeleton` / `--dry-run` where available; do not hardcode guessed command names or JSON body shapes.
 
 ## What CLI commands look like
 
 ```sh
 # Authenticate the CLI to an XGS environment
-xgs auth login
+ags auth login
 
 # Check auth and connectivity
-xgs auth status
-xgs doctor
+ags auth status
+ags doctor
 
 # List IAM clients, if exposed by the generated IAM command set
-xgs iam clients list --namespace <namespace>
+ags iam clients list --namespace <namespace>
 
 # Query active sessions, if exposed by the generated Session command set
-xgs session game-sessions list --namespace <namespace>
+ags session game-sessions list --namespace <namespace>
 
 # Discover the stable command and parameter contract as JSON
-xgs describe iam clients list
+ags describe iam clients list
 
 # List Public Cloud client permission groups and their resource permissions
-xgs iam client-config list-permissions --exclude-permissions false --output -
+ags iam client-config list-permissions --exclude-permissions false --output -
 ```
 
-The actual command surface depends on the bundled OpenAPI specs. Run `xgs describe` for structured command discovery, including top-level service/resource exploration where available. Use `xgs --help` only as a fallback for non-generated commands or when `describe` is unavailable. Automation must use `--format json`; do not parse human-readable output. For LLM/agent usage, follow the rules above before relying on a generated command.
+The actual command surface depends on the bundled OpenAPI specs. Run `ags describe` for structured command discovery, including top-level service/resource exploration where available. Use `ags --help` only as a fallback for non-generated commands or when `describe` is unavailable. Automation must use `--format json`; do not parse human-readable output. For LLM/agent usage, follow the rules above before relying on a generated command.
 
 ## When the CLI is the right answer
 
@@ -102,7 +102,7 @@ The actual command surface depends on the bundled OpenAPI specs. Run `xgs descri
 
 If the XGS API MCP server is configured for the target environment, it runs the same discover-then-execute flow as the CLI — against the same live XGS API — without a local CLI install:
 
-- `search-apis` / `describe-apis` to find an operation and its parameters, request/response shapes, and auth requirements (the MCP equivalent of `xgs describe`).
+- `search-apis` / `describe-apis` to find an operation and its parameters, request/response shapes, and auth requirements (the MCP equivalent of `ags describe`).
 - `run-apis` to execute it. Write operations (`POST` / `PUT` / `PATCH` / `DELETE`) prompt for consent before running, so the "confirm mutations" rule above still holds.
 
 Apply the shared `xsolla` policy before choosing a path. Prefer MCP for remote operations that both tools support; use CLI for local diagnostics, scripted/product-lifecycle work, or when MCP is unavailable or lacks the required capability. The IAM admin client and permission endpoints (`/iam/v3/admin/namespaces/{namespace}/clients/...`) are reachable through MCP, so permission discovery *and* permission configuration can use it. Set its URL with `/xgs install-mcp`.
@@ -111,7 +111,7 @@ After selecting a path, stop on authentication or authorization failures, missin
 
 ## When Extend's CLI is the right answer instead
 
-If the user is asking about deploying / observing / debugging an Extend app - that's `extend-helper-cli`, not the XGS CLI. Route to `/xgs-extend install-cli` or `/xgs-extend observe`.
+If the user is asking about deploying / observing / debugging an Extend app - that's `ags extend`, part of the same XGS CLI — but the workflow is owned by `/xgs-extend`, not `/ags`. Route to `/xgs-extend deploy` or `/xgs-extend observe`.
 
 ## Where to look
 

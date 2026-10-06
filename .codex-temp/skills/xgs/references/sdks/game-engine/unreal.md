@@ -1,12 +1,15 @@
 ---
-last-verified: 2026-09-15
+last-verified: 2026-09-30
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://docs.gamingservices.xsolla.com/gaming-services/getting-started/setup-game-sdk/unreal-sdk/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/device-id-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/general/module-initial-setup/unreal-module-initial-setup-install-the-accelbyte-game-sdk/
+- https://docs.accelbyte.io/
+- https://docs.gamingservices.xsolla.com/gaming-services/services/getting-started/unreal-sdk/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/device-id-identity/
+- https://docs.accelbyte.io/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/general/module-initial-setup/unreal-module-initial-setup-install-the-accelbyte-game-sdk/
+- https://github.com/xsolla/xsolla-accelbyte-services-unreal-sdk
+- https://github.com/xsolla/xsolla-accelbyte-bytewars-unreal-sample
+- https://github.com/xsolla/store-ue4-sdk
 - https://github.com/AccelByte/accelbyte-unreal-oss
-- https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk
+- https://github.com/AccelByte/accelbyte-unreal-sdk-plugin
 - https://github.com/AccelByte/accelbyte-unreal-network-utilities
 see-also:
 - '[deprecation-check.md](../deprecation-check.md)'
@@ -22,7 +25,7 @@ see-also:
 
 # SDK — Unreal Engine
 
-The XGS **Unreal Engine SDK** for game clients and dedicated game servers. Supports Unreal Engine 4.27+ (4.25+ per GitHub SDK plugin repos); UE 5.0–5.6.x stable, 5.7.x Beta. Wraps the XGS REST + OpenAPI surface; same module shape as the Unity, Godot, and Roblox SDKs.
+The XGS **Unreal Engine SDK** for game clients and dedicated game servers. Requires Unreal Engine 5.2 or later (the SDK repo README is the authoritative minimum). Wraps the XGS REST + OpenAPI surface; same module shape as the Unity, Godot, and Roblox SDKs.
 
 For normal Unreal game-client work, prefer the XGS Unreal Online Subsystem (`OnlineSubsystemAccelByte`) as the integration surface. It implements Unreal's Online Subsystem interfaces and should be the default path for identity/auth, sessions, lobby, and gameplay-facing XGS flows. Use direct `AccelByteUe4Sdk` / `FRegistry::User.*` calls only when the user explicitly asks for raw SDK integration, is building a low-level wrapper, or the project is intentionally not using OSS.
 
@@ -36,12 +39,12 @@ For peer-to-peer sessions, also read `unreal-p2p.md`; it contains the reusable S
 
 ## What's in scope here
 
-- Installation paths: Marketplace/manual plugin install from official release archives, Git submodules, or pinned Git clones depending on team workflow.
-- Default Unreal plugin set:
-  - `OnlineSubsystemAccelByte` from `https://github.com/AccelByte/accelbyte-unreal-oss.git`
-  - `AccelByteUe4Sdk` from `https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk.git`
-  - `AccelByteNetworkUtilities` from `https://github.com/AccelByte/accelbyte-unreal-network-utilities.git`
-- Recommended project layout: `Plugins/AccelByte/OnlineSubsystemAccelByte`, `Plugins/AccelByte/AccelByteUe4Sdk`, and `Plugins/AccelByte/AccelByteNetworkUtilities`.
+- Installation paths: a Git submodule or a pinned recursive Git clone of the SDK repo, depending on team workflow.
+- The SDK repo: `https://github.com/xsolla/xsolla-accelbyte-services-unreal-sdk.git`, installed at `Plugins/xsolla-accelbyte-services-unreal-sdk`. It contains:
+  - `XsollaAccelByteSdk` — an Xsolla account login bridge that signs a player into XGS with an Xsolla account;
+  - `OnlineSubsystemAccelByte` (upstream `https://github.com/AccelByte/accelbyte-unreal-oss`), `AccelByteUe4Sdk` (upstream `https://github.com/AccelByte/accelbyte-unreal-sdk-plugin`), and `AccelByteNetworkUtilities` (upstream `https://github.com/AccelByte/accelbyte-unreal-network-utilities`), embedded as Git submodules and pinned by the SDK repo's own tag.
+- Required companion: the Xsolla Login plugin (`Xsolla`) from `https://github.com/xsolla/store-ue4-sdk.git`, which `XsollaAccelByteSdk` depends on.
+- Resulting project layout: `Plugins/xsolla-accelbyte-services-unreal-sdk/{XsollaAccelByteSdk,OnlineSubsystemAccelByte,AccelByteUe4Sdk,AccelByteNetworkUtilities}` and `Plugins/store-ue4-sdk`.
 - Module structure: `OnlineSubsystemAccelByte` is the preferred high-level Unreal integration API; `AccelByteUe4Sdk` exposes lower-level XGS module services; `AccelByteNetworkUtilities` provides ICE-based P2P NAT punchthrough and is a required companion to `OnlineSubsystemAccelByte` for peer-to-peer session connectivity.
 - Convention: Unreal-friendly delegate-based async — request → success delegate / error delegate. (Inferred convention based on Unreal idioms — verify against SDK README.)
 - Build target shape: client builds use a public IAM client; dedicated server builds use a confidential IAM client with a server secret.
@@ -50,21 +53,21 @@ For peer-to-peer sessions, also read `unreal-p2p.md`; it contains the reusable S
 
 ## Install workflow
 
-Default to a reproducible install. For Git-backed projects, recommend Git submodules so official plugin repos are tracked as external dependencies in `.gitmodules`:
+Default to a reproducible install. For Git-backed projects, recommend Git submodules so the official repos are tracked as external dependencies in `.gitmodules`:
 
 ```bash
-git submodule add https://github.com/AccelByte/accelbyte-unreal-oss.git Plugins/AccelByte/OnlineSubsystemXsolla
-git submodule add https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk.git Plugins/AccelByte/AccelByteUe4Sdk
-git submodule add https://github.com/AccelByte/accelbyte-unreal-network-utilities.git Plugins/AccelByte/AccelByteNetworkUtilities
+git submodule add https://github.com/xsolla/xsolla-accelbyte-services-unreal-sdk.git Plugins/xsolla-accelbyte-services-unreal-sdk
+git submodule add https://github.com/xsolla/store-ue4-sdk.git Plugins/store-ue4-sdk
+git submodule update --init --recursive
 ```
 
-After adding the submodules, check out tags or branches compatible with the project's Unreal Engine version. Do not guess compatibility from memory. Do not search the web for compatibility. If tags need discovery, ask approval for targeted Git commands such as `git ls-remote --tags <official-repo-url>` against the official repos listed in this file. If the compatible tags are unclear, ask the user to choose the tags before installing.
+After adding the submodules, check out tags compatible with the project's Unreal Engine version — the SDK repo tags as `<year>.<n>`, and `store-ue4-sdk` tags carry the engine version as a suffix. Do not guess compatibility from memory. Do not search the web for compatibility. If tags need discovery, ask approval for targeted Git commands such as `git ls-remote --tags <official-repo-url>` against the official repos listed in this file. If the compatible tags are unclear, ask the user to choose the tags before installing. The Byte Wars Unreal sample (`https://github.com/xsolla/xsolla-accelbyte-bytewars-unreal-sample`) is wired exactly this way; copy its structure, never its pinned versions, which trail the latest releases.
 
-For non-Git projects, use pinned `git clone` installs into `Plugins/AccelByte/<PluginName>`. Manual release/source archives are the fallback when Git is unavailable or the team uses Marketplace/manual plugin workflows. Do not copy plugin directories from arbitrary local checkouts or another workspace; that is not reproducible and hides the source version.
+For non-Git projects, use a pinned `git clone --recursive` into `Plugins/`. The XGS plugins inside the SDK repo are Git submodules, so a download-as-zip or a non-recursive clone leaves them empty. Do not copy plugin directories from arbitrary local checkouts or another workspace; that is not reproducible and hides the source version.
 
-Do not search whole local drives or engine source trees for `AccelByteUe4Sdk`, `OnlineSubsystemAccelByte`, or `AccelByteNetworkUtilities` when a project plugin is missing. A missing plugin directory under the target project's `Plugins/AccelByte/` path should be fixed by installing from the official repos or a user-confirmed official release archive. If the environment blocks Git/network access, ask for permission to run the official install command instead of substituting a local copy. If the install command itself fails to authenticate against a private or invite-only repo (reported as `Repository not found`), that is an access problem — authenticate via `gh` or SSH and retry (see the Xsolla preflight's git-acquisition guidance), not a cue to search for a local copy.
+Do not search whole local drives or engine source trees for `AccelByteUe4Sdk`, `OnlineSubsystemAccelByte`, or `AccelByteNetworkUtilities` when a project plugin is missing. A missing plugin directory should be fixed by installing from the official repos. If the environment blocks Git/network access, ask for permission to run the official install command instead of substituting a local copy. If the install command itself fails to authenticate against a private or invite-only repo (reported as `Repository not found`), that is an access problem — authenticate via `gh` or SSH and retry (see the Xsolla preflight's git-acquisition guidance), not a cue to search for a local copy.
 
-Enable all three plugins in the `.uproject`, add the modules to the relevant target/build files when required by the current docs, regenerate project files, and compile.
+Enable `XsollaAccelByteSdk` and `Xsolla` in the `.uproject` (`XsollaAccelByteSdk` enables the three XGS plugins as its own dependencies), add the modules to the relevant target/build files when required by the current docs, regenerate project files, and compile.
 
 Installing the plugin set does not require `.env` or namespace/client values. If XGS config is missing, install and enable the plugins first, then route to `/xgs connect-portal` before config and login verification. Do not add empty placeholder config values; `connect-portal` owns using the XGS CLI to create/select IAM clients, enable login methods such as Device ID when exposed by the CLI, and write real project config.
 
@@ -85,9 +88,12 @@ details.
 
 - **Public vs. confidential client mixup** — using the dedicated-server SDK with a public client (or vice versa) silently fails at token-exchange time. The error usually shows up in a Lobby or Session call later.
 - **UE 5 module renames** — engine version transitions occasionally rename modules; pin SDK version against the engine version when supporting multiple branches.
-- **SDK-only installs** — installing only `AccelByteUe4Sdk` is incomplete for the recommended Unreal path. Install `OnlineSubsystemAccelByte` and `AccelByteNetworkUtilities` as well unless the user explicitly chose raw SDK integration.
+- **Duplicate XGS plugins** — standalone copies of `AccelByteUe4Sdk`, `OnlineSubsystemAccelByte`, or `AccelByteNetworkUtilities` (for example an older `Plugins/AccelByte/` install) alongside the SDK repo make UnrealBuildTool fail with duplicate module rule definitions. Keep only the copies inside `Plugins/xsolla-accelbyte-services-unreal-sdk`.
+- **Empty embedded plugins** — a download-as-zip or a non-recursive clone leaves the embedded XGS plugin directories empty. Run `git submodule update --init --recursive` inside the SDK repo.
+- **SSH submodule URLs** — the SDK repo's submodules use `git@github.com:` URLs, so the recursive init fails with `Permission denied (publickey)` on a machine without a GitHub SSH key, even though the repos are public. Retry once with `git -c url."https://github.com/".insteadOf=git@github.com: submodule update --init --recursive`, which changes no configuration. An SSH key, or the persistent `git config --global url."https://github.com/".insteadOf git@github.com:`, are the machine-wide alternatives — confirm before the global one.
+- **Submodule pinned at the wrong commit** — `git submodule add` records the default branch's commit, and checking out a tag afterwards moves only the working tree. `git add` the submodule path after the checkout, or the next commit pins the wrong commit; `git submodule status` shows a leading `+` when they differ.
 - **P2P net driver config wraps** — `NetDriverDefinitions` entries in `DefaultEngine.ini` must stay on one physical line. If `DriverClassName="/Script/..."` is split across lines, Unreal logs `Bad quoted string` and then fails to create `GameNetDriver`.
-- **Non-Git projects** — `git submodule add` requires a parent Git worktree. Use pinned `git clone` first; use official release/source archives only when Git is unavailable or the team explicitly wants manual plugin management.
+- **Non-Git projects** — `git submodule add` requires a parent Git worktree. Use a pinned `git clone --recursive` instead.
 - **Local copy drift** — copying from `D:\...` or another local repo makes the workflow non-reproducible. Use a pinned official repo, submodule, clone, or release archive.
 - **Drive-wide discovery** — recursive searches such as `Get-ChildItem D:\ -Recurse -Filter AccelByteUe4Sdk` are not part of the installer workflow. They are slow, brittle, and bias the agent toward non-reproducible local state.
 - **Config-before-install deadlock** — missing `.env` should not block plugin installation. It only blocks XGS config and login verification.
@@ -100,7 +106,10 @@ details.
 
 ## Where to look in the docs
 
-- Xsolla Unreal SDK docs: `https://docs.gamingservices.xsolla.com/`
-- Unreal SDK source / releases: `https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk`
-- Unreal OSS source / releases: `https://github.com/AccelByte/accelbyte-unreal-oss`
-- Unreal Network Utilities source / releases: `https://github.com/AccelByte/accelbyte-unreal-network-utilities`
+- Xsolla Unreal SDK docs: `https://docs.accelbyte.io/`
+- Unreal SDK repo (install source / releases): `https://github.com/xsolla/xsolla-accelbyte-services-unreal-sdk`
+- Byte Wars Unreal sample: `https://github.com/xsolla/xsolla-accelbyte-bytewars-unreal-sample`
+- Xsolla Login plugin: `https://github.com/xsolla/store-ue4-sdk`
+- Embedded Unreal SDK source (API reference): `https://github.com/AccelByte/accelbyte-unreal-sdk-plugin`
+- Embedded Unreal OSS source (API reference): `https://github.com/AccelByte/accelbyte-unreal-oss`
+- Embedded Unreal Network Utilities source (API reference): `https://github.com/AccelByte/accelbyte-unreal-network-utilities`

@@ -1,9 +1,9 @@
 ---
 last-verified: 2026-05-08
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-launch-preparation/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-launch-preparation/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[faq.md](references/faq.md)'
@@ -20,7 +20,7 @@ Answer developer questions about Xsolla Multiplayer Servers — what it is, how 
 
 Every claim must trace to a section in `references/overview.md`, `references/faq.md`, or `references/glossary.md`. Do not describe behaviors, limits, pricing, or capabilities not in those files.
 
-If a question needs information the references don't cover (specific API signatures, exact pricing, unreleased features, specific Admin Portal click-paths), say the reference doesn't cover it and point to `https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/` or Xsolla support. Do not guess.
+If a question needs information the references don't cover (specific API signatures, exact pricing, unreleased features, specific Admin Portal click-paths), say the reference doesn't cover it and point to `https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/` or Xsolla support. Do not guess.
 
 </grounding_rules>
 
@@ -66,7 +66,7 @@ If the question is outside the references:
 
 1. Say plainly that the reference doesn't cover it.
 2. Answer the adjacent part the reference *does* cover, if any.
-3. Link to `https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/` or Xsolla support.
+3. Link to `https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/` or Xsolla support.
 
 Do not fabricate an answer.
 
@@ -96,7 +96,7 @@ Do not fabricate an answer.
 Redirect rather than answering when the question is about:
 
 - **Exact pricing / contract tiers** → "Cost depends on your XGS contract. Contact Xsolla sales."
-- **Admin Portal click-paths** → "The Xsolla docs have walkthroughs with screenshots at docs.gamingservices.xsolla.com."
+- **Admin Portal click-paths** → "The Xsolla docs have walkthroughs with screenshots at docs.accelbyte.io."
 - **SDK method signatures** → "Check the Xsolla Gaming Services Game SDK docs or the AMS samples at github.com/AccelByte/ams-samples."
 - **Non-AMS XGS questions** → "This skill is AMS-specific. For general XGS questions, run `/xgs`."
 

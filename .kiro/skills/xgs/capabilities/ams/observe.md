@@ -1,9 +1,9 @@
 ---
 last-verified: 2026-05-08
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-troubleshooting-guide/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-troubleshooting-guide/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[doctor.md](doctor.md)'

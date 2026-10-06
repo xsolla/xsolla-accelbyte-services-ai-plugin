@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-08-25
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[iam.md](../modules/iam.md)'
 - '[auth-flow.md](../integrate/auth-flow.md)'
@@ -72,13 +72,13 @@ Check backend state before editing game code:
 5. Use the XGS CLI to discover the exact command surface:
 
 ```bash
-xgs auth status --format json
-xgs describe iam
-xgs describe iam clients list
-xgs iam clients list --namespace <namespace> --format json
+ags auth status --format json
+ags describe iam
+ags describe iam clients list
+ags iam clients list --namespace <namespace> --format json
 ```
 
-Then inspect login-method, identity-provider, platform, or namespace auth-settings resources if the generated CLI exposes them. Use `xgs describe` and `--skeleton` / `--dry-run` where available before mutating anything.
+Then inspect login-method, identity-provider, platform, or namespace auth-settings resources if the generated CLI exposes them. Use `ags describe` and `--skeleton` / `--dry-run` where available before mutating anything.
 
 Fix: route to `/xgs connect-portal`. That subskill owns creating/selecting the public IAM client, enabling the required login method when exposed by the CLI, and writing real `.env` / `DefaultEngine.ini` values. Do **not** add more client-side guard code as the primary fix once the build and login call path are already correct.
 
@@ -91,14 +91,14 @@ First hypothesis: the attempted platform/login method is not enabled or configur
 Do **not** rely on:
 
 ```bash
-xgs iam platform-credentials check-availability --platform-id <platform-id>
+ags iam platform-credentials check-availability --platform-id <platform-id>
 ```
 
 That check can be a supportability/availability check rather than proof that the namespace has a configured credential. For `device`, it can report "third-party platform not supported" and mislead the agent. Check the actual platform credential config directly:
 
 ```bash
-xgs iam platform-credentials get --namespace <namespace> --platform-id <platform-id> --format json
-xgs iam platform-credentials list --namespace <namespace> --format json
+ags iam platform-credentials get --namespace <namespace> --platform-id <platform-id> --format json
+ags iam platform-credentials list --namespace <namespace> --format json
 ```
 
 If the platform credential is missing, the portal-equivalent action is:
@@ -110,12 +110,12 @@ If provider-owned values are missing, stop and route to `/xgs connect-portal` wi
 If the user approves a CLI mutation, discover the exact create command and body first:
 
 ```bash
-xgs describe iam platform-credentials create
+ags describe iam platform-credentials create
 ```
 
 Use `--skeleton` if available. Do not reuse the Device body for every platform; other platforms require their own fields, such as client ID, client secret, app ID, publisher keys, organization IDs, issuer/JWKS URLs, or provider metadata. The CLI skeleton can tell you the body shape; it cannot supply provider-owned values.
 
-Device minimal body example (verify required fields first via `xgs describe iam platform-credentials create --platform-id device --skeleton` — the Device ID provider docs don't list `RedirectUri` as a required field, so this body may differ from what your XGS version expects):
+Device minimal body example (verify required fields first via `ags describe iam platform-credentials create --platform-id device --skeleton` — the Device ID provider docs don't list `RedirectUri` as a required field, so this body may differ from what your XGS version expects):
 
 ```json
 {
@@ -127,7 +127,7 @@ Device minimal body example (verify required fields first via `xgs describe iam 
 On PowerShell, write the body to a JSON file and pass it with `--json @file` to avoid quoting failures. After mutation, verify:
 
 ```bash
-xgs iam platform-credentials get --namespace <namespace> --platform-id <platform-id> --format json
+ags iam platform-credentials get --namespace <namespace> --platform-id <platform-id> --format json
 ```
 
 Then rerun the SDK/OSS login smoke test.

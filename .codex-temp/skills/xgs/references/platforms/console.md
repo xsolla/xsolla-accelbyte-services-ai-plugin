@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-06-08
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/psn-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/xbox-identity/
+- https://docs.accelbyte.io/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/psn-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/xbox-identity/
 see-also:
 - '[iam.md](../modules/iam.md)'
 - '[auth-provider-configuration.md](auth-provider-configuration.md)'
@@ -53,6 +53,6 @@ Reference notes for XGS integrations targeting console platforms. The big variab
 
 ## Where to look in the docs
 
-- AccelByte IAM platform-provider docs: `https://docs.gamingservices.xsolla.com/`
+- AccelByte IAM platform-provider docs: `https://docs.accelbyte.io/`
 - Provider configuration matrix: `references/platforms/auth-provider-configuration.md`
 - ADT (console DevKit support): `references/ecosystem/adt.md` and `/adt`.

@@ -2,7 +2,7 @@
 last-verified: 2026-04-21
 sources:
 - https://github.com/AccelByte/extend-service-extension-go
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/services/extend/
 see-also:
 - '[local-run.md](local-run.md)'
 - '[integration.md](../test/integration.md)'

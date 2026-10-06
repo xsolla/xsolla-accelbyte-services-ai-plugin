@@ -92,7 +92,7 @@ constant — it goes to a code-host blob URL at an **immutable ref**, with a
 **`#L<line>` anchor** on the construct:
 
 ```
-https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk/blob/17.16.1/Runtime/Api/UserProfiles.cs#L290
+https://github.com/AccelByte/accelbyte-unity-sdk/blob/17.16.1/Runtime/Api/UserProfiles.cs#L290
 ```
 
 `validate` refuses the other three shapes, because each reads as source-level
@@ -138,7 +138,7 @@ which source grounds which detector. In order of preference:
    `see-also` entry to it — an `internal://` marker does not resolve here, so a
    `see-also` line naming an `xgs` file is not a link anyone can open. That
    is for reasoning, not for citing: what a finding *cites* is the live
-   `https://docs.gamingservices.xsolla.com` page the fact rests on, because that is the only
+   `https://docs.accelbyte.io` page the fact rests on, because that is the only
    target every reader of an exported Report can open
    ([What a citation is](#what-a-citation-is)). An `internal://` marker records where
    a fact came from and never stands as a shipped finding's grounding. When it is the

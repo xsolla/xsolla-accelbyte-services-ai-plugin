@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-25
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 - https://github.com/AccelByte/accelbyte-godot-sdk
 see-also:
 - '[godot.md](../../godot.md)'

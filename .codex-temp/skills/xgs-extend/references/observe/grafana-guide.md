@@ -1,9 +1,9 @@
 ---
-last-verified: 2026-08-17
+last-verified: 2026-09-22
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/tool-utilities/grafana-cloud-observability/access-grafana-cloud/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/observability/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/observability/extend-override-observability/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/tool-utilities/grafana-cloud-observability/access-grafana-cloud/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/observability/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/observability/extend-override-observability/
 see-also:
 - '[signal-guide.md](signal-guide.md)'
 - '[cli-commands.md](cli-commands.md)'
@@ -15,7 +15,7 @@ see-also:
 
 # Grafana Cloud for Extend Logs
 
-Deployed Extend apps send their logs and metrics to **Grafana Cloud**, provided by Xsolla as part of the Extend package. Use Grafana to view and search app logs (and metrics). You can also use `extend-helper-cli logs stream` for live logs from a running Extend app (see `cli-commands.md` and `references/deploy/cli-commands.md#stream-app-logs`). This guide covers getting in, finding your app's logs, and querying them, plus the one gotcha that makes logs look "missing" when they aren't.
+Deployed Extend apps send their logs and metrics to **Grafana Cloud**, provided by Xsolla as part of the Extend package. Use Grafana to view and search app logs (and metrics) — live log streaming from the CLI is not available in `ags extend` today (see `references/deploy/cli-commands.md#stream-app-logs`), so Grafana Cloud is the primary way to see what a deployed app is doing. This guide covers getting in, finding your app's logs, and querying them, plus the one gotcha that makes logs look "missing" when they aren't.
 
 ## Read this first: logs are not instant
 
@@ -50,13 +50,13 @@ Both tiers use the **same** managed Grafana Cloud instance — Public Cloud just
 
 **If "Open Grafana Cloud" is missing or greyed out on Public Cloud,** the Extend package isn't unlocked for that namespace — that's an entitlement/tier matter, not a bug. Contact Xsolla.
 
-> On Public Cloud, Grafana access is SSO-only and scoped to your own resources — there is no service-account token or API key, so the browser flow described here is the only way into Grafana. For live/recent app logs you can also use `extend-helper-cli logs stream` (see `cli-commands.md`).
+> On Public Cloud, Grafana access is SSO-only and scoped to your own resources — there is no service-account token or API key, so the browser flow described here is the only way into Grafana. Live log streaming via the CLI is not available in `ags extend` today (see `cli-commands.md`), so this browser flow is also how you check live/recent app logs.
 
 ## Programmatic access: the Grafana MCP server
 
 On **Private Cloud**, you can query Loki directly instead of clicking through Explore — XGS brokers a short-lived read-only token and Grafana's own MCP server turns it into callable tools. Worth setting up when you are reading a deployed app's logs repeatedly; for a single look, the browser flow above is faster.
 
-Setup is owned by `/xgs` and documented once, in [grafana-mcp.md](../../../xgs/references/observe/grafana-mcp.md#step-1--broker-a-token) — brokering, the `406` workaround, the read-only MCP config, reload, and expiry. Read it there rather than restating any of it from memory, and route setup requests to `/xgs install-mcp`.
+Setup is owned by `/ags` and documented once, in [grafana-mcp.md](../../../xgs/references/observe/grafana-mcp.md#step-1--broker-a-token) — brokering, the `406` workaround, the read-only MCP config, reload, and expiry. Read it there rather than restating any of it from memory, and route setup requests to `/xgs install-mcp`.
 
 Not available on Public Cloud: the broker rejects those tenants by design. Use the browser flow.
 
@@ -140,4 +140,4 @@ Explore supports **Live** tailing (toggle at the top of the Explore view) — a 
 | Metrics show but no log lines | You're on the metrics data source — switch Explore to the Loki logs source |
 | A saved query with `namespace="extend-accelbyte-custom-service"` returns nothing | That namespace value was wrong — the real namespace is auto-generated per deployment (`ext-<game-namespace>-<id>`). Scope by `app_name="<your-app>"` instead. |
 | Can't open Grafana at all (Public Cloud) | Extend/AMS package not unlocked for the namespace — tier/entitlement, contact Xsolla |
-| Anything wrong with the Grafana MCP server — broker errors, missing tools, sudden 401s | Owned by `/xgs`. See [grafana-mcp.md](../../../xgs/references/observe/grafana-mcp.md#common-confusions). |
+| Anything wrong with the Grafana MCP server — broker errors, missing tools, sudden 401s | Owned by `/ags`. See [grafana-mcp.md](../../../xgs/references/observe/grafana-mcp.md#common-confusions). |

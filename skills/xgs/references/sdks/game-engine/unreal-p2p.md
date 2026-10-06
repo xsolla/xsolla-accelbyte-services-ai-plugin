@@ -1,11 +1,11 @@
 ---
 last-verified: 2026-05-20
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/peer-to-peer/configure-P2P-matchmaking-oss/
-- https://docs.gamingservices.xsolla.com/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-quick-match-p2p/
-- https://docs.gamingservices.xsolla.com/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-quick-match-p2p/unreal-module-quick-match-p2p-implement-subsystem
-- https://docs.gamingservices.xsolla.com/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-match-session-p2p/
-- https://docs.gamingservices.xsolla.com/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-match-session-p2p/unreal-module-joinable-session-p2p-implement-subsystem/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/configure-P2P-matchmaking-oss/
+- https://docs.accelbyte.io/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-quick-match-p2p/
+- https://docs.accelbyte.io/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-quick-match-p2p/unreal-module-quick-match-p2p-implement-subsystem
+- https://docs.accelbyte.io/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-match-session-p2p/
+- https://docs.accelbyte.io/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-match-session-p2p/unreal-module-joinable-session-p2p-implement-subsystem/
 - https://github.com/AccelByte/accelbyte-unreal-oss
 - https://github.com/AccelByte/accelbyte-unreal-network-utilities
 see-also:
@@ -42,7 +42,7 @@ bNonSeamlessTravelUseNewConnection=true
 HostCheckTimeout=5
 
 [/Script/AccelByteNetworkUtilities.IpNetDriverAccelByte]
-NetConnectionClassName=AccelByteNetworkUtilities.IpConnectionXsolla
+NetConnectionClassName=AccelByteNetworkUtilities.IpConnectionAccelByte
 AllowDownloads=false
 
 [/Script/Engine.Engine]

@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[analytics.md](../modules/analytics.md)'
 - '[observe.md](../../subskills/observe.md)'
@@ -9,7 +9,7 @@ see-also:
 
 # Observe — Event Catalog
 
-**Pointer reference.** XGS emits a set of well-typed events from each module. The authoritative catalog is in the Xsolla docs API Events section and the Xsolla Gaming Services API proto GitHub repo (`https://github.com/AccelByte/accelbyte-api-proto/tree/main/asyncapi/xsolla`). Verify the current Admin Portal feature name for event browsing. **Don't try to mirror the catalog in this repo** — it'll go stale instantly.
+**Pointer reference.** XGS emits a set of well-typed events from each module. The authoritative catalog is in the Xsolla docs API Events section and the Xsolla Gaming Services API proto GitHub repo (`https://github.com/AccelByte/accelbyte-api-proto/tree/main/asyncapi/accelbyte`). Verify the current Admin Portal feature name for event browsing. **Don't try to mirror the catalog in this repo** — it'll go stale instantly.
 
 ---
 
@@ -41,6 +41,6 @@ Specific event names, payload shapes, and required scopes change over time. **Al
 
 ## Where to look
 
-- `https://github.com/AccelByte/accelbyte-api-proto/tree/main/asyncapi/xsolla` — authoritative proto event descriptors (topic names, payload schemas).
+- `https://github.com/AccelByte/accelbyte-api-proto/tree/main/asyncapi/accelbyte` — authoritative proto event descriptors (topic names, payload schemas).
 - Xsolla docs API Events section — Knowledge Base location for browsable event catalog.
 - Admin Portal — live source-of-truth, namespace-specific (verify current feature name).

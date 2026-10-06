@@ -1,8 +1,8 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://docs.gamingservices.xsolla.com/gaming-services/getting-started/
+- https://docs.accelbyte.io/
+- https://docs.gamingservices.xsolla.com/gaming-services/services/getting-started/
 - https://gamingservices.xsolla.com/gaming-services
 see-also:
 - '[glossary.md](glossary.md)'

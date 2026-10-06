@@ -1,12 +1,12 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/api-explorer/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/ais/
+- https://docs.accelbyte.io/api-explorer/
+- https://docs.accelbyte.io/gaming-services/modules/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/
+- https://docs.accelbyte.io/gaming-services/modules/online/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/
+- https://docs.accelbyte.io/gaming-services/modules/ais/
 - https://github.com/AccelByte/accelbyte-go-sdk/tree/main/spec
 see-also:
 - '[modules.md](modules.md)'
@@ -15,7 +15,7 @@ see-also:
 
 # Catalog — Marketing Names ↔ Service Names
 
-The customer-facing XGS docs (`docs.gamingservices.xsolla.com/gaming-services/modules/...`) group functionality under marketing names like **Foundations / Online / Multiplayer**, with subcategories like **Identity & Access**, **Wallets & Payments**, **Parties & Presence**.
+The customer-facing XGS docs (`docs.accelbyte.io/gaming-services/modules/...`) group functionality under marketing names like **Foundations / Online / Multiplayer**, with subcategories like **Identity & Access**, **Wallets & Payments**, **Parties & Presence**.
 
 The actual REST/OpenAPI surface — and the code Extend SDKs (Go / Python / C# / Java) and the upcoming Game Engine SDK rewrites are generated from — uses **service names** like `iam`, `platform`, `lobby`, `session`. These are the filenames in [`accelbyte-go-sdk/spec/`](https://github.com/AccelByte/accelbyte-go-sdk/tree/main/spec) and the URL prefixes you see in the API Explorer.
 
@@ -25,7 +25,7 @@ This catalog is the canonical translation table. Use it whenever a user asks "wh
 
 ## Notes on the source-of-truth conventions
 
-- **Marketing taxonomy** is taken from the live left-nav at [docs.gamingservices.xsolla.com/gaming-services/modules/](https://docs.gamingservices.xsolla.com/gaming-services/modules/).
+- **Marketing taxonomy** is taken from the live left-nav at [docs.accelbyte.io/gaming-services/modules/](https://docs.accelbyte.io/gaming-services/modules/).
 - **Service name** is the spec filename (and the URL prefix). It is the canonical name used by the SDKs and by the Xsolla engineering org.
 - **Spec title** comes from `info.title` inside each spec JSON. Strip the leading `justice-` and trailing `-service` — those are legacy/internal naming and do not appear in any customer-facing surface.
 - **Spec description** is `info.description`, first line.
@@ -101,7 +101,7 @@ AIS is a top-level peer module, not a Foundations / Online / Multiplayer subcate
 
 ## API Explorer-only groupings (no docs-taxonomy equivalent)
 
-The API Explorer page (`docs.gamingservices.xsolla.com/api-explorer`) renders some additional category headers in its sidebar that do **not** match the docs/modules taxonomy. These are reader-side groupings, not product categories. Map them via the underlying spec files:
+The API Explorer page (`docs.accelbyte.io/api-explorer`) renders some additional category headers in its sidebar that do **not** match the docs/modules taxonomy. These are reader-side groupings, not product categories. Map them via the underlying spec files:
 
 | API Explorer category | Underlying spec(s) | Where it appears in marketing docs |
 |---|---|---|

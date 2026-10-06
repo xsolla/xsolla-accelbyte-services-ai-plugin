@@ -1,9 +1,9 @@
 ---
 last-verified: 2026-05-28
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/register-local-dedicated-servers/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-quickstart-guide/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/register-local-dedicated-servers/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-quickstart-guide/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[sdk.md](sdk.md)'

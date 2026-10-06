@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[statistics.md](statistics.md)'
 - '[achievements.md](achievements.md)'
@@ -39,8 +39,8 @@ When the user asks to integrate Statistics and Leaderboards together, wire Stati
 
 Common pattern: a studio wants score ingestion to do something more than the native leaderboard supports — anti-cheat validation, rolling averages, MMR-shaped ranking. That's an **Extend Service Extension** (own API for posting scores, internally writes to XGS Leaderboards) or **Extend Event Handler** (react to a score-posted event and post-process). Route to `/xgs-extend ask` after the user confirms the native leaderboard can't express what they need.
 
-For worked examples of custom ranking logic (e.g. MMR-based ranking on top of XGS Leaderboards), check the current Extend Apps Directory — verify the app name and URL at https://docs.gamingservices.xsolla.com/ as names may change.
+For worked examples of custom ranking logic (e.g. MMR-based ranking on top of XGS Leaderboards), check the current Extend Apps Directory — verify the app name and URL at https://docs.accelbyte.io/ as names may change.
 
 ## Where to look in the docs
 
-- Xsolla Leaderboards docs: `https://docs.gamingservices.xsolla.com/`
+- Xsolla Leaderboards docs: `https://docs.accelbyte.io/`

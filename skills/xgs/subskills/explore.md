@@ -8,7 +8,7 @@ allowed-tools: Read Glob Bash
 model: sonnet
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[overview.md](../references/overview.md)'
 - '[glossary.md](../references/glossary.md)'
@@ -39,8 +39,8 @@ Don't fabricate findings. If something can't be inspected (e.g. CLI not installe
 <tool_usage_rules>
 
 - Use `Read` and `Glob` to find XGS-related config files in the project (`.env`, `xsolla.config.*`, SDK plugin folders, etc.).
-- Use `Bash` for read-only commands only - `xgs auth status`, `xgs doctor`, `xgs describe`, and generated list/get/show commands. **Never** use it for `create`, `delete`, `update`, or any state-changing operation.
-- Follow `references/observe/cli-commands.md#rules-of-engagement-for-llms` when discovering generated XGS CLI commands: use `xgs describe` first and prefer `--format json` for command output.
+- Use `Bash` for read-only commands only - `ags auth status`, `ags doctor`, `ags describe`, and generated list/get/show commands. **Never** use it for `create`, `delete`, `update`, or any state-changing operation.
+- Follow `references/observe/cli-commands.md#rules-of-engagement-for-llms` when discovering generated XGS CLI commands: use `ags describe` first and prefer `--format json` for command output.
 - Don't read references unless the user asks a conceptual question mid-walkthrough.
 - Don't read other subskills.
 
@@ -102,10 +102,10 @@ A walkthrough that couldn't inspect everything still completes — just say "cou
 1. **Find XGS config on disk.** Look for `.env`, `xsolla.config.*`, SDK plugin folders, build configs that reference `xsolla` URLs. List what's found.
 2. **Identify environments and namespaces** from those configs. Distinguish dev / staging / prod where possible.
 3. **If the XGS CLI is installed and authenticated:** run read-only queries:
-   - `xgs auth status` and `xgs doctor`.
-   - `xgs describe <service> <resource> <method>` before generated service commands.
-   - `xgs iam clients list --namespace <name>` for each namespace if the current specs expose that command.
-   - `xgs session game-sessions list --namespace <name>` if the user is interested in active session count and the current specs expose that command.
+   - `ags auth status` and `ags doctor`.
+   - `ags describe <service> <resource> <method>` before generated service commands.
+   - `ags iam clients list --namespace <name>` for each namespace if the current specs expose that command.
+   - `ags session game-sessions list --namespace <name>` if the user is interested in active session count and the current specs expose that command.
    - Check which platform IdPs are configured.
 4. **If the CLI isn't installed:** point at `/xgs install-cli` and continue with what's visible from disk.
 5. **Infer modules in use** from:
@@ -127,7 +127,7 @@ A walkthrough that couldn't inspect everything still completes — just say "cou
 ```
 User: /xgs explore — what's set up here?
 
-Skill: [reads .env, xsolla.config.json, runs xgs auth status and a read-only IAM query]
+Skill: [reads .env, xsolla.config.json, runs ags auth status and a read-only IAM query]
 
        Namespace setup found:
 
@@ -179,6 +179,6 @@ Skill: [reads .env]
 ## Error handling
 
 - **No XGS config found on disk** — say so. Ask the user whether they've started integrating yet; if not, route to `/xgs wizard`.
-- **CLI installed but not authenticated** — surface the auth step (`xgs auth login`) but don't run it for the user (it's interactive).
+- **CLI installed but not authenticated** — surface the auth step (`ags auth login`) but don't run it for the user (it's interactive).
 - **Conflicting config files** (e.g. two `.env` files with different namespaces) — list both and note the conflict.
 - **User asks for a change mid-walkthrough** — see `action_safety`. Stop, route to the right subskill.

@@ -1,12 +1,12 @@
 ---
 last-verified: 2026-06-08
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/apple-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/google-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/google-play-identity/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/facebook-identity/
+- https://docs.accelbyte.io/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/apple-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/google-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/google-play-identity/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/facebook-identity/
 see-also:
 - '[iam.md](../modules/iam.md)'
 - '[auth-provider-configuration.md](auth-provider-configuration.md)'
@@ -48,6 +48,6 @@ Reference notes for XGS integrations on iOS and Android. The mobile-specific var
 
 ## Where to look in the docs
 
-- AccelByte IAM platform-provider docs: `https://docs.gamingservices.xsolla.com/`
+- AccelByte IAM platform-provider docs: `https://docs.accelbyte.io/`
 - Provider configuration matrix: `references/platforms/auth-provider-configuration.md`
-- Xsolla Store IAP reconciliation: `https://docs.gamingservices.xsolla.com/`
+- Xsolla Store IAP reconciliation: `https://docs.accelbyte.io/`

@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
 see-also:
 - '[matchmaking.md](../ecosystem/matchmaking.md)'
 - '[lobby.md](lobby.md)'
@@ -57,5 +57,5 @@ Each step is a separate XGS module / product. Native rule sets cover most matchm
 
 ## Where to look in the docs
 
-- Xsolla matchmaking docs: `https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/`
+- Xsolla matchmaking docs: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/`
 - For depth: `/xgs matchmaking` (capability route).

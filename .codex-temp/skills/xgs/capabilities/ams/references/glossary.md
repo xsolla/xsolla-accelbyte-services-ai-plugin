@@ -1,11 +1,11 @@
 ---
 last-verified: 2026-05-08
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/choosing-instance-types/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/using-build-configs/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/choosing-instance-types/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/using-build-configs/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/
 see-also:
 - '[overview.md](overview.md)'
 - '[faq.md](faq.md)'

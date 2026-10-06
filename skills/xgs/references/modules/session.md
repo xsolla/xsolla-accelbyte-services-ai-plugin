@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[matchmaking.md](matchmaking.md)'
 - '[lobby.md](lobby.md)'
@@ -54,4 +54,4 @@ For P2P sessions, do not assume AMS allocation. The game clients join the P2P ga
 
 ## Where to look in the docs
 
-- Xsolla Session Management docs: `https://docs.gamingservices.xsolla.com/`
+- Xsolla Session Management docs: `https://docs.accelbyte.io/`

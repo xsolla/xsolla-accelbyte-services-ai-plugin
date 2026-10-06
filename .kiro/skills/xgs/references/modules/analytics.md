@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[iam.md](iam.md)'
 - '[achievements.md](achievements.md)'
@@ -41,9 +41,9 @@ For the catalog of which XGS events exist (pointer to authoritative source), see
 
 If the studio needs more than XGS dashboards provide:
 
-1. **Export to external warehouse** — set up the export pipeline (mechanism depends on tier; check docs.gamingservices.xsolla.com).
+1. **Export to external warehouse** — set up the export pipeline (mechanism depends on tier; check docs.accelbyte.io).
 2. **Extend Event Handler** — for cases where the export shape doesn't fit, write an Extend Event Handler that consumes XGS events and writes them wherever needed (custom warehouse schema, Segment, Snowflake, Kafka topic). Route to `/xgs-extend ask`.
 
 ## Where to look in the docs
 
-- Xsolla Analytics docs: `https://docs.gamingservices.xsolla.com/`
+- Xsolla Analytics docs: `https://docs.accelbyte.io/`

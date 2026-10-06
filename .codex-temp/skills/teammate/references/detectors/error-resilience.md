@@ -6,20 +6,20 @@ description: An XGS call on a critical path with no failure path — no retry, n
   carries, and its grounding.
 last-verified: 2026-07-30
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/api-call-recovery/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/lobby-websocket-recovery/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-maintenance-testing/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/login-handling-recovery/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/accept-agreements-handling-recovery/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/matchmaking-with-ds-handling-recovery/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/mainmenu-handling-recovery/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/retrieving-friend-list-handling-recovery/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/gameserver-updating-player-stat-handling-recovery/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/best-practices/
-- https://docs.gamingservices.xsolla.com/policies/rate-limit/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/wallets-payments/sales/manage-order/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/api-call-recovery/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/lobby-websocket-recovery/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-maintenance-testing/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/login-handling-recovery/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/accept-agreements-handling-recovery/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/matchmaking-with-ds-handling-recovery/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/mainmenu-handling-recovery/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/retrieving-friend-list-handling-recovery/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/gameserver-updating-player-stat-handling-recovery/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/best-practices/
+- https://docs.accelbyte.io/policies/rate-limit/
+- https://docs.accelbyte.io/gaming-services/modules/online/wallets-payments/sales/manage-order/
 see-also:
 - '[health-check.md](../../subskills/health-check.md)'
 - '[grounding-rules.md](../grounding-rules.md)'
@@ -48,7 +48,7 @@ handler that exists with no failure branch belongs to this one.
 
 **The tables below are not the signal set.** The signal set is what Xsolla
 states a game must do under
-[graceful disruption handling](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/),
+[graceful disruption handling](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/),
 read at scan time. That section is where Xsolla writes down, for every service
 at once, what a game owes when a call fails — so it owns this detector's subject
 the way the OpenAPI flags own a deprecation. A list copied out of it here would
@@ -77,7 +77,7 @@ Walk it:
 
 On 2026-07-28 the walk reached **nine** leaf pages: API call recovery, Lobby
 WebSocket recovery,
-[game maintenance testing](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-maintenance-testing/),
+[game maintenance testing](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-maintenance-testing/),
 and the six under game state recovery — login, accept agreements, main menu,
 matchmaking with DS, retrieving friend list, and game server updating player
 statistic. That is a fact about the docs on that date, not a target. Report what
@@ -90,8 +90,8 @@ something a repo can be missing. Reading a page and finding nothing owed is the
 ordinary case, not a reason to leave it out of the count.
 
 Two sources this detector also cites sit **outside** that index and are not
-discovered — the [XGS best practices](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/best-practices/)
-page and the [rate-limit policy](https://docs.gamingservices.xsolla.com/policies/rate-limit/).
+discovered — the [XGS best practices](https://docs.accelbyte.io/gaming-services/knowledge-base/best-practices/)
+page and the [rate-limit policy](https://docs.accelbyte.io/policies/rate-limit/).
 Read both every run.
 
 ### When the index cannot be read
@@ -216,7 +216,7 @@ look.
 
 - **The retry contract** — which statuses are retried, which SDK versions retry
   without being asked, and what the game still owes — is grounded in
-  [API call recovery](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/api-call-recovery/).
+  [API call recovery](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/api-call-recovery/).
   That page names the retryable statuses (429, 449, 500, 502, 503, 504), states
   that automatic retry is on by default in the Unity SDK from **15.17.0**, the
   Unreal SDK from **9.0.0** and the Unreal OSS from **0.1.0**, and gives the
@@ -232,9 +232,9 @@ look.
   numeric — *"the system stops retrying and returns an error code
   `ErrorCode.NetworkError` (14005)"* and the same sentence over
   `ErrorCodes::NetworkError` (14005) — while the
-  [main-menu recovery page](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/mainmenu-handling-recovery/)
+  [main-menu recovery page](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/mainmenu-handling-recovery/)
   and the
-  [login recovery page](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/login-handling-recovery/)
+  [login recovery page](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/login-handling-recovery/)
   branch on it — `if(result.Error.Code.Equals(ErrorCode.NetworkError))` and
   `if(ErrorCode == static_cast<int32>(ErrorCodes::NetworkError))` — without
   restating the number. Quote `14005` only from a page that states it; main menu
@@ -249,7 +249,7 @@ look.
   the missing construct is a graceful failure path, never a branch on this symbol.
   Do not propose one, and do not cite these pages as if they asked for it.
 - **The rate limit** is grounded in the
-  [rate-limit policy](https://docs.gamingservices.xsolla.com/policies/rate-limit/): limits are
+  [rate-limit policy](https://docs.accelbyte.io/policies/rate-limit/): limits are
   measured in requests per minute, a request is throttled when either the
   individual user or the studio's combined traffic exceeds its RPM ceiling, and
   the 429 body reads *"You have exceeded the allowed request limit. Please try
@@ -258,7 +258,7 @@ look.
   `xgs-call-per-frame`, including the studio-level half — that is where the
   severity comes from, and it is stated on the page rather than inferred.
 - **WebSocket recovery** is grounded in
-  [Lobby WebSocket recovery](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/lobby-websocket-recovery/),
+  [Lobby WebSocket recovery](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/lobby-websocket-recovery/),
   which states that *"the websocket reconnection strategy support was implemented
   by default"* and names the releases it shipped in — Unreal Engine XGS SDK
   **26.3.0** and Unreal Engine XGS OSS **0.12.26** — and that support for a
@@ -298,13 +298,13 @@ look.
   codes an internal pin records. Cite the practice; leave out the numbers the page
   does not state ([grounding-rules.md](../grounding-rules.md)).
 - **Matchmaking failure handling** is grounded in
-  [matchmaking error handling](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/matchmaking-with-ds-handling-recovery/),
+  [matchmaking error handling](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/matchmaking-with-ds-handling-recovery/),
   which states the three things the game must do — show a clear message per step
   delegate, disable matchmaking while the lobby connection is lost, and offer a
   manual retry at each step — and names the Unity `MatchmakingV2TicketExpired`
   callback. Cite it for `matchmaking-no-failure-path`.
 - **The general connection-disruption obligation** is stated in the
-  [XGS best practices](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/best-practices/):
+  [XGS best practices](https://docs.accelbyte.io/gaming-services/knowledge-base/best-practices/):
   *"Handle websocket connection disruption"*, and *"Handle WebSocket (Lobby and
   Chat) connection errors and reconnect conditions. Handle internet connection loss
   error."* That is a claim about the **transport**, so it backs a disruption
@@ -314,7 +314,7 @@ look.
   flow the call site sits on, each of which states the shape directly:
   `if (!result.IsError) { … } else { // Implement a solution to handle failed
   request. }`, with the
-  [friend-list page](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/retrieving-friend-list-handling-recovery/)
+  [friend-list page](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/retrieving-friend-list-handling-recovery/)
   reading `result.Value` inside the success branch and nowhere else. Cite the page
   for that flow — login, main menu, joining a session, matchmaking, friend list —
   for `unchecked-result-callback`.
@@ -382,7 +382,7 @@ one.
 `matchmaking-no-failure-path` **looks settleable and is not**, which is why it is
 called out rather than left to the list. A configured ticket timeout does not gate
 whether a ticket can expire: the
-[matchmaking recovery page](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/matchmaking-with-ds-handling-recovery/)
+[matchmaking recovery page](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/game-state-recovery-handling/matchmaking-with-ds-handling-recovery/)
 states the expiry callback fires when *"the matchmaking service is down (HTTP error
 code 404), or the matchmaking service couldn't find the specified matchmaking
 ticket (HTTP error code 520303)"*, and names no pool setting at all. The expiry

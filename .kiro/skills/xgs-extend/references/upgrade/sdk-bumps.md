@@ -5,7 +5,7 @@ note: SDK package names are per Xsolla's observed repo naming. The current lates
   at bump time.
 sources:
 - https://github.com/Xsolla
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/
 see-also:
 - '[breaking-changes.md](breaking-changes.md)'
 - '[security.md](../production/security.md)'

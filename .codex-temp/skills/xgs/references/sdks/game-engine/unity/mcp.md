@@ -3,7 +3,7 @@ description: Set up the Xsolla Unity MCP for Unity-specific XGS UI prefab genera
   and future Unity SDK integration tooling.
 last-verified: 2026-06-24
 sources:
-- https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk
+- https://github.com/AccelByte/accelbyte-unity-sdk
 see-also:
 - '[install-mcp.md](../../../../subskills/install-mcp.md)'
 - '[unity.md](../unity.md)'

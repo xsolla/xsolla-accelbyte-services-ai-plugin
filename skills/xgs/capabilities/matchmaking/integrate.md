@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/integrating-matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/unity-integrating-matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/record-exclude-sessions/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/integrating-matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/unity-integrating-matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/record-exclude-sessions/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[unreal-verification.md](../../references/sdks/game-engine/unreal-verification.md)'
@@ -21,7 +21,7 @@ Wire XGS Matchmaking into a game using the Unreal or Unity SDK. Covers QoS measu
 - Read `references/overview.md` before quoting any SDK call, type name, or delegate name. Do not restate SDK signatures from training memory — the reference is the source of truth.
 - Read `../../workflows/online-game-flow.md` before reporting status for player-facing matchmaking, session join, or DS/P2P travel work.
 - SDK method names and parameters come only from the reference. Do not invent method signatures.
-- If a question needs a specific SDK version detail, configuration file path, or Admin Portal step not in the reference, say so and point to `https://docs.gamingservices.xsolla.com/`.
+- If a question needs a specific SDK version detail, configuration file path, or Admin Portal step not in the reference, say so and point to `https://docs.accelbyte.io/`.
 - When the detected project is Unreal and this subskill edits or verifies C++ files, read `../../xgs/references/sdks/game-engine/unreal-verification.md` before verification. If Unreal Editor is already running and the Unreal SDK MCP tools are available, prefer `unreal_live_coding_compile`; otherwise use the normal Unreal build path when verification is required.
 - If an approved plan includes active-session UI, implement or update the planned session ID/member display entry point as part of the same integration. Do not stop after the matchmaking button or ticket call.
 - Before generating or patching any Unreal Widget Blueprint from this subskill, enforce the `/xgs generate-ui` Unreal UI-system gate: the user must explicitly choose `UMG`, `Common UI`, or `Follow Project UI System`, or must already have asked to follow project style and you must state the discovered convention. Do not silently default to UMG, and do not call AccelByteUITools tools until that choice is resolved.
@@ -355,6 +355,6 @@ Integration checklist:
 | Situation | Response |
 |---|---|
 | SDK not installed | Direct to `/xgs install-sdk`. Stop. |
-| User asks about a different engine (Godot, Roblox) | "The reference covers Unreal and Unity. For Godot/Roblox, see the XGS REST API docs at https://docs.gamingservices.xsolla.com/ — matchmaking uses the `POST /v1/public/namespaces/{namespace}/tickets` endpoint (verify against the XGS API reference for the exact path)." |
+| User asks about a different engine (Godot, Roblox) | "The reference covers Unreal and Unity. For Godot/Roblox, see the XGS REST API docs at https://docs.accelbyte.io/ — matchmaking uses the `POST /v1/public/namespaces/{namespace}/tickets` endpoint (verify against the XGS API reference for the exact path)." |
 | User asks about the Extend Override match function wiring | "That's an Extend topic — the `match_function` field in the pool config points to the Override app. Run `/xgs-extend` for the override deployment lifecycle. The SDK integration for ticket submission is the same regardless." |
 | Match notification not firing | "Verify the Lobby websocket is connected before the ticket is submitted. The notification only arrives over the websocket, not via polling." |

@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configuring-match-rulesets/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/matchmaking-rebalance/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/role-based-matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configuring-match-rulesets/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/matchmaking-rebalance/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/role-based-matchmaking/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[faq.md](references/faq.md)'

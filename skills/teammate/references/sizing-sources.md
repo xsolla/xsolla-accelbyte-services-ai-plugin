@@ -6,11 +6,11 @@ description: Which source answers which half of a sizing question — the config
   publishes.
 last-verified: 2026-09-04
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/services/ams/
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-cpu-memory-replicas/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-pricing/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-vm-configurations/
+- https://docs.accelbyte.io/gaming-services/services/ams/
+- https://docs.accelbyte.io/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-cpu-memory-replicas/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-pricing/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-vm-configurations/
 see-also:
 - '[sizing-check.md](../subskills/sizing-check.md)'
 - '[grounding-rules.md](grounding-rules.md)'
@@ -233,7 +233,7 @@ only when packing is what is being answered.
 
 Packing has **two** reserves, not one, and the second is easy to miss because it
 is charged once per virtual machine rather than per replica. Both are published
-on [extend-app-cpu-memory-replicas](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-cpu-memory-replicas/),
+on [extend-app-cpu-memory-replicas](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-cpu-memory-replicas/),
 whose own worked example subtracts them in that order:
 
 | Reserve | CPU | Memory |
@@ -250,7 +250,7 @@ system will always follow the lower limit." Take the lower of the two counts;
 never the CPU one because it was computed first.
 
 The VM those reserves are subtracted from is the one
-[extend-pricing](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-pricing/)
+[extend-pricing](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-pricing/)
 names: "Hosted Extend services run in standardized VM with 2 cores and 4 GB, each
 priced at $0.198 per hour", with "a one-hour minimum charge per VM". Read the two
 pages rather than the numbers here; this table is a convenience index, and a
@@ -264,7 +264,7 @@ Whether a namespace's apps even share their VMs with each other is a per-app
 setting rather than a property of the namespace, and **the two pages disagree
 about it**. extend-pricing carries a callout saying "each namespace with Extend
 apps will have its own VM, as VMs cannot be shared between namespaces", while
-[extend-app-vm-configurations](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-configuration/extend-app-vm-configurations/)
+[extend-app-vm-configurations](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-vm-configurations/)
 documents the setting that decides it: an "All-Namespaces VMs" host that "Hosts
 your app on a VM shared across all namespaces", against a "Current-Namespace VMs"
 host that "Hosts your app on a VM dedicated to the current namespace". Take the
@@ -314,9 +314,9 @@ say it rests on guidance rather than on this fleet's own traffic.
 
 Server counts round to a multiple of servers-per-VM — and AMS does the rounding
 itself, to the nearest multiple, rather than refusing the value. The
-[fleet-sizing](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/)
+[fleet-sizing](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/)
 page states it and
-[create-ams-fleet](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/)
+[create-ams-fleet](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/)
 works it through: with 5 servers per instance, a minimum of 3 and a maximum of
 28, "the fleet adjusts to 5 and 30, respectively". So a recommendation that does
 not round is not rejected — it is silently changed, and the number the operator

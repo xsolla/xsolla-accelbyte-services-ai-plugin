@@ -3,10 +3,10 @@ patch: am-pub
 language: go
 app-types:
 - service-extension
-docs: https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/extend-async-messaging/
+docs: https://docs.accelbyte.io/gaming-services/modules/foundations/extend/extend-async-messaging/
 last-verified: 2026-04-21
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/extend-async-messaging/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/extend-async-messaging/
 see-also:
 - '[am-pub-python.md](am-pub-python.md)'
 - '[am-go.md](am-go.md)'

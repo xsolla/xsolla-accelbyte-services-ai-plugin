@@ -1,8 +1,8 @@
 ---
 name: xgs-manage-resource
 description: Create, update, or delete a single XGS backend resource via the generated
-  XGS CLI service commands (e.g. xgs social stats create, xgs leaderboard configs
-  create, xgs platform items create) — not a registered multi-step workflow, not an
+  XGS CLI service commands (e.g. ags social stats create, ags leaderboard configs
+  create, ags platform items create) — not a registered multi-step workflow, not an
   IAM/OAuth permission change, and not namespace/IAM-client/login onboarding. Discovers
   the exact command/body live, auto-fills what's known, and hands off to ui-execution.md
   for the fill-and-run step.
@@ -22,7 +22,7 @@ see-also:
 
 Create, update, or delete a **single** XGS backend resource via a generated `xgs <service> <resource> <method>` CLI command — a stat configuration, a leaderboard config, a store item, and similar standalone admin/ops mutations. This is distinct from three other subskills that look similar but aren't:
 
-- `run-workflow.md` — a *registered, multi-step* CLI workflow (`xgs workflow run <id>`) that orchestrates several resources as one scaffold. If the request matches a registered workflow id, that's the right subskill, not this one.
+- `run-workflow.md` — a *registered, multi-step* CLI workflow (`ags workflow run <id>`) that orchestrates several resources as one scaffold. If the request matches a registered workflow id, that's the right subskill, not this one.
 - `manage-permissions.md` — IAM/OAuth client *permission* changes specifically. If the resource in question is a permission, scope, or role on an existing client, that's the right subskill.
 - `connect-portal.md` — namespace/IAM-client/login-method *onboarding* for a new project. If the resource is the namespace, the IAM client, or a login method as part of bootstrapping a project, that's the right subskill.
 
@@ -32,13 +32,13 @@ This subskill is for everything else shaped like "create/update/delete a `<resou
 
 <grounding_rules>
 
-Follow `references/observe/cli-commands.md`'s rules of engagement for LLMs — `xgs describe`, `--skeleton`, `--dry-run`, `--format json`, confirm mutations, never hardcode guessed service/resource/method/flag/body values — don't restate them here. Discover the exact `<service> <resource> <method>` triple and its body/flag contract live; never guess a command name from a similar-sounding resource or another XGS version.
+Follow `references/observe/cli-commands.md`'s rules of engagement for LLMs — `ags describe`, `--skeleton`, `--dry-run`, `--format json`, confirm mutations, never hardcode guessed service/resource/method/flag/body values — don't restate them here. Discover the exact `<service> <resource> <method>` triple and its body/flag contract live; never guess a command name from a similar-sounding resource or another XGS version.
 
 </grounding_rules>
 
 <tool_usage_rules>
 
-- `Bash` for discovery (`xgs describe`, `xgs <service> --help`, `--skeleton`, `--dry-run`) and the read-back verification (`list`/`get`).
+- `Bash` for discovery (`ags describe`, `xgs <service> --help`, `--skeleton`, `--dry-run`) and the read-back verification (`list`/`get`).
 - PowerShell tool and `AskUserQuestion` strictly via `references/cli/ui-execution.md` for the execution choice — don't reinvent the fullscreen/plain mechanic here. `AskUserQuestion` is also used for an ambiguous `<service>`/`<resource>` match (Step 2).
 - `Glob` only if the target namespace must come from a game project's runtime config on disk.
 - `Read` for `references/observe/cli-commands.md`, `references/cli/ui-execution.md`, and (when redirecting) the subskill being handed off to.
@@ -50,9 +50,9 @@ Follow `references/observe/cli-commands.md`'s rules of engagement for LLMs — `
 
 Before mutating anything, confirm:
 
-1. The XGS CLI is installed and authenticated (`xgs --version`, `xgs auth status --format json`). If not, route to `/xgs install-cli` and stop.
+1. The XGS CLI is installed and authenticated (`ags --version`, `ags auth status --format json`). If not, route to `/xgs install-cli` and stop.
 2. The target namespace is known — from project runtime config for game projects, or explicit user input for pure ops contexts. If project config and CLI profile disagree, stop and ask.
-3. The exact `<service> <resource> <method>` triple is confirmed to exist via live `xgs describe`/`--help` output, not guessed from the user's phrasing.
+3. The exact `<service> <resource> <method>` triple is confirmed to exist via live `ags describe`/`--help` output, not guessed from the user's phrasing.
 
 </dependency_checks>
 
@@ -92,7 +92,7 @@ XGS resource mutation
 A resource mutation is complete when:
 
 1. CLI install/auth and namespace source are confirmed.
-2. The `<service> <resource> <method>` triple is confirmed against live `xgs describe`/`--help` output, and confirmed to not actually belong to `run-workflow`, `manage-permissions`, or `connect-portal`.
+2. The `<service> <resource> <method>` triple is confirmed against live `ags describe`/`--help` output, and confirmed to not actually belong to `run-workflow`, `manage-permissions`, or `connect-portal`.
 3. The body/flag contract is confirmed against live `--skeleton`/`--help` output. Each field is either auto-filled (single discoverable value or user-stated) or defaulted (CLI's own documented default) — none invented. Anything else is left for `ui-execution.md` to resolve.
 4. The resolved (possibly partial) command was shown, and the fullscreen-vs-plain choice from `ui-execution.md` was offered and acted on.
 5. A read-back verification was attempted (or explicitly reported as unavailable for this resource type).
@@ -108,7 +108,7 @@ Run `dependency_checks`. If the CLI isn't installed or authenticated, route to `
 
 ### Step 2: Resolve the exact service/resource/method triple
 
-Parse the user's resource noun and verb (e.g. "create a statistic configuration" implies a create method on a stats/configs-shaped resource) against live `xgs describe <service>` / `xgs <service> --help` / `xgs <service> <resource> --help` output — never guessed from memory or a similar-sounding resource in another context.
+Parse the user's resource noun and verb (e.g. "create a statistic configuration" implies a create method on a stats/configs-shaped resource) against live `ags describe <service>` / `xgs <service> --help` / `xgs <service> <resource> --help` output — never guessed from memory or a similar-sounding resource in another context.
 
 If more than one service or resource plausibly matches, use `AskUserQuestion` with the live candidates as options rather than guessing or asking an open-ended question.
 
@@ -116,7 +116,7 @@ If discovery reveals the request actually matches a registered workflow id, an I
 
 ### Step 3: Discover the body/flag contract
 
-Run `xgs describe <service> <resource> <method>` and `--skeleton` for the exact request body shape; `--help` for flags. This is the sole source of truth — not memory of a similarly-shaped resource.
+Run `ags describe <service> <resource> <method>` and `--skeleton` for the exact request body shape; `--help` for flags. This is the sole source of truth — not memory of a similarly-shaped resource.
 
 ### Step 4: Gather field values — auto-fill and default only
 
@@ -137,7 +137,7 @@ Hand off to `references/cli/ui-execution.md` verbatim: it owns the always-on ful
 
 ### Step 7: Verify via read-back
 
-Discover the corresponding `list`/`get` command via `xgs describe <service> <resource>` and run it to confirm the resource now exists, was updated, or was removed with the expected values. For update/delete, prefer a before/after comparison using the `get` discovered in `action_safety`'s "read before you write" rule, when one exists.
+Discover the corresponding `list`/`get` command via `ags describe <service> <resource>` and run it to confirm the resource now exists, was updated, or was removed with the expected values. For update/delete, prefer a before/after comparison using the `get` discovered in `action_safety`'s "read before you write" rule, when one exists.
 
 If this resource type exposes no read-back path at all, say so explicitly in the result block rather than assuming success.
 
@@ -152,9 +152,9 @@ Per `output_contract`.
 ```
 User: /xgs create a new statistic configuration for player kills.
 
-Skill: OK xgs describe social --format json -> stats service confirmed
-       OK xgs social stat-configs --help -> create method confirmed
-       OK xgs social stat-configs create --skeleton -> body shape confirmed
+Skill: OK ags describe social --format json -> stats service confirmed
+       OK ags social stat-configs --help -> create method confirmed
+       OK ags social stat-configs create --skeleton -> body shape confirmed
 
        Auto-filled (no question needed):
          --namespace myteam-dev (from auth profile)
@@ -162,7 +162,7 @@ Skill: OK xgs describe social --format json -> stats service confirmed
        Using CLI defaults: defaultValue=0, setBy=SERVER
 
        Resolved command so far:
-         xgs social stat-configs create --namespace myteam-dev \
+         ags social stat-configs create --namespace myteam-dev \
            --json '{"statCode":"player-kills","defaultValue":0,"setBy":"SERVER"}'
 
        [AskUserQuestion: "How should I run this?"
@@ -178,11 +178,11 @@ Skill: [follows references/cli/ui-execution.md's plain path: attempts
         missing]
 
        That went through — running it for real:
-         xgs social stat-configs create --namespace myteam-dev --ui plain \
+         ags social stat-configs create --namespace myteam-dev --ui plain \
            --json '{"statCode":"player-kills","defaultValue":0,"setBy":"SERVER"}'
 
        ✓ Created. Verifying with a read-back —
-         xgs social stat-configs get --namespace myteam-dev --stat-code player-kills
+         ags social stat-configs get --namespace myteam-dev --stat-code player-kills
 
        XGS resource mutation
 
@@ -214,7 +214,7 @@ Skill: A few things could match "set up leaderboard":
 
 ## Error handling
 
-- **`<service> <resource> <method>` not found in `xgs describe`** — report what was searched, ask the user to clarify the exact resource/operation. Don't guess a near-miss command name.
+- **`<service> <resource> <method>` not found in `ags describe`** — report what was searched, ask the user to clarify the exact resource/operation. Don't guess a near-miss command name.
 - **Request actually matches `run-workflow`** — a registered workflow id wraps this resource as part of a multi-resource scaffold. Redirect there instead of doing a narrower single-resource mutation.
 - **Request actually matches `manage-permissions`** — the resource is an IAM permission/scope on an existing client. Redirect.
 - **Request actually matches `connect-portal`** — the resource is a namespace, IAM client, or login method as part of onboarding. Redirect.

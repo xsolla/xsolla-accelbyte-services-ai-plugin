@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-07-01
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/peer-to-peer/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/peer-to-peer/configure-turn-server-autoscale/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/peer-to-peer/configure-P2P-matchmaking-oss/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/glossary/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/configure-turn-server-autoscale/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/configure-P2P-matchmaking-oss/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/glossary/
 see-also:
 - '[session.md](session.md)'
 - '[matchmaking.md](matchmaking.md)'
@@ -75,6 +75,6 @@ Before implementing an XGS P2P flow, capture:
 
 ## Where to look in the docs
 
-- XGS Peer-to-Peer overview: `https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/peer-to-peer/`
-- TURN server autoscaling: `https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/peer-to-peer/configure-turn-server-autoscale/`
-- P2P matchmaking with TURN Server QoS: `https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/peer-to-peer/configure-P2P-matchmaking-oss/`
+- XGS Peer-to-Peer overview: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/`
+- TURN server autoscaling: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/configure-turn-server-autoscale/`
+- P2P matchmaking with TURN Server QoS: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/configure-P2P-matchmaking-oss/`

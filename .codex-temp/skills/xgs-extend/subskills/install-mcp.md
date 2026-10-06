@@ -1,8 +1,8 @@
 ---
 last-verified: 2026-07-21
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
-- https://github.com/AccelByte/xgs-api-mcp-server
+- https://docs.accelbyte.io/gaming-services/services/extend/
+- https://github.com/AccelByte/ags-api-mcp-server
 see-also:
 - '[init.md](init.md)'
 - '[mcp-auth-recovery.md](../../xsolla/references/mcp-auth-recovery.md)'

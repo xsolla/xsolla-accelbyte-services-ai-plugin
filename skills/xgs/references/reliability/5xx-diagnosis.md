@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-08-25
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[iam-authorization-preflight.md](../security/iam-authorization-preflight.md)'
 - '[legal.md](../modules/legal.md)'
@@ -41,7 +41,7 @@ If any of these are missing, ask for them before diagnosing rather than filling 
 
 1. **Collect the evidence checklist above.**
 2. **Check for a documented deployment-model restriction.** Some XGS features are flatly unavailable on certain deployment models regardless of namespace state — for example, the GDPR/data-deletion module documented in `../modules/legal.md` is not supported on Public Cloud at all. If the endpoint belongs to a module with a documented restriction and the evidence confirms the deployment model it applies to, that's a grounded explanation — cite the source (docs page or in-repo reference) directly.
-3. **Check whether the endpoint/method itself is real and current.** Before asserting an endpoint was renamed, deprecated, or needs to change, confirm it against a live source: XGS API MCP (`search-apis` / `describe-apis`), XGS CLI (`xgs describe`), the XGS Extend SDK MCP (for Extend SDK code), or the official docs/OpenAPI spec. If none of these are available or none confirm the claim, say the endpoint change is unverified — do not present it as complete or correct.
+3. **Check whether the endpoint/method itself is real and current.** Before asserting an endpoint was renamed, deprecated, or needs to change, confirm it against a live source: XGS API MCP (`search-apis` / `describe-apis`), XGS CLI (`ags describe`), the XGS Extend SDK MCP (for Extend SDK code), or the official docs/OpenAPI spec. If none of these are available or none confirm the claim, say the endpoint change is unverified — do not present it as complete or correct.
 4. **If step 2 or 3 produces a confirmed, source-backed explanation, state it and cite the source.**
 5. **If nothing confirms a cause, say so explicitly** — "this doesn't match a documented cause; I can't confirm why this namespace/environment is returning a 5xx here" — **and recommend Xsolla Support before offering any hypothesis.** Package the evidence checklist above as what to hand Support.
 

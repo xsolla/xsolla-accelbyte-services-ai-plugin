@@ -5,11 +5,11 @@ description: The cause classes `why-did-it-die` names for one dead AMS dedicated
   behind every claim about Xsolla. Read before the detect stage.
 last-verified: 2026-09-04
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-troubleshooting-guide/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/ams-release-note/ams-2025.7/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/tool-utilities/xgs-observability/ams-dashboards/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-troubleshooting-guide/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/ams-release-note/ams-2025.7/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/tool-utilities/ags-observability/ams-dashboards/
 see-also:
 - '[why-did-it-die.md](../../subskills/why-did-it-die.md)'
 - '[ams-fleet.md](ams-fleet.md)'
@@ -152,7 +152,7 @@ Every row makes a claim about how AMS behaves, so every one carries the public
 page that states it, and there is a bullet below for each of the six.
 
 - **What a crash is, and the one exit code with a name.**
-  [ams-troubleshooting-guide](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-troubleshooting-guide/):
+  [ams-troubleshooting-guide](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-troubleshooting-guide/):
   "A DS is considered 'CRASHED' if it exits with a non-zero code. For example,
   Exit code 137 indicates the process was killed due to running out of memory
   (OOM). Use Grafana to check for memory usage." That is `oom-killed`, and it is
@@ -163,11 +163,11 @@ page that states it, and there is a bullet below for each of the six.
   requirements. Consider using a larger VM if crashing persists" — which is why
   the recommendation is instance type and servers-per-VM and hands to
   `fleet-check`, since AMS has no per-server memory knob to raise.
-  [ams-2025.7](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/ams-release-note/ams-2025.7/)
+  [ams-2025.7](https://docs.accelbyte.io/gaming-services/knowledge-base/ams-release-note/ams-2025.7/)
   is why a reason is there to quote at all: "Crash Reason Visibility: Crash
   reasons are now displayed in Server Information - DS History".
 - **The creation timeout removes a server that never became ready.**
-  [create-ams-fleet](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/):
+  [create-ams-fleet](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/):
   "The creation timeout starts counting counting when the local watchdog launches
   your dedicated server, and marks its state as 'Creating.' This timeout gives a
   configurable time limit for your dedicated server to initialize, so that if
@@ -226,7 +226,7 @@ page that states it, and there is a bullet below for each of the six.
   cause — the finding says the server stopped heart-beating and does not claim to
   know why.
 - **Whether there is a log to hand over is a sampling decision.**
-  [view-server-logs-and-artifacts](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/):
+  [view-server-logs-and-artifacts](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/):
   "Artifacts are only collected when a dedicated server exits and if the sampling
   rules are met", "Skipped: an artifact was not collected because of the sampling
   rule", and "The sampling rule value is a percentage of chance to collect an
@@ -241,7 +241,7 @@ page that states it, and there is a bullet below for each of the six.
   or crashes, you'll need to use the artifact collection system to access its
   logs." No row fires on any of this — it is the evidence the report hands over.
 - **Usage lives in Grafana, and this check does not reach it.**
-  [ams-dashboards](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/tool-utilities/xgs-observability/ams-dashboards/)
+  [ams-dashboards](https://docs.accelbyte.io/gaming-services/modules/foundations/tool-utilities/ags-observability/ams-dashboards/)
   is where the numbers behind an OOM are read: "The AMS DS Metrics dashboard is
   the dashboard to use to monitor the resource usage of dedicated servers on the
   underlying hosts", with its "DS Max Memory Usage", "Free Memory per VM" —

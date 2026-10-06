@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[wizard.md](../../subskills/wizard.md)'
 - '[init.md](../../subskills/init.md)'

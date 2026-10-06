@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-05-08
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/how-to/update-to-new-ds-version/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/dedicated-server-claim-flow/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/how-to/fallback-fleets/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-launch-preparation/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/how-to/update-to-new-ds-version/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/dedicated-server-claim-flow/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/how-to/fallback-fleets/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-launch-preparation/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[fleet.md](fleet.md)'

@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-08-25
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/
 see-also:
 - '[iam.md](iam.md)'
 - '[public-cloud.md](../deployment/public-cloud.md)'
@@ -70,7 +70,7 @@ Available via the **Extend SDKs only** — Go, Java, Python, C# — through a `D
 
 ## Where to look in the docs
 
-- Official page: `https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/`
+- Official page: `https://docs.accelbyte.io/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/`
 - **Every account-deletion or data-request answer should link this page.** It's the only authoritative source this file is grounded in — don't present derived claims here as more certain than the page itself is.
 
 ## Where this module ends

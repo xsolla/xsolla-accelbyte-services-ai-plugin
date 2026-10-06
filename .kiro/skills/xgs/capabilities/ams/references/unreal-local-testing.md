@@ -1,11 +1,11 @@
 ---
 last-verified: 2026-05-26
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-session-ds-ams/unreal-module-ds-ams-test-local-ds/
-- https://docs.gamingservices.xsolla.com/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-session-ds-ams/unreal-module-ds-ams-implement-subsystem/
-- https://docs.gamingservices.xsolla.com/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-session-ds-ams/unreal-module-ds-ams-server-configuration/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/register-local-dedicated-servers/
+- https://docs.accelbyte.io/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-session-ds-ams/unreal-module-ds-ams-test-local-ds/
+- https://docs.accelbyte.io/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-session-ds-ams/unreal-module-ds-ams-implement-subsystem/
+- https://docs.accelbyte.io/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-session-ds-ams/unreal-module-ds-ams-server-configuration/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/register-local-dedicated-servers/
 see-also:
 - '[unreal-amssim-local-ds.md](synthetic/unreal-amssim-local-ds.md)'
 - '[amssim-command-reference.md](synthetic/amssim-command-reference.md)'

@@ -3,10 +3,10 @@ patch: nosql
 language: go
 app-types:
 - service-extension
-docs: https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/extend-nosql-database/
-last-verified: 2026-05-09
+docs: https://docs.accelbyte.io/gaming-services/modules/foundations/extend/extend-nosql-database/
+last-verified: 2026-09-22
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/extend-nosql-database/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/extend-nosql-database/
 see-also:
 - '[sql-go.md](sql-go.md)'
 - '[ts-go.md](ts-go.md)'
@@ -164,7 +164,7 @@ curl -o global-bundle.pem https://truststore.pki.rds.amazonaws.com/global/global
 
 Set `DOCDB_CA_CERT_FILE_PATH` to the path of the downloaded file. Leave it out of `.env.template` and set it in the deployment environment.
 
-For local testing against a real DocumentDB cluster, use TCP tunneling via `extend-helper-cli tunnel` and modify the TLS connection string accordingly.
+For local testing against a real DocumentDB cluster, use TCP tunneling via `ags extend tunnel` (see `references/deploy/cli-commands.md`) and modify the TLS connection string accordingly.
 
 ### 5. Update `docker-compose.yaml`
 

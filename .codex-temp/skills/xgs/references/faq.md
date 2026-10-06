@@ -1,11 +1,11 @@
 ---
 last-verified: 2026-08-25
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 - https://gamingservices.xsolla.com/gaming-services
 - https://gamingservices.xsolla.com/xgs-eos
 - https://gamingservices.xsolla.com/pricing
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/
 see-also:
 - '[overview.md](overview.md)'
 - '[glossary.md](glossary.md)'
@@ -16,7 +16,7 @@ see-also:
 
 # XGS — FAQ
 
-The questions developers and technical evaluators ask most. Short answers grounded in documented XGS behavior; pointers to docs.gamingservices.xsolla.com for anything that goes stale (pricing, exact module limits, SDK versions).
+The questions developers and technical evaluators ask most. Short answers grounded in documented XGS behavior; pointers to docs.accelbyte.io for anything that goes stale (pricing, exact module limits, SDK versions).
 
 ---
 
@@ -151,11 +151,11 @@ Start native. If you hit the rule-expression ceiling, escalate to Extend Overrid
 
 ## Can I export XGS data to my own warehouse?
 
-XGS Analytics emits events that can be exported to external warehouses (BigQuery, Snowflake, Redshift, etc.). The exact export mechanism depends on tier and deployment model — for the current options, point users at `https://docs.gamingservices.xsolla.com/` Analytics docs or contact Xsolla support. Studios with serious data needs usually pair XGS Analytics with an external BI stack rather than relying on XGS dashboards alone.
+XGS Analytics emits events that can be exported to external warehouses (BigQuery, Snowflake, Redshift, etc.). The exact export mechanism depends on tier and deployment model — for the current options, point users at `https://docs.accelbyte.io/` Analytics docs or contact Xsolla support. Studios with serious data needs usually pair XGS Analytics with an external BI stack rather than relying on XGS dashboards alone.
 
 ## Can players request their data or ask for account deletion (GDPR/CCPA)?
 
-Yes, via the Legal & Privacy module — right of access (data export) and right to erasure (account deletion), covering GDPR and CCPA. **This module is not supported on XGS Public Cloud at all** — Private Cloud / BYOC only, independent of any data-residency reasoning. There are distinct initiation paths (user self-service via Player Portal/Launcher, Admin Portal manual action, Admin SDK/S2S) with different namespace and user-ID requirements — see `references/modules/legal.md` and the official docs: `https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/`. Xsolla doesn't provide legal advice on compliance itself — that's a question for the studio's own counsel.
+Yes, via the Legal & Privacy module — right of access (data export) and right to erasure (account deletion), covering GDPR and CCPA. **This module is not supported on XGS Public Cloud at all** — Private Cloud / BYOC only, independent of any data-residency reasoning. There are distinct initiation paths (user self-service via Player Portal/Launcher, Admin Portal manual action, Admin SDK/S2S) with different namespace and user-ID requirements — see `references/modules/legal.md` and the official docs: `https://docs.accelbyte.io/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/`. Xsolla doesn't provide legal advice on compliance itself — that's a question for the studio's own counsel.
 
 ## What's the SLA?
 
@@ -180,7 +180,7 @@ Public-cloud customers upgrade with Xsolla's release cadence — managed mainten
 
 ## Where do I get help?
 
-- **Docs:** `https://docs.gamingservices.xsolla.com/`
+- **Docs:** `https://docs.accelbyte.io/`
 - **Pricing:** `https://gamingservices.xsolla.com/pricing`
 - **EOS coexistence:** `https://gamingservices.xsolla.com/xgs-eos`
 - **Extend Apps Directory:** `https://xsolla.github.io/extend-apps-directory/`

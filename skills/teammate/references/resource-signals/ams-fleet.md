@@ -5,16 +5,16 @@ description: The signals `fleet-check` looks for on one AMS fleet — what each 
   about Xsolla. Read before Stage 3.
 last-verified: 2026-09-04
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/capacity-limitations/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/upload-a-dedicated-server-build/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/using-build-configs/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/how-to/fallback-fleets/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-troubleshooting-guide/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/ams-release-note/ams-2025.7/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/tool-utilities/xgs-observability/ams-dashboards/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/capacity-limitations/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/upload-a-dedicated-server-build/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/using-build-configs/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/how-to/fallback-fleets/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-troubleshooting-guide/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/ams-release-note/ams-2025.7/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/tool-utilities/ags-observability/ams-dashboards/
 see-also:
 - '[fleet-check.md](../../subskills/fleet-check.md)'
 - '[grounding-rules.md](../grounding-rules.md)'
@@ -167,11 +167,11 @@ the eleven. The two dashes — `idle-min-servers` and `image-storage-near-quota`
 assert nothing about Xsolla: each reports two of the studio's own numbers and
 is cited through `evidence` alone.
 
-- **Scaling that cannot warm.** [fleet-sizing](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/)
+- **Scaling that cannot warm.** [fleet-sizing](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/)
   states what a buffer is for: "The buffer size tells the fleet how many servers
   it needs to keep 'Ready' so that game sessions can claim them immediately.
   Starting a new server may take 1 to 10 minutes, which is an unacceptable wait
-  time for players." [create-ams-fleet](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/)
+  time for players." [create-ams-fleet](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/)
   adds the consequence directly: "An incorrectly configured scaling strategy leads
   to players being unable to claim a DS for their match. Insufficient max or
   buffer size are a common cause of claim failures." Cite either for
@@ -183,7 +183,7 @@ is cited through `evidence` alone.
   figure it published.
 - **What the creation timeout does when it expires** is what
   `creation-timeout-below-observed` cites, and it is on
-  [create-ams-fleet](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/):
+  [create-ams-fleet](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/):
   "This timeout gives a configurable time limit for your dedicated server to
   initialize, so that if your dedicated server fails to do so, AMS will remove the
   server, and replace it with a new one." That is the finding — a timeout below
@@ -200,7 +200,7 @@ is cited through `evidence` alone.
   the number in force is not the number configured — 3 becomes 5, 28 becomes 30 —
   and never that the service will refuse the setting.
 - **Images are account-level, and unprotected unreferenced ones age out.**
-  [upload-a-dedicated-server-build](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/upload-a-dedicated-server-build/):
+  [upload-a-dedicated-server-build](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/upload-a-dedicated-server-build/):
   "All dedicated server images are stored at the account level, meaning that all
   namespaces that link to the same AMS account will have access to all the
   dedicated server images that are uploaded to it", and "Protecting a server image
@@ -220,7 +220,7 @@ is cited through `evidence` alone.
   on this page, and citing it there is fine: protect the images you need, and the
   unprotected unreferenced ones age out on their own in 30 days.
 - **Sampling decides whether a crash leaves a log.**
-  [view-server-logs-and-artifacts](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/):
+  [view-server-logs-and-artifacts](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/view-server-logs-and-artifacts/):
   "Artifacts are only collected when a dedicated server exits and if the sampling
   rules are met", "Skipped: an artifact was not collected because of the sampling
   rule", and "The sampling rule value is a percentage of chance to collect an
@@ -232,7 +232,7 @@ is cited through `evidence` alone.
   you can modify the sampling rules, then re-activate it to start collecting
   artifacts" — a recommendation that does not say so is asking for an outage
   nobody scheduled.
-- **What a crash is.** [ams-troubleshooting-guide](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-troubleshooting-guide/):
+- **What a crash is.** [ams-troubleshooting-guide](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-troubleshooting-guide/):
   "A DS is considered 'CRASHED' if it exits with a non-zero code. For example,
   Exit code 137 indicates the process was killed due to running out of memory
   (OOM)." That is the definition `crash-share-high` counts against, and the only
@@ -240,10 +240,10 @@ is cited through `evidence` alone.
   reported as read — `-99` and `-1` are sentinels this endpoint returns rather
   than codes a process gave (`ams-server.md` § the history read), and are never
   reported as codes at all, with no name attached to any of them.
-  [ams-2025.7](https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/ams-release-note/ams-2025.7/)
+  [ams-2025.7](https://docs.accelbyte.io/gaming-services/knowledge-base/ams-release-note/ams-2025.7/)
   is why a reason is there to quote at all: "Crash Reason Visibility: Crash reasons
   are now displayed in Server Information - DS History."
-- **A fallback fleet's buffer is adjusted, in both directions.** [fallback-fleets](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/how-to/fallback-fleets/):
+- **A fallback fleet's buffer is adjusted, in both directions.** [fallback-fleets](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/how-to/fallback-fleets/):
   "A fallback fleet also works like a regular fleet, except that its Buffer Value
   for regions which are enabled on both are dynamically adjusted based on the
   primary fleet's target DS count and Max Servers setting: When the target DS count
@@ -270,12 +270,12 @@ is cited through `evidence` alone.
   without matching claim requests or running DS. When a development fleet is
   hibernated, its effective buffer is set to zero, draining any watchdogs and
   releasing VMs." Cite create-ams-fleet for `dev-fleet-never-hibernates`.
-- **Build configurations expire.** [using-build-configs](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/using-build-configs/):
+- **Build configurations expire.** [using-build-configs](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/using-build-configs/):
   "Enter an expiration date for your Build Configuration, after which the Build
   Configuration will be automatically deleted… If you don't provide an expiration
   date, your Build Configuration will be automatically deleted after 30 days."
 - **Instance capacity is per type, per region, and shared across the account.**
-  [capacity-limitations](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/capacity-limitations/):
+  [capacity-limitations](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/capacity-limitations/):
   "The available capacity of your instances depends on the instance type and
   region", and "The capacity of your instances is tracked on the account level,
   meaning that different fleets within your AMS account consume the same capacity."
@@ -286,7 +286,7 @@ is cited through `evidence` alone.
   so a region that clears the bar on its own can still be short once the account's
   other fleets are counted. Say the comparison was made against one fleet.
 - **Usage lives in Grafana, and this check does not reach it.**
-  [ams-dashboards](https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/tool-utilities/xgs-observability/ams-dashboards/)
+  [ams-dashboards](https://docs.accelbyte.io/gaming-services/modules/foundations/tool-utilities/ags-observability/ams-dashboards/)
   is where DS CPU and memory, crash rate over time and cost estimates are read.
   Cite it on the `no-operation` rows, which is the only thing those rows say.
 

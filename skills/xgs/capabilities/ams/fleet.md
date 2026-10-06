@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-05-08
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/choosing-instance-types/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/using-build-configs/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/choosing-instance-types/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/using-build-configs/
 - https://gamingservices.xsolla.com/pricing?multiplayer-servers
 see-also:
 - '[overview.md](references/overview.md)'
@@ -15,7 +15,7 @@ see-also:
 
 # AMS Fleet Manager
 
-Guide a developer through creating and configuring AMS fleets — fleet type selection, instance type, scaling parameters, timeouts, regions, and claim keys. Prefer Admin Portal guidance for interactive configuration. When the user explicitly asks for terminal-driven fleet operations, read `references/synthetic/ams-fleet-ags-cli.md` and discover the exact `xgs ams ...` command surface before proposing any mutation.
+Guide a developer through creating and configuring AMS fleets — fleet type selection, instance type, scaling parameters, timeouts, regions, and claim keys. Prefer Admin Portal guidance for interactive configuration. When the user explicitly asks for terminal-driven fleet operations, read `references/synthetic/ams-fleet-ags-cli.md` and discover the exact `ags ams ...` command surface before proposing any mutation.
 
 ## Behavior Constraints
 

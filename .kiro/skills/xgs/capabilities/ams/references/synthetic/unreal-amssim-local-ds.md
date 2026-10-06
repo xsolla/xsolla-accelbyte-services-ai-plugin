@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-25
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-session-ds-ams/unreal-module-ds-ams-test-local-ds/
+- https://docs.accelbyte.io/gaming-services/tutorials/byte-wars/unreal-engine/learning-modules/play/module-session-ds-ams/unreal-module-ds-ams-test-local-ds/
 ---
 
 # Unreal AMS Simulator Local DS

@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-09-15
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[deprecation-check.md](../deprecation-check.md)'
 - '[unreal.md](unreal.md)'
@@ -15,7 +15,7 @@ see-also:
 
 The XGS **Godot SDK** for game clients and dedicated game servers built on Godot Engine. Note: the Godot SDK is not listed in the main XGS docs portal (setup-game-sdk page) — confirm SDK status and GitHub URL before recommending it to a studio. Wraps the same XGS REST + OpenAPI surface as the Unreal and Unity SDKs.
 
-> **Versions move.** Confirm the supported Godot engine version range against `https://docs.gamingservices.xsolla.com/` and the SDK's GitHub release notes.
+> **Versions move.** Confirm the supported Godot engine version range against `https://docs.accelbyte.io/` and the SDK's GitHub release notes.
 
 ---
 
@@ -44,5 +44,5 @@ The deprecation marking convention for the Godot SDK is not established here. Tr
 
 ## Where to look in the docs
 
-- AccelByte Godot SDK docs: `https://docs.gamingservices.xsolla.com/`
+- AccelByte Godot SDK docs: `https://docs.accelbyte.io/`
 - SDK source / releases: Xsolla's GitHub.

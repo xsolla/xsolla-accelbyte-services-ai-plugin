@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-09-15
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/rewards/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/rewards/integrating-reward-with-the-supported-events/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/api-events/social-statistic/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/
+- https://docs.accelbyte.io/gaming-services/modules/online/rewards/
+- https://docs.accelbyte.io/gaming-services/modules/online/rewards/integrating-reward-with-the-supported-events/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/api-events/social-statistic/
+- https://docs.accelbyte.io/gaming-services/modules/online/statistics/
 see-also:
 - '[statistics.md](statistics.md)'
 - '[achievements.md](achievements.md)'

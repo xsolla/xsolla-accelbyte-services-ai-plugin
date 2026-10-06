@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[matchmaking.md](matchmaking.md)'
 - '[session.md](session.md)'
@@ -42,4 +42,4 @@ For the lobby ↔ session flow specifically, see `references/integrate/lobby-ses
 
 ## Where to look in the docs
 
-- Xsolla Lobby docs: `https://docs.gamingservices.xsolla.com/`
+- Xsolla Lobby docs: `https://docs.accelbyte.io/`

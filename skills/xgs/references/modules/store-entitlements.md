@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[iam.md](iam.md)'
 - '[achievements.md](achievements.md)'
@@ -42,8 +42,8 @@ Common Extend patterns:
 - **Service Extension** — custom storefront features XGS doesn't natively support (custom bundles, gacha mechanics, dynamic loot boxes).
 - **Event Handler** — react to purchase events (CRM updates, external fulfillment, fraud monitoring).
 
-For a worked example (e.g. idle-gacha backend integrating with XGS wallet, stats, cloud save), check the current Extend Apps Directory — verify the app name and URL at https://docs.gamingservices.xsolla.com/ as names may change.
+For a worked example (e.g. idle-gacha backend integrating with XGS wallet, stats, cloud save), check the current Extend Apps Directory — verify the app name and URL at https://docs.accelbyte.io/ as names may change.
 
 ## Where to look in the docs
 
-- Xsolla Store / Entitlements docs: `https://docs.gamingservices.xsolla.com/`
+- Xsolla Store / Entitlements docs: `https://docs.accelbyte.io/`

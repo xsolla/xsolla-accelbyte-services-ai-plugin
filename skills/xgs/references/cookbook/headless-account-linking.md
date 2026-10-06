@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 - https://gamingservices.xsolla.com/xgs-eos
 see-also:
 - '[eos-coexistence.md](eos-coexistence.md)'
@@ -65,5 +65,5 @@ In practice, "headless account linking" is the *default* XGS auth pattern for pl
 ## Where to look in the docs
 
 - XGS + EOS positioning: `https://gamingservices.xsolla.com/xgs-eos`.
-- AccelByte IAM headless-account documentation: `https://docs.gamingservices.xsolla.com/`.
+- AccelByte IAM headless-account documentation: `https://docs.accelbyte.io/`.
 - Glossary: `references/glossary.md` — headless account, headless account linking, account linking.

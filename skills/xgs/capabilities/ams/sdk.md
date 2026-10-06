@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-05-08
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/#unity
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/#messages
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-dedicated-server-lifecycle/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-fleet-configuration/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/#unity
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/#messages
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-dedicated-server-lifecycle/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-fleet-configuration/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[debug.md](debug.md)'

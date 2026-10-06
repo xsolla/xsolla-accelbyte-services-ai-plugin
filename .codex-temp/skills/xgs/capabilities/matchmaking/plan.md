@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-07-20
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configure-match-rulesets/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configure-match-pools/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/integrate-matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-match-rulesets/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-match-pools/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/integrate-matchmaking/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[ruleset.md](ruleset.md)'
@@ -155,7 +155,7 @@ Before drafting backend work, inspect the namespace resolved from project runtim
 
 - Prefer XGS API MCP for overlapping remote inspection. Use `/xgs observe` in this bundle, or a dedicated `/xgs-cli` skill, when MCP is unavailable or lacks the required capability.
 - Verify availability, auth, and context on the selected path first. Stop on authentication, authorization, consent, or confirmation failures instead of switching tools. If neither path has the capability or namespace context cannot be determined, record the prerequisite route: `/xgs install-mcp`, `/xgs install-cli`, `/xgs observe`, or `/xgs connect-portal`.
-- Use MCP `search-apis` / `describe-apis`, or the XGS CLI skill/reference and `xgs describe`, to discover exact read-only operations. Do not fabricate commands from memory.
+- Use MCP `search-apis` / `describe-apis`, or the XGS CLI skill/reference and `ags describe`, to discover exact read-only operations. Do not fabricate commands from memory.
 - Check whether the requested matchmaking ruleset, match pool, session template, and related config already exist before proposing creation or updates.
 - Summarize the result in the plan as "exists", "missing", or "blocked" for each backend item.
 

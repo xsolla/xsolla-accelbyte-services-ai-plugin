@@ -1,14 +1,14 @@
 ---
 last-verified: 2026-09-15
-source: https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/
+source: https://docs.accelbyte.io/gaming-services/modules/foundations/extend/
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/extend-event-handler/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/extend-override/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/extend-service-extension/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/extend-app-cpu-memory-replicas/
-- https://docs.gamingservices.xsolla.com/gaming-services/services/utilities/grafana-cloud-observability/access-grafana-cloud/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/app-in-depth-topics/extend-app-dev-containers/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/extend-event-handler/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/extend-override/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/extend-service-extension/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/extend-app-cpu-memory-replicas/
+- https://docs.accelbyte.io/gaming-services/services/utilities/grafana-cloud-observability/access-grafana-cloud/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-in-depth-topics/extend-app-dev-containers/
 - https://github.com/AccelByte/accelbyte-go-sdk
 - https://github.com/AccelByte/accelbyte-python-sdk
 see-also:

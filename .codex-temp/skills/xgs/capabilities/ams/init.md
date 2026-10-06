@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-05-08
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-quickstart-guide/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/upload-a-dedicated-server-build/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-quickstart-guide/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/upload-a-dedicated-server-build/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/
 see-also:
 - '[account.md](account.md)'
 - '[sdk.md](sdk.md)'

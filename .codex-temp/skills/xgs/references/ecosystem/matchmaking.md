@@ -1,8 +1,8 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/match-ticket-lifecycle/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/match-ticket-lifecycle/
 see-also:
 - '[matchmaking.md](../modules/matchmaking.md)'
 - '[session.md](../modules/session.md)'
@@ -75,5 +75,5 @@ When the user has a matchmaking-specific problem, route them to the nested capab
 
 For broader context outside this repo:
 
-- Xsolla matchmaking docs: `https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/`.
+- Xsolla matchmaking docs: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/`.
 - `references/modules/matchmaking.md` for the conceptual "what is matchmaking in XGS?" overview.

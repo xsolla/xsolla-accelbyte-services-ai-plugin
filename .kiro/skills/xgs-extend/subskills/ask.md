@@ -1,8 +1,8 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/extend-app-ui/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/extend-app-ui/
 see-also:
 - '[overview.md](../references/overview.md)'
 - '[faq.md](../references/faq.md)'
@@ -21,7 +21,7 @@ Answer developer questions about Xsolla Extend — what it is, how the three pat
 
 Every claim must trace to a section in `references/overview.md`, `references/faq.md`, `references/glossary.md`, or (for "what override points / event types exist?" questions) `references/catalogs/overridables.md` / `references/catalogs/events.md`. Do not describe patterns, behaviors, limits, costs, or capabilities that aren't in those files — not even ones that seem obvious.
 
-If a question needs information the references don't cover (SDK signatures, specific Admin Portal flows, exact pricing, unreleased features, the current full list of override points / event types), say the reference doesn't cover that detail and point to `https://docs.gamingservices.xsolla.com/` or Xsolla support. Do not guess.
+If a question needs information the references don't cover (SDK signatures, specific Admin Portal flows, exact pricing, unreleased features, the current full list of override points / event types), say the reference doesn't cover that detail and point to `https://docs.accelbyte.io/` or Xsolla support. Do not guess.
 
 </grounding_rules>
 
@@ -79,7 +79,7 @@ If the question is completely outside the references:
 
 1. Say plainly that the reference doesn't cover it.
 2. Answer whichever adjacent part the reference *does* cover, if any.
-3. Link the developer to `https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/` or suggest contacting Xsolla support.
+3. Link the developer to `https://docs.accelbyte.io/gaming-services/modules/foundations/extend/` or suggest contacting Xsolla support.
 
 Do not fabricate a plausible-sounding answer to avoid the "I don't know" moment.
 
@@ -115,7 +115,7 @@ Common pattern-selection ambiguities and the decisive question to ask:
 
 Redirect rather than answering when the question is about:
 
-- **SDK method signatures or API schemas** → "Check the Extend SDK docs at `https://docs.gamingservices.xsolla.com/` or the app template's README."
+- **SDK method signatures or API schemas** → "Check the Extend SDK docs at `https://docs.accelbyte.io/` or the app template's README."
 - **Exact pricing / contract tiers** → "Cost depends on your XGS contract. Contact Xsolla sales for specifics."
 - **Admin Portal click-paths** → "I don't have the portal flow, but the Xsolla docs have walkthroughs with screenshots."
 - **Unreleased features / roadmap** → "I can only speak to what's documented. Ask Xsolla support for roadmap specifics."
@@ -246,7 +246,7 @@ User: What's the exact gRPC signature for the matchmaking override?
 
 The overview reference doesn't cover SDK signatures. Check the proto files in
 the template repo (github.com/AccelByte/extend-override-go) or the Extend SDK
-docs at docs.gamingservices.xsolla.com for the current interface.
+docs at docs.accelbyte.io for the current interface.
 ```
 
 ## Error Handling

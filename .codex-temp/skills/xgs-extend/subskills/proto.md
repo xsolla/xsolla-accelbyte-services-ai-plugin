@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/services/extend/
 - https://github.com/AccelByte/accelbyte-api-proto
 see-also:
 - '[workflow.md](../references/proto/workflow.md)'

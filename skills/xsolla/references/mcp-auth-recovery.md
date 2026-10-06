@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-07-21
 sources:
-- https://github.com/AccelByte/xgs-api-mcp-server
+- https://github.com/AccelByte/ags-api-mcp-server
 see-also:
 - '[xgs install-mcp.md](../../xgs/subskills/install-mcp.md)'
 - '[xgs doctor.md](../../xgs/subskills/doctor.md)'
@@ -71,4 +71,4 @@ If it still fails, check *which* client ID is now in use before concluding. If t
 
 ## Reference
 
-The XGS API MCP server documents the same recovery in its troubleshooting FAQ, which stays the source of truth for server-side behavior: [Authentication fails with "Invalid Request", "invalid client ID", or "client ID not found"](https://github.com/AccelByte/xgs-api-mcp-server#authentication-fails-with-invalid-request-invalid-client-id-or-client-id-not-found).
+The XGS API MCP server documents the same recovery in its troubleshooting FAQ, which stays the source of truth for server-side behavior: [Authentication fails with "Invalid Request", "invalid client ID", or "client ID not found"](https://github.com/AccelByte/ags-api-mcp-server#authentication-fails-with-invalid-request-invalid-client-id-or-client-id-not-found).

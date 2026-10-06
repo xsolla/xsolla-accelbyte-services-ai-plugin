@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-08-25
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[iam.md](../modules/iam.md)'
 - '[legal.md](../modules/legal.md)'

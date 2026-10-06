@@ -1,9 +1,9 @@
 ---
 last-verified: 2026-07-01
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/peer-to-peer/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/peer-to-peer/configure-turn-server-autoscale/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/session/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/configure-turn-server-autoscale/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/session/
 - https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API
 see-also:
 - '[turn-stun-p2p.md](../../modules/turn-stun-p2p.md)'

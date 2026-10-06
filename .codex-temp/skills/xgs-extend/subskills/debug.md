@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-07
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/services/extend/
 see-also:
 - '[local-run.md](../references/debug/local-run.md)'
 - '[test-guide.md](../references/debug/test-guide.md)'

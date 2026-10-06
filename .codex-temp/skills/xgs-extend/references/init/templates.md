@@ -3,7 +3,7 @@ last-verified: 2026-04-21
 sources:
 - https://github.com/Xsolla
 - https://github.com/AccelByte/extend-service-extension-go
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/services/extend/
 see-also:
 - '[manifest-schema.md](manifest-schema.md)'
 - '[resource-defaults.md](resource-defaults.md)'
@@ -17,18 +17,18 @@ Official Xsolla open-source template repositories for each Extend pattern and la
 
 | Type | Language | GitHub Repository |
 |---|---|---|
-| Override | Go | `Xsolla/extend-override-go` |
-| Override | Python | `Xsolla/extend-override-python` |
-| Override | Java | `Xsolla/extend-override-java` |
-| Override | C# | `Xsolla/extend-override-csharp` |
-| Event Handler | Go | `Xsolla/extend-event-handler-go` |
-| Event Handler | Python | `Xsolla/extend-event-handler-python` |
-| Event Handler | Java | `Xsolla/extend-event-handler-java` |
-| Event Handler | C# | `Xsolla/extend-event-handler-csharp` |
-| Service Extension | Go | `Xsolla/extend-service-extension-go` |
-| Service Extension | Python | `Xsolla/extend-service-extension-python` |
-| Service Extension | Java | `Xsolla/extend-service-extension-java` |
-| Service Extension | C# | `Xsolla/extend-service-extension-csharp` |
+| Override | Go | `AccelByte/extend-override-go` |
+| Override | Python | `AccelByte/extend-override-python` |
+| Override | Java | `AccelByte/extend-override-java` |
+| Override | C# | `AccelByte/extend-override-csharp` |
+| Event Handler | Go | `AccelByte/extend-event-handler-go` |
+| Event Handler | Python | `AccelByte/extend-event-handler-python` |
+| Event Handler | Java | `AccelByte/extend-event-handler-java` |
+| Event Handler | C# | `AccelByte/extend-event-handler-csharp` |
+| Service Extension | Go | `AccelByte/extend-service-extension-go` |
+| Service Extension | Python | `AccelByte/extend-service-extension-python` |
+| Service Extension | Java | `AccelByte/extend-service-extension-java` |
+| Service Extension | C# | `AccelByte/extend-service-extension-csharp` |
 
 Clone URL format: `https://github.com/{repository}`
 

@@ -8,7 +8,7 @@ allowed-tools: Read Write Edit Bash Glob
 model: sonnet
 last-verified: 2026-09-15
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[iam.md](../references/modules/iam.md)'
 - '[lobby.md](../references/modules/lobby.md)'
@@ -269,7 +269,7 @@ For specific cross-module flows (Lobby → Matchmaking → Session → AMS), see
 
 When the requested module is IAM/auth/login, treat it as a focused auth integration inside this subskill:
 
-1. **Confirm required tool** — use the approved Game Flow Plan's XGS config/tooling result and the shared `xsolla` policy. Prefer XGS API MCP for overlapping remote IAM checks. Use XGS CLI when MCP is unavailable or lacks the required capability; when CLI is selected, verify `xgs --version` or `xgs describe` (`xgs --help` only as a fallback) and route to `/xgs install-cli` if it is missing. Stop on auth, authorization, consent, or confirmation failures instead of switching paths.
+1. **Confirm required tool** — use the approved Game Flow Plan's XGS config/tooling result and the shared `xsolla` policy. Prefer XGS API MCP for overlapping remote IAM checks. Use XGS CLI when MCP is unavailable or lacks the required capability; when CLI is selected, verify `ags --version` or `ags describe` (`ags --help` only as a fallback) and route to `/xgs install-cli` if it is missing. Stop on auth, authorization, consent, or confirmation failures instead of switching paths.
 2. **Confirm related service** — IAM is the only XGS service in scope for the first auth slice. Defer Lobby, Matchmaking, Store, and other module wiring until login is verified.
 3. **Confirm SDK prerequisite** — use `/xgs install-sdk` for Unreal, Unity, Godot, Roblox, Web SDK, and custom-engine REST fallback. Do not call the Unreal SDK MCP `install_unreal_sdk` tool from this integration flow.
 4. **Read the auth docs** — read `references/modules/iam.md` and `references/integrate/auth-flow.md` before editing. If a login attempt already fails, also read `references/debug/auth-failures.md`.

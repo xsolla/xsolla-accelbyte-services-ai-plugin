@@ -6,9 +6,9 @@ description: Knowledge-base entrypoint for Xsolla Gaming Services. Use when the
   and doesn't include.
 allowed-tools: Read Glob Bash
 model: sonnet
-last-verified: 2026-06-24
+last-verified: 2026-09-23
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[overview.md](../references/overview.md)'
 - '[glossary.md](../references/glossary.md)'
@@ -35,7 +35,7 @@ Every claim must trace to workspace evidence from the router preflight, a sectio
 
 For a specific SDK class, method, signature, or code example, use the router's workspace context first. Inspect existing project usage and the resolved local SDK source for the project's installed version. If local source is unavailable, use the package lock/manifest to select the matching official SDK source or documentation. State the evidence gap and do not guess when the version or symbol cannot be verified.
 
-If a question needs information neither workspace evidence nor the references cover (exact pricing for a band, Admin Portal click-paths, unreleased features, contract specifics), say the available sources do not cover that detail and point to `https://docs.gamingservices.xsolla.com/` or Xsolla support. Do not guess.
+If a question needs information neither workspace evidence nor the references cover (exact pricing for a band, Admin Portal click-paths, unreleased features, contract specifics), say the available sources do not cover that detail and point to `https://docs.accelbyte.io/` or Xsolla support. Do not guess.
 
 For pricing specifically: in-repo numbers are illustrative. Always direct customers at `https://gamingservices.xsolla.com/pricing` for current numbers rather than quoting bands as authoritative.
 
@@ -59,7 +59,7 @@ If the user pastes an actual `5xx` response they hit (not a hypothetical), do no
 - Read `references/catalogs/modules.md` or `references/catalogs/sdks.md` for fast scans when the user asks "what modules exist?" / "what SDKs exist?".
 - Read `references/catalogs/marketing-to-service.md` whenever the user mixes marketing names (Foundations / Online / Multiplayer / "Identity & Access" / "Wallets & Payments" / etc.) with SDK or spec names (`iam`, `platform`, `lobby`, `social.json`, etc.), or asks which spec backs a given module/feature, or is confused by a filename like `social.json` or `platform.json`.
 - Read `references/ecosystem/<name>.md` when the question is about when to bring in a peer skill / product (Extend / AMS / ADT / Matchmaking / Access).
-- For permission-shaped questions, read `references/security/iam-authorization-preflight.md` before any module or synthetic permission reference. Use `Bash` only for read-only evidence gathering: locating project runtime config, reading XGS base URLs, checking `xgs config`, `xgs profile`, `xgs auth status`, `xgs describe`, generated command help only as fallback, and `xgs iam client-config list-permissions --exclude-permissions false --output -`. Do not run `xgs auth login`, create, update, delete, grant, revoke, or any other mutation from `ask`.
+- For permission-shaped questions, read `references/security/iam-authorization-preflight.md` before any module or synthetic permission reference. Use `Bash` only for read-only evidence gathering: locating project runtime config, reading XGS base URLs, checking `ags config`, `ags profile`, `ags auth status`, `ags describe`, generated command help only as fallback, and `ags iam client-config list-permissions --exclude-permissions false --output -`. Do not run `ags auth login`, create, update, delete, grant, revoke, or any other mutation from `ask`.
 - If the user actually wants to **apply** a permission change (add / update / delete a permission on an existing IAM or OAuth client) rather than understand one, scope it with the preflight as usual, then hand off: tell them to run `/xgs manage-permissions` to apply it. `ask` explains and scopes; it never mutates.
 - Never read subskill files. Those are for other subskills.
 - Never read peer skill files directly, including the `xgs-extend` skill's files. For deep Matchmaking or AMS questions, route to `capabilities/matchmaking/router.md` or `capabilities/ams/router.md` rather than answering from memory. For ADT operations, hand off to `/adt`.
@@ -114,7 +114,7 @@ If the question is completely outside the references:
 
 1. Say plainly that the reference doesn't cover it.
 2. Answer whichever adjacent part the reference *does* cover, if any.
-3. Link the developer to `https://docs.gamingservices.xsolla.com/` or suggest contacting Xsolla support.
+3. Link the developer to `https://docs.accelbyte.io/` or suggest contacting Xsolla support.
 4. If the question is really an Extend / AMS / Matchmaking / ADT question, do the redirect (see SKILL.md routing).
 
 Do not fabricate a plausible-sounding answer.
@@ -131,7 +131,7 @@ Do not fabricate a plausible-sounding answer.
    - Identify caller type and target XGS API/SDK operation from the user's wording and project files.
    - Detect environment from project runtime config before CLI defaults. For Godot, read `project.godot`; for Unreal, read `Config/DefaultEngine.ini`; for Unity, read the Xsolla Gaming Services SDK config asset/json if present; for Web/custom apps, read `.env` or app config.
    - Check XGS CLI profile/config only as read-only supporting evidence. If project config and CLI target disagree, stop and report the mismatch.
-   - Use `xgs describe` when available to discover the required resource/action; use generated command help only as a fallback. If the environment is Public Cloud, map that resource through `references/synthetic/public-cloud-client-permission-groups.md`; otherwise do not use Public Cloud groups.
+   - Use `ags describe` when available to discover the required resource/action; use generated command help only as a fallback. If the environment is Public Cloud, map that resource through `references/synthetic/public-cloud-client-permission-groups.md`; otherwise do not use Public Cloud groups.
    - If the environment or permission cannot be verified, report the exact evidence gap instead of guessing.
 5. **Conditional reads.** Only what the question needs:
    - Cost / scope / vs.-alternatives → `references/faq.md`.
@@ -156,7 +156,7 @@ Do not fabricate a plausible-sounding answer.
 
 Redirect rather than answering when:
 
-- **Extend specifics** — Override / Event Handler / Service Extension / App UI / `extend-helper-cli` / Extend SDKs (Go/Python/C#/Java) → `/xgs-extend`.
+- **Extend specifics** — Override / Event Handler / Service Extension / App UI / `ags extend` / Extend SDKs (Go/Python/C#/Java) → `/xgs-extend`.
 - **Deep matchmaking** — rule design / MMR / ticket lifecycle / region routing → `/xgs matchmaking`.
 - **AMS operations** — fleet / warmed pools / watchdog / regional rollout → `/xgs ams`.
 - **ADT** — build distribution / crash reporting / playtest → `/adt`.
@@ -227,7 +227,7 @@ references/faq.md.
 User: How do I write an Extend Override for matchmaking?
 
 That's an Extend question. Run `/xgs-extend ask` — it owns the Override
-pattern conversation end-to-end. (`/xgs` knows Extend exists and where it
+pattern conversation end-to-end. (`/ags` knows Extend exists and where it
 fits, but doesn't own its workflow.)
 ```
 

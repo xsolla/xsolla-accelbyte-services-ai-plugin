@@ -5,7 +5,7 @@ note: The authoritative list of override points lives in the Admin Portal for th
   target namespace and changes with XGS releases. This file is a STARTER TABLE, not
   an exhaustive reference.
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/services/extend/
 see-also:
 - '[events.md](events.md)'
 - '[slo.md](../production/slo.md)'

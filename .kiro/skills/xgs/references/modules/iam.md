@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[glossary.md](../glossary.md)'
 - '[headless-account-linking.md](../cookbook/headless-account-linking.md)'
@@ -42,7 +42,7 @@ When sold standalone, IAM is Xsolla Access** — see `references/ecosystem/acces
 
 ## Where to look in the docs
 
-- AccelByte IAM docs: `https://docs.gamingservices.xsolla.com/`
+- AccelByte IAM docs: `https://docs.accelbyte.io/`
 - Glossary entries: `references/glossary.md` — IAM, namespace, IAM client, OAuth 2.0, token, refresh token, headless account, account linking, permission, role.
 
 ## Where this module ends

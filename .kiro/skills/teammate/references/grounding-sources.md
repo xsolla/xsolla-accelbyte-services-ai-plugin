@@ -6,12 +6,12 @@ description: Where a teammate finding's citation legitimately comes from — the
   a citation, and the honest coverage gaps.
 last-verified: 2026-08-18
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/release-notes/
-- https://docs.gamingservices.xsolla.com/gaming-services/knowledge-base/graceful-disruption-handling/
-- https://docs.gamingservices.xsolla.com/policies/rate-limit/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/release-notes/
+- https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/
+- https://docs.accelbyte.io/policies/rate-limit/
 - https://github.com/AccelByte/accelbyte-go-sdk
-- https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk
-- https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk
+- https://github.com/AccelByte/accelbyte-unity-sdk
+- https://github.com/AccelByte/accelbyte-unreal-sdk-plugin
 see-also:
 - '[grounding-rules.md](grounding-rules.md)'
 - '[incomplete-integrations.md](detectors/incomplete-integrations.md)'
@@ -45,7 +45,7 @@ tool/MCP the studio has installed.
 | **XGS release notes** (`.../knowledge-base/release-notes/`) | A | Deprecations of **client** (Unity/Unreal) SDK calls — per version, with the removal version | Public, always available |
 | **Engine SDK source at the version the project has** | A | Client SDK calls the source deprecates — `[Obsolete]` on Unity; on Unreal a rare `[[deprecated]]` attribute or, far more often, a doc comment — including an overload deprecated in-place that no release note announces | Public. On Unity the ref comes from the repo's own manifest; on Unreal there is no pin, and the version is self-reported by the plugin copy |
 | **XGS API MCP** (`get_token_info`, GET `run-apis`; `search-apis` / `describe-apis`) | B / A | **Nothing.** It supplies live config (enabled-vs-called) as *evidence* — moving `confidence`, refuting candidates — and the non-deprecated API surface for discovery | Live reads need credentials (Stage 3); surface enumeration is offline |
-| Xsolla docs** (`docs.gamingservices.xsolla.com/gaming-services/modules/…`) | A | Per-module integration best-practices and public reference | Public, always available — the floor when no MCP is present |
+| Xsolla docs** (`docs.accelbyte.io/gaming-services/modules/…`) | A | Per-module integration best-practices and public reference | Public, always available — the floor when no MCP is present |
 | Xsolla knowledge base and policies** (`…/knowledge-base/…`, `…/policies/rate-limit/`) | A | Cross-service practices no single module owns — retry, reconnection, rate limits, disruption handling, and the SDK versions each became automatic in | Public, always available |
 | **`xgs` skill references** | A | Module facts, security/auth rules, SDK-detection heuristics — the XGS family's maintained representation of Xsolla facts. Reason from these; they are **not** a citable target | Present when the XGS family is installed alongside this skill |
 | **Wiki grounding tools** (`wiki_search` / `wiki_read` / `wiki_read_source` / `wiki_list`) | C | Cross-cutting prose from Xsolla's global, public documentation corpus — one deployment, the same for every studio. **Not** your studio's own material, which reaches you under two other prefixes and grounds nothing (rows below) | Optional; degrades silently when absent, and independently of whether either studio-scoped toolset is available |
@@ -118,16 +118,16 @@ deprecated operations by design.
 ### Best-practices → the module docs, and the knowledge base
 
 The `incomplete-integrations` and `auth-token-safety` playbooks cite the deepest
-`docs.gamingservices.xsolla.com/gaming-services/modules/…` page that states the practice. These
+`docs.accelbyte.io/gaming-services/modules/…` page that states the practice. These
 are public and always available. A studio's installed Unity how-to knowledge base
 can corroborate a practice at the client-method level, but **cite the live module
 docs, not the knowledge base's own `source_url`** — those links may be stale.
 
 `error-resilience` cites a second family of public pages, because the practices it
 asserts are not per-module: Xsolla states them once, for every service at once,
-under `docs.gamingservices.xsolla.com/gaming-services/knowledge-base/…` (the *graceful
+under `docs.accelbyte.io/gaming-services/knowledge-base/…` (the *graceful
 disruption handling* pages and *XGS best practices*) and under
-`docs.gamingservices.xsolla.com/policies/rate-limit/`. These are as citable as the module docs
+`docs.accelbyte.io/policies/rate-limit/`. These are as citable as the module docs
 and carry the same requirement — cite the page that states the practice, at the
 depth it is stated. They are also **version-bearing**: the retry and reconnection
 pages name the exact SDK versions where a behaviour became automatic, which is
@@ -164,7 +164,7 @@ the fact. Do not tell the reader to follow a `see-also` entry to get there: an
 not one they can open. One marker backs both skills, which is why the two never
 disagree — but a **marker is not a citation**, and neither is an `xgs` reference.
 Both are things
-to reason from. What a finding *cites* is the live `docs.gamingservices.xsolla.com` page the fact
+to reason from. What a finding *cites* is the live `docs.accelbyte.io` page the fact
 rests on: an exported Report travels to readers who have no skill installed, and
 `validate` accepts no scheme for a sibling file anyway. So use the `xgs` reference to
 decide *whether* the finding is real, then cite the public page that states it — and
@@ -190,7 +190,7 @@ a parallel copy that drifts.
   Find the deeper page, or suppress the finding and name what would settle it.
   Do not ship it live at lower `confidence` — confidence is about the code, not
   about the documentation ([`grounding-rules.md`](grounding-rules.md)).
-- Never invent a `docs.gamingservices.xsolla.com` URL to stand in for a missing deep link —
+- Never invent a `docs.accelbyte.io` URL to stand in for a missing deep link —
   cite the SDK source link instead.
 
 ## Coverage gaps (state them, do not paper over them)

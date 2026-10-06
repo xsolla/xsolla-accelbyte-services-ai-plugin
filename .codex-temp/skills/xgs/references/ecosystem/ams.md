@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/
 - https://gamingservices.xsolla.com/multiplayer-servers
 see-also:
 - '[overview.md](../overview.md)'
@@ -90,7 +90,7 @@ When the user has decided they want AMS, route them to the nested capability:
 For broader context outside this repo:
 
 - Xsolla AMS product page: `https://gamingservices.xsolla.com/multiplayer-servers`.
-- Xsolla AMS docs: `https://docs.gamingservices.xsolla.com/`.
+- Xsolla AMS docs: `https://docs.accelbyte.io/`.
 - Xsolla sales / Delivery Manager for fleet sizing and contract conversations.
 
 The SDK side of server allocation (how a game client gets the allocated server's address from XGS Sessions) is covered in `/xgs integrate` and `references/modules/session.md` — that part stays in `/xgs` because it's about the game-client integration, not about operating the AMS fleet.

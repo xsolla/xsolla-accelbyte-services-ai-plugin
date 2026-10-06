@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-18
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/getting-started/setup-game-sdk/unreal-sdk/
+- https://docs.gamingservices.xsolla.com/gaming-services/services/getting-started/unreal-sdk/
 - https://docs.unrealengine.com/
 see-also:
 - '[unreal.md](unreal.md)'

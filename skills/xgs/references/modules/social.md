@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[lobby.md](lobby.md)'
 - '[iam.md](iam.md)'
@@ -37,4 +37,4 @@ Friends, blocking, notifications. The relationship-graph layer of XGS — durabl
 
 ## Where to look in the docs
 
-- Xsolla Social docs: `https://docs.gamingservices.xsolla.com/`
+- Xsolla Social docs: `https://docs.accelbyte.io/`

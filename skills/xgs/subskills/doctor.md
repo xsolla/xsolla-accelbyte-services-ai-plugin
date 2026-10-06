@@ -7,8 +7,8 @@ allowed-tools: Read Glob Bash
 model: sonnet
 last-verified: 2026-07-21
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://github.com/AccelByte/xgs-api-mcp-server
+- https://docs.accelbyte.io/
+- https://github.com/AccelByte/ags-api-mcp-server
 see-also:
 - '[auth-failures.md](../references/debug/auth-failures.md)'
 - '[mcp-auth-recovery.md](../../xsolla/references/mcp-auth-recovery.md)'
@@ -49,7 +49,7 @@ Don't fabricate causes. If the symptom doesn't fit a known signature, say so and
 
 - `Read` references and config files.
 - `Glob` to find logs / config.
-- `Bash` for **read-only** queries - `git log`, log tailing, `xgs auth status`, `xgs doctor`, `xgs describe`, and generated XGS CLI list / get / show commands. Never for `xgs ... create`, `xgs ... delete`, `xgs ... update`, `xgs ... kick`, or any mutation.
+- `Bash` for **read-only** queries - `git log`, log tailing, `ags auth status`, `ags doctor`, `ags describe`, and generated XGS CLI list / get / show commands. Never for `xgs ... create`, `xgs ... delete`, `xgs ... update`, `xgs ... kick`, or any mutation.
 - Follow `references/observe/cli-commands.md#rules-of-engagement-for-llms` for XGS CLI discovery and JSON output.
 - Don't read other subskills until you're handing off.
 
@@ -137,9 +137,9 @@ For permission-shaped symptoms, run the authorization preflight in read-only mod
 
 Use read-only XGS CLI discovery when available:
 
-- `xgs auth status --format json`
-- `xgs describe iam`
-- `xgs describe iam clients list`
+- `ags auth status --format json`
+- `ags describe iam`
+- `ags describe iam clients list`
 - generated IAM client / login-method list or show commands with `--format json`
 
 Don't apply fixes. Don't run mutating commands.

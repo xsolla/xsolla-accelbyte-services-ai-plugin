@@ -1,8 +1,8 @@
 ---
 last-verified: 2026-08-17
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/tool-utilities/grafana-cloud-observability/access-grafana-cloud/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/matchmaking-x-ray-guide/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/tool-utilities/grafana-cloud-observability/access-grafana-cloud/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/matchmaking-x-ray-guide/
 - https://github.com/grafana/mcp-grafana
 see-also:
 - '[cli-commands.md](cli-commands.md)'

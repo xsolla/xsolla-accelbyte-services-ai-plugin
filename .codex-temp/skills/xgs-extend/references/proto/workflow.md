@@ -5,7 +5,7 @@ note: Canonical proto regen workflow. The template's Makefile is always king —
   `subskills/proto.md`. This file documents the dual-branch pattern every template
   uses and what each branch does.
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/services/extend/
 - https://github.com/AccelByte/extend-event-handler-go
 - https://github.com/AccelByte/extend-service-extension-go
 - https://github.com/AccelByte/accelbyte-api-proto

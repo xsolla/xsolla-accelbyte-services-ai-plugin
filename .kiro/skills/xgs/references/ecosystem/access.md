@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-08-25
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/
 see-also:
 - '[overview.md](../overview.md)'
 - '[iam.md](../modules/iam.md)'
@@ -13,7 +13,7 @@ see-also:
 
 Pointer reference. Xsolla Access** is the standalone-packaging name for the XGS Identity & Access (IAM) module — for studios that need cross-platform player authentication and live identity management without committing to the full XGS platform.
 
-> **Status note (verified 2026-04-29).** There is currently **no public marketing product page** for Access at `gamingservices.xsolla.com/access` or `gamingservices.xsolla.com/products/access`. The Identity & Access module lives inside the XGS docs at `docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/`. Treat "Access" as a packaging concept that internal sales / sources describe; route customers to the docs IAM module page or to Xsolla sales for the standalone offering specifics.
+> **Status note (verified 2026-04-29).** There is currently **no public marketing product page** for Access at `gamingservices.xsolla.com/access` or `gamingservices.xsolla.com/products/access`. The Identity & Access module lives inside the XGS docs at `docs.accelbyte.io/gaming-services/modules/foundations/identity-access/`. Treat "Access" as a packaging concept that internal sales / sources describe; route customers to the docs IAM module page or to Xsolla sales for the standalone offering specifics.
 
 ---
 

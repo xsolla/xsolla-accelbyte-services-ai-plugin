@@ -7,7 +7,7 @@ allowed-tools: Read Write Glob Bash
 model: sonnet
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[modules-checklist.md](../references/init/modules-checklist.md)'
 - '[marketing-to-service.md](../references/catalogs/marketing-to-service.md)'

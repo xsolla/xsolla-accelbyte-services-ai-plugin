@@ -3,10 +3,10 @@ patch: ts
 language: go
 app-types:
 - service-extension
-docs: https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/extend-task-scheduler/
+docs: https://docs.accelbyte.io/gaming-services/modules/foundations/extend/extend-task-scheduler/
 last-verified: 2026-04-21
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/extend/extend-task-scheduler/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/extend-task-scheduler/
 - https://github.com/AccelByte/extend-service-extension-with-task-scheduler-go
 - https://github.com/AccelByte/extend-service-extension-with-task-scheduler-go/blob/master/pkg/proto/task_scheduler/task_scheduler.proto
 see-also:

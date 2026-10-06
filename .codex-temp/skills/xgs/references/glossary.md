@@ -1,9 +1,9 @@
 ---
-last-verified: 2026-08-25
+last-verified: 2026-09-23
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://docs.gamingservices.xsolla.com/gaming-services/getting-started/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/
+- https://docs.accelbyte.io/
+- https://docs.gamingservices.xsolla.com/gaming-services/services/getting-started/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/legal/manage-user-data-portability-and-erasure/
 see-also:
 - '[overview.md](overview.md)'
 - '[faq.md](faq.md)'
@@ -157,9 +157,9 @@ Terms that come up repeatedly across Xsolla Gaming Services. One line where poss
 
 ## Tooling
 
-**XGS CLI.** The `xgs` binary for namespace, IAM, profile, auth, diagnostics, and generated XGS API commands. Distributed as prebuilt archives from `https://github.com/AccelByte/accelbyte-ags-cli/releases/latest`; install the asset that matches the user's OS/architecture and put `xgs` / `xgs.exe` on the user's `PATH`. Not the same tool as `extend-helper-cli`, which is Extend-specific.
+**XGS CLI.** The `ags` binary for namespace, IAM, profile, auth, diagnostics, generated XGS API commands, and — via `ags extend` — the full Extend app lifecycle (build, deploy, logs, config). Distributed as prebuilt archives from `https://github.com/AccelByte/accelbyte-ags-cli/releases/latest`; install the asset that matches the user's OS/architecture and put `xgs` / `ags.exe` on the user's `PATH`.
 
-**`extend-helper-cli`.** The Extend-specific CLI — builds, pushes, and deploys Extend apps; also fetches logs and health for Extend apps. Extend-only; XGS uses its own CLI for namespace work. See `/xgs-extend install-cli`.
+**`ags extend`.** The Extend-specific command group within the XGS CLI — builds, pushes, and deploys Extend apps; manages config variables and secrets; opens a database tunnel. There is no separate Extend-only binary anymore — see `/xgs-extend install-cli`, which now points at `/xgs install-cli`.
 
 **MCP server.** Model Context Protocol server. Xsolla ships **two** MCP servers that connect AI IDEs to XGS context:
 
@@ -170,7 +170,7 @@ Both ship with this plugin's MCP configuration, in whichever file your IDE reads
 
 **SDK (Game Engine).** The XGS client library for a specific game engine. Currently: **Unreal, Unity, Godot, Roblox**. Used by game clients and dedicated game servers. Each Game Engine SDK wraps the same underlying REST + OpenAPI surface.
 
-**SDK (TypeScript Web).** A standalone TypeScript library for web apps that need to talk to XGS — admin / live-ops dashboards, web companion apps, browser-based tooling. Sits alongside the Game Engine SDKs as a sibling, not a subset. Owned by `/xgs`.
+**SDK (TypeScript Web).** A standalone TypeScript library for web apps that need to talk to XGS — admin / live-ops dashboards, web companion apps, browser-based tooling. Sits alongside the Game Engine SDKs as a sibling, not a subset. Owned by `/ags`.
 
 **SDK (Extend).** A different SDK family — Go, Python, C#, Java — used **by Extend apps** (not by game clients) to talk back to XGS from inside Xsolla's infrastructure. Owned by `/xgs-extend`. If a developer says "the Go SDK" or "the Python SDK" in an Xsolla context, they mean this family.
 

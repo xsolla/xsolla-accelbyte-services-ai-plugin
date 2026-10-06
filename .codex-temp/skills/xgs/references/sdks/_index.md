@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-09-15
 sources:
-- https://docs.gamingservices.xsolla.com/
+- https://docs.accelbyte.io/
 see-also:
 - '[deprecation-check.md](deprecation-check.md)'
 - '[unreal.md](game-engine/unreal.md)'

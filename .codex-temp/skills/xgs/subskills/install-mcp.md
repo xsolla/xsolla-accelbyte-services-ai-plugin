@@ -6,7 +6,7 @@ allowed-tools: Read Edit Bash Glob
 model: sonnet
 last-verified: 2026-08-17
 sources:
-- https://github.com/AccelByte/xgs-api-mcp-server
+- https://github.com/AccelByte/ags-api-mcp-server
 - https://github.com/grafana/mcp-grafana
 see-also:
 - '[install-cli.md](install-cli.md)'

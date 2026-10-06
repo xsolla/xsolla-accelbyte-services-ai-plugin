@@ -110,5 +110,5 @@ ADT is independent but plays nicely with XGS:
 For broader context outside this repo:
 
 - Xsolla ADT product page: `https://gamingservices.xsolla.com/development-toolkit`.
-- Xsolla ADT docs: `https://docs.gamingservices.xsolla.com/`.
+- Xsolla ADT docs: `https://docs.accelbyte.io/`.
 - Xsolla sales for licensing and console DevKit setup.

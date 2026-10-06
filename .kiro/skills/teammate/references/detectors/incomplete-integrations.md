@@ -4,12 +4,12 @@ description: A capability is called but its required companion wiring is absent.
   (channel-A) signals, the finding each produces, and its grounding.
 last-verified: 2026-07-26
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/unity-integrating-matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/integrating-matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configure-matchmaking-for-a-specific-region/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/unity-integrating-matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/integrating-matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-matchmaking-for-a-specific-region/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/
+- https://docs.accelbyte.io/gaming-services/modules/online/statistics/
 see-also:
 - '[health-check.md](../../subskills/health-check.md)'
 - '[grounding-rules.md](../grounding-rules.md)'
@@ -85,30 +85,30 @@ fixed suppression-only kind.
 - The Lobby-WebSocket match-notification requirement and the QoS-before-ticket
   step are grounded in the matchmaking integration docs — **cite the page for the
   engine the repo actually uses.** The
-  [Unity page](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/unity-integrating-matchmaking/)
+  [Unity page](https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/unity-integrating-matchmaking/)
   states both facts at the method level ("Connect to the Lobby service as soon as
   the user has successfully logged in", the `MatchmakingV2MatchFound` listener, and
   `QosManager.GetAllServerLatencies` for the ticket's `latencies`). The
-  [Unreal page](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/integrating-matchmaking/)
+  [Unreal page](https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/integrating-matchmaking/)
   covers the Lobby prerequisite and the notification list but says **nothing about
   latencies or QoS** — do not cite it for `matchmaking-empty-qos`; that claim's
   engine-neutral source is
-  [configure matchmaking for a specific region](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configure-matchmaking-for-a-specific-region/).
+  [configure matchmaking for a specific region](https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-matchmaking-for-a-specific-region/).
   The `xgs` skill maps the Lobby↔Session notification flow — Session notifies
   players of the allocated server endpoint over the notification channel — in
   `xgs/references/integrate/lobby-session.md`; reuse it for
   `matchmaking-no-notification-handler`, and cite the engine's integration page.
 - The AMS drain handler and the watchdog `:5555` / `SendServerReady` signals are
   grounded in the
-  [dedicated-server SDK](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/)
+  [dedicated-server SDK](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/integrate-dedicated-servers-with-the-sdk/)
   and
-  [watchdog-protocol](https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/)
+  [watchdog-protocol](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/ams-watchdog-protocol/)
   docs. The `xgs` AMS reference `xgs/capabilities/ams/sdk.md` names
   the ready/drain signals, the Unity `OnDrainReceived` / Unreal `SendServerReady`
   handlers, and the exit-gracefully-on-drain requirement — reuse it for
   `ams-no-drain-handler`.
 - The leaderboards-read-from-Statistics relationship is grounded in the
-  [Statistics docs](https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/).
+  [Statistics docs](https://docs.accelbyte.io/gaming-services/modules/online/statistics/).
   The `xgs` skill states it directly in `xgs/references/modules/statistics.md`
   ("Leaderboards commonly rank players from a stat code"; "The Rewards
   module listens to stat update events and grants rewards") — reuse it for

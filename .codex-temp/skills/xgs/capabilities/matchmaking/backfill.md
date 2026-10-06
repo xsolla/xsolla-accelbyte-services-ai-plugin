@@ -1,9 +1,9 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/managing-backfill-ticket/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/understanding-backfill-ticket-lifecycle/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/managing-backfill-ticket/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/understanding-backfill-ticket-lifecycle/
 see-also:
 - '[overview.md](references/overview.md)'
 ---

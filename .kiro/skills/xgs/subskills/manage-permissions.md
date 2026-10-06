@@ -9,8 +9,8 @@ allowed-tools: Read Bash Glob
 model: sonnet
 last-verified: 2026-07-20
 sources:
-- https://docs.gamingservices.xsolla.com/
-- https://github.com/AccelByte/xgs-api-mcp-server
+- https://docs.accelbyte.io/
+- https://github.com/AccelByte/ags-api-mcp-server
 see-also:
 - '[iam-authorization-preflight.md](../references/security/iam-authorization-preflight.md)'
 - '[public-cloud-client-permission-groups.md](../references/synthetic/public-cloud-client-permission-groups.md)'
@@ -30,7 +30,7 @@ Every change here is scoped by the authorization preflight first, then applied t
 
 <grounding_rules>
 
-Scope every change through `references/security/iam-authorization-preflight.md` before touching a client. Don't invent permission resource strings, action values, `groupId`s, or command/body shapes. Select the live tool using the shared `xsolla` policy, then discover the exact required resource/action and mutation operation from that tool — XGS API MCP `describe-apis`, or `xgs describe` with generated help only as a fallback — not from memory or from another XGS version. For Public Cloud, map the resource to a permission group with `references/synthetic/public-cloud-client-permission-groups.md`; do not use that group model until environment detection resolves to Public Cloud.
+Scope every change through `references/security/iam-authorization-preflight.md` before touching a client. Don't invent permission resource strings, action values, `groupId`s, or command/body shapes. Select the live tool using the shared `xsolla` policy, then discover the exact required resource/action and mutation operation from that tool — XGS API MCP `describe-apis`, or `ags describe` with generated help only as a fallback — not from memory or from another XGS version. For Public Cloud, map the resource to a permission group with `references/synthetic/public-cloud-client-permission-groups.md`; do not use that group model until environment detection resolves to Public Cloud.
 
 If the exact mutation operation for the environment isn't exposed by the CLI or the MCP server, say so and route to the Admin Portal owner. Do not approximate a write you can't verify.
 
@@ -40,7 +40,7 @@ If the exact mutation operation for the environment isn't exposed by the CLI or 
 
 - `Read` for `references/security/iam-authorization-preflight.md`, `references/synthetic/public-cloud-client-permission-groups.md`, and `references/observe/cli-commands.md`.
 - `Glob` to locate project runtime config when the target namespace must come from a game project on disk.
-- `Bash` for the XGS CLI when it's installed and authenticated. Use read-only discovery (`xgs describe` first, `--help` only as fallback, `xgs iam clients get/list`, `xgs iam client-config list-permissions`) freely; run state-changing commands only after showing the command/body and receiving explicit confirmation.
+- `Bash` for the XGS CLI when it's installed and authenticated. Use read-only discovery (`ags describe` first, `--help` only as fallback, `ags iam clients get/list`, `ags iam client-config list-permissions`) freely; run state-changing commands only after showing the command/body and receiving explicit confirmation.
 - When the XGS API MCP server is configured for this environment, prefer its `search-apis` / `describe-apis` / `run-apis` tools for overlapping remote operations. Use the CLI when MCP is unavailable or lacks the required capability. Treat `run-apis` write operations (`POST` / `PUT` / `PATCH` / `DELETE`) as mutations under the same confirmation gate; the tool itself also prompts for consent.
 - After selecting a path, an authentication or authorization failure, missing consent, or required confirmation is a stop condition on that path. Do not switch tools to bypass it.
 - Don't read other subskills except when redirecting (see Error handling).
@@ -52,8 +52,8 @@ If the exact mutation operation for the environment isn't exposed by the CLI or 
 
 Before changing anything, confirm:
 
-1. Select the discovery + mutation path using the shared `xsolla` policy, then verify that path's availability and auth state. Prefer the XGS API MCP server for overlapping remote operations; use the XGS CLI (`xgs --version`, `xgs auth status`) only when MCP is unavailable or lacks the required capability. If the selected path has an auth, consent, or confirmation failure, stop on that path. If neither tool has the capability, route to `/xgs install-cli` or `/xgs install-mcp`, or hand the change to the Admin Portal owner, and stop.
-2. The target **client ID** is known. If the user only describes the client ("my dedicated server client"), discover it read-only (`xgs iam clients list --namespace <ns> --format json` or the MCP equivalent) and confirm which client before mutating.
+1. Select the discovery + mutation path using the shared `xsolla` policy, then verify that path's availability and auth state. Prefer the XGS API MCP server for overlapping remote operations; use the XGS CLI (`ags --version`, `ags auth status`) only when MCP is unavailable or lacks the required capability. If the selected path has an auth, consent, or confirmation failure, stop on that path. If neither tool has the capability, route to `/xgs install-cli` or `/xgs install-mcp`, or hand the change to the Admin Portal owner, and stop.
+2. The target **client ID** is known. If the user only describes the client ("my dedicated server client"), discover it read-only (`ags iam clients list --namespace <ns> --format json` or the MCP equivalent) and confirm which client before mutating.
 3. The target **namespace** is known. For game projects, derive it from project runtime config (Unreal `Config/DefaultEngine.ini`, Unity SDK config asset/json, Web/custom `.env`) before CLI defaults. For pure ops contexts, take it from explicit user input. If project config and CLI profile disagree, stop and report the mismatch.
 4. The **environment model** is resolved (Public Cloud vs Private Cloud / BYOC vs unknown) per the preflight, because it decides whether the change is expressed as a permission group or a free-form resource/action.
 
@@ -122,15 +122,15 @@ Read `references/security/iam-authorization-preflight.md` and follow it to:
 - Detect the environment (Public Cloud vs Private Cloud / BYOC vs unknown). If unknown, report the missing evidence instead of guessing the format.
 - Discover the exact resource and action the change concerns through the selected path, rather than guessing the string:
   - **XGS API MCP server** — `search-apis` / `describe-apis` for the operation and its auth requirements; preferred for overlapping remote discovery.
-  - **XGS CLI** — `xgs describe <service> <resource> <method>`, generated `--help` only as fallback, and JSON output; use when MCP is unavailable or lacks the required capability.
+  - **XGS CLI** — `ags describe <service> <resource> <method>`, generated `--help` only as fallback, and JSON output; use when MCP is unavailable or lacks the required capability.
 
-For Public Cloud, map the discovered resource to its permission group with `references/synthetic/public-cloud-client-permission-groups.md` (catalog command `xgs iam client-config list-permissions --exclude-permissions false --output -`, endpoint `GET /iam/v3/admin/clientConfig/permissions`). The action bits are `1=CREATE 2=READ 4=UPDATE 8=DELETE`.
+For Public Cloud, map the discovered resource to its permission group with `references/synthetic/public-cloud-client-permission-groups.md` (catalog command `ags iam client-config list-permissions --exclude-permissions false --output -`, endpoint `GET /iam/v3/admin/clientConfig/permissions`). The action bits are `1=CREATE 2=READ 4=UPDATE 8=DELETE`.
 
 ### Step 3: Read the client's current permissions
 
 Before changing anything, read the current state so the diff is real, not assumed:
 
-- **CLI** — discover and run the client read command (`xgs describe iam clients get`, then `xgs iam clients get --namespace <ns> --client-id <id> --format json`).
+- **CLI** — discover and run the client read command (`ags describe iam clients get`, then `ags iam clients get --namespace <ns> --client-id <id> --format json`).
 - **MCP** — `run-apis` on `GET /iam/v3/admin/namespaces/{namespace}/clients/{clientId}`.
 
 Identify whether the requested permission/action is already present, partially present (some actions), or absent. This decides add vs update vs no-op, and prevents an accidental over-grant.
@@ -157,7 +157,7 @@ Use `--skeleton` / `--dry-run` (CLI) or `describe-apis` (MCP) to build the body.
 
 Get explicit confirmation per `action_safety`. Then run the mutation through the path selected during preflight:
 
-- **CLI** — run the confirmed `xgs iam clients ...` command. On PowerShell, write JSON bodies to a file and pass `--json @file` after verifying that flag with `xgs describe`; use `--help` only if `describe` does not expose flag details.
+- **CLI** — run the confirmed `ags iam clients ...` command. On PowerShell, write JSON bodies to a file and pass `--json @file` after verifying that flag with `ags describe`; use `--help` only if `describe` does not expose flag details.
 - **MCP** — `run-apis` with the confirmed method, path, and body. Its write-op consent prompt is in addition to — not a replacement for — the confirmation you already showed.
 
 Apply one change at a time when the user asked for several, so each is individually confirmable and reversible.
@@ -173,7 +173,7 @@ Re-read the client's permissions (Step 3 command) and confirm the resource/actio
 ```
 User: /xgs manage-permissions — give my dedicated server client the AMS local DS create permission.
 
-Skill: Preconditions: ✓ xgs authenticated.
+Skill: Preconditions: ✓ ags authenticated.
        Preflight: caller = game server ⇒ confidential client (✓ client abc123 is confidential).
        Environment: Private Cloud (base URL not on gamingservices.xsolla.com) ⇒ free-form resource string.
        Discovered required permission: NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]
@@ -230,7 +230,7 @@ Skill: Environment: Public Cloud (base URL on gamingservices.xsolla.com) ⇒ per
        Catalog match: Session / Game Session / g_game_session covers READ (action 2).
 
        I'll assign that group's session-read permission to the client. Let me
-       discover the exact assignment command with `xgs describe` before showing
+       discover the exact assignment command with `ags describe` before showing
        the body to confirm.
        …
 ```

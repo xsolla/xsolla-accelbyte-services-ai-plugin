@@ -1,9 +1,9 @@
 ---
 last-verified: 2026-05-08
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/how-to/create-an-ams-account/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/how-to/link-ams-accounts/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/multiplayer-servers/how-to/unlink-ams-accounts/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/how-to/create-an-ams-account/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/how-to/link-ams-accounts/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/how-to/unlink-ams-accounts/
 see-also:
 - '[overview.md](references/overview.md)'
 - '[upload.md](upload.md)'

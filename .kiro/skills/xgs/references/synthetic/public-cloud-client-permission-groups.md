@@ -9,16 +9,16 @@ see-also:
 
 Use this synthetic reference when translating an XGS resource permission into the grouped IAM client permission model used in Public Cloud.
 
-This applies only to **Public Cloud** environments — those whose XGS base URL is on `gamingservices.xsolla.com`. In **Private Cloud / BYOC** (any host not on `gamingservices.xsolla.com`, often a customer's own custom domain), permissions are free-form resource strings: the resource permission discovered with `xgs describe` is the final answer, and there is no group to map to. Confirm the environment per `../security/iam-authorization-preflight.md` before applying this mapping.
+This applies only to **Public Cloud** environments — those whose XGS base URL is on `gamingservices.xsolla.com`. In **Private Cloud / BYOC** (any host not on `gamingservices.xsolla.com`, often a customer's own custom domain), permissions are free-form resource strings: the resource permission discovered with `ags describe` is the final answer, and there is no group to map to. Confirm the environment per `../security/iam-authorization-preflight.md` before applying this mapping.
 
 **Stop condition:** Do not use this file as the first source for a permission answer. First complete Environment Detection in `../security/iam-authorization-preflight.md` from project config, XGS CLI profile/config, or permission-catalog behavior. If the environment is unknown, report the resource/action plus the missing evidence; do not choose a Public Cloud group.
 
 ## Discovery Command
 
-After discovering the required resource permission with `xgs describe`, read the IAM client configuration catalog:
+After discovering the required resource permission with `ags describe`, read the IAM client configuration catalog:
 
 ```sh
-xgs iam client-config list-permissions --exclude-permissions false --output -
+ags iam client-config list-permissions --exclude-permissions false --output -
 ```
 
 The endpoint behind the command is `GET /iam/v3/admin/clientConfig/permissions`. It requires an authenticated CLI session for the target XGS environment.
@@ -43,9 +43,9 @@ Use this action mapping when translating catalog entries:
 
 ## Lookup Workflow
 
-1. Use `xgs describe <service> <resource> <method>` to find the exact required resource permission and action.
+1. Use `ags describe <service> <resource> <method>` to find the exact required resource permission and action.
 2. Confirm Environment Detection resolved to Public Cloud.
-3. Run `xgs iam client-config list-permissions --exclude-permissions false --output -`.
+3. Run `ags iam client-config list-permissions --exclude-permissions false --output -`.
 4. Search `clientPermissions[].groups[].permissions[]` for the resource.
 5. Match the action bit to the required action.
 6. Report the module, group, `groupId`, resource, and covered actions.
@@ -54,7 +54,7 @@ If multiple groups contain the same resource, report the ambiguity and choose th
 
 ## Example
 
-If `xgs describe session game-sessions get` reports:
+If `ags describe session game-sessions get` reports:
 
 ```text
 NAMESPACE:{namespace}:SESSION:GAME [READ]

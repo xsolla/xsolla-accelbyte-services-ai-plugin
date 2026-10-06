@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-09-15
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/utilizing-statistic-cycle-to-track-users-progress-within-specific-time-frame/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/store-additional-data-in-user-statistic/
+- https://docs.accelbyte.io/gaming-services/modules/online/statistics/
+- https://docs.accelbyte.io/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/
+- https://docs.accelbyte.io/gaming-services/modules/online/statistics/utilizing-statistic-cycle-to-track-users-progress-within-specific-time-frame/
+- https://docs.accelbyte.io/gaming-services/modules/online/statistics/store-additional-data-in-user-statistic/
 see-also:
 - '[leaderboards.md](leaderboards.md)'
 - '[achievements.md](achievements.md)'
@@ -71,7 +71,7 @@ Statistics is wired only when a real XGS call proves the target stat can be used
 
 ## Where to look in the docs
 
-- Statistics overview: `https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/`
-- Server-authoritative statistics: `https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/`
-- Statistic cycles: `https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/utilizing-statistic-cycle-to-track-users-progress-within-specific-time-frame/`
-- Additional data: `https://docs.gamingservices.xsolla.com/gaming-services/modules/online/statistics/store-additional-data-in-user-statistic/`
+- Statistics overview: `https://docs.accelbyte.io/gaming-services/modules/online/statistics/`
+- Server-authoritative statistics: `https://docs.accelbyte.io/gaming-services/modules/online/statistics/implementing-server-authoritative-player-statistics/`
+- Statistic cycles: `https://docs.accelbyte.io/gaming-services/modules/online/statistics/utilizing-statistic-cycle-to-track-users-progress-within-specific-time-frame/`
+- Additional data: `https://docs.accelbyte.io/gaming-services/modules/online/statistics/store-additional-data-in-user-statistic/`

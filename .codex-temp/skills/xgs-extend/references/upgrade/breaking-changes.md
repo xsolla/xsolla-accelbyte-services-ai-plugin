@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-04-21
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/services/extend/
 see-also:
 - '[proto-changes.md](proto-changes.md)'
 - '[sdk-bumps.md](sdk-bumps.md)'

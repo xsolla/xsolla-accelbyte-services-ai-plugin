@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/
+- https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
 see-also:
 - '[overview.md](references/overview.md)'
 ---
@@ -144,7 +144,7 @@ These fields go in the ruleset JSON (same level as `matching_rule`), not the poo
 
 To restrict a ticket to a specific region, use the Unreal `SETTING_GAMESESSION_REQUESTEDREGIONS` setting (documented in the XGS Unreal OSS) or verify the current Unity ticket attribute name against the XGS docs before shipping — the attribute name for party-level region preference may vary by SDK version.
 
-> **Note:** `preferred_game_mode_region` in `party_attributes` is referenced in some community examples, but is not confirmed in current official documentation. Verify the supported field name against `https://docs.gamingservices.xsolla.com/gaming-services/modules/multiplayer/matchmaking/configure-matchmaking-for-a-specific-region/` before using.
+> **Note:** `preferred_game_mode_region` in `party_attributes` is referenced in some community examples, but is not confirmed in current official documentation. Verify the supported field name against `https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-matchmaking-for-a-specific-region/` before using.
 
 Use region restriction for:
 - Region-locked competitive tournaments.

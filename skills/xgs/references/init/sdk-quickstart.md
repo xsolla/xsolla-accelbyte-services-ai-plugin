@@ -1,8 +1,8 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://docs.gamingservices.xsolla.com/gaming-services/getting-started/
-- https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authentication/
+- https://docs.gamingservices.xsolla.com/gaming-services/services/getting-started/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/
 see-also:
 - '[install-sdk.md](../../subskills/install-sdk.md)'
 - '[_index.md](../sdks/_index.md)'
@@ -40,8 +40,8 @@ The first-call shape varies per engine and follows that engine's idioms:
 
 > **Don't quote specific SDK symbols here.** Method names and namespaces vary by SDK version and may change. **Point users at the SDK's own docs and GitHub repo for the current API:**
 >
-> - Unreal SDK: `https://github.com/accelbyte-sdk/xsolla-backend-unreal-sdk` (and `accelbyte-unreal-oss` for the OSS variant)
-> - Unity SDK: `https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk`
+> - Unreal SDK: `https://github.com/AccelByte/accelbyte-unreal-sdk-plugin` (and `accelbyte-unreal-oss` for the OSS variant)
+> - Unity SDK: `https://github.com/AccelByte/accelbyte-unity-sdk`
 > - Godot SDK: `https://github.com/AccelByte/accelbyte-godot-sdk`
 > - Roblox SDK: `https://github.com/AccelByte/accelbyte-roblox-sdk`
 > - TypeScript Web SDK: `https://github.com/AccelByte/accelbyte-typescript-sdk`

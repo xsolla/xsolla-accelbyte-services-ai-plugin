@@ -22,7 +22,7 @@
       {
         "capability": "identity-access",
         "call_sites": [
-          { "path": "Assets/Config/DefaultXsolla.ini", "line": 12 }
+          { "path": "Assets/Config/DefaultAccelByte.ini", "line": 12 }
         ]
       },
       {
@@ -48,12 +48,12 @@
       "confidence": "high",
       "title": "Confidential client secret present in a shipped game client",
       "location": {
-        "path": "Assets/Config/DefaultXsolla.ini",
+        "path": "Assets/Config/DefaultAccelByte.ini",
         "line": 12
       },
       "citations": [
         {
-          "source": "https://docs.gamingservices.xsolla.com/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/",
+          "source": "https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/",
           "note": "sample finding \u2014 severity and confidence are copied from the playbook: this one matches a row, and a discovered signal with no row takes that playbook's stated default. A docs page is the right citation here because that is where the rule lives; what a finding cites never sets what it scores."
         }
       ],
@@ -72,7 +72,7 @@
       },
       "citations": [
         {
-          "source": "https://github.com/accelbyte-sdk/xsolla-backend-unity-sdk/blob/17.16.1/Runtime/Api/UserProfiles.cs#L290",
+          "source": "https://github.com/AccelByte/accelbyte-unity-sdk/blob/17.16.1/Runtime/Api/UserProfiles.cs#L290",
           "note": "sample finding \u2014 the construct itself, at an immutable ref, on the line the marker sits on. The reader opens one link and sees the [Obsolete] attribute naming its replacement."
         }
       ],
