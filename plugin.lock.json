@@ -1,6 +1,6 @@
 {
   "lockfileVersion": 1,
-  "version": "0.10.1",
+  "version": "0.10.2",
   "agents": {},
   "skills": {
     "teammate": {
@@ -21,6 +21,6 @@
   "generated": {
     ".gitignore": "139364e09a0807fb41d15b8eecbd7b898ec5ac31ed1b520845a2eb4a35ecd321",
     "INSTALL.md": "b5550169762489ca46b33fb53197a3b9cafa7a1fcefd22244abd114ae3c5b79b",
-    "README.md": "2d24f5be2bc555bf69bb3a4fa969b0211cba6d8a4e7247d869919dcbcb4639c9"
+    "README.md": "4b5a4909415d9c23a4156e2a190fa98259847f9a83e2b9290e97ca93a82cc4d8"
   }
 }
