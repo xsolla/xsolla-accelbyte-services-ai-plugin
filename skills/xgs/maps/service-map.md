@@ -18,5 +18,5 @@ This map connects product language, XGS CLI groups, and backend service names. I
 | Store and entitlements | `platform`, commerce APIs | Platform, Entitlement, Store | `/xgs` |
 | Analytics | analytics APIs and event sinks | Analytics | `/xgs` |
 | Xsolla Multiplayer Servers | AMS CLI and `amssim` | fleet-commander, AMS | `/xgs` via `../capabilities/ams/router.md` |
-| Extend | Extend helper CLI | Extend | `/xgs-extend` |
+| Extend | `extend` | Extend | `/xgs-extend` |
 | ADT | ADT tooling | ADT | `/adt` |
