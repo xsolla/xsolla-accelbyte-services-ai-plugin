@@ -156,7 +156,7 @@ own identity, so the key cannot name one.
 
 For a rule about a repository, that is the behaviour you want: the condition
 belongs to the repo, and re-raising it with each teammate in turn is worse than
-raising it once. A rule whose `<scope>` segment is an **XGS namespace** works the
+raising it once. A rule whose `<scope>` segment is an **AGS namespace** works the
 same way and for the same reason: a fleet that has gone unchecked for a month is
 that environment's condition, not any one developer's, and one teammate seeing it
 is enough for the team. (Two senses of the word meet in this paragraph. The
@@ -215,7 +215,7 @@ at most one `wiki_memory_list` over the `resource-check` kind, narrowed with
 
 ## A nudge is grounded or it does not fire
 
-Every rule that asserts something about Xsolla carries at least one
+Every rule that asserts something about AccelByte carries at least one
 `https://` citation the reader can open, on the same terms as any other claim
 this skill ships ([grounding-rules.md](grounding-rules.md)).
 
@@ -227,7 +227,7 @@ honest:
 - **No openable page, no nudge.** Not a quieter nudge, not a hedged one. The
   library carries the rule with its citation, or it does not carry it.
 
-A rule that asserts nothing about Xsolla — that a tool is not installed, that
+A rule that asserts nothing about AccelByte — that a tool is not installed, that
 a repository changed since it was last scanned, that a check has not been run for
 a while — needs no citation, because there is no external claim in it to ground.
 

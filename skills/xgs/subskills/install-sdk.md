@@ -1,6 +1,6 @@
 ---
 name: xgs-install-sdk
-description: Detect the target engine/runtime and install the matching XGS SDK. Owns
+description: Detect the target engine/runtime and install the matching AGS SDK. Owns
   Unreal, Unity, Godot, Roblox, the TypeScript Web SDK, and custom-engine REST fallback.
 allowed-tools: Read Write Edit Bash Glob
 model: sonnet
@@ -20,9 +20,9 @@ see-also:
 - '[connect-portal.md](connect-portal.md)'
 ---
 
-# XGS SDK Installer
+# AGS SDK Installer
 
-Detect the project's engine or runtime and install the right XGS SDK. This is the single install entry point for XGS game and web SDK work: Unreal, Unity, Godot, Roblox, the standalone TypeScript Web SDK, and custom-engine REST fallback.
+Detect the project's engine or runtime and install the right AGS SDK. This is the single install entry point for AGS game and web SDK work: Unreal, Unity, Godot, Roblox, the standalone TypeScript Web SDK, and custom-engine REST fallback.
 
 **Game Engine SDKs only** (Unreal / Unity / Godot / Roblox) plus the **TypeScript Web SDK** for web apps. **Extend SDKs (Go / Python / C# / Java) are not installed here** - they are for Extend apps and live in `/xgs-extend`.
 
@@ -47,7 +47,7 @@ Do not fabricate version compatibility, package names, repository tags, config k
 - `Glob` to detect engine/runtime.
 - `Read` references and existing project config.
 - `Bash` for SDK install commands (`git submodule add`, `git clone`, `npm install`, etc.) **after explicit user confirmation**.
-- If a `git clone`, `git submodule add`, or package-manager git fetch fails to authenticate, treat it as an access problem, not a wrong URL: a private or invite-only SDK repo reports this as `Repository not found`, not access-denied. Authenticate via `gh` (it configures git's credential helper, so submodule/UPM fetches then work) or an SSH key, then retry the same command. Do not search local drives. If access still can't be established, follow the per-engine reference's pinned fallback — for the Unreal/Unity plugin sets that means a user-confirmed official release archive, not an arbitrary local copy. The Xsolla preflight's git-acquisition guidance has the full ladder, including installing `gh`.
+- If a `git clone`, `git submodule add`, or package-manager git fetch fails to authenticate, treat it as an access problem, not a wrong URL: a private or invite-only SDK repo reports this as `Repository not found`, not access-denied. Authenticate via `gh` (it configures git's credential helper, so submodule/UPM fetches then work) or an SSH key, then retry the same command. Do not search local drives. If access still can't be established, follow the per-engine reference's pinned fallback — for the Unreal/Unity plugin sets that means a user-confirmed official release archive, not an arbitrary local copy. The AccelByte preflight's git-acquisition guidance has the full ladder, including installing `gh`.
 - `Write` / `Edit` for project-side config after showing the planned diff.
 - Do not read other subskills to perform SDK installation. References own engine-specific details.
 
@@ -99,7 +99,7 @@ SDK installed
   Engine:           <Unreal / Unity / Godot / Roblox / Web>
   SDK version:      <version>
   Install path:     <path / package name>
-  XGS config:       <present / missing - reason>
+  AGS config:       <present / missing - reason>
   Verification:     <login call result>
 
 Next step: /xgs integrate (start with IAM)
@@ -117,7 +117,7 @@ The install is complete when:
 4. A test login call succeeded, using `references/init/sdk-quickstart.md` and any engine-specific verification reference.
 5. The "installed" block is printed.
 
-If XGS config is missing but the engine-specific reference allows package/plugin installation without config, stop after install and route to `/xgs connect-portal`. If verification fails, do not print the "installed" block; surface the failure and point at `references/debug/auth-failures.md` or `/xgs debug`.
+If AGS config is missing but the engine-specific reference allows package/plugin installation without config, stop after install and route to `/xgs connect-portal`. If verification fails, do not print the "installed" block; surface the failure and point at `references/debug/auth-failures.md` or `/xgs debug`.
 
 </completeness_contract>
 
@@ -220,7 +220,7 @@ Skill: Detected: package.json with Next.js dependencies.
 
 User: y
 
-Skill: Will install: @xsolla/sdk (latest)
+Skill: Will install: @accelbyte/sdk (latest)
        Dependency type: dependencies
        Confirm? (y/n)
 

@@ -33,9 +33,9 @@ For the "which one do I need?" decision, see `references/sdks/_index.md`.
 
 ## Versions move
 
-This catalog lists the SDK *families*, not specific versions. Pin a version against your engine version (Unreal 5.4 ↔ XGS Unreal SDK X.Y.Z) by checking each SDK's GitHub release notes. Don't quote in-repo version numbers as authoritative.
+This catalog lists the SDK *families*, not specific versions. Pin a version against your engine version (Unreal 5.4 ↔ AGS Unreal SDK X.Y.Z) by checking each SDK's GitHub release notes. Don't quote in-repo version numbers as authoritative.
 
-## When the user says "the XGS SDK"
+## When the user says "the AGS SDK"
 
 Ambiguous. Disambiguate by context:
 

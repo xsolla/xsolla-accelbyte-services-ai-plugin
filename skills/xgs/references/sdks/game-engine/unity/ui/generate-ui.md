@@ -11,7 +11,7 @@ see-also:
 # Unity UI Generation
 
 Generate project-owned TMP/uGUI prefabs with optional C# backing classes through the
-Xsolla Unity MCP server and its embedded `com.accelbyte.ui-tools` package.
+AccelByte Unity MCP server and its embedded `com.accelbyte.ui-tools` package.
 
 ## Plugin Safety
 
@@ -21,10 +21,10 @@ NEVER modify, patch, or edit any of the following during a UI generation session
 - Any Python file in the accelbyte-unity-mcp server (e.g. `unity_ui_tools.py`, `server.py`)
 - Any skill or reference markdown shipped with this plugin
 
-These are stable infrastructure files owned by the Xsolla Gaming Services SDK team. They are not edited during user sessions. Allowed write targets are:
+These are stable infrastructure files owned by the AccelByte SDK team. They are not edited during user sessions. Allowed write targets are:
 
-- `Assets/XGS/Spec/*.recipe.json` â€” widget specs
-- `Assets/XGS/Scripts/<Feature>/*.cs` â€” C# backing class files
+- `Assets/AGS/Spec/*.recipe.json` â€” widget specs
+- `Assets/AGS/Scripts/<Feature>/*.cs` â€” C# backing class files
 - `ProjectSettings/AccelByteUITools/` â€” style context and approval files (written by MCP tools only, not directly by Claude)
 
 If `unity_ui_validate`, `unity_ui_resolve`, or `unity_ui_generate` returns an error that cannot be resolved by editing the widget spec JSON or the C# backing class, report the exact error message and error code to the user and stop. Do not attempt to fix MCP tool bugs or validation logic by editing plugin Python or C# files.
@@ -40,13 +40,13 @@ If `unity_ui_validate`, `unity_ui_resolve`, or `unity_ui_generate` returns an er
 
 Call `unity_ui_style_discover` with `approve: true` directly.
 
-If the response has `style_mode: “xgs”` and `confidence: “low”` (no project UI prefabs found), approval is complete — proceed immediately to Step 1.5. There is nothing for the user to review in XGS mode.
+If the response has `style_mode: “ags”` and `confidence: “low”` (no project UI prefabs found), approval is complete — proceed immediately to Step 1.5. There is nothing for the user to review in AGS mode.
 
 If the response has `style_mode: “project”` or `confidence` is `”medium”` or `”high”`, present the full result to the user before proceeding:
 
-- **`confidence`**: `high` (panel + primary_button + list_row found), `medium` (partial), `low` (no project prefabs â€” XGS kit fallback will be used).
-- **`enforced_roles`**: Per semantic role, shows `resolved` prefab path and `resolution_tier` (`project` or `fallback`). Show which roles resolved to project prefabs and which fell back to the XGS kit.
-- **`theme_tokens`**: Extracted project colors, spacing, and typography. When present they override XGS defaults in the spec's `style` block.
+- **`confidence`**: `high` (panel + primary_button + list_row found), `medium` (partial), `low` (no project prefabs â€” AGS kit fallback will be used).
+- **`enforced_roles`**: Per semantic role, shows `resolved` prefab path and `resolution_tier` (`project` or `fallback`). Show which roles resolved to project prefabs and which fell back to the AGS kit.
+- **`theme_tokens`**: Extracted project colors, spacing, and typography. When present they override AGS defaults in the spec's `style` block.
 - **`warnings`** and **`unresolved_ambiguities`**: Flag roles with multiple candidates or missing prefabs.
 
 The single `approve: true` call both discovers and approves. Do not call `unity_ui_style_discover` twice in sequence.
@@ -56,8 +56,8 @@ The single `approve: true` call both discovers and approves. Do not call `unity_
 Immediately after style approval, read `enforced_roles` from the returned style context. For each role the upcoming widget will use, determine the resolution tier:
 
 - **Tier 1 (project-discovered)**: `resolution_tier: "project"` is set â†’ use that prefab path directly in the spec.
-- **Tier 2 (project-generated)**: a previously generated prefab exists under `Assets/XGS/UI/Components/` â†’ use that path.
-- **Tier 3 (kit fallback)**: `resolution_tier: "fallback"` â†’ use the XGS kit prefab from `Packages/com.accelbyte.ui-tools/`.
+- **Tier 2 (project-generated)**: a previously generated prefab exists under `Assets/AGS/UI/Components/` â†’ use that path.
+- **Tier 3 (kit fallback)**: `resolution_tier: "fallback"` â†’ use the AGS kit prefab from `Packages/com.accelbyte.ui-tools/`.
 
 For every required generated role (`state_container`, `tab_button`, semantic buttons, or semantic inputs used by the upcoming widget) that resolves to Tier 3 and the resolved `style_mode` is `project`, call `unity_ui_project_components_generate` for all unresolved roles in a single call before recipe selection:
 
@@ -65,9 +65,9 @@ For every required generated role (`state_container`, `tab_button`, semantic but
 unity_ui_project_components_generate(projectPath, roles=["state_container", "tab_button", "text_input", "password_input", "primary_button"])
 ```
 
-Wait for `ok: true` before proceeding, then call `unity_ui_style_discover(projectPath, approve=true)` to refresh `enforced_roles`, `prefab_role_tiers`, and `prefab_role_sources`. If the bridge is unavailable, list the unresolved Tier 3 roles and ask: "Wait for the bridge to come up, or continue with XGS kit fallbacks?" Do not proceed to Step 2 in project style until all required generated roles are Tier 1, Tier 2, or the user explicitly approves kit fallbacks.
+Wait for `ok: true` before proceeding, then call `unity_ui_style_discover(projectPath, approve=true)` to refresh `enforced_roles`, `prefab_role_tiers`, and `prefab_role_sources`. If the bridge is unavailable, list the unresolved Tier 3 roles and ask: "Wait for the bridge to come up, or continue with AGS kit fallbacks?" Do not proceed to Step 2 in project style until all required generated roles are Tier 1, Tier 2, or the user explicitly approves kit fallbacks.
 
-In `xgs` style mode, Tier 3 kit fallbacks are valid â€” do not call `unity_ui_project_components_generate`.
+In `ags` style mode, Tier 3 kit fallbacks are valid â€” do not call `unity_ui_project_components_generate`.
 
 ### Step 2 â€” Select recipe
 
@@ -75,22 +75,22 @@ Call `unity_ui_select_recipe(feature, projectPath)`.
 
 The tool returns:
 - **`recipe_spec`** â€” the full bundled recipe for reference
-- **`spec_stub`** â€” a partial `xgs-ui-recipe` JSON ready to be written to disk
-- **`spec_write_path`** â€” where to write it (e.g. `Assets/XGS/Spec/PF_AGS_LoginPanel.recipe.json`)
+- **`spec_stub`** â€” a partial `ags-ui-recipe` JSON ready to be written to disk
+- **`spec_write_path`** â€” where to write it (e.g. `Assets/AGS/Spec/PF_AGS_LoginPanel.recipe.json`)
 
 Write `spec_stub` to `spec_write_path` using the Write tool.
 
 ### Step 3 â€” Author the recipe spec
 
-Customize the written `xgs-ui-recipe` JSON for the feature:
+Customize the written `ags-ui-recipe` JSON for the feature:
 
 - Edit the `root` node tree to match what the screen actually needs â€” add, remove, or rename nodes.
 - Do **not** add a `style` key unless the user has specified custom font assets â€” `unity_ui_resolve` fills in the resolved style automatically. **Exception:** if the user requested specific font paths (e.g. `"Assets/UI/Font/Orbitron/Orbitron SDF.asset"`), add a `style.typography` block to **every** spec in the session, including entry and row specs. Omitting it from any spec causes that prefab to silently fall back to the project theme font rather than the user's requested font. See the Font override section for the exact block format.
-- Keep `schema: "xgs-ui-recipe"` unchanged.
+- Keep `schema: "ags-ui-recipe"` unchanged.
 
 **Panel title text:** Do not add a `TitleText` node to panel recipe specs. The panel template (`PF_AB_Panel.prefab`) already provides a `LabelText` node that the generator populates at build time with the panel title. To control the title font, add `"title_font_asset": "<path>"` to the spec's `style.typography` block â€” the generator applies it to `LabelText` during generation. Entry specs (individual list rows, cards) are unaffected by this rule.
 
-**Entry-first rule:** whenever the main widget contains one or more collections, all required entry prefabs must be fully generated **before** composing or validating the main widget spec. Freshly-generated entry prefabs in `Assets/XGS/UI/Generated/` are automatically discoverable as `compatible_candidates` when resolving the parent panel spec â€” no extra `unity_ui_style_discover` call is needed between generation steps. Generate and compile all required entry prefabs together if the main widget needs multiple collections with different entry types.
+**Entry-first rule:** whenever the main widget contains one or more collections, all required entry prefabs must be fully generated **before** composing or validating the main widget spec. Freshly-generated entry prefabs in `Assets/AGS/UI/Generated/` are automatically discoverable as `compatible_candidates` when resolving the parent panel spec â€” no extra `unity_ui_style_discover` call is needed between generation steps. Generate and compile all required entry prefabs together if the main widget needs multiple collections with different entry types.
 
 **Before authoring any collection:** call `unity_ui_list_entry_candidates(projectPath)` first to confirm what is available.
 
@@ -98,9 +98,9 @@ Customize the written `xgs-ui-recipe` JSON for the feature:
 - If a recipe-compatible entry exists in `compatible_candidates` â†’ use it; skip the Generate entry prefab sub-workflow below.
 - If no compatible entry exists â†’ run the **Generate entry prefab** sub-workflow:
 
-  **a.** Call `unity_ui_kit_inspect(projectPath, role="<recipe_role>")` to find the closest XGS kit entry for the feature (e.g. `PF_AB_LeaderboardRow` for leaderboard). Use it as a style and component reference â€” do not copy it verbatim; adapt field names and layout to project theme tokens.
+  **a.** Call `unity_ui_kit_inspect(projectPath, role="<recipe_role>")` to find the closest AGS kit entry for the feature (e.g. `PF_AB_LeaderboardRow` for leaderboard). Use it as a style and component reference â€” do not copy it verbatim; adapt field names and layout to project theme tokens.
 
-  **b.** Author a minimal entry recipe spec (`xgs-ui-recipe`) for the row or card. Entries are compact prefabs with a simple `root` containing the bindings the entry needs. Write to `Assets/XGS/UI/Generated/Specs/<Feature>Entry.recipe.json`.
+  **b.** Author a minimal entry recipe spec (`ags-ui-recipe`) for the row or card. Entries are compact prefabs with a simple `root` containing the bindings the entry needs. Write to `Assets/AGS/UI/Generated/Specs/<Feature>Entry.recipe.json`.
 
   Feature-specific content contracts:
   | Feature | Required `fields` |
@@ -120,10 +120,10 @@ Customize the written `xgs-ui-recipe` JSON for the feature:
   **d.** Call `unity_ui_resolve(projectPath, entrySpecPath)` to get `cs_bindings` for the entry.
 
   **e.** Write a C# backing class for the entry using the same rules as Step 6:
-  - Class name: `XGS<Feature>EntryView` (e.g. `XGSLeaderboardEntryView`)
+  - Class name: `AGS<Feature>EntryView` (e.g. `AGSLeaderboardEntryView`)
   - Base class: `AGSViewBase`
   - One `[SerializeField]` per `cs_bindings` entry
-  - Output path: `Assets/XGS/Scripts/<Feature>/XGS<Feature>EntryView.cs`
+  - Output path: `Assets/AGS/Scripts/<Feature>/AGS<Feature>EntryView.cs`
 
   **f.** Call `unity_ui_verify_backing_class(projectPath, entrySpecPath, entryClassPath)`. Fix any mismatches before continuing.
 
@@ -141,7 +141,7 @@ Customize the written `xgs-ui-recipe` JSON for the feature:
 {
   "id": "leaderboard_rows",
   "role": "list_row",
-  "item_view": "XGSLeaderboardEntryView",
+  "item_view": "AGSLeaderboardEntryView",
   "preview_items": [
     { "label": "Player1", "value": "9500", "detail": "#1" },
     { "label": "Player2", "value": "8200", "detail": "#2" },
@@ -173,7 +173,7 @@ Call `unity_ui_validate(projectPath, specPath)`. Fix all errors before proceedin
 - The tool marks known bad generation paths as `severity: "generate_blocker"` and `unity_ui_generate` refuses to run until they are fixed. This includes missing binding nodes, collection bindings that should use content roots, unfilled collections, missing collection preview items, unresolved project roles, and missing/invalid list-entry roles.
 - The tool returns `missing_project_roles` grouped across project role, tab button, and recipe entry requirements so all missing project components can be generated in one call before re-approving style.
 - `unity_ui_validate` requires an approved style context. If it returns `style_context_required`, call `unity_ui_style_discover(projectPath, approve=true)` and retry validation.
-- In project style, validation is a hard gate for unresolved role fallbacks. `project_role_required`, `project_tab_button_required`, and `recipe_list_entry_required` mean the generated prefab would mix project and XGS kit styles; generate the missing project component or explicitly switch the recipe to XGS style before retrying.
+- In project style, validation is a hard gate for unresolved role fallbacks. `project_role_required`, `project_tab_button_required`, and `recipe_list_entry_required` mean the generated prefab would mix project and AGS kit styles; generate the missing project component or explicitly switch the recipe to AGS style before retrying.
 - **If validation returns one or more `project_role_required` errors:** collect every `role` value from those errors â€” the response also includes a `missing_project_roles` list for convenience. Call `unity_ui_project_components_generate` **once** with all roles in a single call (not one role per call), re-approve style with `unity_ui_style_discover(approve=true)`, then retry validation.
 - If validation returns `no_compatible_list_entry` or `recipe_list_entry_required` â†’ stop. Do not proceed to generate. Explain to the user which entry prefab must be created or updated to satisfy the recipe's content contract before retrying.
 - If validation/resolve auto-adds an `entry_prefab` to a collection node â†’ keep the normalized/resolved spec flow and generate from it. Do not re-author the spec from the pre-validation draft; that loses the automatic collection wiring.
@@ -184,7 +184,7 @@ Call `unity_ui_validate(projectPath, specPath)`. Fix all errors before proceedin
 Call `unity_ui_resolve(projectPath, specPath)`.
 
 The response now includes:
-- **`resolved_spec`** â€” the full `xgs-unity-prefab` spec used for generation (do not re-edit it)
+- **`resolved_spec`** â€” the full `ags-unity-prefab` spec used for generation (do not re-edit it)
 - **`cs_bindings`** â€” one entry per binding: `widget_name`, `cs_type`, `using_namespace`, `field_prefix`, `field_name`, `role`, `is_button`
 
 Review `cs_bindings` before writing the C# class â€” correct any obviously wrong type inferences (e.g. a `RectTransform` that should be a `TMP_Text`).
@@ -205,11 +205,11 @@ Derive the following from the resolved spec and `cs_bindings`:
 
 | Item | Rule |
 |---|---|
-| Feature name | Strip `PF_AGS_` prefix from `asset_name` (e.g. `LoginPanel`) — `PF_AGS_` is the Xsolla UI Kit asset convention and is retained in all builds |
-| Class name | `XGS<Feature>View` (e.g. `XGSLoginPanelView`) |
-| Output path | `Assets/XGS/Scripts/<Feature>/XGS<Feature>View.cs` |
-| Namespace | `<ProjectName>.XGS.Scripts.<Feature>` |
-| Base class | `AGSViewBase` (`Xsolla.UITools`) |
+| Feature name | Strip `PF_AGS_` prefix from `asset_name` (e.g. `LoginPanel`) — `PF_AGS_` is the AccelByte UI Kit asset convention and is retained in all builds |
+| Class name | `AGS<Feature>View` (e.g. `AGSLoginPanelView`) |
+| Output path | `Assets/AGS/Scripts/<Feature>/AGS<Feature>View.cs` |
+| Namespace | `<ProjectName>.AGS.Scripts.<Feature>` |
+| Base class | `AGSViewBase` (`AccelByte.UITools`) |
 
 Field naming: `btn_` (buttons), `inp_` (inputs), `txt_` (text labels), `state_` (AGSStateView), `list_` (collection containers), `rect_` / `img_` (other RectTransforms).
 
@@ -221,12 +221,12 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using AccelByte.Core;
-using Xsolla.Api;
-using Xsolla.UITools;
+using AccelByte.Api;
+using AccelByte.UITools;
 
-namespace <Namespace>.XGS.Scripts.<Feature>
+namespace <Namespace>.AGS.Scripts.<Feature>
 {
-    public class XGS<Feature>View : AGSViewBase
+    public class AGS<Feature>View : AGSViewBase
     {
         // --- Bindings (one [SerializeField] per cs_bindings entry) ---
         [SerializeField] private AGSStateView state_StateContainer;
@@ -267,8 +267,8 @@ Rules:
   }
   ```
   Call `ClearRows` at the start of every load method (`OnEnable`, `LoadLeaderboard`, tab-switch handlers, etc.) before instantiating new rows. A `List<TEntryView>` field tracks the live rows for type-safe access; the destroy loop handles the preview items that are not in that list.
-- **Never store Xsolla Gaming Services API objects as class fields.** The `code_template` from `get_accelbyte_unity_how_to` always uses local variables (e.g. `User user = AccelByteSDK.GetClientRegistry().GetApi().GetUser();`). Keep them local â€” do NOT promote them to `private User _user` or `private Leaderboard _leaderboardApi` fields. Getting the object fresh is cheap and avoids stale-reference bugs.
-- **Namespace is `Xsolla.UITools`, not `Xsolla.UITools.Runtime`.** The assembly is named `Xsolla.UITools.Runtime` but the C# namespace is `Xsolla.UITools`. Always write `using Xsolla.UITools;`.
+- **Never store AccelByte API objects as class fields.** The `code_template` from `get_accelbyte_unity_how_to` always uses local variables (e.g. `User user = AccelByteSDK.GetClientRegistry().GetApi().GetUser();`). Keep them local â€” do NOT promote them to `private User _user` or `private Leaderboard _leaderboardApi` fields. Getting the object fresh is cheap and avoids stale-reference bugs.
+- **Namespace is `AccelByte.UITools`, not `AccelByte.UITools.Runtime`.** The assembly is named `AccelByte.UITools.Runtime` but the C# namespace is `AccelByte.UITools`. Always write `using AccelByte.UITools;`.
 
 ### Step 7 â€” Verify backing class
 
@@ -310,13 +310,13 @@ The style context is refreshed automatically whenever a prefab is produced (chec
 Report the result:
 
 ```text
-XGS Unity UI generated
+AGS Unity UI generated
 
   Engine:         Unity <version>
   Backend:        uGUI + TMP
   Transport:      bridge / batch
-  Style:          xgs / project
-  Theme:          project (extracted) / xgs (no project tokens found)
+  Style:          ags / project
+  Theme:          project (extracted) / ags (no project tokens found)
   Prefab:         <generated prefab path>
   Backing class:  <C# file path>  â† omit if no C# class was generated
   SDK behavior:   SDK-neutral AGSViewBase; wire SDK calls in the backing class
@@ -355,7 +355,7 @@ The generator auto-detects the project font from theme tokens. To pin a specific
 
 ```json
 {
-  "schema": "xgs-ui-recipe",
+  "schema": "ags-ui-recipe",
   "screen": "generic_async",
   "style": {
     "typography": {
@@ -376,7 +376,7 @@ After compilation finishes (`isCompiling: false`), also check `compileErrors` in
 
 ## Node-Tree Composition
 
-All recipes use a **node tree** (`schema: "xgs-ui-recipe"`) â€” a literal widget hierarchy under `root` that the generator walks verbatim. The structure you author is the structure you get. This gives you precise control for any layout:
+All recipes use a **node tree** (`schema: "ags-ui-recipe"`) â€” a literal widget hierarchy under `root` that the generator walks verbatim. The structure you author is the structure you get. This gives you precise control for any layout:
 
 - **Tab menus** â€” a tab bar that switches between content panels at runtime.
 - **Action buttons attached to their content** â€” e.g. an "Add Friend" button that sits at the bottom-right of the friends list, or a Confirm/Cancel row under a modal body.
@@ -480,10 +480,10 @@ Use `screen: "generic_async"` only for true one-shot async operations (export, d
 ## Current Scope
 
 - Unity runtime UI backend: uGUI prefabs with TextMesh Pro controls.
-- Style modes: `xgs` (kit defaults) and `project` (extracted from project prefabs).
-- All recipes use `schema: "xgs-ui-recipe"` (node tree). `unity_ui_resolve` returns the resolved `xgs-unity-prefab` spec in-memory; it does not need to be written separately.
-- Package-owned XGS kit prefabs live under `Packages/com.accelbyte.ui-tools/Prefabs/Core/`; generated screen prefabs are project-owned under `Assets/XGS/UI/Generated/`.
-- C# backing classes extend `AGSViewBase` and are project-owned under `Assets/XGS/Scripts/`.
+- Style modes: `ags` (kit defaults) and `project` (extracted from project prefabs).
+- All recipes use `schema: "ags-ui-recipe"` (node tree). `unity_ui_resolve` returns the resolved `ags-unity-prefab` spec in-memory; it does not need to be written separately.
+- Package-owned AGS kit prefabs live under `Packages/com.accelbyte.ui-tools/Prefabs/Core/`; generated screen prefabs are project-owned under `Assets/AGS/UI/Generated/`.
+- C# backing classes extend `AGSViewBase` and are project-owned under `Assets/AGS/Scripts/`.
 - SDK lookup: `get_accelbyte_unity_how_to` covers SDK init, authentication, leaderboard, friends, and user profile. For other features, use code templates from the guide as the starting pattern.
 
 ## Editor Bridge
@@ -516,7 +516,7 @@ The Unity UI generator has four distinct validation stages that can produce erro
 
 | Code | Layer | Cause | Fix |
 |---|---|---|---|
-| `invalid_schema` | Python validate | `schema` field is not `"xgs-ui-recipe"` | Set `"schema": "xgs-ui-recipe"` |
+| `invalid_schema` | Python validate | `schema` field is not `"ags-ui-recipe"` | Set `"schema": "ags-ui-recipe"` |
 | `unsupported_screen` | Python validate | `screen` value is not in the supported list | Use a supported screen name (e.g. `leaderboard`, `login`, `friends`) |
 | `missing_asset_name` | Python validate | `asset_name` is missing or empty | Add a non-empty `asset_name` string (e.g. `"PF_AGS_LeaderboardPanel"`) |
 | `missing_root` | Python validate | `root` node tree is absent | Add a `"root"` object with a `type` and `name` |
@@ -535,7 +535,7 @@ The Unity UI generator has four distinct validation stages that can produce erro
 | `validation_generate_blocked` | Python generate | Validation found `generate_blocker` findings | Fix `generate_blockers` before generation; use `allowWarnings: true` only intentionally |
 | `missing_serialize_field` | Python verify | C# backing class is missing a `[SerializeField]` required by cs_bindings | Add the field with the exact `field_name` and `cs_type` from cs_bindings |
 | `wrong_cs_type` | Python verify | A `[SerializeField]` field has the wrong C# type | Change the type to match `cs_type` from cs_bindings exactly |
-| `base_class_mismatch` | Python verify | C# class does not extend `AGSViewBase` | Change the base class to `AGSViewBase` (namespace `Xsolla.UITools`) |
+| `base_class_mismatch` | Python verify | C# class does not extend `AGSViewBase` | Change the base class to `AGSViewBase` (namespace `AccelByte.UITools`) |
 | `bridge_unavailable` | Bridge | Unity Editor is not running or bridge has not started | Ask the user to open the Unity project in the editor and wait for scripts to compile |
 | `unity_compiling` | Bridge | Bridge reports `isCompiling: true` | Poll `unity_ui_bridge_health` until `isCompiling: false`, then retry `unity_ui_generate` |
 | `generation_failed` | Bridge | C# type resolution failed â€” backing class not yet compiled | Check `unity_ui_bridge_health` â†’ `compileErrors`; fix and recompile (Step 7a) before retrying |
@@ -548,7 +548,7 @@ The Unity UI generator has four distinct validation stages that can produce erro
 
 ## Stable Binding Names
 
-These binding names appear in XGS kit recipes and are used verbatim as C# field names in generated backing classes. The generator resolves their C# types by exact name lookup â€” using these names avoids the heuristic fallback and guarantees correct types. Non-standard names are supported but may require manual correction of `cs_bindings` returned by `unity_ui_resolve`.
+These binding names appear in AGS kit recipes and are used verbatim as C# field names in generated backing classes. The generator resolves their C# types by exact name lookup â€” using these names avoids the heuristic fallback and guarantees correct types. Non-standard names are supported but may require manual correction of `cs_bindings` returned by `unity_ui_resolve`.
 
 | Binding name | C# type | Role |
 |---|---|---|
@@ -575,7 +575,7 @@ These binding names appear in XGS kit recipes and are used verbatim as C# field 
 
 ```json
 {
-  "schema": "xgs-ui-recipe",
+  "schema": "ags-ui-recipe",
   "screen": "login",
   "asset_name": "PF_AGS_LoginPanel",
   "bindings": ["StateContainer", "UsernameInput", "PasswordInput", "StatusText", "SubmitButton"],
@@ -600,7 +600,7 @@ These binding names appear in XGS kit recipes and are used verbatim as C# field 
 
 ```json
 {
-  "schema": "xgs-ui-recipe",
+  "schema": "ags-ui-recipe",
   "screen": "leaderboard",
   "asset_name": "PF_AGS_LeaderboardPanel",
   "bindings": ["StateContainer", "EntriesContent", "StatusText"],
@@ -629,7 +629,7 @@ These binding names appear in XGS kit recipes and are used verbatim as C# field 
 Before calling `unity_ui_validate`, verify:
 
 - [ ] Style context is approved (`unity_ui_style_discover` with `approve: true` completed)
-- [ ] `state_container` is Tier 1 or Tier 2 â€” or the user has explicitly approved XGS kit fallbacks
+- [ ] `state_container` is Tier 1 or Tier 2 â€” or the user has explicitly approved AGS kit fallbacks
 - [ ] Every `Collection` node has `"slot": {"size": {"fill": 1}}` â€” without it the ScrollRect auto-expands and scroll never appears
 - [ ] Every `Collection` node has `preview_items` with 2â€“3 realistic entries â€” without them the list appears empty in the Editor at design time
 - [ ] All entry prefabs referenced by collections appear in `compatible_candidates` from `unity_ui_list_entry_candidates`

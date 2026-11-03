@@ -6,7 +6,7 @@ see-also:
 
 # Retry Pattern
 
-How to retry upstream calls (XGS, external APIs) safely. Closely tied to `references/cookbook/idempotency.md` — retries without idempotency compound failures.
+How to retry upstream calls (AGS, external APIs) safely. Closely tied to `references/cookbook/idempotency.md` — retries without idempotency compound failures.
 
 ## When to retry
 
@@ -157,7 +157,7 @@ If your handler calls another service, you can:
 - **Retry inside your handler.** Caller sees one response (eventual success or final failure).
 - **Let the caller retry.** Your handler returns the error quickly; caller handles retry logic.
 
-For Override, the caller is XGS and you usually can't influence its retry behavior. For Service Extension, clients retry per your API contract.
+For Override, the caller is AGS and you usually can't influence its retry behavior. For Service Extension, clients retry per your API contract.
 
 Prefer pushing retry to the caller when possible — you own less failure state, and the caller may have better context (e.g., give up faster if the user closed the app).
 
@@ -182,9 +182,9 @@ Mitigations:
 
 ## Metrics to emit
 
-- `retry_attempts_total{upstream="xgs"}` — counter.
-- `retry_exhausted_total{upstream="xgs"}` — counter (retries that hit max and still failed).
-- `circuit_breaker_state{upstream="xgs"}` — gauge (0 = closed, 1 = open, 2 = half-open).
-- `retry_wait_seconds{upstream="xgs"}` — histogram.
+- `retry_attempts_total{upstream="ags"}` — counter.
+- `retry_exhausted_total{upstream="ags"}` — counter (retries that hit max and still failed).
+- `circuit_breaker_state{upstream="ags"}` — gauge (0 = closed, 1 = open, 2 = half-open).
+- `retry_wait_seconds{upstream="ags"}` — histogram.
 
 If `retry_attempts / total_requests` goes above a few percent, investigate — the upstream is likely degraded.

@@ -21,11 +21,11 @@ Rule-based matchmaking. Consumes **tickets** (player or party requests with attr
 - **Tickets** — a player's or party's request to be placed in a match, with attributes.
 - **Rule sets** — a configured expression that decides when a set of tickets should form a match (e.g. "two parties of equal MMR within 200 points, in the same region").
 - **Match formation** — the matchmaking service produces a match when the rule set is satisfied; the match carries the player roster and triggers session creation.
-- **Region routing** — picks a deployment region for the match; configurable per match pool (see Configure region-based matchmaking in XGS docs).
+- **Region routing** — picks a deployment region for the match; configurable per match pool (see Configure region-based matchmaking in AGS docs).
 - **Backfill** — slot-filling strategies for matches in progress.
 - **Custom attributes** — per-game data on tickets (loadout, preferred mode, skill bands, etc.) that rule sets can reference.
 
-## How matchmaking flows with the rest of XGS
+## How matchmaking flows with the rest of AGS
 
 ```
    Lobby (party formation)
@@ -43,7 +43,7 @@ Rule-based matchmaking. Consumes **tickets** (player or party requests with attr
    game clients connect
 ```
 
-Each step is a separate XGS module / product. Native rule sets cover most matchmaking needs; when they don't, the answer is **Extend Override**, not custom server-side glue. That conversation routes to `/xgs-extend ask` after `/xgs matchmaking` confirms the native rule ceiling has been hit.
+Each step is a separate AGS module / product. Native rule sets cover most matchmaking needs; when they don't, the answer is **Extend Override**, not custom server-side glue. That conversation routes to `/xgs-extend ask` after `/xgs matchmaking` confirms the native rule ceiling has been hit.
 
 ## When to hand off
 
@@ -57,5 +57,5 @@ Each step is a separate XGS module / product. Native rule sets cover most matchm
 
 ## Where to look in the docs
 
-- Xsolla matchmaking docs: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/`
+- AccelByte matchmaking docs: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/`
 - For depth: `/xgs matchmaking` (capability route).

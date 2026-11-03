@@ -13,7 +13,7 @@ Service Level Objectives for the three Extend patterns. Intended as a starting p
 
 ## SLI first, SLO second
 
-An SLI (indicator) is what you measure. An SLO (objective) is the target for that measurement. An SLA (agreement) is a business commitment — typically XGS's responsibility, not yours.
+An SLI (indicator) is what you measure. An SLO (objective) is the target for that measurement. An SLA (agreement) is a business commitment — typically AGS's responsibility, not yours.
 
 Common SLIs for Extend:
 
@@ -26,7 +26,7 @@ Pick 2–4 SLIs per app. Don't try to measure everything; track what matters to 
 
 ## Override SLO starting points
 
-Override is on the critical path. Every call blocks an XGS call.
+Override is on the critical path. Every call blocks an AGS call.
 
 | SLI | Starting SLO |
 |---|---|
@@ -43,7 +43,7 @@ Justification:
 
 ## Service Extension SLO starting points
 
-Service Extensions serve HTTP/gRPC, often client-facing through XGS routing.
+Service Extensions serve HTTP/gRPC, often client-facing through AGS routing.
 
 | SLI | Starting SLO |
 |---|---|
@@ -55,7 +55,7 @@ Service Extensions serve HTTP/gRPC, often client-facing through XGS routing.
 
 Justification:
 
-- Player-facing clients are more forgiving of latency than XGS-internal callers. Sub-second P99 keeps UX smooth.
+- Player-facing clients are more forgiving of latency than AGS-internal callers. Sub-second P99 keeps UX smooth.
 - Separate 4xx and 5xx: 4xx is "the caller sent something wrong" (don't count against you unless a spike indicates a client bug *you* introduced). 5xx is "you broke."
 
 ## Event Handler SLO starting points
@@ -102,11 +102,11 @@ Fewer, meaningful SLOs > many, ignored ones.
 
 ## Measuring
 
-Practically, Extend apps emit metrics through the XGS metrics pipeline (see `overview.md#infrastructure` — 13-month retention). Latency histograms, error counts, and throughput counters can be emitted from handlers.
+Practically, Extend apps emit metrics through the AGS metrics pipeline (see `overview.md#infrastructure` — 13-month retention). Latency histograms, error counts, and throughput counters can be emitted from handlers.
 
-For Event Handler freshness, the handler needs to know the event emit timestamp. XGS events typically carry this; check the event shape. Compute freshness as `handler_complete_time - event_emit_time` and emit as a histogram.
+For Event Handler freshness, the handler needs to know the event emit timestamp. AGS events typically carry this; check the event shape. Compute freshness as `handler_complete_time - event_emit_time` and emit as a histogram.
 
-Dashboards typically live in Xsolla's monitoring (Grafana-style). Verify what's available in your setup before designing SLIs.
+Dashboards typically live in AccelByte's monitoring (Grafana-style). Verify what's available in your setup before designing SLIs.
 
 ## Reviewing SLOs
 
@@ -140,6 +140,6 @@ SLOs aren't punitive; they're a shared signal that says "we should slow down" or
 
 ## What this reference doesn't cover
 
-- Xsolla / XGS's own SLOs on the platform — ask Xsolla support for the current numbers.
-- Custom monitoring infrastructure — XGS provides metrics, but advanced setups (PagerDuty integration, custom dashboards, on-call rotation tools) are outside Extend.
+- AccelByte / AGS's own SLOs on the platform — ask Xsolla support for the current numbers.
+- Custom monitoring infrastructure — AGS provides metrics, but advanced setups (PagerDuty integration, custom dashboards, on-call rotation tools) are outside Extend.
 - Incident response process — see your org's runbook. General guidance in `references/production/rollout.md#post-deploy-verification` for deploy-related incidents.

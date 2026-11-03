@@ -1,7 +1,7 @@
 ---
 name: teammate-nudge-library
 description: 'The closed set of rules a proactive nudge may be drawn from — what each
-  one fires on, what it says, and, for each rule that says something about Xsolla,
+  one fires on, what it says, and, for each rule that says something about AccelByte,
   the public page that backs it. A capability in the call-site index is a trigger
   and never a licence: it changes which rules are considered and never what one may
   assert, and the rule that offers to check the namespace offers and waits rather
@@ -41,13 +41,13 @@ index supplies. So a session that matches no rule found *nothing among these*,
 which is a narrower claim than *nothing*, and saying so is this file's job rather
 than the run's.
 
-Each rule that says something about Xsolla carries the public page that backs
+Each rule that says something about AccelByte carries the public page that backs
 it and the sentence on that page it rests on. That sentence is the boundary of
 what the nudge may assert: say what the page says, and stop. Several
 plausible-sounding reminders are absent from this file for exactly that reason —
 the page did not state them
 ([What is deliberately not here](#what-is-deliberately-not-here)). A rule that
-asserts nothing about Xsolla — that a tool is not installed, that a repository
+asserts nothing about AccelByte — that a tool is not installed, that a repository
 changed since it was last scanned, that a check has not been run for a while —
 owes no citation and says so in its own text
 ([nudge-protocol.md](nudge-protocol.md)).
@@ -70,7 +70,7 @@ owes no citation and says so in its own text
 Some responses arrive holding a call-site index — the `surface` a health check
 derived in Stage 2, or the one a stored report carried
 ([report-schema.md](report/report-schema.md) § Integration surface). It names
-which XGS capabilities this commit calls, and where. Where the work just done
+which AGS capabilities this commit calls, and where. Where the work just done
 already had it in hand, a capability named in it is a reason to **consider** a
 rule below whose subject is that capability.
 
@@ -106,7 +106,7 @@ something to say is the scan this surface never makes
 **Fires when** a client secret sits in something that ships to players — a game
 client's config, a committed `.env`, an engine `.ini`, a client-side constant.
 
-**The nudge** Anyone with the build has that secret. Xsolla's guidance is that
+**The nudge** Anyone with the build has that secret. AccelByte's guidance is that
 clients used by game clients be Public in most cases. Worth rotating it and
 moving whatever needs the confidential client behind a server you control.
 
@@ -125,7 +125,7 @@ nobody can sign into it again. Promoting to a full account beforehand is what
 prevents that, so it is worth having before linking ships.
 
 **Backed by** [How account works](https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/accounts/how-account-works/)
-— "there is no way for that player to authenticate and sign into the XGS account anymore, unless it links with another third-party platform account or the player promotes it to a full XGS account".
+— "there is no way for that player to authenticate and sign into the AGS account anymore, unless it links with another third-party platform account or the player promotes it to a full AGS account".
 
 The trailing clause is why this rule is about the *last* link and about promotion
 — an account with another identity still linked is not orphaned.
@@ -137,7 +137,7 @@ identity-provider configurations, and a provider the code signs players in with
 is missing from that list. Never a reason to make that read.
 
 **The nudge** Name the provider. Its sign-in path is in the code and it has no
-configuration on the XGS side, so that login cannot succeed for anyone yet.
+configuration on the AGS side, so that login cannot succeed for anyone yet.
 
 Third-party sign-in on its own is not a trigger. It is the documented ordinary
 way to create an account here, so a rule that fires on the call sites alone fires
@@ -159,7 +159,7 @@ something subscribed to Lobby, tickets are created and nothing arrives to act
 on.
 
 **Backed by** [Integrating matchmaking](https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/integrating-matchmaking/)
-— "the service will send the following notifications to the game client through XGS Lobby".
+— "the service will send the following notifications to the game client through AGS Lobby".
 
 ### `matchmaking-one-region-per-ticket`
 
@@ -226,11 +226,11 @@ rule.
 **Fires when** the integration selects a peer-to-peer session type, or references
 TURN/STUN, without any Lobby connection.
 
-**The nudge** P2P here still handshakes through signaling that lives inside XGS
+**The nudge** P2P here still handshakes through signaling that lives inside AGS
 Lobby. Skipping Lobby means the peers never find each other.
 
 **Backed by** [Peer-to-peer](https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/)
-— "a handshake will be performed via a Signaling Server implemented within XGS Lobby".
+— "a handshake will be performed via a Signaling Server implemented within AGS Lobby".
 
 ## Economy and progression
 
@@ -251,7 +251,7 @@ the code has to have a branch for.
 the game client.
 
 **The nudge** Two separate things, and doing one is not doing the other. Writing
-the stat from a server is the code path Xsolla offers for competitive play.
+the stat from a server is the code path AccelByte offers for competitive play.
 Setting the stat's **Set By** to `server` is the configuration that refuses a
 client write — that is the one described as helping against cheating. Worth
 checking you have both.
@@ -286,7 +286,7 @@ reaches further than the config.
 and a dependency manifest — and its `.env` is tracked, or is missing from
 `.gitignore`.
 
-**The nudge** That file holds credentials, and it is in the repo. Xsolla's own
+**The nudge** That file holds credentials, and it is in the repo. AccelByte's own
 guidance is to keep it out and commit a template beside it instead, so the
 variable names travel and the values do not.
 
@@ -379,13 +379,13 @@ already one before building further on it.
 The page says *customers*, not namespaces, so this rule says nothing about which
 namespaces an existing customer can use it in.
 
-**Backed by** [Xsolla Intelligent Services](https://docs.accelbyte.io/gaming-services/modules/ais/)
+**Backed by** [AccelByte Intelligent Services](https://docs.accelbyte.io/gaming-services/modules/ais/)
 — "AIS is only available to existing customers and is not offered to new customers".
 
-### `xgs-tooling-missing`
+### `ags-tooling-missing`
 
 **Fires when** the work just done already established that this repo integrates
-XGS, and this session has no XGS API tools.
+AGS, and this session has no AGS API tools.
 
 Both halves arrive without looking for them, and on more than one route. The
 repo half comes from work that could not have happened without it — a health
@@ -405,7 +405,7 @@ fine — *this is also where the CLI gets set up* — because an offer claims
 nothing about the machine.
 
 **No citation, and none is owed**: the claim is about this machine's setup, not
-about Xsolla.
+about AccelByte.
 
 ### `engine-mcp-missing`
 
@@ -421,7 +421,7 @@ as a diff without settling the question.
 not run the two together — they are different kinds of thing. **Unreal:** an
 index of SDK symbols, code snippets, and ready-made Slate panels for login,
 achievements and matchmaking. **Unity:** a curated how-to knowledge base and a
-ByteWars example index, plus project style, XGS kit and spec drift, and
+ByteWars example index, plus project style, AGS kit and spec drift, and
 generation of typed TMP/uGUI screens. A Unity *symbol* index is something that
 server is structured for and does not have, so never offer one.
 
@@ -438,7 +438,7 @@ rather than offering both and letting the developer sort it out.
 
 **No citation, and none is owed**: the claim is about this machine's setup.
 
-### `xgs-skill-missing`
+### `ags-skill-missing`
 
 **Fires when** the work just done reached for a reference in the `xgs` skill and
 that skill is not installed beside this one.
@@ -511,7 +511,7 @@ identity the server verified.
 for: the work just done had this project's call-site index in hand; a capability
 in it is the subject of a rule above that cannot fire without a live read of the
 namespace — `third-party-login-needs-idp-config`, `tied-stat-config`, and no
-other rule; this session holds XGS API tools; and that read was not made.
+other rule; this session holds AGS API tools; and that read was not made.
 
 **The nudge** Name the capability and where the code called it at the commit the
 index names, say that the namespace side of it has not been read, then offer the
@@ -533,8 +533,8 @@ the offer and nothing about how the namespace is set up — the two rules that d
 assert a live gap fire on a read the session already made, and this rule is what
 stands where they cannot.
 
-**Where this session holds no XGS API tools it does not match**, and
-`xgs-tooling-missing` is that session's rule instead — one nudge per session, so
+**Where this session holds no AGS API tools it does not match**, and
+`ags-tooling-missing` is that session's rule instead — one nudge per session, so
 the two are never both composed.
 
 **Bounded like every other rule.** The four-condition gate, the once-per-session
@@ -543,7 +543,7 @@ limit and the cooldown at the protocol default all apply to it unchanged
 repository, because the subject is this project's integration.
 
 **No citation, and none is owed**: the claim is about this project's own code at
-a named commit, not about Xsolla. Where the index came from a stored report,
+a named commit, not about AccelByte. Where the index came from a stored report,
 what the nudge names is that record's statement about that commit — which is why
 the commit rides with it, and why anything said about the tree in front of the
 developer would need the call site opened and read (ADR-0010, ADR-0024).
@@ -570,7 +570,7 @@ them is waiting on a citation.
 | A *numeric* Lobby close code — 4042 — to reconnect on | The recovery page names no numeric close code at all. It does name a symbolic one and says to reconnect on exactly it, so the reminder is right and the number is invented; `lobby-reconnect-handling` carries the symbolic version. |
 | Re-bind the token after a refresh, on Lobby | Not stated on the recovery page. |
 | An empty QoS latency map breaks region routing | The region page treats latency as optional and describes it being filled in for you. |
-| App Store policy requires Sign in with Apple alongside other social logins | This is Apple's policy, and Xsolla's pages do not state it. It is not ours to assert. |
+| App Store policy requires Sign in with Apple alongside other social logins | This is Apple's policy, and AccelByte's pages do not state it. It is not ours to assert. |
 | AIS is deprecated; move to Game Telemetry | The page says closed to new customers, which is not deprecation. It does point readers on for analytics needs, but the link goes back inside AIS's own pages, so it names no product to move to and certainly not that one. |
 | Crossplay is linking, not merging — there is no account merge | The account page never makes that contrast; only the orphaning consequence is stated, and `headless-account-orphaned` carries it. |
 | A dev token against a prod namespace fails silently | No page states the failure mode. |
@@ -586,7 +586,7 @@ them is waiting on a citation.
 | A drained server is terminated at the drain idle timeout | True only when it is not serving a session; one that is stays under the *session* timeout. `ams-drain-handler` names neither and asserts only that both end in termination. |
 | The Lobby reconnect guidance covers Chat as well | The recovery page is about Lobby and never mentions Chat. |
 | Third-party sign-in call sites alone mean the provider is unconfigured | The code cannot see the backend half, so that trigger fires on every correct integration. `third-party-login-needs-idp-config` fires on a live comparison instead. |
-| The `ags` CLI is not installed | Nothing this family does establishes it, and a PATH probe run to find something to say is the scan the protocol forbids. `xgs-tooling-missing` keeps the half that arrives free and offers the CLI without claiming anything about it. |
+| The `ags` CLI is not installed | Nothing this family does establishes it, and a PATH probe run to find something to say is the scan the protocol forbids. `ags-tooling-missing` keeps the half that arrives free and offers the CLI without claiming anything about it. |
 | The memory server is not installed | Absence is the ordinary case, and the protocol's own instruction on an absent memory server is to bind "no colleague nudges" and say nothing to the user ([nudge-protocol.md](nudge-protocol.md)). A rule advertising it would fire on nearly every install, which is the definition of noise. |
 
 A reminder here is not wrong because it is here. What each row lacks is stated in

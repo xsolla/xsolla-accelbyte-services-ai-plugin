@@ -21,7 +21,7 @@ Minimum shape:
 - Namespace: same game namespace / AMS account target as the upload.
 - Permission: exact resource `AMS:UPLOAD` with `Create` and `Update` actions. Do not use `NAMESPACE:{namespace}:AMS:UPLOAD`.
 - Values needed by `ams upload`:
-  - XGS host URL without `https://`
+  - AGS host URL without `https://`
   - IAM client ID
   - IAM client secret, unless the user's environment uses another supported credential mechanism
 
@@ -31,7 +31,7 @@ Never print or commit the client secret. Prefer reading it from a local ignored 
 
 Ask before building the upload command:
 
-1. What XGS host should the upload target? Use host without `https://`, for example `gamingservices.xsolla.com`.
+1. What AGS host should the upload target? Use host without `https://`, for example `gamingservices.xsolla.com`.
 2. What game namespace / AMS account is this image for?
 3. Do you already have an IAM client for AMS upload?
 4. Is the client confidential / server-side, and does it have exact `AMS:UPLOAD` Create + Update, not `NAMESPACE:{namespace}:AMS:UPLOAD`?
@@ -39,9 +39,9 @@ Ask before building the upload command:
 
 If the user does not have the IAM client yet, route to `/xgs connect-portal` or provide Admin Portal steps. Do not guess client IDs, secrets, scopes, or command bodies.
 
-## XGS CLI Setup Path
+## AGS CLI Setup Path
 
-An agent can help create or configure the upload IAM client with the XGS CLI when the CLI is installed, authenticated, and pointed at the intended environment. Use `/xgs connect-portal` for this path when possible because it owns IAM client discovery/creation and secret-safe project config.
+An agent can help create or configure the upload IAM client with the AGS CLI when the CLI is installed, authenticated, and pointed at the intended environment. Use `/xgs connect-portal` for this path when possible because it owns IAM client discovery/creation and secret-safe project config.
 
 Rules for CLI-based setup:
 
@@ -70,7 +70,7 @@ ags describe iam clients list
 
 6. Capture/store the client secret without printing it. Add any local secret file to `.gitignore` when writing one.
 
-If the XGS CLI does not expose IAM client creation or permission updates in the current environment, fall back to the Admin Portal setup below and stop before upload until the user confirms the client is ready.
+If the AGS CLI does not expose IAM client creation or permission updates in the current environment, fall back to the Admin Portal setup below and stop before upload until the user confirms the client is ready.
 
 ## Admin Portal Setup
 

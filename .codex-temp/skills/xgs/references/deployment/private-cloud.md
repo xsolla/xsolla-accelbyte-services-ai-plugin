@@ -12,18 +12,18 @@ see-also:
 
 # Deployment — Private Cloud
 
-Dedicated infrastructure, single-tenant, **Xsolla-managed**. The Enterprise tier deployment.
+Dedicated infrastructure, single-tenant, **AccelByte-managed**. The Enterprise tier deployment.
 
 ---
 
 ## What it is
 
-XGS deployed on dedicated infra for a single customer. Xsolla still runs ops, upgrades, and platform-level security — but the underlying infrastructure isn't shared with other studios.
+AGS deployed on dedicated infra for a single customer. AccelByte still runs ops, upgrades, and platform-level security — but the underlying infrastructure isn't shared with other studios.
 
 ## When it's the right answer
 
 - **Data residency requirements** — GDPR, certain APAC jurisdictions, or contractual obligations that mandate data stays in a specific region.
-- **The Legal & Privacy (GDPR/CCPA) module specifically** — this XGS module (account deletion / data-access requests) is only available here or on BYOC; it's not offered on Public Cloud at all, even without a residency requirement. See `../modules/legal.md`.
+- **The Legal & Privacy (GDPR/CCPA) module specifically** — this AGS module (account deletion / data-access requests) is only available here or on BYOC; it's not offered on Public Cloud at all, even without a residency requirement. See `../modules/legal.md`.
 - **Enterprise SLA** — stricter uptime and incident-response guarantees than standard.
 - **Compliance** — regulated markets (financial-tied gaming, age-gated jurisdictions, certain government contracts).
 - **Scale** — at high PCCU, dedicated infra becomes economically attractive vs. shared.
@@ -32,14 +32,14 @@ XGS deployed on dedicated infra for a single customer. Xsolla still runs ops, up
 ## What's included (typically)
 
 - Dedicated infrastructure, single-tenant.
-- Xsolla-managed (operations, upgrades, security).
+- AccelByte-managed (operations, upgrades, security).
 - **Delivery Manager** — a named Xsolla contact for escalations, upgrade scheduling, and relationship management.
 - **Professional Support** tier with stricter response SLAs.
 - Custom contract terms negotiated for SLA, data handling, region selection.
 
 ## Operational shape
 
-- **Upgrades** — coordinated with the Delivery Manager rather than on Xsolla's general release cadence. Confirm upgrade scheduling and maintenance window options with Xsolla sales.
+- **Upgrades** — coordinated with the Delivery Manager rather than on AccelByte's general release cadence. Confirm upgrade scheduling and maintenance window options with Xsolla sales.
 - **Region** — typically single region, dictated by data-residency need. Multi-region setups may be available; confirm region requirements with Xsolla sales.
 - **Support** — Professional Support with stricter SLAs.
 
@@ -47,8 +47,8 @@ XGS deployed on dedicated infra for a single customer. Xsolla still runs ops, up
 
 | | Private Cloud | BYOC |
 |---|---|---|
-| Infrastructure ownership | Xsolla | Customer's own cloud account (AWS) |
-| Operated by | Xsolla | Xsolla (using customer's cloud commitments) |
+| Infrastructure ownership | AccelByte | Customer's own cloud account (AWS) |
+| Operated by | AccelByte | AccelByte (using customer's cloud commitments) |
 | Best for | Data-residency / SLA / compliance needs | Existing cloud commitments to consume |
 
 ## Pricing implications
@@ -57,5 +57,5 @@ Custom pricing — not PCCU bands. Contract-bound. Refer customers to Xsolla sal
 
 ## Where to look in the docs
 
-- Xsolla deployment / Enterprise tier docs: `https://docs.accelbyte.io/`
+- AccelByte deployment / Enterprise tier docs: `https://docs.accelbyte.io/`
 - Xsolla sales for contract conversations.

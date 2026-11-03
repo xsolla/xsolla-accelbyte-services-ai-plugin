@@ -14,7 +14,7 @@ see-also:
 
 # Async Messaging — Go
 
-Adds an Async Messaging consumer to a cloned Go Event Handler template. Xsolla delivers messages to your app via gRPC — you define which topics to subscribe to in the proto file and implement `OnMessage` to process them.
+Adds an Async Messaging consumer to a cloned Go Event Handler template. AccelByte delivers messages to your app via gRPC — you define which topics to subscribe to in the proto file and implement `OnMessage` to process them.
 
 ## Compatibility
 
@@ -38,12 +38,12 @@ Create `pkg/proto/async_messaging/consumer_service.proto`:
 ```proto
 syntax = "proto3";
 
-package xsolla.extend.async_messaging;
+package accelbyte.extend.async_messaging;
 
 import "google/protobuf/empty.proto";
 import "google/protobuf/descriptor.proto";
 
-option go_package = "xsolla.net/extend/asyncMessaging";
+option go_package = "accelbyte.net/extend/asyncMessaging";
 
 extend google.protobuf.MethodOptions {
   string topics_subscription = 50001;

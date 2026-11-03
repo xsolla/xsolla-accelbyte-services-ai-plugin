@@ -1,6 +1,6 @@
 ---
 name: xgs-explore
-description: 'Read-only walkthrough of an existing XGS namespace: which modules are
+description: 'Read-only walkthrough of an existing AGS namespace: which modules are
   enabled, which IAM clients exist, which environments are configured, what''s already
   wired. Use when the user wants to take stock of an existing setup before changing
   anything.'
@@ -16,9 +16,9 @@ see-also:
 - '[connect-portal.md](connect-portal.md)'
 ---
 
-# XGS Namespace Explorer
+# AGS Namespace Explorer
 
-Read-only inspection of an existing XGS setup. Surfaces which modules are turned on, which IAM clients exist, which environments are wired, and which platform identity providers are configured — so the user can plan changes from a known starting point rather than guessing.
+Read-only inspection of an existing AGS setup. Surfaces which modules are turned on, which IAM clients exist, which environments are wired, and which platform identity providers are configured — so the user can plan changes from a known starting point rather than guessing.
 
 This subskill **never modifies anything.** No portal changes, no IAM client creation, no namespace edits. If the user wants to make changes, hand off to `/xgs connect-portal` (for IAM / namespace work), `/xgs integrate` (for SDK / module wiring), or the relevant peer skill.
 
@@ -29,7 +29,7 @@ This subskill **never modifies anything.** No portal changes, no IAM client crea
 Walk the user through their *actual* setup, grounded in:
 
 - Files on disk that describe the integration (`.env`, SDK config files, Admin Portal export files if available).
-- Output of read-only XGS CLI queries (when the CLI is installed and authenticated).
+- Output of read-only AGS CLI queries (when the CLI is installed and authenticated).
 - The user's stated context.
 
 Don't fabricate findings. If something can't be inspected (e.g. CLI not installed, no `.env` file), say so and offer the alternative — usually "look in the Admin Portal".
@@ -38,9 +38,9 @@ Don't fabricate findings. If something can't be inspected (e.g. CLI not installe
 
 <tool_usage_rules>
 
-- Use `Read` and `Glob` to find XGS-related config files in the project (`.env`, `xsolla.config.*`, SDK plugin folders, etc.).
+- Use `Read` and `Glob` to find AGS-related config files in the project (`.env`, `accelbyte.config.*`, SDK plugin folders, etc.).
 - Use `Bash` for read-only commands only - `ags auth status`, `ags doctor`, `ags describe`, and generated list/get/show commands. **Never** use it for `create`, `delete`, `update`, or any state-changing operation.
-- Follow `references/observe/cli-commands.md#rules-of-engagement-for-llms` when discovering generated XGS CLI commands: use `ags describe` first and prefer `--format json` for command output.
+- Follow `references/observe/cli-commands.md#rules-of-engagement-for-llms` when discovering generated AGS CLI commands: use `ags describe` first and prefer `--format json` for command output.
 - Don't read references unless the user asks a conceptual question mid-walkthrough.
 - Don't read other subskills.
 
@@ -99,9 +99,9 @@ A walkthrough that couldn't inspect everything still completes — just say "cou
 
 ## Workflow
 
-1. **Find XGS config on disk.** Look for `.env`, `xsolla.config.*`, SDK plugin folders, build configs that reference `xsolla` URLs. List what's found.
+1. **Find AGS config on disk.** Look for `.env`, `accelbyte.config.*`, SDK plugin folders, build configs that reference `xsolla` URLs. List what's found.
 2. **Identify environments and namespaces** from those configs. Distinguish dev / staging / prod where possible.
-3. **If the XGS CLI is installed and authenticated:** run read-only queries:
+3. **If the AGS CLI is installed and authenticated:** run read-only queries:
    - `ags auth status` and `ags doctor`.
    - `ags describe <service> <resource> <method>` before generated service commands.
    - `ags iam clients list --namespace <name>` for each namespace if the current specs expose that command.
@@ -110,7 +110,7 @@ A walkthrough that couldn't inspect everything still completes — just say "cou
 4. **If the CLI isn't installed:** point at `/xgs install-cli` and continue with what's visible from disk.
 5. **Infer modules in use** from:
    - The SDK plugin / package set imported (e.g. `IAccelByteUe4Sdk*`, npm imports).
-   - IAM client scopes (which XGS APIs the IAM client can access).
+   - IAM client scopes (which AGS APIs the IAM client can access).
    - Observed code paths (matchmaking calls, lobby calls, store calls).
 6. **Surface notable gaps** — common patterns:
    - Dev token configured against prod URL or vice versa.
@@ -127,7 +127,7 @@ A walkthrough that couldn't inspect everything still completes — just say "cou
 ```
 User: /xgs explore — what's set up here?
 
-Skill: [reads .env, xsolla.config.json, runs ags auth status and a read-only IAM query]
+Skill: [reads .env, accelbyte.config.json, runs ags auth status and a read-only IAM query]
 
        Namespace setup found:
 
@@ -160,15 +160,15 @@ Skill: [reads .env]
 
          Environments:        dev (URL points at the dev cluster)
          Default namespace:   "myteam-dev"
-         IAM clients:         couldn't query — XGS CLI not installed
-         Platform IdPs:       couldn't query — XGS CLI not installed
+         IAM clients:         couldn't query — AGS CLI not installed
+         Platform IdPs:       couldn't query — AGS CLI not installed
          Modules in use:      IAM, Lobby (inferred from imports in pkg/)
          CLI installed:       no
          MCP wired:           no
 
        Notable gaps:
          • No staging or prod environment configured.
-         • XGS CLI not installed — can't verify IAM client setup.
+         • AGS CLI not installed — can't verify IAM client setup.
 
        Next-step pointers:
          • Install the CLI: /xgs install-cli (then re-run /xgs explore for
@@ -178,7 +178,7 @@ Skill: [reads .env]
 
 ## Error handling
 
-- **No XGS config found on disk** — say so. Ask the user whether they've started integrating yet; if not, route to `/xgs wizard`.
+- **No AGS config found on disk** — say so. Ask the user whether they've started integrating yet; if not, route to `/xgs wizard`.
 - **CLI installed but not authenticated** — surface the auth step (`ags auth login`) but don't run it for the user (it's interactive).
 - **Conflicting config files** (e.g. two `.env` files with different namespaces) — list both and note the conflict.
 - **User asks for a change mid-walkthrough** — see `action_safety`. Stop, route to the right subskill.

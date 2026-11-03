@@ -10,6 +10,6 @@ see-also:
 
 # Godot UI Generation
 
-XGS UI generation for Godot is not supported yet.
+AGS UI generation for Godot is not supported yet.
 
-Use `/xgs integrate` for Godot or REST-based XGS wiring and create Godot UI manually in the project until an engine-specific generator workflow is added here.
+Use `/xgs integrate` for Godot or REST-based AGS wiring and create Godot UI manually in the project until an engine-specific generator workflow is added here.

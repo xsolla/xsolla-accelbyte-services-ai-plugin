@@ -14,15 +14,15 @@ see-also:
 
 # SDKs — Index
 
-XGS has **three SDK families**. Don't conflate them — they target different runtimes and different jobs.
+AGS has **three SDK families**. Don't conflate them — they target different runtimes and different jobs.
 
 | Family | Members | Used for | Owned by |
 |---|---|---|---|
 | **Game Engine SDKs** | Unreal, Unity, Godot, Roblox (note: Godot and Roblox are not yet surfaced in the main docs portal — confirm GitHub status before recommending) | Game clients and dedicated game servers | `/xgs` (this skill) |
-| **TypeScript Web SDK** | TypeScript (npm) | Web apps talking to XGS — admin / live-ops dashboards, web companions, browser-based Extend App UIs (verify Extend App UI toolchain against internal docs) | `/xgs` (this skill) |
-| **Extend SDKs** | Go, Python, C#, Java | Extend apps talking back to XGS from inside Xsolla's infrastructure | `/xgs-extend` (peer skill) |
+| **TypeScript Web SDK** | TypeScript (npm) | Web apps talking to AGS — admin / live-ops dashboards, web companions, browser-based Extend App UIs (verify Extend App UI toolchain against internal docs) | `/xgs` (this skill) |
+| **Extend SDKs** | Go, Python, C#, Java | Extend apps talking back to AGS from inside AccelByte's infrastructure | `/xgs-extend` (peer skill) |
 
-All three families wrap the same underlying **XGS REST + OpenAPI surface**. Custom engines (anything outside Unreal / Unity / Godot / Roblox) integrate via REST directly.
+All three families wrap the same underlying **AGS REST + OpenAPI surface**. Custom engines (anything outside Unreal / Unity / Godot / Roblox) integrate via REST directly.
 
 ---
 
@@ -35,17 +35,17 @@ All three families wrap the same underlying **XGS REST + OpenAPI surface**. Cust
 | The game client itself, in Godot | Godot SDK |
 | A Roblox experience | Roblox SDK |
 | An admin / live-ops web dashboard | TypeScript Web SDK |
-| A web companion app to a game already on XGS | TypeScript Web SDK |
+| A web companion app to a game already on AGS | TypeScript Web SDK |
 | A browser-based Extend App UI | TypeScript Web SDK |
-| A browser game that needs P2P transport | TypeScript SDK for XGS APIs plus browser WebRTC APIs for transport; read `web/webrtc-p2p.md` |
-| A custom backend service running inside XGS infra (Override / Service Extension / Event Handler) | An **Extend SDK** (Go / Python / C# / Java) — owned by `/xgs-extend` |
-| A backend service running *outside* XGS | REST + OpenAPI directly |
+| A browser game that needs P2P transport | TypeScript SDK for AGS APIs plus browser WebRTC APIs for transport; read `web/webrtc-p2p.md` |
+| A custom backend service running inside AGS infra (Override / Service Extension / Event Handler) | An **Extend SDK** (Go / Python / C# / Java) — owned by `/xgs-extend` |
+| A backend service running *outside* AGS | REST + OpenAPI directly |
 | A game on a custom (non-Unreal/Unity/Godot/Roblox) engine | REST + OpenAPI directly; most studios wrap a thin C++ layer over it |
 
 ## Common confusion points
 
-- **"Should I use the Go SDK?"** — In the XGS context, the Go SDK is an **Extend SDK**, not a Game Engine SDK. Game servers in Go would integrate via REST directly (or use the Go Extend SDK if the game server is itself an Extend app, which is unusual). For most studios the question is "use the Unreal / Unity / Godot / Roblox SDK in the game, and use an Extend SDK in any custom backend service that lives in XGS infra."
-- **"Can I use the TypeScript SDK in my game?"** — Only if the game runs in a browser context. For native games on Unreal / Unity / Godot / Roblox, use the engine SDK. For browser P2P, the TypeScript SDK can help with XGS APIs, but WebRTC owns the peer transport.
+- **"Should I use the Go SDK?"** — In the AGS context, the Go SDK is an **Extend SDK**, not a Game Engine SDK. Game servers in Go would integrate via REST directly (or use the Go Extend SDK if the game server is itself an Extend app, which is unusual). For most studios the question is "use the Unreal / Unity / Godot / Roblox SDK in the game, and use an Extend SDK in any custom backend service that lives in AGS infra."
+- **"Can I use the TypeScript SDK in my game?"** — Only if the game runs in a browser context. For native games on Unreal / Unity / Godot / Roblox, use the engine SDK. For browser P2P, the TypeScript SDK can help with AGS APIs, but WebRTC owns the peer transport.
 - **"Is this method still the one to use?"** — a question for every family, and it is not answered by the signature. Each SDK marks deprecation differently and in most of them the compiler does not enforce it, so a deprecated call builds clean. Read `references/sdks/deprecation-check.md` before selecting a method to call.
 - **"What about Native C++ / non-engine projects?"** — REST + OpenAPI. There isn't a separate "Native C++ Game SDK" — the four supported game engines are the only Game Engine SDKs.
 

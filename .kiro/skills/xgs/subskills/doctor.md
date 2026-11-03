@@ -23,7 +23,7 @@ see-also:
 - '[observe.md](observe.md)'
 ---
 
-# XGS Doctor
+# AGS Doctor
 
 Read-only symptom-to-cause walk. Differs from `subskills/debug.md` by being explicitly non-mutating: doctor diagnoses, then hands off to the subskill that owns the fix. Use when the user says something like "I don't know what's wrong" or "something feels off, help me narrow it down".
 
@@ -49,8 +49,8 @@ Don't fabricate causes. If the symptom doesn't fit a known signature, say so and
 
 - `Read` references and config files.
 - `Glob` to find logs / config.
-- `Bash` for **read-only** queries - `git log`, log tailing, `ags auth status`, `ags doctor`, `ags describe`, and generated XGS CLI list / get / show commands. Never for `xgs ... create`, `xgs ... delete`, `xgs ... update`, `xgs ... kick`, or any mutation.
-- Follow `references/observe/cli-commands.md#rules-of-engagement-for-llms` for XGS CLI discovery and JSON output.
+- `Bash` for **read-only** queries - `git log`, log tailing, `ags auth status`, `ags doctor`, `ags describe`, and generated AGS CLI list / get / show commands. Never for `ags ... create`, `ags ... delete`, `ags ... update`, `ags ... kick`, or any mutation.
+- Follow `references/observe/cli-commands.md#rules-of-engagement-for-llms` for AGS CLI discovery and JSON output.
 - Don't read other subskills until you're handing off.
 
 </tool_usage_rules>
@@ -127,15 +127,15 @@ Apply the reference's tree to the symptom. Use read-only tools to gather evidenc
 - Decode tokens.
 - Tail logs.
 - List IAM clients.
-- Run read-only XGS CLI permission discovery for the generated service/resource/method when the current CLI exposes it.
+- Run read-only AGS CLI permission discovery for the generated service/resource/method when the current CLI exposes it.
 - Check `.env` against expected values.
 - Check engine version against SDK version compatibility.
 
 For auth/login issues where the code compiles and the login call path exists, treat backend config as a first-class hypothesis before blaming client code. HTTP 400 `invalid_request` on login commonly means the attempted login method is not enabled/implemented, the IAM client is the wrong kind, or the namespace/client values point at the wrong backend.
 
-For permission-shaped symptoms, run the authorization preflight in read-only mode. Classify caller type, token source, IAM client type, and the exact XGS call. For game server / backend / trusted tooling, a Public client is a wrong-client-kind diagnosis. For missing display name in leaderboard or other UI results, verify whether a separate profile/display-name lookup is needed and whether that lookup permission is present.
+For permission-shaped symptoms, run the authorization preflight in read-only mode. Classify caller type, token source, IAM client type, and the exact AGS call. For game server / backend / trusted tooling, a Public client is a wrong-client-kind diagnosis. For missing display name in leaderboard or other UI results, verify whether a separate profile/display-name lookup is needed and whether that lookup permission is present.
 
-Use read-only XGS CLI discovery when available:
+Use read-only AGS CLI discovery when available:
 
 - `ags auth status --format json`
 - `ags describe iam`
@@ -166,7 +166,7 @@ Name the subskill / peer skill that owns the fix:
 | Match formation likely rule-set issue | `/xgs matchmaking` |
 | AMS fleet capacity issue | `/xgs ams` |
 | Unexplained `5xx` with no documented/confirmed cause after following `references/reliability/5xx-diagnosis.md` | Xsolla support, with the evidence bundle — before naming any unconfirmed hypothesis |
-| Suspected XGS incident | Xsolla support |
+| Suspected AGS incident | Xsolla support |
 | Need more visibility before deciding | `/xgs observe` |
 
 ## Examples
@@ -216,7 +216,7 @@ Skill: Restating: intermittent in-game state inconsistency, no
        reproducer.
 
        Walked the auth and lobby diagnosis trees — nothing fit. The
-       symptom isn't a clean XGS-error signature.
+       symptom isn't a clean AGS-error signature.
 
        Diagnosis
 
@@ -227,13 +227,13 @@ Skill: Restating: intermittent in-game state inconsistency, no
          Evidence:           - No matching auth-error signature
                              - No matching lobby-disconnect signature
                              - No matching matchmaking-failure signature
-         Counter-evidence:  N/A — this isn't an XGS-error-shaped symptom.
+         Counter-evidence:  N/A — this isn't an AGS-error-shaped symptom.
 
        Next step (which skill owns the fix):
          • /xgs observe — look at namespace events for affected players.
-         • If observation reveals XGS-side anomalies → Xsolla support.
-         • If observation reveals nothing XGS-shaped → look at the
-           game's own state-management code; probably not an XGS issue.
+         • If observation reveals AGS-side anomalies → Xsolla support.
+         • If observation reveals nothing AGS-shaped → look at the
+           game's own state-management code; probably not an AGS issue.
 ```
 
 ## Error handling

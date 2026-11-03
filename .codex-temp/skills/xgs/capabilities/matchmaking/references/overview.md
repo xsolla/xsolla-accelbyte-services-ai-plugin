@@ -10,15 +10,15 @@ sources:
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/match-ticket-lifecycle/
 ---
 
-# XGS Matchmaking — Architecture Reference
+# AGS Matchmaking — Architecture Reference
 
-Authoritative reference for the XGS Matchmaking capability under `/xgs`. Capability files read this reference rather than recalling facts from training.
+Authoritative reference for the AGS Matchmaking capability under `/xgs`. Capability files read this reference rather than recalling facts from training.
 
 ---
 
 ## Mental model
 
-XGS Matchmaking is a rule-based matching service. Players (or parties) submit **tickets** describing what they want — game mode, MMR range, preferred region, party size. The service evaluates tickets against **rulesets**, groups compatible tickets into a **match**, and delivers the match result for session creation. AMS then allocates a dedicated server if the session template requires one.
+AGS Matchmaking is a rule-based matching service. Players (or parties) submit **tickets** describing what they want — game mode, MMR range, preferred region, party size. The service evaluates tickets against **rulesets**, groups compatible tickets into a **match**, and delivers the match result for session creation. AMS then allocates a dedicated server if the session template requires one.
 
 Three configured objects drive every match:
 
@@ -26,7 +26,7 @@ Three configured objects drive every match:
 |---|---|---|
 | **Ruleset** | JSON document describing alliance shape, matching criteria, flexing, and rebalance | Admin Portal → Matchmaking → Rulesets |
 | **Match Pool** | Links a ruleset, session template, match function, and timing parameters | Admin Portal → Matchmaking → Match Pools |
-| **Match Ticket** | Player/party's request; carries attributes, latency map, and session preference | Submitted at runtime via XGS API or game engine SDK |
+| **Match Ticket** | Player/party's request; carries attributes, latency map, and session preference | Submitted at runtime via AGS API or game engine SDK |
 
 ---
 
@@ -232,7 +232,7 @@ The matchmaking service uses these values to select the region that satisfies al
 - `PING_RESULTS_AVERAGE` — picks the region with the lowest average latency across all players in the candidate match.
 - `PING_RESULTS_CLOSEST_TO_REGION` — picks the region that minimizes the maximum latency (P95 behavior — prioritizes worst-case player experience).
 
-Players submit latency maps via the QoS API before submitting their ticket. The XGS SDK provides a QoS helper that pings all available regions and returns the map.
+Players submit latency maps via the QoS API before submitting their ticket. The AGS SDK provides a QoS helper that pings all available regions and returns the map.
 
 ### Ruleset region expansion fields
 

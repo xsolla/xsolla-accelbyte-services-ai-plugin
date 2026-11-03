@@ -10,25 +10,25 @@ see-also:
 
 # Deployment — Bring Your Own Cloud (BYOC)
 
-XGS deployed into the customer's own cloud environment (typically AWS). **Xsolla-managed**, but on the customer's cloud account.
+AGS deployed into the customer's own cloud environment (typically AWS). **AccelByte-managed**, but on the customer's cloud account.
 
 ---
 
 ## What it is
 
-The customer brings their cloud account (typically AWS; confirm cloud provider with Xsolla sales — existing org-level commitments, cost-allocation buckets, security boundaries). Xsolla deploys XGS into that account and runs ops on top of it. Customer pays the cloud provider directly for infrastructure; pays Xsolla for the platform license and management.
+The customer brings their cloud account (typically AWS; confirm cloud provider with Xsolla sales — existing org-level commitments, cost-allocation buckets, security boundaries). AccelByte deploys AGS into that account and runs ops on top of it. Customer pays the cloud provider directly for infrastructure; pays AccelByte for the platform license and management.
 
 ## When it's the right answer
 
 - **Existing cloud commitments** — customer has a multi-year AWS spend agreement and wants to consume that commit.
-- **Cost-allocation discipline** — finance / IT requires XGS infra costs to live in the customer's AWS account for reporting.
-- **Specific cloud-account isolation requirements** — security model that demands XGS run inside the customer's network boundary even if Xsolla operates it.
-- **Hybrid setups** — pairing BYOC of XGS with bare-metal AMS, or with on-prem services the customer already runs.
+- **Cost-allocation discipline** — finance / IT requires AGS infra costs to live in the customer's AWS account for reporting.
+- **Specific cloud-account isolation requirements** — security model that demands AGS run inside the customer's network boundary even if AccelByte operates it.
+- **Hybrid setups** — pairing BYOC of AGS with bare-metal AMS, or with on-prem services the customer already runs.
 
 ## What's included
 
-- Xsolla deploys XGS components into the customer's AWS account.
-- Xsolla continues to manage operations, upgrades, monitoring, security patches.
+- AccelByte deploys AGS components into the customer's AWS account.
+- AccelByte continues to manage operations, upgrades, monitoring, security patches.
 - Customer maintains AWS-account-level controls (IAM at the AWS layer, billing, network).
 
 ## Operational shape
@@ -41,15 +41,15 @@ The customer brings their cloud account (typically AWS; confirm cloud provider w
 
 | | Private Cloud | BYOC |
 |---|---|---|
-| Infra owned by | Xsolla | Customer (cloud account) |
-| Infra paid by | Xsolla (rolled into contract) | Customer (direct to AWS) |
+| Infra owned by | AccelByte | Customer (cloud account) |
+| Infra paid by | AccelByte (rolled into contract) | Customer (direct to AWS) |
 | Best for | Data-residency / SLA / compliance | Existing AWS commitments to consume |
 
 ## Pricing implications
 
-Custom — typically Enterprise tier. Customer has AWS bill plus Xsolla license. The shape of the Xsolla license depends on the contract; this is a sales conversation.
+Custom — typically Enterprise tier. Customer has AWS bill plus AccelByte license. The shape of the AccelByte license depends on the contract; this is a sales conversation.
 
 ## Where to look in the docs
 
-- Xsolla deployment / Enterprise tier docs: `https://docs.accelbyte.io/`
+- AccelByte deployment / Enterprise tier docs: `https://docs.accelbyte.io/`
 - Xsolla sales for contract conversations.

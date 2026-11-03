@@ -5,7 +5,7 @@ sources:
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/choosing-instance-types/
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/using-build-configs/
-- https://gamingservices.xsolla.com/pricing?multiplayer-servers
+- https://accelbyte.io/pricing?multiplayer-servers
 see-also:
 - '[overview.md](references/overview.md)'
 - '[session.md](session.md)'
@@ -111,7 +111,7 @@ Additional guidance: "Choose the largest possible instance type that doesn't was
 
 To confirm the right choice, ask the user to profile their DS with engine profiling tools first if they haven't already.
 
-See the Admin Portal pricing page at `https://gamingservices.xsolla.com/pricing?multiplayer-servers` for specific machine specs.
+See the Admin Portal pricing page at `https://accelbyte.io/pricing?multiplayer-servers` for specific machine specs.
 
 ### Step 4 — Regions
 
@@ -194,4 +194,4 @@ After the fleet is active, run /xgs ams session to configure session templates t
 | User wants to skip timeout config | Provide safe defaults (creation: 120s, session: based on game mode, unresponsive: 30s) and note they can be tuned later. |
 | QoS not enabled for a region | The fleet will work but matchmaking won't route players there based on latency. Tell the user to enable QoS in the Admin Portal. |
 | User doesn't know their DS load time | Suggest running the DS locally and timing the ready signal. If using the AMS Simulator (`amssim run`), it shows startup time in output. |
-| Development fleet question about build configs | Explain: a build config is a named DS image + command-line args pair attached to a dev fleet. When a session claims from a dev fleet, AMS matches on the build config name against the session's claim key. The first claim for a new build config always fails (DS starts on demand) — XGS Session retries after 60 seconds. |
+| Development fleet question about build configs | Explain: a build config is a named DS image + command-line args pair attached to a dev fleet. When a session claims from a dev fleet, AMS matches on the build config name against the session's claim key. The first claim for a new build config always fails (DS starts on demand) — AGS Session retries after 60 seconds. |

@@ -9,7 +9,7 @@ see-also:
 - '[install-mcp.md](install-mcp.md)'
 ---
 
-# XGS Extend Project Initializer
+# AGS Extend Project Initializer
 
 End-to-end guide from zero to a ready-to-code Extend project. Runs an environment check, then orchestrates `wizard` → `install-dep` → `install-cli` → optional `install-mcp` in sequence, with explicit handoff and failure handling between each stage.
 
@@ -42,7 +42,7 @@ In Step 1, run all environment-detection commands in parallel (single message wi
 Step 1 is the dependency check for the entire flow. Before handing off to `wizard`, report findings but do not block on:
 
 - Missing language runtime (user may not have picked a language yet; re-check inside `install-dep`)
-- Missing the XGS CLI (`ags`; not needed until `deploy`; `install-cli` runs later in this flow)
+- Missing the AGS CLI (`ags`; not needed until `deploy`; `install-cli` runs later in this flow)
 
 Do block on:
 
@@ -83,7 +83,7 @@ The active stage runs its own subskill output normally. After each stage complet
 1. Step 1 (environment check) has surfaced all missing/present tools.
 2. `wizard` has produced an app directory with `IMPLEMENTATION_PLAN.md` (and any patches applied passed Verify).
 3. `install-dep` has run for the scaffolded app (or every app dir, if multiple) — either success, or an explicit skip with the reason (runtime missing) reported.
-4. `install-cli` has installed the XGS CLI (via `/xgs install-cli`) or reported it was already installed.
+4. `install-cli` has installed the AGS CLI (via `/xgs install-cli`) or reported it was already installed.
 5. `install-mcp` has run if the user said yes, or been explicitly skipped if they said no.
 6. Final summary printed with next steps.
 
@@ -102,13 +102,13 @@ Done initializing {app-name}.
   Scaffold:         ./{app-name}/ (pattern={pattern}, language={language})
   Integrations:     {list or "none"}
   Dependencies:     installed / skipped ({reason})
-  XGS CLI:          installed / already present / skipped
+  AGS CLI:          installed / already present / skipped
   MCP integration:  installed / declined / skipped
 
 Next:
   • Edit {app-path}/pkg/... to implement your logic
   • /xgs-extend debug — run locally
-  • /xgs-extend deploy — ship to XGS
+  • /xgs-extend deploy — ship to AGS
 ```
 
 Do not produce the summary if the orchestration stopped early due to an error. Instead print a "Stopped at Stage {n}" block with the error and how to resume.
@@ -199,7 +199,7 @@ Print:
 
 Ask:
 
-> Want to hook the Extend MCP servers into your AI IDE now? This lets the IDE query XGS and reference Extend SDK context while you code. (yes/no — skip is fine, you can run `/xgs-extend install-mcp` later.)
+> Want to hook the Extend MCP servers into your AI IDE now? This lets the IDE query AGS and reference Extend SDK context while you code. (yes/no — skip is fine, you can run `/xgs-extend install-mcp` later.)
 
 If yes → read `subskills/install-mcp.md` and follow it.
 If no → record "declined" and proceed to the final summary.
@@ -282,13 +282,13 @@ Skill: Skipping MCP setup. Run /xgs-extend install-mcp anytime.
          Scaffold:          ./matchmaking-override/ (override, go)
          Integrations:      none
          Dependencies:      installed
-         XGS CLI:           installed (0.5.1)
+         AGS CLI:           installed (0.5.1)
          MCP integration:   declined
 
        Next:
          • Edit matchmaking-override/pkg/service/ to implement your logic
          • /xgs-extend debug — run locally
-         • /xgs-extend deploy — ship to XGS
+         • /xgs-extend deploy — ship to AGS
 ```
 
 ### Stopped early (docker missing)

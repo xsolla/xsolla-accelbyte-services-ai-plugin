@@ -17,9 +17,9 @@ see-also:
 - '[first-app.md](tutorials/first-app.md)'
 ---
 
-# XGS Extend
+# AGS Extend
 
-Extend is Xsolla's extensibility layer. It runs your custom backend code inside XGS's infrastructure, wired into XGS auth and events, so you can modify XGS behavior or add new services without operating your own cloud.
+Extend is AccelByte's extensibility layer. It runs your custom backend code inside AGS's infrastructure, wired into AGS auth and events, so you can modify AGS behavior or add new services without operating your own cloud.
 
 There are three core patterns plus a UI pattern. Everything else — deployment, observability, limits — is the same across the core patterns. The pattern choice determines how your code is invoked.
 
@@ -27,84 +27,84 @@ There are three core patterns plus a UI pattern. Everything else — deployment,
 
 ## Pattern: Extend Override
 
-**What it does.** Replaces a specific decision inside an XGS service with your logic. XGS calls your gRPC method synchronously, waits for your response, then continues using what you returned.
+**What it does.** Replaces a specific decision inside an AGS service with your logic. AGS calls your gRPC method synchronously, waits for your response, then continues using what you returned.
 
-**Architecture.** gRPC server. You implement a handful of methods defined by the XGS service's override proto. XGS routes its internal calls to you instead of its default implementation.
+**Architecture.** gRPC server. You implement a handful of methods defined by the AGS service's override proto. AGS routes its internal calls to you instead of its default implementation.
 
-**Call shape.** Synchronous. XGS is blocked until you respond. Add latency carefully — whatever time your handler takes is time the XGS call takes.
+**Call shape.** Synchronous. AGS is blocked until you respond. Add latency carefully — whatever time your handler takes is time the AGS call takes.
 
 **Concrete example — VIP matchmaking priority.**
-A studio wants VIP players' matchmaking requests weighted higher in the queue. They clone `extend-override-go`, implement the `GetPriority` override: read `user_id` from the request, look up VIP tier in their own database, return a numeric priority boost. Every time XGS's matchmaking service evaluates a request, it calls their override, gets a priority, and uses it in the existing queue. No game client change — the client still calls `JoinMatchmaking` like before.
+A studio wants VIP players' matchmaking requests weighted higher in the queue. They clone `extend-override-go`, implement the `GetPriority` override: read `user_id` from the request, look up VIP tier in their own database, return a numeric priority boost. Every time AGS's matchmaking service evaluates a request, it calls their override, gets a priority, and uses it in the existing queue. No game client change — the client still calls `JoinMatchmaking` like before.
 
 **Good fit when:**
 
-- You need to change *how* an existing XGS service decides something.
-- The change must be live before XGS returns to the caller.
-- You don't need a new API surface — the game client already talks to XGS for this.
+- You need to change *how* an existing AGS service decides something.
+- The change must be live before AGS returns to the caller.
+- You don't need a new API surface — the game client already talks to AGS for this.
 
 **Bad fit when:**
 
 - The change is "also do X on the side" (use Event Handler instead — Override adds latency).
-- XGS doesn't have an override point for that decision (check the Admin Portal; if there's no slot, Override isn't an option).
-- You want to build a brand-new feature XGS doesn't cover (use Service Extension).
+- AGS doesn't have an override point for that decision (check the Admin Portal; if there's no slot, Override isn't an option).
+- You want to build a brand-new feature AGS doesn't cover (use Service Extension).
 
 ---
 
 ## Pattern: Extend Event Handler
 
-**What it does.** Runs your code when XGS emits an event (match completed, entitlement granted, player banned, etc.). Delivered asynchronously — XGS fires the event and moves on without waiting.
+**What it does.** Runs your code when AGS emits an event (match completed, entitlement granted, player banned, etc.). Delivered asynchronously — AGS fires the event and moves on without waiting.
 
-**Architecture.** gRPC server receiving events on an `onMessage` method. Xsolla subscribes your handler to specific event types via manifest/Portal config.
+**Architecture.** gRPC server receiving events on an `onMessage` method. AccelByte subscribes your handler to specific event types via manifest/Portal config.
 
-**Call shape.** Asynchronous. XGS doesn't wait. Your handler can take seconds or minutes; XGS doesn't care. Failures don't block the XGS flow that fired the event.
+**Call shape.** Asynchronous. AGS doesn't wait. Your handler can take seconds or minutes; AGS doesn't care. Failures don't block the AGS flow that fired the event.
 
 **Concrete example — Discord notification on achievement.**
-When a player earns a legendary achievement, the studio wants to post a message in their community Discord. They clone `extend-event-handler-go`, subscribe to the `Achievement.Unlocked` event, and in `onMessage` they check whether the achievement is `legendary_tier` and POST to a Discord webhook. XGS doesn't know or care what the handler does — the player's unlock flow returns instantly; the Discord message arrives whenever the handler processes the event.
+When a player earns a legendary achievement, the studio wants to post a message in their community Discord. They clone `extend-event-handler-go`, subscribe to the `Achievement.Unlocked` event, and in `onMessage` they check whether the achievement is `legendary_tier` and POST to a Discord webhook. AGS doesn't know or care what the handler does — the player's unlock flow returns instantly; the Discord message arrives whenever the handler processes the event.
 
 **Good fit when:**
 
-- You want to react to something XGS already broadcasts.
-- The reaction doesn't need to happen before XGS returns to its caller.
+- You want to react to something AGS already broadcasts.
+- The reaction doesn't need to happen before AGS returns to its caller.
 - You might be integrating with an external system (webhooks, analytics, CRM).
 
 **Bad fit when:**
 
-- XGS needs the reaction to complete before continuing (use Override).
-- The behavior has nothing to do with an XGS event (use Service Extension — a scheduled job or a new API).
-- The event you want to react to isn't actually emitted by XGS (verify in the Admin Portal's event catalog; if it's not there, Event Handler can't help).
+- AGS needs the reaction to complete before continuing (use Override).
+- The behavior has nothing to do with an AGS event (use Service Extension — a scheduled job or a new API).
+- The event you want to react to isn't actually emitted by AGS (verify in the Admin Portal's event catalog; if it's not there, Event Handler can't help).
 
 ---
 
 ## Pattern: Extend Service Extension
 
-**What it does.** Hosts an entirely new microservice on Xsolla infrastructure. Exposes REST endpoints (via gRPC Gateway) and/or raw gRPC. Has SDK access to call into other XGS services.
+**What it does.** Hosts an entirely new microservice on AccelByte infrastructure. Exposes REST endpoints (via gRPC Gateway) and/or raw gRPC. Has SDK access to call into other AGS services.
 
-**Architecture.** gRPC server + gRPC Gateway. OpenAPI specs auto-generated. Deployed as a standalone app on XGS infra; game clients and other services call it directly via REST.
+**Architecture.** gRPC server + gRPC Gateway. OpenAPI specs auto-generated. Deployed as a standalone app on AGS infra; game clients and other services call it directly via REST.
 
 **Call shape.** Whatever you want. Synchronous REST, server-streaming gRPC, scheduled background work (via Task Scheduler add-on), pub/sub publishing (via Async Messaging add-on) — you own the endpoints and the call shape.
 
 **Concrete example — custom guild crafting system.**
-XGS doesn't have a guild-crafting feature. The studio clones `extend-service-extension-go`, defines REST endpoints (`POST /guild/{id}/craft`, `GET /guild/{id}/inventory`), backs them with a MongoDB collection (applied via the `nosql-go` patch in `references/patches/`), and uses the XGS SDK inside handlers to check guild membership against XGS's Guild service. Game clients call their service directly; XGS doesn't know crafting exists but the feature integrates with the rest of XGS by using the SDK.
+AGS doesn't have a guild-crafting feature. The studio clones `extend-service-extension-go`, defines REST endpoints (`POST /guild/{id}/craft`, `GET /guild/{id}/inventory`), backs them with a MongoDB collection (applied via the `nosql-go` patch in `references/patches/`), and uses the AGS SDK inside handlers to check guild membership against AGS's Guild service. Game clients call their service directly; AGS doesn't know crafting exists but the feature integrates with the rest of AGS by using the SDK.
 
 **Good fit when:**
 
-- XGS doesn't have the feature at all — you're adding new surface area.
+- AGS doesn't have the feature at all — you're adding new surface area.
 - You want to own the API contract (endpoints, shapes, versioning).
 - You need scheduled background work, database access, or external data integrations that don't fit Override / Event Handler.
 
 **Bad fit when:**
 
-- The feature is really "modify an existing XGS decision" (use Override — Service Extension won't intercept XGS calls).
-- The feature is really "react to an XGS event" and no new API is needed (use Event Handler — Service Extension is heavier).
-- You're running it *outside* XGS anyway (just build a normal backend — Extend's value is tight XGS integration, which you don't need).
+- The feature is really "modify an existing AGS decision" (use Override — Service Extension won't intercept AGS calls).
+- The feature is really "react to an AGS event" and no new API is needed (use Event Handler — Service Extension is heavier).
+- You're running it *outside* AGS anyway (just build a normal backend — Extend's value is tight AGS integration, which you don't need).
 
 ---
 
 ## Pattern: Extend App UI
 
-**What it does.** Builds custom web interfaces for your Extend apps and embeds them directly into the XGS Admin Portal. Instead of managing your Extend apps through Swagger docs or Postman, you can create purpose-built UIs that appear as menu items in the Admin Portal.
+**What it does.** Builds custom web interfaces for your Extend apps and embeds them directly into the AGS Admin Portal. Instead of managing your Extend apps through Swagger docs or Postman, you can create purpose-built UIs that appear as menu items in the Admin Portal.
 
-**Architecture.** Web frontend app hosted on Xsolla infrastructure. Renders inside the Admin Portal as a custom menu item.
+**Architecture.** Web frontend app hosted on AccelByte infrastructure. Renders inside the Admin Portal as a custom menu item.
 
 **Good fit when:**
 
@@ -126,29 +126,29 @@ Patterns compose. Common combos:
 - **Service Extension + Event Handler** — Service Extension owns a new API (e.g. leaderboard); Event Handler subscribes to events that keep the new API's data fresh (e.g. match-complete events updating scores).
 - **Service Extension + Service Extension** — two Service Extensions in one project, one fronted by REST for clients and one internal that the first calls via gRPC.
 
-Each combo is still N separate Extend apps. Each app is its own directory cloned from an Xsolla template; a multi-app project is just multiple of those directories side by side in one repo. There is no project-level manifest tying them together — each app's config (Dockerfile, `.env`, deploy flags) is local to its directory.
+Each combo is still N separate Extend apps. Each app is its own directory cloned from an AccelByte template; a multi-app project is just multiple of those directories side by side in one repo. There is no project-level manifest tying them together — each app's config (Dockerfile, `.env`, deploy flags) is local to its directory.
 
 ---
 
-## How Each Pattern Connects to XGS
+## How Each Pattern Connects to AGS
 
-**Override** — Registered against a specific XGS service + override point in the Admin Portal. When the service reaches that point internally, it routes the call to your gRPC endpoint instead of running its default.
+**Override** — Registered against a specific AGS service + override point in the Admin Portal. When the service reaches that point internally, it routes the call to your gRPC endpoint instead of running its default.
 
-**Event Handler** — Subscribed to specific event types. Xsolla delivers matching events asynchronously. No polling, no webhook setup, no retry loop to build — Xsolla's delivery layer handles it.
+**Event Handler** — Subscribed to specific event types. AccelByte delivers matching events asynchronously. No polling, no webhook setup, no retry loop to build — AccelByte's delivery layer handles it.
 
-**Service Extension** — Standalone. It calls XGS APIs using the XGS SDK; credentials and token management are automatic. Game clients or other services call it directly via REST (or gRPC for internal callers).
+**Service Extension** — Standalone. It calls AGS APIs using the AGS SDK; credentials and token management are automatic. Game clients or other services call it directly via REST (or gRPC for internal callers).
 
-In all three: service discovery, routing, and authentication between XGS and your code are managed by Xsolla. You write the logic; Xsolla runs the plumbing.
+In all three: service discovery, routing, and authentication between AGS and your code are managed by AccelByte. You write the logic; AccelByte runs the plumbing.
 
 ---
 
 ## Infrastructure
 
-Extend apps run inside Xsolla's cloud, same network as XGS.
+Extend apps run inside AccelByte's cloud, same network as AGS.
 
 - Each namespace gets its own VM.
 - Multiple Extend apps can deploy within the same namespace.
-- You package as Docker; Xsolla handles compute, networking, scaling, uptime.
+- You package as Docker; AccelByte handles compute, networking, scaling, uptime.
 - Observability via Grafana Cloud (health, logs, metrics). Access via Admin Portal → app detail → Open Grafana Cloud.
 - Dev Containers supported for containerized dev environments (Go, C#, Python; **not available for Java** — no plans to add it).
 
@@ -170,13 +170,13 @@ Extend apps run inside Xsolla's cloud, same network as XGS.
 
 ## Supported Languages
 
-Go, C#, Java, Python. Xsolla publishes open-source starter templates on GitHub per pattern × language; see `references/init/templates.md` for repo URLs.
+Go, C#, Java, Python. AccelByte publishes open-source starter templates on GitHub per pattern × language; see `references/init/templates.md` for repo URLs.
 
-**Calling XGS from inside an app — check the operation before you call it.** A large share of XGS operations are deprecated, and the Extend SDKs carry that flag through from the XGS API specs. In the Go SDK it appears as a `// Deprecated: <date> - Use <Name>Short instead` comment on the wrapper function, which names its substitute but is only a vet or editor hint, never a build error. In the Python SDK the operation wrappers are largely unmarked, so an absent marker there establishes nothing. The C# and Java marking convention is not established here — treat those two as unmarked as well, and confirm against the source below rather than assuming they carry the Go SDK's marker.
+**Calling AGS from inside an app — check the operation before you call it.** A large share of AGS operations are deprecated, and the Extend SDKs carry that flag through from the AGS API specs. In the Go SDK it appears as a `// Deprecated: <date> - Use <Name>Short instead` comment on the wrapper function, which names its substitute but is only a vet or editor hint, never a build error. In the Python SDK the operation wrappers are largely unmarked, so an absent marker there establishes nothing. The C# and Java marking convention is not established here — treat those two as unmarked as well, and confirm against the source below rather than assuming they carry the Go SDK's marker.
 
-So do not select an SDK call by name from the package surface alone. Read the declaration's own comment, and take the answer from the Xsolla Extend SDK MCP server, which searches and describes symbols across all four Extend SDK languages offline: a deprecated symbol states that the endpoint is being deprecated, names the substitute endpoint, and returns a source link to cite. Note that the XGS API MCP server is not a substitute for this — its generator strips deprecated operations, so they never appear in its results and their absence there is not evidence they are current.
+So do not select an SDK call by name from the package surface alone. Read the declaration's own comment, and take the answer from the AccelByte Extend SDK MCP server, which searches and describes symbols across all four Extend SDK languages offline: a deprecated symbol states that the endpoint is being deprecated, names the substitute endpoint, and returns a source link to cite. Note that the AGS API MCP server is not a substitute for this — its generator strips deprecated operations, so they never appear in its results and their absence there is not evidence they are current.
 
-Sample apps (full reference implementations beyond starter templates): https://xsolla.github.io/extend-apps-directory/
+Sample apps (full reference implementations beyond starter templates): https://accelbyte.github.io/extend-apps-directory/
 
 ---
 
@@ -184,14 +184,14 @@ Sample apps (full reference implementations beyond starter templates): https://x
 
 | Your goal | Pattern |
 |---|---|
-| "Change how XGS decides X inside a call" | Override |
-| "React when XGS event X fires" | Event Handler |
-| "Build a feature XGS doesn't have" | Service Extension |
+| "Change how AGS decides X inside a call" | Override |
+| "React when AGS event X fires" | Event Handler |
+| "Build a feature AGS doesn't have" | Service Extension |
 | "React to events AND expose new endpoints" | Service Extension + Event Handler |
 | "Modify a decision AND schedule follow-up work" | Override + Event Handler, or Override + Service Extension |
 
 **One-line tests (for pattern selection questions in `subskills/ask.md`):**
 
-- "Does XGS need to wait for my logic before continuing?" — yes → Override; no → Event Handler or Service Extension.
-- "Is XGS already firing an event I want to react to?" — yes → Event Handler; no → Service Extension.
+- "Does AGS need to wait for my logic before continuing?" — yes → Override; no → Event Handler or Service Extension.
+- "Is AGS already firing an event I want to react to?" — yes → Event Handler; no → Service Extension.
 - "Am I adding endpoints that clients or other services will call?" — yes → Service Extension.

@@ -36,7 +36,7 @@ Activate AMS in a namespace, create an AMS account, and link additional game nam
 
 Ask:
 
-> Is your Xsolla environment Public Cloud or Private Cloud?
+> Is your AccelByte environment Public Cloud or Private Cloud?
 
 - **Public Cloud** → self-service via Admin Portal, free trial available
 - **Private Cloud** → contact your Xsolla Account Manager or submit a request through the customer support portal. AMS is not enabled via self-service for Private Cloud.

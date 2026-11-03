@@ -1,7 +1,7 @@
 ---
 name: xgs-install-mcp
-description: Set up XGS-related MCP entries in the user's AI IDE. Handles the engine-neutral
-  XGS API MCP URL workflow and routes engine SDK MCP requests to engine-specific references.
+description: Set up AGS-related MCP entries in the user's AI IDE. Handles the engine-neutral
+  AGS API MCP URL workflow and routes engine SDK MCP requests to engine-specific references.
 allowed-tools: Read Edit Bash Glob
 model: sonnet
 last-verified: 2026-08-17
@@ -17,28 +17,28 @@ see-also:
 - '[godot-mcp.md](../references/sdks/game-engine/godot/mcp.md)'
 ---
 
-# XGS MCP Setup
+# AGS MCP Setup
 
-This subskill is the engine-neutral MCP setup router for XGS-related MCP servers.
+This subskill is the engine-neutral MCP setup router for AGS-related MCP servers.
 
 It has four paths:
 
-1. **XGS API MCP Server** - the default path for `/xgs install-mcp`. This configures the MCP URL for the user's XGS deployment and works for every engine and custom project type.
+1. **AGS API MCP Server** - the default path for `/xgs install-mcp`. This configures the MCP URL for the user's AGS deployment and works for every engine and custom project type.
 2. **Game Engine SDK MCP** - engine-specific SDK context MCPs. Detect or ask for the engine, then read the matching engine MCP reference.
-3. **Grafana MCP** - read-only querying of the tenant's Grafana (XGS service metrics and logs). **Private Cloud only.** Owned here, and used by `/xgs-extend` too.
-4. **XGS Extend SDK MCP** - owned by `/xgs-extend install-mcp`; redirect there.
+3. **Grafana MCP** - read-only querying of the tenant's Grafana (AGS service metrics and logs). **Private Cloud only.** Owned here, and used by `/xgs-extend` too.
+4. **AGS Extend SDK MCP** - owned by `/xgs-extend install-mcp`; redirect there.
 
-The XGS API MCP server ships with this plugin as the `XGS API MCP Server` entry. Engine SDK MCP behavior lives in `references/sdks/game-engine/<engine>/mcp.md`. Grafana MCP behavior lives in `references/observe/grafana-mcp.md`.
+The AGS API MCP server ships with this plugin as the `AGS API MCP Server` entry. Engine SDK MCP behavior lives in `references/sdks/game-engine/<engine>/mcp.md`. Grafana MCP behavior lives in `references/observe/grafana-mcp.md`.
 
 ## Behavior Constraints
 
 <grounding_rules>
 
-For the XGS API MCP Server, the URL is exactly what the `XGS API MCP Server` entry declares — one shape, carrying no namespace:
+For the AGS API MCP Server, the URL is exactly what the `AGS API MCP Server` entry declares — one shape, carrying no namespace:
 
 - `https://gamingservices.xsolla.com/mcp`
 
-An admin's access can span more than one namespace, so the endpoint is not scoped to a single one. Never append a namespace to the path, and do not invent other XGS API MCP URL shapes. If the user's environment does not fit one of those, point at Xsolla support or their Delivery Manager.
+An admin's access can span more than one namespace, so the endpoint is not scoped to a single one. Never append a namespace to the path, and do not invent other AGS API MCP URL shapes. If the user's environment does not fit one of those, point at Xsolla support or their Delivery Manager.
 
 For Game Engine SDK MCP requests:
 
@@ -54,7 +54,7 @@ For Grafana MCP requests:
 - Read `references/observe/grafana-mcp.md` before brokering a token, writing config, or explaining expiry. Do not restate the broker endpoint, its `Content-Type` requirement, the response fields, or the TTL from memory.
 - **Private Cloud only.** Public Cloud is not eligible — the broker rejects those tenants by design. BYOC is a separate deployment model and is not covered. Confirm the tier before offering this path; do not treat "not Public Cloud" as "eligible".
 - Eligibility does not guarantee reachability: the broker has so far been confirmed only on the development environment. Attempt the call and fall back to the browser flow if it is not exposed.
-- Always configure `mcp-grafana` with `--disable-write`. Every XGS skill that reads Grafana is read-only by contract, and the server advertises mutation tools without that flag.
+- Always configure `mcp-grafana` with `--disable-write`. Every AGS skill that reads Grafana is read-only by contract, and the server advertises mutation tools without that flag.
 - A `403` from the broker is ambiguous — missing `NAMESPACE:{namespace}:USER:* [READ]`, or an ineligible tenant. Establish which before reporting.
 
 </grounding_rules>
@@ -69,11 +69,11 @@ For Grafana MCP requests:
   - VS Code: `.vscode/mcp.json` or user settings
   - Kiro: `.kiro/settings/mcp.json`
   - Codex: `.codex/config.toml` under `mcp_servers.*`
-- `Read` the user's IDE config to confirm the XGS API MCP entry is present.
+- `Read` the user's IDE config to confirm the AGS API MCP entry is present.
 - `Read` exactly one engine MCP reference for Game Engine SDK MCP requests.
-- `Edit` to change the `url` field for the `XGS API MCP Server` entry only; never touch unrelated MCP entries.
-- `Bash` to confirm the chosen XGS API MCP URL is reachable (`curl -sIL <url>` returns 200 / a sane status).
-- If the active IDE already exposes the XGS API MCP tools, run one lightweight read-only MCP call after URL setup to confirm auth is fresh. If it reports expired auth, unauthenticated, consent required, or re-auth needed, report setup as blocked on re-auth instead of ready.
+- `Edit` to change the `url` field for the `AGS API MCP Server` entry only; never touch unrelated MCP entries.
+- `Bash` to confirm the chosen AGS API MCP URL is reachable (`curl -sIL <url>` returns 200 / a sane status).
+- If the active IDE already exposes the AGS API MCP tools, run one lightweight read-only MCP call after URL setup to confirm auth is fresh. If it reports expired auth, unauthenticated, consent required, or re-auth needed, report setup as blocked on re-auth instead of ready.
 - Don't read other subskills except when redirecting the user to `/xgs-extend install-mcp`.
 
 </tool_usage_rules>
@@ -82,9 +82,9 @@ For Grafana MCP requests:
 
 Before changing anything:
 
-1. Identify which MCP the user means: XGS API MCP Server, Game Engine SDK MCP, Grafana MCP, XGS Extend SDK MCP, or multiple.
-2. For XGS API MCP Server, confirm the plugin is installed and the XGS API MCP entry exists in the user's IDE config. If not, route them to the plugin `INSTALL.md` first.
-3. For XGS API MCP Server, do not ask which namespace to use — the endpoint is the same whatever the admin's access covers. If they cannot reach the host, their Delivery Manager or Xsolla sales contact can confirm it.
+1. Identify which MCP the user means: AGS API MCP Server, Game Engine SDK MCP, Grafana MCP, AGS Extend SDK MCP, or multiple.
+2. For AGS API MCP Server, confirm the plugin is installed and the AGS API MCP entry exists in the user's IDE config. If not, route them to the plugin `INSTALL.md` first.
+3. For AGS API MCP Server, do not ask which namespace to use — the endpoint is the same whatever the admin's access covers. If they cannot reach the host, their Delivery Manager or Xsolla sales contact can confirm it.
 4. For Game Engine SDK MCP, detect or ask for the engine and read the matching engine MCP reference.
 5. For Grafana MCP, confirm the deployment is Private Cloud and that `uvx` is on PATH (`command -v uvx`). Check these independently — they gate only this path, and neither should block another MCP the user also asked for.
 
@@ -94,7 +94,7 @@ Before changing anything:
 
 This subskill may edit the user's IDE MCP config.
 
-- Show the diff for XGS API MCP `url` changes before applying.
+- Show the diff for AGS API MCP `url` changes before applying.
 - Do not change unrelated MCP entries.
 - If the IDE config is workspace-scoped, warn the user that the URL change may be checked into the repo if the file is tracked.
 - Do not copy engine SDK MCP packages, install game-engine plugins, or install AccelByteUITools from this file. Engine-specific setup steps belong in engine MCP or UI references.
@@ -105,10 +105,10 @@ This subskill may edit the user's IDE MCP config.
 
 <output_contract>
 
-For XGS API MCP URL setup, end with:
+For AGS API MCP URL setup, end with:
 
 ```text
-XGS API MCP URL set
+AGS API MCP URL set
 
   IDE:               <Claude Code / Codex / Cursor / VS Code / Kiro / OpenCode>
   URL:               <URL>
@@ -130,7 +130,7 @@ Game Engine SDK MCP checked
   Reference:   references/sdks/game-engine/<engine>/mcp.md
 
 Next step:
-  <restart IDE / use XGS API MCP / run /xgs generate-ui / none>
+  <restart IDE / use AGS API MCP / run /xgs generate-ui / none>
 ```
 
 For Grafana MCP requests, end with:
@@ -154,12 +154,12 @@ Never print the token itself in this block.
 
 <completeness_contract>
 
-The XGS API MCP URL path is complete when:
+The AGS API MCP URL path is complete when:
 
-1. The IDE config's `XGS API MCP Server` entry has the correct URL for the user's deployment.
+1. The IDE config's `AGS API MCP Server` entry has the correct URL for the user's deployment.
 2. A reachability check has been attempted and reported.
 3. If the active IDE exposes the MCP tools before restart, an auth freshness check has been attempted and reported.
-4. The XGS API MCP URL set block is printed.
+4. The AGS API MCP URL set block is printed.
 
 The Game Engine SDK MCP path is complete when:
 
@@ -183,11 +183,11 @@ The Grafana MCP path is complete when:
 
 Determine the requested MCP setup before editing anything:
 
-- If the user asks for XGS API MCP, XGS API URL setup, namespace/studio/private-cloud MCP URL, or a generic `/xgs install-mcp` after `connect-portal`, use the XGS API MCP URL workflow.
+- If the user asks for AGS API MCP, AGS API URL setup, namespace/studio/private-cloud MCP URL, or a generic `/xgs install-mcp` after `connect-portal`, use the AGS API MCP URL workflow.
 - If the user asks for Game Engine SDK MCP, Unreal SDK MCP, Unity MCP, Godot SDK MCP, SDK symbol/snippet lookup, `unreal_sdk`, or engine-specific MCP setup, use the Game Engine SDK MCP router.
 - If the user asks for Grafana MCP, Grafana access, querying logs or metrics directly, PromQL/LogQL from the IDE, or a Grafana service-account token, use the Grafana MCP workflow.
 - If the user asks for Extend SDK MCP, route to `/xgs-extend install-mcp`.
-- If the user asks for more than one, handle one at a time and start with XGS API MCP unless a missing engine SDK MCP blocks the current task.
+- If the user asks for more than one, handle one at a time and start with AGS API MCP unless a missing engine SDK MCP blocks the current task.
 
 ### Game Engine SDK MCP Router
 
@@ -204,7 +204,7 @@ Determine the requested MCP setup before editing anything:
    - Unreal -> read `references/sdks/game-engine/unreal/mcp.md`.
    - Unity -> read `references/sdks/game-engine/unity/mcp.md` and follow its setup flow.
    - Godot -> read `references/sdks/game-engine/godot/mcp.md`.
-3. Follow that reference's result contract. For Godot, report unsupported and remind the user XGS API MCP remains available.
+3. Follow that reference's result contract. For Godot, report unsupported and remind the user AGS API MCP remains available.
 
 ### Grafana MCP Workflow
 
@@ -212,13 +212,13 @@ Read `references/observe/grafana-mcp.md` first. It owns the procedure; this sect
 
 1. **Confirm eligibility.** Ask which deployment the user is on if it isn't already established. Private Cloud only. On Public Cloud, stop here:
 
-   > Grafana's MCP server needs a service-account token, and XGS only brokers those for Private Cloud tenants — Public Cloud is rejected by design, and there are no XGS service metrics there either. Use the Admin Portal instead. For Extend app logs specifically, `/xgs-extend observe` walks through the browser flow.
+   > Grafana's MCP server needs a service-account token, and AGS only brokers those for Private Cloud tenants — Public Cloud is rejected by design, and there are no AGS service metrics there either. Use the Admin Portal instead. For Extend app logs specifically, `/xgs-extend observe` walks through the browser flow.
 
 2. **Check `uvx`.** `command -v uvx`. If missing, tell the user to install `uv` and stop — don't substitute another runner.
 
 3. **Broker a token**, per `references/observe/grafana-mcp.md#step-1--broker-a-token`. Needs `Content-Type: application/json` and a `{}` body. On failure, report the cause: a `403` is ambiguous between a missing permission and an ineligible tenant, so establish which rather than asserting either.
 
-4. **Resolve the config file** using the IDE table in the XGS API MCP workflow below — the same paths apply.
+4. **Resolve the config file** using the IDE table in the AGS API MCP workflow below — the same paths apply.
 
 5. **Show the merge plan and ask.** Include the `grafana` key. **Redact the token** in anything displayed. If `mcpServers.grafana` already exists, show both entries and ask which to keep; never overwrite silently.
 
@@ -228,11 +228,11 @@ Read `references/observe/grafana-mcp.md` first. It owns the procedure; this sect
 
 8. **State the expiry.** The token lives ~4 hours with no refresh. Tell the user when it dies and that re-running `/xgs install-mcp` brokers a fresh one.
 
-### XGS API MCP URL Workflow
+### AGS API MCP URL Workflow
 
 #### Step 1: Confirm the plugin is installed
 
-`Glob` for the IDE's MCP config and `Read` it to verify the `XGS API MCP Server` entry is present. If not:
+`Glob` for the IDE's MCP config and `Read` it to verify the `AGS API MCP Server` entry is present. If not:
 
 > The plugin's MCP config does not appear to be wired into your IDE yet. Follow the plugin's `INSTALL.md` first to merge the IDE-specific MCP config, then re-run `/xgs install-mcp` to customize the URL.
 
@@ -249,7 +249,7 @@ An admin's access can span more than one namespace, so do not ask which namespac
 Show the diff in the IDE config before applying the user's deployment URL:
 
 ```diff
-   "XGS API MCP Server": {
+   "AGS API MCP Server": {
      "type": "http",
 -    "url": "https://gamingservices.xsolla.com/mcp"
 +    "url": "<the user's deployment URL>"
@@ -268,7 +268,7 @@ Treat 200, 401, and 405 as reachable. Other 4xx, 5xx, DNS failure, or timeout sh
 
 #### Step 5: Auth freshness check
 
-If the active IDE already exposes the XGS API MCP tools after setup, run a lightweight read-only MCP call before reporting ready. Use capability discovery, search/describe, or a harmless read operation. If the tool reports expired auth, unauthenticated, login required, consent required, or re-auth needed, stop and tell the user to re-authenticate/reload the MCP server. If the MCP tools are not available until restart, report `Auth check: not available until IDE restart`.
+If the active IDE already exposes the AGS API MCP tools after setup, run a lightweight read-only MCP call before reporting ready. Use capability discovery, search/describe, or a harmless read operation. If the tool reports expired auth, unauthenticated, login required, consent required, or re-auth needed, stop and tell the user to re-authenticate/reload the MCP server. If the MCP tools are not available until restart, report `Auth check: not available until IDE restart`.
 
 If re-authentication itself fails with an invalid-client signature — "invalid client ID", "client ID not found", or IAM's generic "Invalid Request" page — the cached DCR registration may be stale rather than the token simply being expired. Read `../../xsolla/references/mcp-auth-recovery.md` and follow its evidence check and client-specific recovery before telling the user to reinstall or re-add the MCP server. Do not jump to clearing authentication for an ordinary expired token.
 
@@ -280,13 +280,13 @@ Print the relevant block from `output_contract`.
 
 - **Ambiguous MCP request** - ask which MCP the user means before editing config.
 - **Ambiguous engine SDK MCP request** - ask whether to target Unreal, Unity, or Godot.
-- **Plugin installed but the XGS API MCP entry is gone or renamed** - surface the discrepancy. Do not auto-add a new XGS API MCP entry unless the user asks for that config creation flow.
-- **User-supplied XGS API MCP URL does not match any supported pattern** - explain the supported patterns. If the user insists on a custom URL, apply it only after warning that it may not be a supported Xsolla Gaming Services endpoint.
+- **Plugin installed but the AGS API MCP entry is gone or renamed** - surface the discrepancy. Do not auto-add a new AGS API MCP entry unless the user asks for that config creation flow.
+- **User-supplied AGS API MCP URL does not match any supported pattern** - explain the supported patterns. If the user insists on a custom URL, apply it only after warning that it may not be a supported AccelByte endpoint.
 - **Reachability check fails** - surface DNS, 5xx, timeout, or unexpected status details.
 - **Sign-in fails with "invalid client ID", "client ID not found", or a generic IAM "Invalid Request" page** - the cached DCR client registration may be stale. Read `../../xsolla/references/mcp-auth-recovery.md` for the evidence check and client-specific recovery (Claude Code **Clear authentication**; Codex `mcp logout`/`mcp login`). Do not reinstall or re-add the MCP server, and do not clear authentication for an ordinary expired token.
 - **Godot SDK MCP requested** - report unsupported using the engine MCP placeholder reference.
 - **User wants the Extend SDK MCP** - route to `/xgs-extend install-mcp`.
-- **Grafana MCP requested on Public Cloud** - not eligible; the broker rejects those tenants by design and there are no XGS service metrics there. Decline with the reason and point at the Admin Portal. Do not attempt the broker call.
+- **Grafana MCP requested on Public Cloud** - not eligible; the broker rejects those tenants by design and there are no AGS service metrics there. Decline with the reason and point at the Admin Portal. Do not attempt the broker call.
 - **Grafana MCP requested on BYOC** - not covered. Say so rather than assuming Private Cloud behavior applies.
 - **Broker returns `406 Not Acceptable`** - missing `Content-Type: application/json` and a `{}` body. Add both and retry. Not a broken endpoint.
 - **Broker returns `403`** - ambiguous between a missing `NAMESPACE:{namespace}:USER:* [READ]` permission and an ineligible tenant. Check both and report whichever is established; do not assert one.

@@ -8,7 +8,7 @@ see-also:
 - '[cli-commands.md](deploy/cli-commands.md)'
 ---
 
-# XGS Extend FAQ
+# AGS Extend FAQ
 
 Questions developers actually ask before, during, and after building with Extend. For the three-pattern mental model and architecture details, see `overview.md`.
 
@@ -16,34 +16,34 @@ Questions developers actually ask before, during, and after building with Extend
 
 ### Who is Extend for?
 
-Teams already on XGS who need backend behavior the platform doesn't cover out of the box — custom matchmaking logic, event-driven automation, entirely new services — and who don't want to run their own cloud infrastructure alongside XGS.
+Teams already on AGS who need backend behavior the platform doesn't cover out of the box — custom matchmaking logic, event-driven automation, entirely new services — and who don't want to run their own cloud infrastructure alongside AGS.
 
-Not for: teams replacing XGS entirely; teams who need something before they're on XGS; teams whose logic has nothing to do with XGS (run a normal backend — Extend's value is the tight XGS integration).
+Not for: teams replacing AGS entirely; teams who need something before they're on AGS; teams whose logic has nothing to do with AGS (run a normal backend — Extend's value is the tight AGS integration).
 
 ### When should I use Extend vs. a configuration option?
 
-Configuration first. If an XGS feature flag or setting solves the problem, use that — it's free, doesn't need custom code, and Xsolla maintains it. Extend is for when you've hit the edge of what configuration can do.
+Configuration first. If an AGS feature flag or setting solves the problem, use that — it's free, doesn't need custom code, and AccelByte maintains it. Extend is for when you've hit the edge of what configuration can do.
 
 ### When should I use Extend vs. my own backend?
 
-Use Extend when the logic is about customizing or extending what XGS does. Run your own backend when you need complete isolation from XGS, or the logic has nothing to do with XGS.
+Use Extend when the logic is about customizing or extending what AGS does. Run your own backend when you need complete isolation from AGS, or the logic has nothing to do with AGS.
 
 Practical differences:
 
 | | Extend | Your own backend |
 |---|---|---|
-| Auth with XGS | Automatic — identity injected on every call | Manual — you validate JWTs yourself |
-| XGS event subscriptions | Delivered automatically via Kafka Connect | Poll XGS APIs, or run a webhook listener |
-| Infrastructure | Xsolla manages it | You manage it (k8s, networking, scaling, uptime) |
-| Latency to XGS APIs | Low — same network | Higher — crosses the public internet |
+| Auth with AGS | Automatic — identity injected on every call | Manual — you validate JWTs yourself |
+| AGS event subscriptions | Delivered automatically via Kafka Connect | Poll AGS APIs, or run a webhook listener |
+| Infrastructure | AccelByte manages it | You manage it (k8s, networking, scaling, uptime) |
+| Latency to AGS APIs | Low — same network | Higher — crosses the public internet |
 | Deployment | Docker + `ags extend` | Your own CI/CD + cloud infra |
-| Compute billing | Part of your XGS enterprise contract | Your cloud provider |
-| Observability | Grafana provided by Xsolla | Whatever you wire up |
-| Isolation from XGS | Shared namespace infrastructure | Fully isolated |
+| Compute billing | Part of your AGS enterprise contract | Your cloud provider |
+| Observability | Grafana provided by AccelByte | Whatever you wire up |
+| Isolation from AGS | Shared namespace infrastructure | Fully isolated |
 
-### Can I use Extend for something that doesn't touch XGS at all?
+### Can I use Extend for something that doesn't touch AGS at all?
 
-Technically yes — Extend runs arbitrary code. But you'd be getting XGS auth, event delivery, and infra management for a workload that doesn't use any of them. Run a plain backend instead; the tight XGS coupling is the whole point of Extend.
+Technically yes — Extend runs arbitrary code. But you'd be getting AGS auth, event delivery, and infra management for a workload that doesn't use any of them. Run a plain backend instead; the tight AGS coupling is the whole point of Extend.
 
 ### Can I use multiple patterns in the same project?
 
@@ -55,13 +55,13 @@ Yes. Patterns compose. See `overview.md#combining-patterns` for common combinati
 
 ### How much does Extend cost?
 
-Extend is part of XGS enterprise plans. Compute for your apps is provisioned within the XGS contract — no separate per-function pricing. Cost depends on contract tier and total compute footprint; contact Xsolla for specifics.
+Extend is part of AGS enterprise plans. Compute for your apps is provisioned within the AGS contract — no separate per-function pricing. Cost depends on contract tier and total compute footprint; contact Xsolla for specifics.
 
 This skill doesn't cover pricing numbers. For anything beyond "included in the enterprise contract," contact Xsolla directly.
 
 ### How long does it take to build one?
 
-Rough estimates for a developer already fluent in the language (code-only; infra setup is handled by Xsolla):
+Rough estimates for a developer already fluent in the language (code-only; infra setup is handled by AccelByte):
 
 | Pattern | Simple | Complex |
 |---|---|---|
@@ -91,11 +91,11 @@ Good enough for SLO tracking and seasonal comparisons within a year. If you need
 
 ### Max replicas (60 per app, any type)
 
-Plenty for most games, but if you're running something serving the whole player base synchronously (like an Override on matchmaking at scale), do the math on peak RPS before you ship. Design handlers to be fast (Override especially — XGS is blocked on you) so you don't need headroom you can't get.
+Plenty for most games, but if you're running something serving the whole player base synchronously (like an Override on matchmaking at scale), do the math on peak RPS before you ship. Design handlers to be fast (Override especially — AGS is blocked on you) so you don't need headroom you can't get.
 
-### Override latency is XGS latency
+### Override latency is AGS latency
 
-An Override's execution time is added directly to the XGS call that triggered it. Slow handlers make XGS look slow. Keep Override code tight — database lookups, external API calls, and heavy compute inside an Override all show up as matchmaking/login/inventory latency to players. Event Handler or Service Extension is the right home for anything that doesn't need to be on the critical path.
+An Override's execution time is added directly to the AGS call that triggered it. Slow handlers make AGS look slow. Keep Override code tight — database lookups, external API calls, and heavy compute inside an Override all show up as matchmaking/login/inventory latency to players. Event Handler or Service Extension is the right home for anything that doesn't need to be on the critical path.
 
 ### Resource limits differ by pattern
 
@@ -119,7 +119,7 @@ Event delivery isn't automatic for every environment. Confirm your event subscri
 
 ### Override works in dev but isn't being called in production
 
-The Admin Portal registers override endpoints per namespace. Deploying the app to production doesn't automatically route XGS's internal calls to it — you (or an ops person) must register the override against the specific service + override point in the production namespace.
+The Admin Portal registers override endpoints per namespace. Deploying the app to production doesn't automatically route AGS's internal calls to it — you (or an ops person) must register the override against the specific service + override point in the production namespace.
 
 ### ngrok-based local testing stops working
 
@@ -131,7 +131,7 @@ ngrok's free tier rotates URLs. For sustained local Override testing, either re-
 
 ### What IAM client do I need?
 
-A confidential IAM client in the Admin Portal, with permissions appropriate to what your app calls. Minimum common set: read `namespace` info, read/write whatever XGS resources the handler touches. Lock it down — don't give an Extend app admin-level permissions just to avoid "permission denied" errors during development.
+A confidential IAM client in the Admin Portal, with permissions appropriate to what your app calls. Minimum common set: read `namespace` info, read/write whatever AGS resources the handler touches. Lock it down — don't give an Extend app admin-level permissions just to avoid "permission denied" errors during development.
 
 ### Per-app or shared client?
 
@@ -147,15 +147,15 @@ Per-app, typically. If one app's credentials are compromised, you want to rotate
 
 ### How do I roll back a deployment?
 
-`ags extend` doesn't ship a one-command rollback. To revert: redeploy a previous working image, which means either (a) keeping an older tag image-uploaded and deploying that tag again, or (b) checking out the previous commit and re-running `image-upload` + `deploy-app`. The observable "deploy" step in XGS is what matters — old images are retained up to the per-app image limit.
+`ags extend` doesn't ship a one-command rollback. To revert: redeploy a previous working image, which means either (a) keeping an older tag image-uploaded and deploying that tag again, or (b) checking out the previous commit and re-running `image-upload` + `deploy-app`. The observable "deploy" step in AGS is what matters — old images are retained up to the per-app image limit.
 
 ### Does a new deploy mean zero downtime?
 
-XGS rolls new replicas before stopping old ones. For Service Extension with REST traffic, callers get continuous service. For Override, callers experience a brief window where some calls may go to either version; design your override contract to be tolerant of version skew. Event Handler is easiest — events queue; they'll drain once the new version is up.
+AGS rolls new replicas before stopping old ones. For Service Extension with REST traffic, callers get continuous service. For Override, callers experience a brief window where some calls may go to either version; design your override contract to be tolerant of version skew. Event Handler is easiest — events queue; they'll drain once the new version is up.
 
 ### My deploy is stuck in `Deploying` for 10 minutes
 
-Usually one of: image is large and registry pull is slow, resource request exceeds what's available on the namespace VM, or health check is failing so XGS won't promote replicas. Run `ags extend get-app-info --namespace <ns> --app <app-name>` and look at the app status. Check logs via Grafana Cloud (Admin Portal → app detail → Open Grafana Cloud). If the app is still stuck after 15 minutes, something is genuinely wrong — escalate to Xsolla support with the namespace and app name.
+Usually one of: image is large and registry pull is slow, resource request exceeds what's available on the namespace VM, or health check is failing so AGS won't promote replicas. Run `ags extend get-app-info --namespace <ns> --app <app-name>` and look at the app status. Check logs via Grafana Cloud (Admin Portal → app detail → Open Grafana Cloud). If the app is still stuck after 15 minutes, something is genuinely wrong — escalate to Xsolla support with the namespace and app name.
 
 ---
 
@@ -165,7 +165,7 @@ Usually one of: image is large and registry pull is slow, resource request excee
 
 Not strictly. They're optional. Two servers:
 
-- `xgs-api` exposes XGS resources (players, namespaces, entitlements) to your IDE — useful when developing handlers that need to know XGS data shapes.
+- `xgs-api` exposes AGS resources (players, namespaces, entitlements) to your IDE — useful when developing handlers that need to know AGS data shapes.
 - `xgs-extend-sdk` loads the Extend SDK for your language as context — useful for AI-assisted code generation.
 
 Install with `/xgs-extend install-mcp` if your IDE supports MCP.
@@ -182,11 +182,11 @@ Yes. `image-upload` and `deploy-app` are scriptable. Set `AGS_BASE_URL`, `AGS_CL
 
 ## Not covered by this skill
 
-For the following, check Xsolla's official docs or contact support:
+For the following, check AccelByte's official docs or contact support:
 
 - Exact SDK method signatures (check the template's proto files or the SDK README)
 - Admin Portal click-paths (the docs have walkthroughs with screenshots)
 - Pricing / contract tier specifics
 - Roadmap and unreleased features
-- Infrastructure-level incidents on Xsolla's side
+- Infrastructure-level incidents on AccelByte's side
 - Per-customer permission policies

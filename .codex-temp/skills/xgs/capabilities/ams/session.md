@@ -12,7 +12,7 @@ see-also:
 
 # AMS Session Configurator
 
-Configure XGS Session templates to claim dedicated servers from AMS. Session configuration is done in the Admin Portal (Multiplayer → Matchmaking → Session Configuration). This subskill walks the fields and claim key strategy.
+Configure AGS Session templates to claim dedicated servers from AMS. Session configuration is done in the Admin Portal (Multiplayer → Matchmaking → Session Configuration). This subskill walks the fields and claim key strategy.
 
 ## Behavior Constraints
 
@@ -21,7 +21,7 @@ Configure XGS Session templates to claim dedicated servers from AMS. Session con
 - Read `references/overview.md` — specifically the Claim Keys section — before advising on claim key strategy.
 - Session template configuration is Admin Portal-only. This subskill produces configuration guidance, not automated commands.
 - Claim key order matters: AMS tries claim keys in the order specified, finding the first fleet with a ready server in a matching region.
-- When XGS matchmaking is used, client latency data typically overrides the template's Requested Regions — the region field is mostly a fallback.
+- When AGS matchmaking is used, client latency data typically overrides the template's Requested Regions — the region field is mostly a fallback.
 - If the session template is intended to claim a local DS through `amssim` local server registration, session configuration is only a prerequisite. Local DS claimability is complete only after `/xgs ams debug` verifies watchdog evidence (`amssim` logs show DS connected, ready received, and heartbeat) and a post-ready claim attempt or portal-session evidence, as applicable. If only the logs are verified, report `configured but unverified`.
 
 </grounding_rules>
@@ -83,7 +83,7 @@ The session template has three claim key fields, tried in this priority order:
 
 ### Step 4 — Requested regions
 
-Add regions in the preferred order (e.g. `us-east-1`, `eu-west-1`). These are used when no client latency data is available — which is rare with XGS matchmaking because client latency data usually overrides this.
+Add regions in the preferred order (e.g. `us-east-1`, `eu-west-1`). These are used when no client latency data is available — which is rare with AGS matchmaking because client latency data usually overrides this.
 
 QoS must be enabled for each region in the Admin Portal before it's eligible for matching.
 

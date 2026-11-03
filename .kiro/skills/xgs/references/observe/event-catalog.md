@@ -9,7 +9,7 @@ see-also:
 
 # Observe — Event Catalog
 
-**Pointer reference.** XGS emits a set of well-typed events from each module. The authoritative catalog is in the Xsolla docs API Events section and the Xsolla Gaming Services API proto GitHub repo (`https://github.com/AccelByte/accelbyte-api-proto/tree/main/asyncapi/accelbyte`). Verify the current Admin Portal feature name for event browsing. **Don't try to mirror the catalog in this repo** — it'll go stale instantly.
+**Pointer reference.** AGS emits a set of well-typed events from each module. The authoritative catalog is in the AccelByte docs API Events section and the AccelByte API proto GitHub repo (`https://github.com/AccelByte/accelbyte-api-proto/tree/main/asyncapi/accelbyte`). Verify the current Admin Portal feature name for event browsing. **Don't try to mirror the catalog in this repo** — it'll go stale instantly.
 
 ---
 
@@ -27,13 +27,13 @@ Tells you where to look. Does not enumerate the events.
 | Leaderboards | Leaderboards | `Score.Posted`, `Season.Ended` |
 | Store / Entitlements | Store | `Order.Created`, `Order.Fulfilled`, `Entitlement.Granted` |
 
-Specific event names, payload shapes, and required scopes change over time. **Always check the Admin Portal's event browser or the Xsolla docs for the current canonical list.**
+Specific event names, payload shapes, and required scopes change over time. **Always check the Admin Portal's event browser or the AccelByte docs for the current canonical list.**
 
 ## When you need event data
 
 - **For Analytics:** events flow into the Analytics pipeline; query there or via the export pipeline.
 - **For Extend Event Handlers:** subscribe to the events you care about; those handlers belong in `/xgs-extend`.
-- **For real-time observability:** the Admin Portal has live event streams; the XGS CLI may also query event activity when the generated command surface exposes it (`references/observe/cli-commands.md`).
+- **For real-time observability:** the Admin Portal has live event streams; the AGS CLI may also query event activity when the generated command surface exposes it (`references/observe/cli-commands.md`).
 
 ## Cross-references
 
@@ -42,5 +42,5 @@ Specific event names, payload shapes, and required scopes change over time. **Al
 ## Where to look
 
 - `https://github.com/AccelByte/accelbyte-api-proto/tree/main/asyncapi/accelbyte` — authoritative proto event descriptors (topic names, payload schemas).
-- Xsolla docs API Events section — Knowledge Base location for browsable event catalog.
+- AccelByte docs API Events section — Knowledge Base location for browsable event catalog.
 - Admin Portal — live source-of-truth, namespace-specific (verify current feature name).

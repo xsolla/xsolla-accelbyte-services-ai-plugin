@@ -28,7 +28,7 @@ Two separate services under one Admin Portal section (**Foundations > Legal & Pr
 
 ## Legal Agreements
 
-XGS handles "players must accept our ToS / Privacy Policy, and re-accept when we change it" natively. It is not an Extend or Cloud Save build.
+AGS handles "players must accept our ToS / Privacy Policy, and re-accept when we change it" natively. It is not an Extend or Cloud Save build.
 
 ### Model
 
@@ -37,12 +37,12 @@ XGS handles "players must accept our ToS / Privacy Policy, and re-accept when we
 | **Legal document** (base policy) | One document type — Legal Document (ToS, Privacy Policy, EULA) or Marketing Preference — with `affectedCountries` (fixed after creation) and `affectedClientIds`, the IAM clients it applies to (your game client, Player Portal, Launcher) |
 | **Policy** | Per country (`COUNTRY`) or country group (`COUNTRY_GROUP`) under a document. One policy is the **default**, used for countries with no policy of their own. **Mandatory** (`isMandatory`) means the player must accept it |
 | **Policy version** | A `displayVersion` of a policy |
-| **Localized policy version** | The text for one locale, uploaded as `.md` or `.html` (Admin Portal only; the XGS CLI cannot upload it) |
+| **Localized policy version** | The text for one locale, uploaded as `.md` or `.html` (Admin Portal only; the AGS CLI cannot upload it) |
 | **Publish** | Makes a version the live one; `shouldNotify` emails players. A version can be un-published only if nobody has accepted it |
 
 Setup, in the Admin Portal (**Foundations > Legal & Privacy > Legal Documents**): create the document → add a policy per country or the default → create a version → upload the localized text → **publish**. A document marked inactive (`isHidden`) turns its mandatory policies optional.
 
-Placement: documents in a game namespace apply to that game; documents in the publisher namespace apply across the publisher's games in Player Portal / Launcher. **XGS Public Cloud offers Legal Agreements in game namespaces only.**
+Placement: documents in a game namespace apply to that game; documents in the publisher namespace apply across the publisher's games in Player Portal / Launcher. **AGS Public Cloud offers Legal Agreements in game namespaces only.**
 
 ### Player flow
 
@@ -61,9 +61,9 @@ Placement: documents in a game namespace apply to that game; documents in the pu
 |---|---|
 | Unity | `AccelByteSDK.GetClientRegistry().GetApi().GetAgreement()` — `QueryLegalEligibilities`, `GetLegalPolicies` / `GetLegalPoliciesByCountry`, `GetLegalDocument`, `AcceptPolicyVersion`, `BulkAcceptPolicyVersions` |
 | Unreal | `ApiClient->GetAgreementApi()` — `QueryLegalEligibilities`, `GetLegalPolicies`, `GetLegalDocument`, `AcceptPolicyVersion`, `BulkAcceptPolicyVersions` |
-| TypeScript Web SDK | `@xsolla/sdk-legal` — `EligibilitiesApi`, `AgreementApi`, plus admin variants |
+| TypeScript Web SDK | `@accelbyte/sdk-legal` — `EligibilitiesApi`, `AgreementApi`, plus admin variants |
 
-Private Cloud admin permission for managing documents: `ADMIN:NAMESPACE:{namespace}:LEGAL`. XGS CLI: `ags legal base-policies|policies|versions …`.
+Private Cloud admin permission for managing documents: `ADMIN:NAMESPACE:{namespace}:LEGAL`. AGS CLI: `ags legal base-policies|policies|versions …`.
 
 Docs: `https://docs.accelbyte.io/gaming-services/modules/foundations/legal/legal-agreements/`
 
@@ -71,13 +71,13 @@ Docs: `https://docs.accelbyte.io/gaming-services/modules/foundations/legal/legal
 
 ## GDPR / CCPA data requests
 
-Player-initiated and admin-initiated data access and account-deletion requests, built to help studios comply with GDPR (EU) and CCPA (California). Xsolla's own docs are explicit that this covers the technical mechanics only: **"we cannot provide you with legal advice."** Point studios needing compliance sign-off at their own counsel.
+Player-initiated and admin-initiated data access and account-deletion requests, built to help studios comply with GDPR (EU) and CCPA (California). AccelByte's own docs are explicit that this covers the technical mechanics only: **"we cannot provide you with legal advice."** Point studios needing compliance sign-off at their own counsel.
 
 ---
 
 ### Deployment availability — read this first
 
-> **The GDPR service feature is not yet supported in XGS Public Cloud.** (verbatim from official docs, as of the 2026-08-25 fetch)
+> **The GDPR service feature is not yet supported in AGS Public Cloud.** (verbatim from official docs, as of the 2026-08-25 fetch)
 
 The restriction covers these data requests only; Legal Agreements above is available on Public Cloud in game namespaces. This is a hard feature gap, not a configuration option or a residency nuance — it's distinct from the general data-residency reasons a studio might move off Public Cloud (see `../deployment/public-cloud.md`). A studio can have zero residency requirements and still be unable to use this module if it's on Public Cloud.
 
@@ -106,7 +106,7 @@ The official docs describe three distinct ways a request gets initiated, and the
 
 ### Known documentation caveat — don't repeat this verbatim
 
-The official docs' SDK-initialization examples for the GDPR service (C# and Python tabs specifically) instruct: *"Create your IAM Client and assign the necessary permissions to access **the Matchmaking service**."* That's almost certainly a copy-paste error in Xsolla's own docs — it appears while describing GDPR/`DataDeletion` client setup, not Matchmaking. Do not repeat "Matchmaking permissions" as the requirement for GDPR access. The docs do not give an unambiguous permission/resource string for the GDPR service. To confirm the actual required permission, use live discovery — `../security/iam-authorization-preflight.md`'s Permission Discovery Step (XGS API MCP or XGS CLI) — rather than guessing a resource string from this page.
+The official docs' SDK-initialization examples for the GDPR service (C# and Python tabs specifically) instruct: *"Create your IAM Client and assign the necessary permissions to access **the Matchmaking service**."* That's almost certainly a copy-paste error in AccelByte's own docs — it appears while describing GDPR/`DataDeletion` client setup, not Matchmaking. Do not repeat "Matchmaking permissions" as the requirement for GDPR access. The docs do not give an unambiguous permission/resource string for the GDPR service. To confirm the actual required permission, use live discovery — `../security/iam-authorization-preflight.md`'s Permission Discovery Step (AGS API MCP or AGS CLI) — rather than guessing a resource string from this page.
 
 ### Request status lifecycle
 
@@ -116,7 +116,7 @@ Right to erasure (account deletion) statuses: **Request** (access token not yet 
 
 Admins can check request status in Admin Portal: Foundations > Legal & Privacy > Personal Data Requests.
 
-### Related XGS services
+### Related AGS services
 
 - **IAM** — every GDPR SDK call authenticates through an IAM Client login; there's no separate GDPR-specific auth mechanism.
 - **Email notifications** — the GDPR service sends admin/user emails at status changes (failure notifications, completion notifications). An "Admin email configuration" (`SaveAdminEmailConfiguration` / `GetAdminEmailConfiguration` / etc.) controls where admin notifications go.

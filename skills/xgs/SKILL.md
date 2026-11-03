@@ -1,23 +1,23 @@
 ---
 name: xgs
-description: "Xsolla Gaming Services (XGS) — managed game backend. Covers player auth (IAM), lobby, sessions, matchmaking, leaderboards, achievements, rewards, store, wallet, entitlements, analytics, social, and more. Default landing skill for any Xsolla question not pinned to xgs-extend. Use whenever the user mentions Xsolla, XGS, IAM, OAuth clients, PCCU, namespaces, or any XGS module — even without saying 'XGS' explicitly."
+description: "AccelByte Gaming Services (AGS) — managed game backend. Covers player auth (IAM), lobby, sessions, matchmaking, leaderboards, achievements, rewards, store, wallet, entitlements, analytics, social, and more. Default landing skill for any AccelByte question not pinned to xgs-extend. Use whenever the user mentions AccelByte, AGS, IAM, OAuth clients, PCCU, namespaces, or any AGS module — even without saying 'AGS' explicitly. Also use when a request mentions Xsolla or XGS (the former name of AGS)."
 allowed-tools: Bash Read Write Edit Glob
 model: sonnet
 ---
 
-# XGS
+# AGS
 
-Single entry point for Xsolla Gaming Services — concept questions, namespace setup, SDK integration, Matchmaking, AMS, and the "where do I go next" decisions across the AccelByte product family. **This file is the single canonical XGS entry point and router.** It reads the user's invocation, picks exactly one workflow, capability router, or subskill, hands control to it, and otherwise stays out of the way.
+Single entry point for AccelByte Gaming Services — concept questions, namespace setup, SDK integration, Matchmaking, AMS, and the "where do I go next" decisions across the AccelByte product family. **This file is the single canonical AGS entry point and router.** It reads the user's invocation, picks exactly one workflow, capability router, or subskill, hands control to it, and otherwise stays out of the way.
 
 Before running this skill, apply `xsolla` when it is available.
 
 Use the tool selection and fallback policy from `xsolla` after routing to a subskill; do not redefine it here.
 
-Never answer XGS concept questions, scaffold projects, run CLI commands, or describe Admin Portal flows from this file. All of that belongs inside a subskill, workflow, or capability router.
+Never answer AGS concept questions, scaffold projects, run CLI commands, or describe Admin Portal flows from this file. All of that belongs inside a subskill, workflow, or capability router.
 
-This is the single canonical XGS entry point. Do not decline deep Matchmaking or AMS work just because it is deep; route it inside this skill.
+This is the single canonical AGS entry point. Do not decline deep Matchmaking or AMS work just because it is deep; route it inside this skill.
 
-`/ags` owns XGS routing for core modules, Matchmaking, and AMS. Do not decline deep Matchmaking or AMS work just because it is deep. Route that work to the nested capability routers:
+`/xgs` owns AGS routing for core modules, Matchmaking, and AMS. Do not decline deep Matchmaking or AMS work just because it is deep. Route that work to the nested capability routers:
 
 ## Workspace Preflight
 
@@ -31,9 +31,9 @@ Before selecting a workflow, capability router, or subskill, run a shallow, read
    - Roblox/Rojo: `*.project.json` or `default.project.json`, supported by `wally.toml` when present.
    - Web: `package.json` and its lockfile.
    - Custom engine or backend: a primary build/dependency manifest such as `CMakeLists.txt`, `go.mod`, `pyproject.toml`, or a language project file.
-3. Record only the context relevant to routing and answering: project root, project type, engine version when available, XGS SDK family, declared SDK version, resolved SDK version, resolved local SDK source, XGS config locations, and caller type (`game client`, `game server`, `backend service`, `trusted tool`, `web app/admin UI`, or `unknown`). Infer caller type only from explicit user wording or project evidence.
+3. Record only the context relevant to routing and answering: project root, project type, engine version when available, AGS SDK family, declared SDK version, resolved SDK version, resolved local SDK source, AGS config locations, and caller type (`game client`, `game server`, `backend service`, `trusted tool`, `web app/admin UI`, or `unknown`). Infer caller type only from explicit user wording or project evidence.
 4. For exact SDK class, method, signature, or code-example questions, inspect existing project usage and resolved local SDK source before bundled references or remote documentation. Prefer evidence in this order:
-   `project code -> resolved local SDK source -> resolved package lock -> declared package manifest -> bundled XGS references -> official remote docs/source -> model memory`.
+   `project code -> resolved local SDK source -> resolved package lock -> declared package manifest -> bundled AGS references -> official remote docs/source -> model memory`.
 5. If declared and resolved SDK versions disagree, report the mismatch and use the resolved source that the project actually compiles when it is available.
 6. Never print secrets found in SDK or OAuth configuration. Record only non-secret routing evidence unless the user's task explicitly requires a particular configuration value.
 
@@ -47,9 +47,9 @@ Skip only the parts that cannot apply: when no workspace is available, record th
 Two boundaries still leave this router:
 
 - **Extend** (Override / Event Handler / Service Extension / App UI / custom gRPC handler deployment) → `/xgs-extend`.
-- **ADT** (build distribution, crash reporting, playtest tooling) → `/adt`. **A separate AccelByte product**, not under XGS. Originally BlackBox.
+- **ADT** (build distribution, crash reporting, playtest tooling) → `/adt`. **A separate AccelByte product**, not under AGS. Originally BlackBox.
 
-One peer skill also leaves this router, and it is not a product boundary: reviewing an Xsolla integration that already exists — scanning a repo for incomplete integrations, deprecated APIs, unsafe token handling or missing error paths, checking what an engine SDK upgrade would break, checking whether one named AMS fleet or Extend app is sized right, checking one named AMS fleet or Extend app end to end, or working out why one dedicated server or one Extend deployment stopped → `/teammate`. Handing over a document to keep — a technical design, a milestone plan, meeting notes, a postmortem — goes there too, and is the one thing it does that is not a review. `/ags` owns building and explaining XGS; `/teammate` owns reviewing what is already built and hands back a report.
+One peer skill also leaves this router, and it is not a product boundary: reviewing an AccelByte integration that already exists — scanning a repo for incomplete integrations, deprecated APIs, unsafe token handling or missing error paths, checking what an engine SDK upgrade would break, checking whether one named AMS fleet or Extend app is sized right, checking one named AMS fleet or Extend app end to end, or working out why one dedicated server or one Extend deployment stopped → `/teammate`. Handing over a document to keep — a technical design, a milestone plan, meeting notes, a postmortem — goes there too, and is the one thing it does that is not a review. `/xgs` owns building and explaining AGS; `/teammate` owns reviewing what is already built and hands back a report.
 
 ## Required Maps
 
@@ -62,12 +62,12 @@ Use the maps when a request needs product, dependency, service-name, or migratio
 
 ## Selecting an SDK method
 
-Before naming or writing any XGS SDK call, in any language, read
+Before naming or writing any AGS SDK call, in any language, read
 `references/sdks/deprecation-check.md`. A method found by searching a type
 surface — a `.d.ts` file, a C++ header, a package's class list — is a name and a
 signature, not a decision.
 
-Deprecation in the XGS SDKs is carried in documentation on the declaration, and
+Deprecation in the AGS SDKs is carried in documentation on the declaration, and
 in most families the compiler does not enforce it: the call builds clean, the
 editor shows no warning, and the failure appears against a live namespace or
 when the operation is removed in a later release. So a clean build establishes
@@ -79,8 +79,8 @@ When a deprecation names a replacement, that replacement is a candidate, not an
 answer: some are admin or server operations a player token cannot call, so
 adopting one unchecked moves the failure rather than fixing it. Check it against
 the caller and token type before adopting it. Take the deprecation answer from
-the source that owns it — the XGS release notes, the SDK source at the version
-the project uses, or the Xsolla Extend SDK MCP server — never from memory.
+the source that owns it — the AGS release notes, the SDK source at the version
+the project uses, or the AccelByte Extend SDK MCP server — never from memory.
 
 To sweep code that already exists for deprecated calls, run `/teammate`.
 
@@ -88,7 +88,7 @@ To sweep code that already exists for deprecated calls, run `/teammate`.
 
 Use exactly one workflow when the request describes a cross-service player-facing outcome:
 
-All XGS game integration requests default to player-facing game-flow planning. This includes single-module game requests such as `integrate login`, `wire auth`, `integrate device id login`, `integrate lobby`, `implement matchmaking`, `join session`, and `connect dedicated server`.
+All AGS game integration requests default to player-facing game-flow planning. This includes single-module game requests such as `integrate login`, `wire auth`, `integrate device id login`, `integrate lobby`, `implement matchmaking`, `join session`, and `connect dedicated server`.
 
 Smoke-only, backend-only, debug-only, doctor-only, SDK setup, and namespace setup are explicit exceptions.
 Explicit nested capability invocations such as `/xgs matchmaking ...`, `/xgs ams ...`, backend-only ruleset/pool/region/backfill work, and backend-only fleet/upload/claim-key work route to the capability routers instead of the game-flow gate.
@@ -101,23 +101,23 @@ Matchmaking, Session, AMS, Statistics, and engine-specific references are suppor
 
 | #  | Subskill | Phase | Purpose | Depends on |
 |----|---|---|---|---|
-| 1  | `subskills/ask.md` | any | Concept questions: what XGS is, modules, deployment models, pricing shape, EOS/PlayFab comparisons | — |
+| 1  | `subskills/ask.md` | any | Concept questions: what AGS is, modules, deployment models, pricing shape, EOS/PlayFab comparisons | — |
 | 2  | `subskills/explore.md` | any | Read-only walkthrough of an existing namespace's shape (modules in use, IAM clients, environments) | — |
 | 3  | `subskills/wizard.md` | scaffold | Interview → pick modules + SDK + target platforms → produce a starter integration plan | — |
 | 4  | `subskills/connect-portal.md` | scaffold | Bootstrap a namespace + IAM client + `.env` for a new project | wizard (typically) |
 | 5  | `subskills/install-sdk.md` | scaffold | Detect the target SDK and install/scaffold Unreal, Unity, Godot, Roblox, Web SDK, or custom-engine REST fallback | wizard (typically) |
-| 6  | `subskills/install-cli.md` | scaffold | Install the XGS CLI for namespace + IAM management | — |
-| 7  | `subskills/install-mcp.md` | scaffold | Customize the XGS API MCP server URL after the plugin is installed. The MCP itself ships with the plugin. | — |
-| 8  | `subskills/generate-ui.md` | build | Detect the game engine and route XGS UI generation to the engine-specific UI workflow; Unreal and Unity are supported | install-sdk |
+| 6  | `subskills/install-cli.md` | scaffold | Install the AGS CLI for namespace + IAM management | — |
+| 7  | `subskills/install-mcp.md` | scaffold | Customize the AGS API MCP server URL after the plugin is installed. The MCP itself ships with the plugin. | — |
+| 8  | `subskills/generate-ui.md` | build | Detect the game engine and route AGS UI generation to the engine-specific UI workflow; Unreal and Unity are supported | install-sdk |
 | 9  | `subskills/init.md` | scaffold | Orchestrates wizard + connect-portal + install-sdk + install-cli + optional install-mcp | — |
 | 10 | `subskills/integrate.md` | build | Module-by-module SDK integration guide (auth, lobby, matchmaking, store, etc.) | install-sdk |
-| 11 | `subskills/debug.md` | build | Run a game locally against XGS and trace integration failures | install-sdk |
+| 11 | `subskills/debug.md` | build | Run a game locally against AGS and trace integration failures | install-sdk |
 | 12 | `subskills/observe.md` | operate | Pull logs, metrics, and event signals from a deployed namespace | connect-portal |
 | 13 | `subskills/doctor.md` | operate | Read-only symptom → likely cause diagnosis; hands off to the subskill that owns the fix | — |
-| 14 | `subskills/handoff.md` | any | Decide when XGS isn't the right tool, when to add Extend or ADT, when to use the internal `/xgs ams ...` capability, whether Access packaging fits, or whether Xsolla support is needed | — |
-| 15 | `subskills/manage-permissions.md` | operate | Add, update, or delete IAM/OAuth client permissions on an existing client via the XGS CLI or XGS API MCP, under a confirmation gate | connect-portal (typically) |
-| 16 | `subskills/run-workflow.md` | operate | Execute a registered XGS CLI workflow (e.g. `competitive-multiplayer`) via `ags workflow run`, always with `--ui fullscreen` | install-cli (typically) |
-| 17 | `subskills/manage-resource.md` | operate | Create, update, or delete a single XGS backend resource (not a registered workflow, IAM permission, or onboarding step) via the generated XGS CLI service commands | install-cli (typically) |
+| 14 | `subskills/handoff.md` | any | Decide when AGS isn't the right tool, when to add Extend or ADT, when to use the internal `/xgs ams ...` capability, whether Access packaging fits, or whether Xsolla support is needed | — |
+| 15 | `subskills/manage-permissions.md` | operate | Add, update, or delete IAM/OAuth client permissions on an existing client via the AGS CLI or AGS API MCP, under a confirmation gate | connect-portal (typically) |
+| 16 | `subskills/run-workflow.md` | operate | Execute a registered AGS CLI workflow (e.g. `competitive-multiplayer`) via `ags workflow run`, always with `--ui fullscreen` | install-cli (typically) |
+| 17 | `subskills/manage-resource.md` | operate | Create, update, or delete a single AGS backend resource (not a registered workflow, IAM permission, or onboarding step) via the generated AGS CLI service commands | install-cli (typically) |
 
 Phases run roughly in order but loop (scaffold → build → operate → back to build). `ask`, `explore`, `doctor`, and `handoff` are phase-free: they answer questions or diagnose without mutating anything.
 
@@ -130,10 +130,10 @@ Phases run roughly in order but loop (scaffold → build → operate → back to
 3. Read that subskill file start to finish before taking any further action. Do not answer from memory of a subskill's contents — subskills change, and the file on disk is the source of truth.
 4. Do not mix instructions across two subskills in one response. If a handoff is needed, finish the current subskill, then tell the user which one to invoke next.
 5. If the user's message spans multiple phases ("set up a namespace and integrate auth"), route to the earliest phase and announce the later step; do not auto-chain into the next subskill.
-6. Before starting any routed work that will rely on a live XGS namespace through the XGS API MCP server or XGS CLI, run the cheapest read-only auth freshness check for that tool:
+6. Before starting any routed work that will rely on a live AGS namespace through the AGS API MCP server or AGS CLI, run the cheapest read-only auth freshness check for that tool:
    - MCP path: call a lightweight read-only MCP tool first, such as capability discovery or a harmless search/describe/read operation. If it reports expired auth, unauthenticated, login required, consent required, or re-auth needed, stop and ask the user to re-authenticate/reload the MCP server before doing more work.
-   - CLI path: run `ags auth status` before other XGS CLI commands. If the session is expired, unauthenticated, or pointed at the wrong profile/portal, stop and ask the user to run `ags auth login` or select the correct profile before continuing.
-   - Skip this for conceptual/local-only answers that do not need live XGS data, and say live verification was not required when relevant.
+   - CLI path: run `ags auth status` before other AGS CLI commands. If the session is expired, unauthenticated, or pointed at the wrong profile/portal, stop and ask the user to run `ags auth login` or select the correct profile before continuing.
+   - Skip this for conceptual/local-only answers that do not need live AGS data, and say live verification was not required when relevant.
 7. Use only the tools listed in frontmatter. Subskills may further restrict; respect their restrictions.
 
 </tool_usage_rules>
@@ -142,7 +142,7 @@ Phases run roughly in order but loop (scaffold → build → operate → back to
 
 For any IAM client, OAuth client, permission, permission group, `groupId`, resource/action, role, scope, `401`, `403`, `insufficient_permission`, or forbidden-call question, the selected workflow or subskill must read `references/security/iam-authorization-preflight.md` before answering. This is a cross-cutting rule, not a separate subskill.
 
-Environment detection controls the answer format. Public Cloud answers must use the module / group / `groupId` / action shape. Private Cloud / BYOC answers use the discovered resource/action string as the final permission. If the environment cannot be identified from project config, XGS CLI profile/config, or the permission catalog behavior, report it as unknown and name the missing evidence instead of choosing a Public Cloud group.
+Environment detection controls the answer format. Public Cloud answers must use the module / group / `groupId` / action shape. Private Cloud / BYOC answers use the discovered resource/action string as the final permission. If the environment cannot be identified from project config, AGS CLI profile/config, or the permission catalog behavior, report it as unknown and name the missing evidence instead of choosing a Public Cloud group.
 
 ### Account deletion / GDPR gate
 
@@ -152,7 +152,7 @@ Confirm or ask for the deployment model before answering, and surface the Public
 
 ### 5xx diagnosis gate
 
-For any unexplained `5xx`, `500`, `501`, `502`, `503`, `504`, "internal server error", "bad gateway", "service unavailable", or "gateway timeout" response from a live XGS API call, the selected workflow or subskill must read `references/reliability/5xx-diagnosis.md` before presenting a cause. This is a cross-cutting rule, not a separate subskill.
+For any unexplained `5xx`, `500`, `501`, `502`, `503`, `504`, "internal server error", "bad gateway", "service unavailable", or "gateway timeout" response from a live AGS API call, the selected workflow or subskill must read `references/reliability/5xx-diagnosis.md` before presenting a cause. This is a cross-cutting rule, not a separate subskill.
 
 A 5xx identifies a failure class, not a root cause. Gather the evidence checklist there (endpoint, method, response body, request/trace ID, timestamp, namespace, deployment model, logs) before diagnosing, and recommend Xsolla Support before presenting any unconfirmed causal hypothesis.
 
@@ -162,20 +162,20 @@ Apply these checks in order. Stop at the first match.
 
 1. **Is the message about Extend implementation or deployment specifically?** (Override, Event Handler, Service Extension, gRPC interceptor, App UI, `ags extend`, deploying a custom backend service, the Extend Apps Directory, custom match functions, custom Matchmaking gRPC handlers, **the Extend SDKs — Go, Python, C#, or Java**.) → Point at `/xgs-extend`. Do not route here. "Should I add Extend?" decisions route to `subskills/handoff.md` below.
 2. **Is the message about ADT operations specifically?** (Build distribution, Smart Builds, crash reporting, crash video replay, playtest scheduling, ADT Hub, ADT CLI, ADT SDKs, BlackBox.) → Point at `/adt`. ADT is a separate AccelByte product with its own skill. "Should I add ADT?" decisions route to `subskills/handoff.md` below.
-3. **Is the message off-topic?** (Generic backend / cloud advice with no Xsolla tie, unrelated programming help, non-AccelByte products like Pragma / PlayFab when asked about *their* internals.) → Use the off-topic response below. Do not route.
-4. **Is the message empty or only `/ags`?** → Ask the disambiguation question (below). Do not route yet.
+3. **Is the message off-topic?** (Generic backend / cloud advice with no AccelByte tie, unrelated programming help, non-AccelByte products like Pragma / PlayFab when asked about *their* internals.) → Use the off-topic response below. Do not route.
+4. **Is the message empty or only `/xgs`?** → Ask the disambiguation question (below). Do not route yet.
 5. **Is the message explicitly scoped to nested Matchmaking capability work?** (Capability-router prefix `/xgs matchmaking ...` or `matchmaking ...`; backend-only ruleset design, pool creation, pool tuning, MMR formulae, ticket lifecycle, region routing, backfill, X-Ray, debugging why matches are not forming, scoring algorithms.) → Read `capabilities/matchmaking/router.md`. If the user asks to implement player-facing matchmaking in a game without a capability-router prefix or backend-only scope, continue to the game-integration check.
 6. **Is the message explicitly scoped to nested AMS capability work?** (Capability-router prefix `/xgs ams ...` or `ams ...`; backend-only fleet configuration, warmed pool sizing, regional fleet rollout, dedicated-server binary upload, watchdog tuning, AMS Simulator, claim keys, AMS-specific debugging.) → Read `capabilities/ams/router.md`. If the user asks to connect a game to a dedicated server through a player-facing flow without a capability-router prefix or backend-only scope, continue to the game-integration check.
-7. **Is the message explicitly about running or executing a registered XGS CLI workflow** ("run workflow", "execute workflow", "ags workflow", "ags workflow run", a named workflow id like "competitive-multiplayer", or "configure/set up <feature> workflow" where the intent is CLI-driven backend scaffolding rather than full player-facing game integration)? → Route to `subskills/run-workflow.md`. This is distinct from the game-integration check below: `run-workflow` only executes the CLI's `ags workflow run` scaffolding, while game integration plans and wires actual game code. If the phrasing is ambiguous between the two ("configure matchmaking workflow on XGS" could mean either), ask the user which one they want before routing.
-8. **Is the message about creating, updating, or deleting a single XGS backend resource via the CLI, where the intent is admin/ops backend configuration rather than player-facing game-code wiring?** Shaped like "create/update/delete a `<resource>`" (e.g. "create a statistic configuration", "create a leaderboard config", "delete a store item", "update a platform item") where `<resource>` is an XGS backend object exposed by a generated `xgs <service> <resource> <method>` CLI command, and the request is not: a registered multi-step workflow (step 7), an IAM/OAuth client permission (the permission-shaped check below), or namespace/IAM-client/login-method onboarding (cue table → `connect-portal.md`). → Route to `subskills/manage-resource.md`. This is a **shape-based check** — "create/update/delete a single backend resource" — not a name-by-name enumeration of every resource type; do not hardcode this skill's cue table with every XGS resource noun (stats, leaderboards, items, ...). The distinguishing signal against the game-integration check directly below: this step is for standalone backend resource configuration with no player-facing code wiring implied ("create a stat config" is just data, not a feature); the next step is for requests that describe wiring that resource into actual game behavior ("implement statistics", "wire stats into the game", "hook up the leaderboard widget" — these imply game-code integration work, route there instead even though they also touch a backend resource). If a request plausibly wants both ("create a stat config and wire it into my game"), route to this step first for the backend piece and tell the user `/xgs integrate` (or `workflows/online-game-flow.md`, if it's part of a larger game-integration ask) is the follow-up for the wiring — do not silently chain.
-9. **Is the message about XGS game integration or a cross-service player-facing outcome?** Pick exactly one workflow:
-   All XGS game integration requests default to player-facing game-flow planning. Route `integrate login`, `wire auth`, `integrate device id login`, `integrate lobby`, `implement matchmaking`, `join session`, and `connect dedicated server` to `workflows/online-game-flow.md`. If the user explicitly requests smoke-only/module-only verification or a non-game integration, route to `subskills/integrate.md` instead.
+7. **Is the message explicitly about running or executing a registered AGS CLI workflow** ("run workflow", "execute workflow", "ags workflow", "ags workflow run", a named workflow id like "competitive-multiplayer", or "configure/set up <feature> workflow" where the intent is CLI-driven backend scaffolding rather than full player-facing game integration)? → Route to `subskills/run-workflow.md`. This is distinct from the game-integration check below: `run-workflow` only executes the CLI's `ags workflow run` scaffolding, while game integration plans and wires actual game code. If the phrasing is ambiguous between the two ("configure matchmaking workflow on AGS" could mean either), ask the user which one they want before routing.
+8. **Is the message about creating, updating, or deleting a single AGS backend resource via the CLI, where the intent is admin/ops backend configuration rather than player-facing game-code wiring?** Shaped like "create/update/delete a `<resource>`" (e.g. "create a statistic configuration", "create a leaderboard config", "delete a store item", "update a platform item") where `<resource>` is an AGS backend object exposed by a generated `ags <service> <resource> <method>` CLI command, and the request is not: a registered multi-step workflow (step 7), an IAM/OAuth client permission (the permission-shaped check below), or namespace/IAM-client/login-method onboarding (cue table → `connect-portal.md`). → Route to `subskills/manage-resource.md`. This is a **shape-based check** — "create/update/delete a single backend resource" — not a name-by-name enumeration of every resource type; do not hardcode this skill's cue table with every AGS resource noun (stats, leaderboards, items, ...). The distinguishing signal against the game-integration check directly below: this step is for standalone backend resource configuration with no player-facing code wiring implied ("create a stat config" is just data, not a feature); the next step is for requests that describe wiring that resource into actual game behavior ("implement statistics", "wire stats into the game", "hook up the leaderboard widget" — these imply game-code integration work, route there instead even though they also touch a backend resource). If a request plausibly wants both ("create a stat config and wire it into my game"), route to this step first for the backend piece and tell the user `/xgs integrate` (or `workflows/online-game-flow.md`, if it's part of a larger game-integration ask) is the follow-up for the wiring — do not silently chain.
+9. **Is the message about AGS game integration or a cross-service player-facing outcome?** Pick exactly one workflow:
+   All AGS game integration requests default to player-facing game-flow planning. Route `integrate login`, `wire auth`, `integrate device id login`, `integrate lobby`, `implement matchmaking`, `join session`, and `connect dedicated server` to `workflows/online-game-flow.md`. If the user explicitly requests smoke-only/module-only verification or a non-game integration, route to `subskills/integrate.md` instead.
 
    - Skill-based matchmaking, MMR-driven queues, or rank/stat inputs in a game implementation -> `workflows/online-game-flow.md` first; after the Game Flow Plan is approved, use `references/modules/statistics.md` plus `capabilities/matchmaking/router.md` as supporting context.
    - Matchmaking that must allocate or claim dedicated servers through AMS in a game implementation -> `workflows/online-game-flow.md` first; after the Game Flow Plan is approved, coordinate `capabilities/matchmaking/router.md`, `capabilities/ams/router.md`, and `references/modules/session.md`.
    - P2P quick match, listen-server match flow, TURN/STUN/WebRTC connectivity, or no dedicated server allocation in a game implementation -> `workflows/online-game-flow.md` first; after the Game Flow Plan is approved, coordinate `capabilities/matchmaking/router.md`, `references/modules/session.md`, and `references/modules/turn-stun-p2p.md`.
    - Login -> matchmaking -> session/DS travel, Play Online, online play end-to-end, or "make the game join a dedicated server through the UI" → `workflows/online-game-flow.md`.
-10. **Is the message a decision about adding or leaving XGS capability scope?** ("should I add Extend", "should I add ADT", "should I add AMS", "should I use Access", "should I move to Private Cloud", "is XGS right for this", "is XGS even right", "do I need AMS", "do I need Extend".) → Route to `subskills/handoff.md`. This check runs before generic conceptual `ask`.
+10. **Is the message a decision about adding or leaving AGS capability scope?** ("should I add Extend", "should I add ADT", "should I add AMS", "should I use Access", "should I move to Private Cloud", "is AGS right for this", "is AGS even right", "do I need AMS", "do I need Extend".) → Route to `subskills/handoff.md`. This check runs before generic conceptual `ask`.
 11. **Is there a direct subskill cue?** (Table below.) → Route to that subskill.
 12. **Is the message permission-shaped?** ("what permission", "which permission", "client permission", "OAuth permission", "IAM permission", "permission group", `groupId`, "resource/action", "scope", `401`, `403`, `insufficient_permission`, "forbidden".) Split by intent, and apply the Authorization preflight gate above before answering or mutating:
     - **Change request** — add, grant, give, remove, revoke, delete, edit, update, change, configure, set, or assign a permission / scope / permission group on an *existing* IAM or OAuth client → Route to `subskills/manage-permissions.md`.
@@ -184,12 +184,12 @@ Apply these checks in order. Stop at the first match.
 14. **Does the message span multiple phases?** → Route to the earliest phase; announce the later steps as follow-ups.
 15. **No match** → Ask the disambiguation question.
 
-   Note on SDKs — XGS has three SDK families:
-   - **Game Engine SDKs** (Unreal, Unity, Godot, Roblox) — game clients/servers. Owned by `/ags`.
-   - **TypeScript Web SDK** — standalone; for web apps that talk to XGS (admin tools, web companion apps, browser-based dashboards). Owned by `/ags`.
+   Note on SDKs — AGS has three SDK families:
+   - **Game Engine SDKs** (Unreal, Unity, Godot, Roblox) — game clients/servers. Owned by `/xgs`.
+   - **TypeScript Web SDK** — standalone; for web apps that talk to AGS (admin tools, web companion apps, browser-based dashboards). Owned by `/xgs`.
    - **Extend SDKs** (Go, Python, C#, Java) — libraries Extend apps use. Owned by `/xgs-extend`.
 
-   If the user says "Go SDK", "Python SDK", "C# SDK", or "Java SDK" in an Xsolla context, that's an Extend SDK question — redirect to `/xgs-extend`. Anything else (Unreal/Unity/Godot/Roblox/TypeScript) stays here.
+   If the user says "Go SDK", "Python SDK", "C# SDK", or "Java SDK" in an AccelByte context, that's an Extend SDK question — redirect to `/xgs-extend`. Anything else (Unreal/Unity/Godot/Roblox/TypeScript) stays here.
 
 ### Cue table
 
@@ -197,25 +197,25 @@ First match wins. Cues are case-insensitive substring matches unless noted.
 
 | Cue | Route |
 |---|---|
-| "check my integration", "health check", "review my Xsolla integration", "scan my repo", "any deprecated APIs", "am I using deprecated", "what breaks if we upgrade", "upgrade check", "is this fleet sized right", "is this app over-provisioned", "check my prod-eu fleet", "are our fleets ready for launch", "are servers on this fleet crashing", "is my Extend app healthy", "check my Extend app before we go live", "why is my Extend app not running", "why did my server die", "why did this deployment fail", "what killed ds-", "remember this design", "ingest our plan", "add these notes to memory" | `/teammate` — leaves this skill, see the redirect below |
-| `handoff`, "should I add Extend", "should I add ADT", "should I add AMS", "should I use Access", "should I move to private cloud", "do I need AMS", "is XGS even right", "is XGS right for this" | `subskills/handoff.md` |
+| "check my integration", "health check", "review my AccelByte integration", "scan my repo", "any deprecated APIs", "am I using deprecated", "what breaks if we upgrade", "upgrade check", "is this fleet sized right", "is this app over-provisioned", "check my prod-eu fleet", "are our fleets ready for launch", "are servers on this fleet crashing", "is my Extend app healthy", "check my Extend app before we go live", "why is my Extend app not running", "why did my server die", "why did this deployment fail", "what killed ds-", "remember this design", "ingest our plan", "add these notes to memory" | `/teammate` — leaves this skill, see the redirect below |
+| `handoff`, "should I add Extend", "should I add ADT", "should I add AMS", "should I use Access", "should I move to private cloud", "do I need AMS", "is AGS even right", "is AGS right for this" | `subskills/handoff.md` |
 | `manage-permissions`, "add permission", "grant permission", "remove permission", "revoke permission", "delete permission", "edit permission", "update permission", "change permission", "configure permission", "set permission", "assign permission", "grant scope", "add scope", "edit client permissions", "update client permissions", "manage permissions" | `subskills/manage-permissions.md` with `references/security/iam-authorization-preflight.md` |
 | "what permission", "which permission", "client permission", "OAuth permission", "IAM permission", "permission group", `groupId`, "resource/action", "scope", `401`, `403`, `insufficient_permission`, "forbidden" | `subskills/ask.md` with `references/security/iam-authorization-preflight.md` |
 | "terms of service", "privacy policy", "eula", "legal agreement", "legal document", "accept the policy", "policy acceptance" | `subskills/ask.md` with `references/modules/legal.md` (Legal Agreements section) |
 | "gdpr", "ccpa", "delete a user's account", "delete a player account", "account deletion", "data portability", "data erasure", "right to be forgotten", "personal data request" | `subskills/ask.md` with `references/modules/legal.md` |
-| `ask`, "what is", "what does XGS", "which module", "how does", "should I use" without an add / leave-scope decision, "vs", "compared to", "explain" | `subskills/ask.md` |
+| `ask`, "what is", "what does AGS", "which module", "how does", "should I use" without an add / leave-scope decision, "vs", "compared to", "explain" | `subskills/ask.md` |
 | `explore`, "what's in my namespace", "show me my setup", "what modules am I using", "which clients exist" | `subskills/explore.md` |
-| `init`, "set up everything", "from scratch", "bootstrap", "start a new XGS project", "new namespace from zero" | `subskills/init.md` |
+| `init`, "set up everything", "from scratch", "bootstrap", "start a new AGS project", "new namespace from zero" | `subskills/init.md` |
 | `wizard`, "new project" (without "set up everything"), "start a project", "scaffold", "which modules do I need" | `subskills/wizard.md` |
 | `connect-portal`, "create a namespace", "create an IAM client", "oauth client", "bootstrap portal", ".env" | `subskills/connect-portal.md` |
-| `generate-ui`, "generate XGS UI", "generate widget blueprint", "create widget blueprint", "create tab view", "create leaderboard widget", "create leaderboard list", "create friends screen", "create friends list widget", "create achievements widget", "patch widget blueprint", "UMG generator", "build UMG widget", "build game UI" | `subskills/generate-ui.md` |
-| `install-sdk`, "install the SDK", "add XGS to Unreal", "Unreal SDK", "Unreal OSS", "OnlineSubsystemAccelByte", "AccelByteUe4Sdk", "add XGS to Unity", "Unity SDK", "Unity Package Manager", "accelbyte-unity-sdk", "accelbyte-unity-networking", "Godot SDK", "Roblox SDK", "TypeScript SDK", "TS SDK", "Web SDK", "Game Engine SDK", "XGS SDK" (in a game-project or web-app context) | `subskills/install-sdk.md` |
-| `install-cli`, "XGS CLI", "Xsolla CLI", "install cli" (without "extend-helper" qualifier) | `subskills/install-cli.md` |
+| `generate-ui`, "generate AGS UI", "generate widget blueprint", "create widget blueprint", "create tab view", "create leaderboard widget", "create leaderboard list", "create friends screen", "create friends list widget", "create achievements widget", "patch widget blueprint", "UMG generator", "build UMG widget", "build game UI" | `subskills/generate-ui.md` |
+| `install-sdk`, "install the SDK", "add AGS to Unreal", "Unreal SDK", "Unreal OSS", "OnlineSubsystemAccelByte", "AccelByteUe4Sdk", "add AGS to Unity", "Unity SDK", "Unity Package Manager", "accelbyte-unity-sdk", "accelbyte-unity-networking", "Godot SDK", "Roblox SDK", "TypeScript SDK", "TS SDK", "Web SDK", "Game Engine SDK", "AGS SDK" (in a game-project or web-app context) | `subskills/install-sdk.md` |
+| `install-cli`, "AGS CLI", "AccelByte CLI", "install cli" (without "extend-helper" qualifier) | `subskills/install-cli.md` |
 | `install-mcp`, "mcp setup", "mcp server", "hook up ides", IDE name + "mcp" | `subskills/install-mcp.md` |
 | `integrate`, "wire up auth", "integrate lobby", "implement matchmaking", "hook up the store", "implement statistics", "wire statistics", "implement leaderboards" | `workflows/online-game-flow.md` (see step 9) |
 | `run-workflow`, "run workflow", "execute workflow", "ags workflow run", "ags workflow", "competitive multiplayer workflow", "competitive-multiplayer" | `subskills/run-workflow.md` (see step 7) |
 | `manage-resource`, "create a statistic configuration", "create a leaderboard config", "delete a store item", "update a platform item", "create stats config", "create leaderboard configuration" | `subskills/manage-resource.md` (see step 8) |
-| `debug`, "run locally", "test against XGS", "auth is failing", "I get a 401", "lobby keeps disconnecting", "I get a 501", "I get a 502", "getting a 5xx", "internal server error", "bad gateway", "service unavailable" | `subskills/debug.md` with `references/reliability/5xx-diagnosis.md` when the symptom is a 5xx |
+| `debug`, "run locally", "test against AGS", "auth is failing", "I get a 401", "lobby keeps disconnecting", "I get a 501", "I get a 502", "getting a 5xx", "internal server error", "bad gateway", "service unavailable" | `subskills/debug.md` with `references/reliability/5xx-diagnosis.md` when the symptom is a 5xx |
 | `observe`, "logs", "metrics", "live status", "PCCU dashboard", "events firing", "pccu", "production traffic" | `subskills/observe.md` |
 | `doctor`, "diagnose", "what's wrong", "something is off", "not sure what's broken", "help me narrow this down" | `subskills/doctor.md` |
 
@@ -223,13 +223,13 @@ First match wins. Cues are case-insensitive substring matches unless noted.
 
 Use verbatim when no cue matches and the user hasn't typed anything specific:
 
-> I can help across the Xsolla Gaming Services lifecycle:
-> • **ask** — what XGS is, which modules, how it compares
+> I can help across the AccelByte Gaming Services lifecycle:
+> • **ask** — what AGS is, which modules, how it compares
 > • **explore** — read-only walkthrough of a namespace
 > • **init** — set up a namespace + SDK + CLI from scratch
 > • **wizard** — pick the modules and SDK for a new project
 > • **integrate** — wire up auth, lobby, matchmaking, store, etc.
-> • **debug** — run a game locally against XGS and trace failures
+> • **debug** — run a game locally against AGS and trace failures
 > • **observe** — logs, metrics, and events from a live namespace
 > • **doctor** — read-only diagnosis when something's off
 > • **handoff** — decide when to add Extend or ADT, use `/xgs ams ...`, use Access packaging, or change deployment model
@@ -253,27 +253,27 @@ Never invoke a second subskill automatically. The user should see one subskill r
 
 ### Off-topic response
 
-Use when the message isn't about XGS or the Xsolla family:
+Use when the message isn't about AGS or the AccelByte family:
 
-> This skill covers Xsolla Gaming Services (XGS) and the surrounding AccelByte product family. For generic backend / cloud advice unrelated to Xsolla, or for products outside Xsolla's portfolio, I'm not the right tool. The Xsolla docs (`https://docs.accelbyte.io/`) or Xsolla support are better starting points. I won't route to a subskill for this.
+> This skill covers AccelByte Gaming Services (AGS) and the surrounding AccelByte product family. For generic backend / cloud advice unrelated to AccelByte, or for products outside AccelByte's portfolio, I'm not the right tool. The AccelByte docs (`https://docs.accelbyte.io/`) or Xsolla support are better starting points. I won't route to a subskill for this.
 
 ### Extend redirect
 
 Use when the message is clearly about Extend:
 
-> That's an Extend-specific question — Override, Event Handler, Service Extension, App UI, deploying custom backend services, or `ags extend` commands. Run `/xgs-extend` to invoke the Extend skill. It owns that lifecycle end-to-end. (`/ags` knows Extend exists and where it fits, but doesn't own its workflow.) If you already have a namespace, app name, or signed-in `xgs` session from this conversation, mention them when you run `/xgs-extend` so it doesn't have to ask again.
+> That's an Extend-specific question — Override, Event Handler, Service Extension, App UI, deploying custom backend services, or `ags extend` commands. Run `/xgs-extend` to invoke the Extend skill. It owns that lifecycle end-to-end. (`/xgs` knows Extend exists and where it fits, but doesn't own its workflow.) If you already have a namespace, app name, or signed-in `ags` session from this conversation, mention them when you run `/xgs-extend` so it doesn't have to ask again.
 
 ### ADT redirect
 
 Use when the message is about ADT (build distribution, crash reporting, playtest tooling, BlackBox):
 
-> That's an ADT question — build distribution, crash reporting, crash video replay, or playtest tooling. ADT is a separate AccelByte product with its own skill. Run `/adt` to invoke it. (`/ags` routes "should I add ADT?" decisions through `subskills/handoff.md`, but ADT's actual workflows live in `/adt`.)
+> That's an ADT question — build distribution, crash reporting, crash video replay, or playtest tooling. ADT is a separate AccelByte product with its own skill. Run `/adt` to invoke it. (`/xgs` routes "should I add ADT?" decisions through `subskills/handoff.md`, but ADT's actual workflows live in `/adt`.)
 
 ### Teammate redirect
 
 Use when the message asks for a review of an integration that already exists rather than help building one:
 
-> That's a job for the Xsolla teammate — it scans an Xsolla-integrated repo and reports back on incomplete integrations, deprecated APIs, unsafe token handling and missing error paths, tells you what an engine SDK upgrade would break, checks whether a named AMS fleet or Extend app is sized right, and checks one named AMS fleet or Extend app end to end — a fleet's configuration, image and artifact hygiene and what the last day of its server history says about crashes; an app's state, last deployments, image scan results and configuration drift. When one of those stops, it builds the timeline for that one server or that one deployment and names the cause. It will also keep a design, a plan or a postmortem you hand it in your studio's own memory, so a later run can read what the team decided. Run `/teammate` to invoke it. (`/ags` still owns building and explaining XGS, so come back here for "how do I add X".)
+> That's a job for the AccelByte teammate — it scans an AccelByte-integrated repo and reports back on incomplete integrations, deprecated APIs, unsafe token handling and missing error paths, tells you what an engine SDK upgrade would break, checks whether a named AMS fleet or Extend app is sized right, and checks one named AMS fleet or Extend app end to end — a fleet's configuration, image and artifact hygiene and what the last day of its server history says about crashes; an app's state, last deployments, image scan results and configuration drift. When one of those stops, it builds the timeline for that one server or that one deployment and names the cause. It will also keep a design, a plan or a postmortem you hand it in your studio's own memory, so a later run can read what the team decided. Run `/teammate` to invoke it. (`/xgs` still owns building and explaining AGS, so come back here for "how do I add X".)
 
 ### When subskills conflict
 
@@ -283,10 +283,10 @@ If the user's follow-up inside a running subskill clearly belongs to a different
 
 ## What this file does NOT do
 
-- **Does not explain XGS modules.** That's `ask`.
-- **Does not run any XGS CLI commands or write project files.** Those live in `wizard`, `connect-portal`, `install-sdk`, `install-cli`, `integrate`, `debug`, `run-workflow`.
+- **Does not explain AGS modules.** That's `ask`.
+- **Does not run any AGS CLI commands or write project files.** Those live in `wizard`, `connect-portal`, `install-sdk`, `install-cli`, `integrate`, `debug`, `run-workflow`.
 - **Does not read references directly.** Subskills, workflows, capability routers, and maps own their own reading.
 - **Does not own the Extend lifecycle.** That's `/xgs-extend`.
 - **Does not review an integration that already exists.** A repo scan, an SDK-upgrade break check, a fleet/app sizing check, an end-to-end check of one named AMS fleet or Extend app, or explaining one dead server or deployment, is `/teammate`. `subskills/doctor.md` diagnoses a symptom you already have; `/teammate` goes looking for the ones you don't.
 - **Does not let module wiring define product completion.** `workflows/online-game-flow.md` owns the Game Flow Plan, and `subskills/integrate.md` is the module-wiring helper for game projects.
-- **Does not carry state across invocations.** Each `/ags` call is fresh; the only state is what's on disk (namespace `.env`, SDK config, etc.), and the relevant subskill reads it.
+- **Does not carry state across invocations.** Each `/xgs` call is fresh; the only state is what's on disk (namespace `.env`, SDK config, etc.), and the relevant subskill reads it.

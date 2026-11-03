@@ -11,13 +11,13 @@ see-also:
 
 # Ecosystem — Matchmaking
 
-Pointer reference. Matchmaking is **part of XGS architecturally** — it's one of the XGS modules — but the rule design / MMR tuning / ticket lifecycle / region routing surface is deep enough to warrant its own capability router inside `/xgs`. This file describes when an XGS conversation should route to `/xgs matchmaking`.
+Pointer reference. Matchmaking is **part of AGS architecturally** — it's one of the AGS modules — but the rule design / MMR tuning / ticket lifecycle / region routing surface is deep enough to warrant its own capability router inside `/xgs`. This file describes when an AGS conversation should route to `/xgs matchmaking`.
 
 **Routing rule.** Anything beyond conceptual matchmaking (rule design, MMR formulae, ticket lifecycle internals, region routing logic, scoring algorithms, debugging match formation, ruleset tuning) routes to the Matchmaking capability through `/xgs matchmaking`. `/xgs` covers conceptual matchmaking ("what is it?", "how does it fit with Lobby and Sessions?", "should I add it?") in `ask` and the matchmaking module reference.
 
 ---
 
-## What XGS Matchmaking is
+## What AGS Matchmaking is
 
 A rule-based matchmaking service that consumes tickets (player or party requests with attributes — MMR, region, mode, party size, custom attributes) and emits matches when constraints are satisfied. Tightly integrated with Lobby (parties), Sessions (game session creation post-match), and AMS (server allocation when a match confirms).
 
@@ -26,12 +26,12 @@ A rule-based matchmaking service that consumes tickets (player or party requests
 The "match" concept sounds simple but the surface area is large:
 
 - **Rule expressions** follow a structured ruleset configuration. Studios spend real time writing, testing, and tuning them.
-- **MMR / skill modeling** — XGS stores MMR as a custom player attribute; studios populate and update it using their own formula (no built-in Elo or TrueSkill implementation). Choosing and tuning the formula is non-trivial.
+- **MMR / skill modeling** — AGS stores MMR as a custom player attribute; studios populate and update it using their own formula (no built-in Elo or TrueSkill implementation). Choosing and tuning the formula is non-trivial.
 - **Ticket lifecycle** has timeout, expansion, backfill, and partial-match behaviors that all interact.
 - **Region routing** — region preferences can be specified as ticket attributes; at scale, region selection strategy matters a lot for player experience.
 - **Debugging** ("why aren't matches forming?", "why are matches lopsided?", "why is wait time spiking?") is a discipline of its own.
 
-Keeping this depth behind `/xgs matchmaking` lets the canonical XGS skill stay navigable while still giving matchmaking the lifecycle it needs.
+Keeping this depth behind `/xgs matchmaking` lets the canonical AGS skill stay navigable while still giving matchmaking the lifecycle it needs.
 
 ---
 
@@ -51,7 +51,7 @@ Strong signals (route immediately):
 Stay in `/xgs` for:
 
 - "What is matchmaking?" (conceptual)
-- "Does XGS have matchmaking?" (yes — pointer)
+- "Does AGS have matchmaking?" (yes — pointer)
 - "Should I add matchmaking?" (conceptual; route to `handoff` for the broader module-selection question)
 - "How does matchmaking fit with Lobby and Sessions?" (conceptual; covered in `references/modules/matchmaking.md` and `references/modules/session.md`)
 
@@ -71,9 +71,9 @@ Matchmaking customization that goes beyond what native rule expressions can do i
 
 When the user has a matchmaking-specific problem, route them to the nested capability:
 
-> Run `/xgs matchmaking` for matchmaking — rule design, MMR tuning, ticket lifecycle, region routing, debugging match formation. Matchmaking is part of XGS architecturally and now routes through a dedicated capability inside `/xgs`.
+> Run `/xgs matchmaking` for matchmaking — rule design, MMR tuning, ticket lifecycle, region routing, debugging match formation. Matchmaking is part of AGS architecturally and now routes through a dedicated capability inside `/xgs`.
 
 For broader context outside this repo:
 
-- Xsolla matchmaking docs: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/`.
-- `references/modules/matchmaking.md` for the conceptual "what is matchmaking in XGS?" overview.
+- AccelByte matchmaking docs: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/`.
+- `references/modules/matchmaking.md` for the conceptual "what is matchmaking in AGS?" overview.

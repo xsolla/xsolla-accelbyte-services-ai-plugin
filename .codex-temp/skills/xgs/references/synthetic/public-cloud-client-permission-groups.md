@@ -7,11 +7,11 @@ see-also:
 
 # Public Cloud Client Permission Groups
 
-Use this synthetic reference when translating an XGS resource permission into the grouped IAM client permission model used in Public Cloud.
+Use this synthetic reference when translating an AGS resource permission into the grouped IAM client permission model used in Public Cloud.
 
-This applies only to **Public Cloud** environments — those whose XGS base URL is on `gamingservices.xsolla.com`. In **Private Cloud / BYOC** (any host not on `gamingservices.xsolla.com`, often a customer's own custom domain), permissions are free-form resource strings: the resource permission discovered with `ags describe` is the final answer, and there is no group to map to. Confirm the environment per `../security/iam-authorization-preflight.md` before applying this mapping.
+This applies only to **Public Cloud** environments — those whose AGS base URL is on `gamingservices.xsolla.com`. In **Private Cloud / BYOC** (any host not on `gamingservices.xsolla.com`, often a customer's own custom domain), permissions are free-form resource strings: the resource permission discovered with `ags describe` is the final answer, and there is no group to map to. Confirm the environment per `../security/iam-authorization-preflight.md` before applying this mapping.
 
-**Stop condition:** Do not use this file as the first source for a permission answer. First complete Environment Detection in `../security/iam-authorization-preflight.md` from project config, XGS CLI profile/config, or permission-catalog behavior. If the environment is unknown, report the resource/action plus the missing evidence; do not choose a Public Cloud group.
+**Stop condition:** Do not use this file as the first source for a permission answer. First complete Environment Detection in `../security/iam-authorization-preflight.md` from project config, AGS CLI profile/config, or permission-catalog behavior. If the environment is unknown, report the resource/action plus the missing evidence; do not choose a Public Cloud group.
 
 ## Discovery Command
 
@@ -21,7 +21,7 @@ After discovering the required resource permission with `ags describe`, read the
 ags iam client-config list-permissions --exclude-permissions false --output -
 ```
 
-The endpoint behind the command is `GET /iam/v3/admin/clientConfig/permissions`. It requires an authenticated CLI session for the target XGS environment.
+The endpoint behind the command is `GET /iam/v3/admin/clientConfig/permissions`. It requires an authenticated CLI session for the target AGS environment.
 
 ## Catalog Shape
 

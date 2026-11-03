@@ -1,5 +1,5 @@
 ---
-description: Set up the Xsolla Unity MCP for Unity-specific XGS UI prefab generation
+description: Set up the AccelByte Unity MCP for Unity-specific AGS UI prefab generation
   and future Unity SDK integration tooling.
 last-verified: 2026-10-06
 sources:
@@ -11,18 +11,18 @@ see-also:
 
 # Unity MCP
 
-The Xsolla Unity MCP server provides Unity-specific XGS tooling. Its first
+The AccelByte Unity MCP server provides Unity-specific AGS tooling. Its first
 supported vertical slice is deterministic TMP/uGUI prefab generation through the
-embedded `com.accelbyte.ui-tools` package. Use the engine-neutral XGS API MCP
+embedded `com.accelbyte.ui-tools` package. Use the engine-neutral AGS API MCP
 alongside it for live namespace and service context.
 
 ## Behavior Constraints
 
-- The published MCP declaration is this plugin's `Xsolla Unity MCP` entry.
+- The published MCP declaration is this plugin's `AccelByte Unity MCP` entry.
 - For Codex, prefer a project-local `.codex/mcp/accelbyte-unity-mcp` clone.
-- If the MCP server `git clone` or a UPM Git-URL resolve fails, authenticate (via `gh` or SSH) and retry before giving up — see the Xsolla preflight's git-acquisition guidance for the full ladder.
+- If the MCP server `git clone` or a UPM Git-URL resolve fails, authenticate (via `gh` or SSH) and retry before giving up — see the AccelByte preflight's git-acquisition guidance for the full ladder.
 - Install `com.accelbyte.ui-tools` via Unity Package Manager by adding it to `Packages/manifest.json` before generating UI (see workflow below).
-- The Unity UI package uses component specs under `Specs/Components/xgs/` as the production source of truth for package-owned XGS kit prefabs.
+- The Unity UI package uses component specs under `Specs/Components/ags/` as the production source of truth for package-owned AGS kit prefabs.
 - Use `unity_ui_kit_inspect` to check kit/spec drift before rebuilding or generating from manually edited package prefabs.
 - Confirm the Unity editor version declared by `ProjectSettings/ProjectVersion.txt` is installed or set `UNITY_EDITOR_PATH`.
 - If a git-URL package (e.g. `com.accelbyte.ui-tools`) fails to resolve with a `packages-lock.json` hash that doesn't match its `Library/PackageCache` folder, or a resolve/reimport fails with an `EPERM` rename error, close the Unity editor and call `unity_repair_package_cache` rather than editing project files by hand. See the Troubleshooting section in the MCP server's README for details.
@@ -101,7 +101,7 @@ Unity Package Manager resolves and downloads the package automatically on the ne
 editor open or Package Manager refresh. No manual directory copy is needed.
 
 To confirm: open the Unity editor, navigate to **Window → Package Manager**, and verify
-`Xsolla UI Tools` appears under **In Project**.
+`AccelByte UI Tools` appears under **In Project**.
 
 ## Output Contract
 

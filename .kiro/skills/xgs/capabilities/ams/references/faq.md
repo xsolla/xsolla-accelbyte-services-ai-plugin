@@ -18,7 +18,7 @@ see-also:
 ## When should I use AMS vs. running my own dedicated servers?
 
 **AMS is the right choice when:**
-- You're already using XGS Matchmaking and Sessions — AMS integrates with zero glue code
+- You're already using AGS Matchmaking and Sessions — AMS integrates with zero glue code
 - Fleet operations (scaling, crash handling, regional capacity) are a burden you'd rather not own
 - You have cold-start latency issues — warmed server pools directly address this
 - You're launching in multiple regions and don't want to manage per-region capacity manually
@@ -30,19 +30,19 @@ see-also:
 
 ---
 
-## Does AMS work without XGS Matchmaking?
+## Does AMS work without AGS Matchmaking?
 
-Yes. AMS can be used in a non-XGS matchmaking flow:
+Yes. AMS can be used in a non-AGS matchmaking flow:
 - The DS self-claims via the watchdog's `claim` message after a player joins
-- Or an external matchmaking service triggers an XGS Session creation that claims from AMS
+- Or an external matchmaking service triggers an AGS Session creation that claims from AMS
 
-The `DS - AMS` session type is required regardless. The difference is who triggers the session creation (XGS Matchmaking vs. your own backend).
+The `DS - AMS` session type is required regardless. The difference is who triggers the session creation (AGS Matchmaking vs. your own backend).
 
 ---
 
 ## What game engines does AMS support?
 
-AMS works with any game engine that can run a Linux x86/x64 binary. The Xsolla Gaming Services Game SDK (with built-in watchdog support) is available for:
+AMS works with any game engine that can run a Linux x86/x64 binary. The AGS Game SDK (with built-in watchdog support) is available for:
 - Unreal Engine (via AccelByteUe4Sdk / AccelByteNetworkUtilities)
 - Unity
 
@@ -115,7 +115,7 @@ No. AMS and Extend are independent. Extend is useful for automating AMS operatio
 - **Bare metal**: static IPs — allow-list friendly
 - **Cloud VMs**: dynamic IPs from AWS/GCP/Azure — not allow-list friendly
 
-If your DS needs to call a third-party service that requires IP allow-listing and you're on cloud VMs, consider routing those requests from the DS through an XGS Extend Service Extension — the Extend service has a stable IP and can proxy requests to the third-party service.
+If your DS needs to call a third-party service that requires IP allow-listing and you're on cloud VMs, consider routing those requests from the DS through an AGS Extend Service Extension — the Extend service has a stable IP and can proxy requests to the third-party service.
 
 ---
 

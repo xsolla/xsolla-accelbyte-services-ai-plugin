@@ -14,7 +14,7 @@ Use this reference only when the detected project is Unreal and the task edits o
 
 ## Live Coding First
 
-When the Xsolla Unreal SDK MCP tools are available:
+When the AccelByte Unreal SDK MCP tools are available:
 
 1. Check Unreal Editor state with the MCP health/status tool first.
 2. If Unreal Editor is running and healthy, ask once for user approval to run the current task's Live Coding verification and in-scope repair loop, then call `unreal_live_coding_compile` with `waitForCompletion: true`.
@@ -27,7 +27,7 @@ When Live Coding returns `success` or `no_changes`, continue automatically. If i
 
 - Do not use live coding compile for non-Unreal projects.
 - Do not use it for documentation-only changes.
-- Do not use it for XGS backend-only JSON/config edits unless Unreal C++ was also changed.
+- Do not use it for AGS backend-only JSON/config edits unless Unreal C++ was also changed.
 - Do not start Unreal Editor only to make live coding available; fall back to the normal build path or report that verification was not run.
 
 ## Blueprint Editor Bridge Work

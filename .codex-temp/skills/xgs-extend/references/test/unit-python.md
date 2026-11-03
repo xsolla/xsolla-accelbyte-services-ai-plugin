@@ -157,8 +157,8 @@ Run integration with `pytest -m integration tests/integration/`. See `references
 | Flaky test (order-dependent) | Module-level mutable state, cached imports, or a fixture with wrong scope. |
 | Test for async code hangs | Missing `@pytest.mark.asyncio` or `asyncio_mode = auto` config. |
 
-## When handlers call XGS
+## When handlers call AGS
 
-Inject the XGS client; test with a fake. If the handler imports the XGS SDK directly, refactor to dependency-injection (constructor parameter, or a factory fixture that returns the SDK) so tests can substitute.
+Inject the AGS client; test with a fake. If the handler imports the AGS SDK directly, refactor to dependency-injection (constructor parameter, or a factory fixture that returns the SDK) so tests can substitute.
 
-Real XGS calls go in integration tests, not unit tests.
+Real AGS calls go in integration tests, not unit tests.

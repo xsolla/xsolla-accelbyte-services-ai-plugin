@@ -1,6 +1,6 @@
 ---
-description: Install or scaffold the XGS Unity SDK in a Unity project. Adds xsolla-accelbyte-services-unity-sdk
-  (package com.xsolla.accelbyte, which embeds the XGS Unity SDK and networking packages)
+description: Install or scaffold the AGS Unity SDK in a Unity project. Adds xsolla-accelbyte-services-unity-sdk
+  (package com.xsolla.accelbyte, which embeds the AGS Unity SDK and networking packages)
   plus the Xsolla commerce SDK it depends on.
 last-verified: 2026-09-30
 sources:
@@ -18,13 +18,13 @@ see-also:
 - '[connect-portal.md](../../../../subskills/connect-portal.md)'
 ---
 
-# XGS Unity SDK Install Reference
+# AGS Unity SDK Install Reference
 
-Detailed install flow for `/xgs install-sdk` when the detected target is a Unity project. Install the XGS Unity SDK and verify that the project can authenticate against XGS.
+Detailed install flow for `/xgs install-sdk` when the detected target is a Unity project. Install the AGS Unity SDK and verify that the project can authenticate against AGS.
 
-The Unity SDK ships as one package, `com.xsolla.accelbyte`, from `xsolla-accelbyte-services-unity-sdk`. It adds the Xsolla account login bridge and embeds, as Git submodules under its `Plugins/` folder, the XGS Unity SDK (`com.accelbyte.unitysdk`) and the XGS networking package (`com.accelbyte.networking`). It depends on the Xsolla commerce SDK (`com.xsolla.commerce-sdk`) and `com.unity.nuget.newtonsoft-json`.
+The Unity SDK ships as one package, `com.xsolla.accelbyte`, from `xsolla-accelbyte-services-unity-sdk`. It adds the Xsolla account login bridge and embeds, as Git submodules under its `Plugins/` folder, the AGS Unity SDK (`com.accelbyte.unitysdk`) and the AGS networking package (`com.accelbyte.networking`). It depends on the Xsolla commerce SDK (`com.xsolla.commerce-sdk`) and `com.unity.nuget.newtonsoft-json`.
 
-Because the XGS packages are submodules, a Unity Package Manager Git URL cannot install the SDK repo — UPM does not fetch submodules. Add the SDK repo to the project with Git (submodule or clone, recursively) and reference it from `Packages/manifest.json` with a `file:` path.
+Because the AGS packages are submodules, a Unity Package Manager Git URL cannot install the SDK repo — UPM does not fetch submodules. Add the SDK repo to the project with Git (submodule or clone, recursively) and reference it from `Packages/manifest.json` with a `file:` path.
 
 ## Behavior Constraints
 
@@ -43,7 +43,7 @@ Do not use generic web search for version discovery. Resolve the version from th
 Before installing:
 
 1. `Assets/` and `ProjectSettings/ProjectVersion.txt` exist and the user confirms this is the target Unity project.
-2. XGS config values are useful for config and verification, but they are not required to install the packages. If base URL, namespace, or client ID are missing from the project's chosen config source, still install the packages, then stop before XGS config/login verification and route to `/xgs connect-portal`.
+2. AGS config values are useful for config and verification, but they are not required to install the packages. If base URL, namespace, or client ID are missing from the project's chosen config source, still install the packages, then stop before AGS config/login verification and route to `/xgs connect-portal`.
 3. Git is available — the SDK repo is installed as a recursive Git checkout, not a UPM Git URL.
 
 </dependency_checks>
@@ -52,10 +52,10 @@ Before installing:
 
 - Confirm package versions or tags before editing `Packages/manifest.json` or `.gitmodules`.
 - Install only from the official repos listed in this file.
-- Always initialize the SDK repo's submodules recursively. A source archive or a non-recursive clone leaves `Plugins/com.AccelByte.SDK/` and `Plugins/com.AccelByte.Networking/` empty, and the project fails to compile against the XGS APIs.
+- Always initialize the SDK repo's submodules recursively. A source archive or a non-recursive clone leaves `Plugins/com.AccelByte.SDK/` and `Plugins/com.AccelByte.Networking/` empty, and the project fails to compile against the AGS APIs.
 - Do not also add `com.accelbyte.unitysdk` or `com.accelbyte.networking` to `Packages/manifest.json` — the SDK repo already embeds them, and a second copy duplicates their assemblies. If the project already lists either, report it and propose removing those entries; remove them only after the user confirms.
 - The commerce SDK ships its own `websocket-sharp.dll` (`Core/Plugins/websocket-sharp.dll`). If the project already carries `websocket-sharp` — as a DLL, or as source inside another package (Byte Wars' `com.community.netcode.transport.websocket` bundles it under `Runtime/Libraries/websocket-sharp`) — the two copies collide and every call into it fails with `CS0121` "The call is ambiguous". Report it in Step 1 and propose keeping only the commerce SDK's DLL; remove the project's copy only after the user confirms, and flag any project code that used APIs the stock DLL lacks (Byte Wars' transport calls a `bool`-returning `Connect()` and `WebSocketServer.AllowForwardedRequest`, both of which need adapting). The Byte Wars Unity sample is resolved exactly this way.
-- If a clone or submodule add fails to authenticate because the repo is private or invite-only, authenticate rather than copy locally — `gh` (which configures git's credential helper) or an SSH key. The Xsolla preflight's git-acquisition guidance covers the full ladder.
+- If a clone or submodule add fails to authenticate because the repo is private or invite-only, authenticate rather than copy locally — `gh` (which configures git's credential helper) or an SSH key. The AccelByte preflight's git-acquisition guidance covers the full ladder.
 - Do not copy package directories from arbitrary local checkouts or another workspace.
 - Show the manifest/config diff before applying edits.
 
@@ -148,11 +148,11 @@ Then edit `Packages/manifest.json`:
 
 ### Step 4: Configure
 
-Configure XGS with the SDK's own config assets and editor windows, as the SDK repo README documents: `AccelByte > Edit Client Settings` (base URL, redirect URI, namespace, OAuth client) and `AccelByte > Edit Server Settings` (dedicated server). Wire them to the project's chosen config source when XGS values are available. Keep secrets out of client builds; Unity game clients use a public IAM client.
+Configure AGS with the SDK's own config assets and editor windows, as the SDK repo README documents: `AccelByte > Edit Client Settings` (base URL, redirect URI, namespace, OAuth client) and `AccelByte > Edit Server Settings` (dedicated server). Wire them to the project's chosen config source when AGS values are available. Keep secrets out of client builds; Unity game clients use a public IAM client.
 
 Xsolla login settings live in the Xsolla SDK's own `Resources/XsollaSettings` asset; configure them only when the project uses Xsolla account login.
 
-If XGS values are missing, do not create placeholder config values. Stop after package installation and route to `/xgs connect-portal`.
+If AGS values are missing, do not create placeholder config values. Stop after package installation and route to `/xgs connect-portal`.
 
 ### Step 5: Verify
 
@@ -160,7 +160,7 @@ Run the Unity SDK test login from `references/init/sdk-quickstart.md`. Confirm a
 
 #### Optional: Xsolla account login
 
-When the user wants players to sign in with an Xsolla account, the SDK exposes the login as an extension on the XGS API client, in the `Xsolla.AccelByte` namespace (assembly `Xsolla.AccelByte`, auto-referenced):
+When the user wants players to sign in with an Xsolla account, the SDK exposes the login as an extension on the AGS API client, in the `Xsolla.AccelByte` namespace (assembly `Xsolla.AccelByte`, auto-referenced):
 
 ```csharp
 using AccelByte.Core;
@@ -174,7 +174,7 @@ AccelByteSDK.GetClientRegistry().GetApi().GetXsollaAuth().LoginWithXsollaAccount
         return;
     }
 
-    // result.Value is the XGS TokenData.
+    // result.Value is the AGS TokenData.
 });
 ```
 
@@ -190,7 +190,7 @@ SDK installed
   Engine:           Unity <version>
   SDK version:      <pinned SDK tag> (+ commerce SDK tag)
   Install path:     local-packages/XsollaSDK (Packages/manifest.json)
-  XGS config:       present / missing - <reason>
+  AGS config:       present / missing - <reason>
   Verification:     test login OK
 
 Next step: /xgs integrate (start with IAM)

@@ -31,19 +31,19 @@ An AMS-hosted dedicated server process must:
 4. Send the AMS `ready` message.
 5. Start periodic heartbeat messages.
 6. Listen for AMS `drain` messages.
-7. Optionally integrate DSHub if the game uses XGS Session/Matchmaking notifications.
+7. Optionally integrate DSHub if the game uses AGS Session/Matchmaking notifications.
 8. Exit cleanly when the match is over or when drained while idle.
 
 The important behavior from Unreal is ordering: ready is not sent just because the process starts. In the OSS flow, Unreal connects AMS first, then connects DSHub and binds session notifications, then sends AMS ready. For non-Unreal engines, keep the same principle: do not mark the server ready until the process can accept the claim/session path you rely on.
 
-## Expected XGS Session + AMS Lifecycle
+## Expected AGS Session + AMS Lifecycle
 
-Use this lifecycle when XGS Session/Matchmaking owns server assignment:
+Use this lifecycle when AGS Session/Matchmaking owns server assignment:
 
 1. AMS spawns the DS process with launch values such as `-dsid`, `-watchdog_url`, and `-port`.
-2. The DS initializes, connects to the AMS watchdog, connects DSHub if it needs XGS Session notifications, then sends watchdog `ready`.
+2. The DS initializes, connects to the AMS watchdog, connects DSHub if it needs AGS Session notifications, then sends watchdog `ready`.
 3. Watchdog `ready` means the DS is claimable by AMS. It does not mean a game session is already assigned.
-4. XGS Session creates or updates the game session and claims an AMS DS for that session.
+4. AGS Session creates or updates the game session and claims an AMS DS for that session.
 5. The DS receives the DSHub `serverClaimed` event with `payload.session_id`.
 6. The DS fetches the full game session details, binds that session locally, and only then treats itself as ready for the players assigned to that session to connect.
 7. AMS may later send watchdog `drain`.
@@ -61,7 +61,7 @@ AMS passes the dedicated server identity and watchdog endpoint through command-l
 | `-heartbeat` | Optional heartbeat interval override in seconds. Default is 15. |
 | `-port` | Game listen port. Needed by the game/network layer even though watchdog messages do not include it. |
 
-Unreal also supports Xsolla-prefixed config switches internally, but custom engines should at minimum support the plain flags above.
+Unreal also supports AccelByte-prefixed config switches internally, but custom engines should at minimum support the plain flags above.
 
 Default watchdog URL for local simulator-style environments:
 
@@ -102,7 +102,7 @@ If the server creates or owns its own session and must self-claim, send:
 {"claim":{"sessionId":"<session-id>"}}
 ```
 
-Most XGS Session/Matchmaking flows do not need self-claim from game code because the Session service claims the DS. Use self-claim only for a custom flow where the DS independently creates/owns the session.
+Most AGS Session/Matchmaking flows do not need self-claim from game code because the Session service claims the DS. Use self-claim only for a custom flow where the DS independently creates/owns the session.
 
 To change a running DS session timeout:
 
@@ -132,7 +132,7 @@ On drain:
 
 Fatal process errors should still exit non-zero so AMS can classify the server as failed rather than gracefully completed.
 
-## DSHub When Using XGS Sessions
+## DSHub When Using AGS Sessions
 
 The watchdog tells AMS whether the process is alive and claimable. DSHub is the session-notification WebSocket used by the Unreal OSS layer for events such as:
 
@@ -146,7 +146,7 @@ The watchdog tells AMS whether the process is alive and claimable. DSHub is the 
 For an engine-agnostic implementation, decide whether your game needs DSHub:
 
 - If the server only needs watchdog readiness and a custom service handles session delivery, DSHub may be unnecessary.
-- If the server relies on XGS Session/Matchmaking to notify it about claims, backfill, members, or session end, implement the DSHub connection before sending watchdog ready.
+- If the server relies on AGS Session/Matchmaking to notify it about claims, backfill, members, or session end, implement the DSHub connection before sending watchdog ready.
 
 The Unreal OSS flow does this:
 
@@ -155,7 +155,7 @@ The Unreal OSS flow does this:
 3. Bind DSHub notification handlers.
 4. Send AMS ready.
 
-DSHub uses the XGS server DSHub URL, server credentials, and headers identifying the bound server. In AMS mode, Unreal marks the connection as not using a custom DS manager.
+DSHub uses the AGS server DSHub URL, server credentials, and headers identifying the bound server. In AMS mode, Unreal marks the connection as not using a custom DS manager.
 
 ### Server Claimed Event
 
@@ -206,7 +206,7 @@ Do not confuse this with the optional watchdog `claim` message:
 {"claim":{"sessionId":"<session-id>"}}
 ```
 
-`serverClaimed` is inbound from DSHub when XGS Session/Matchmaking claims the DS. The watchdog `claim` message is outbound from the DS and is only for custom/self-claim flows where the DS independently owns or creates the session.
+`serverClaimed` is inbound from DSHub when AGS Session/Matchmaking claims the DS. The watchdog `claim` message is outbound from the DS and is only for custom/self-claim flows where the DS independently owns or creates the session.
 
 ## Recommended State Machine
 
@@ -215,7 +215,7 @@ STARTING
   parse dsid/watchdog_url/port
   initialize game server, map, gameplay services
   connect watchdog
-  if using XGS Sessions: connect DSHub and bind handlers
+  if using AGS Sessions: connect DSHub and bind handlers
   send ready
   start heartbeat
 READY
@@ -288,5 +288,5 @@ When helping a non-Unreal/non-Unity user, verify:
 - [ ] Ready message includes the same DS ID from launch input.
 - [ ] Heartbeat starts after ready and repeats every 15 seconds by default.
 - [ ] Drain message is handled without dropping active matches.
-- [ ] DSHub or an equivalent session-notification path is in place before ready when XGS Sessions/Matchmaking are used.
+- [ ] DSHub or an equivalent session-notification path is in place before ready when AGS Sessions/Matchmaking are used.
 - [ ] Process exits `0` for normal completion/drain and non-zero for fatal errors.

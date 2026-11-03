@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-07
 note: Canonical proto regen workflow. The template's Makefile is always king — every
-  Xsolla Extend template wraps proto regen in `make proto`, which is consumed by
+  AccelByte Extend template wraps proto regen in `make proto`, which is consumed by
   `subskills/proto.md`. This file documents the dual-branch pattern every template
   uses and what each branch does.
 sources:
@@ -24,14 +24,14 @@ Per-template regen pattern consumed by `subskills/proto.md`. Also used by `subsk
 Proto regen applies when:
 
 - The developer just added a new `.proto` from `github.com/AccelByte/accelbyte-api-proto` (most common — the Event Handler template ships with one example proto, and any non-trivial handler needs a different one).
-- The developer updated the XGS SDK (which may include contract changes).
+- The developer updated the AGS SDK (which may include contract changes).
 - The developer pulled a new template version that ships updated `.proto` files.
 - They're seeing compile errors that look like "undefined field / method renamed / missing type" in code under `pkg/pb/`.
 
 Proto regen does NOT apply when:
 
 - The developer wants to edit handler logic without changing the proto contract — that's a pure code change.
-- They want to invent a new event or XGS API — XGS contracts are owned by XGS; you fetch them from `accelbyte-api-proto`, you don't author them locally. (Service Extensions are the one exception: you own the proto for your own RPCs. XGS-facing protos are still fetched.)
+- They want to invent a new event or AGS API — AGS contracts are owned by AGS; you fetch them from `accelbyte-api-proto`, you don't author them locally. (Service Extensions are the one exception: you own the proto for your own RPCs. AGS-facing protos are still fetched.)
 
 If `.proto` files haven't changed, regen is a no-op.
 
@@ -39,15 +39,15 @@ If `.proto` files haven't changed, regen is a no-op.
 
 | Use case | Proto source |
 |---|---|
-| Event Handler subscribing to an XGS event | `github.com/AccelByte/accelbyte-api-proto` — copy the matching `.proto` into the template's `pkg/proto/` preserving its directory structure. |
-| Override implementing an XGS extension point | `github.com/AccelByte/accelbyte-api-proto` — same workflow. |
-| Service Extension exposing your own RPCs | You author the `.proto` under `pkg/proto/`. XGS-facing dependencies still come from `accelbyte-api-proto`. |
+| Event Handler subscribing to an AGS event | `github.com/AccelByte/accelbyte-api-proto` — copy the matching `.proto` into the template's `pkg/proto/` preserving its directory structure. |
+| Override implementing an AGS extension point | `github.com/AccelByte/accelbyte-api-proto` — same workflow. |
+| Service Extension exposing your own RPCs | You author the `.proto` under `pkg/proto/`. AGS-facing dependencies still come from `accelbyte-api-proto`. |
 
-**Never invent a proto schema.** Inferring fields locally produces code that doesn't match the XGS contract. If `accelbyte-api-proto` doesn't have the file you need, XGS doesn't emit / accept that event yet — surface that to the user; don't paper over it.
+**Never invent a proto schema.** Inferring fields locally produces code that doesn't match the AGS contract. If `accelbyte-api-proto` doesn't have the file you need, AGS doesn't emit / accept that event yet — surface that to the user; don't paper over it.
 
 ## The canonical Makefile pattern
 
-Every Xsolla Extend template (`extend-event-handler-{go,python,csharp,java}`, `extend-service-extension-{go,...}`, etc.) ships a `Makefile` with a `proto` target that branches on `IS_INSIDE_DEVCONTAINER` (driven by the `REMOTE_CONTAINERS` env var that VS Code Remote Containers sets). The Go event handler template's exact target:
+Every AccelByte Extend template (`extend-event-handler-{go,python,csharp,java}`, `extend-service-extension-{go,...}`, etc.) ships a `Makefile` with a `proto` target that branches on `IS_INSIDE_DEVCONTAINER` (driven by the `REMOTE_CONTAINERS` env var that VS Code Remote Containers sets). The Go event handler template's exact target:
 
 ```makefile
 IS_INSIDE_DEVCONTAINER := $(REMOTE_CONTAINERS)

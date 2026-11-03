@@ -20,7 +20,7 @@ Configurable achievement and progression systems. Defines achievements in the Ad
 - **Achievement definitions** — admin-configured. Each achievement has criteria (non-incremental/completion-based or incremental/statistic-backed) and an unlock effect. Time-based criteria belong to the Challenges module; multi-tier progressions are handled by Season Pass.
 - **Progress tracking** — per-player progress across multiple achievements simultaneously.
 - **Statistic-backed progression** — achievements can use a Statistics stat code as the progression source. For counter-style achievements, configure the stat as an incrementing counter, then update that statistic from gameplay; achievement progress advances from the stat value instead of requiring a separate custom achievement counter.
-- **Unlock events** — when criteria are met, XGS emits an achievement unlock event (verify the exact topic name in the XGS event catalog). Clients can listen; Extend Event Handlers can react (e.g. post to Discord).
+- **Unlock events** — when criteria are met, AGS emits an achievement unlock event (verify the exact topic name in the AGS event catalog). Clients can listen; Extend Event Handlers can react (e.g. post to Discord).
 - **Reward grant** — entitlement grants on unlock require configuring the Rewards module to listen to achievement events: `userAchievementUnlocked` when a player unlocks an achievement, and `achievementRewardClaimed` when a global achievement reward is claimed. The Rewards module manages the reward conditions and grant logic; see [rewards.md](rewards.md) for the condition syntax.
 
 ## Statistic-backed achievement setup
@@ -47,10 +47,10 @@ Do not assume Achievements needs a separate custom counter when a Statistics inc
 
 ## When custom achievement logic is needed
 
-If the achievement criteria can't be expressed in the Admin Portal's native definition (e.g. it requires aggregating across multiple events with custom weighting), the answer is **Extend Service Extension** for the criteria evaluator + **Event Handler** for XGS-emitted events. Route to `/xgs-extend ask`.
+If the achievement criteria can't be expressed in the Admin Portal's native definition (e.g. it requires aggregating across multiple events with custom weighting), the answer is **Extend Service Extension** for the criteria evaluator + **Event Handler** for AGS-emitted events. Route to `/xgs-extend ask`.
 
 For worked examples (e.g. daily missions, quests, achievements, seasonal events), check the current Extend Apps Directory — verify the app name and URL at https://docs.accelbyte.io/ as names may change.
 
 ## Where to look in the docs
 
-- Xsolla Achievements docs: `https://docs.accelbyte.io/`
+- AccelByte Achievements docs: `https://docs.accelbyte.io/`

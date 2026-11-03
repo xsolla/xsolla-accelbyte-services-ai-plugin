@@ -36,17 +36,17 @@ scan from this file.
 
 ## Answer, briefly
 
-The teammate is an AI colleague for your Xsolla integration. It works by
+The teammate is an AI colleague for your AccelByte integration. It works by
 persona:
 
 - **dev**
-  - `health-check` — scan an Xsolla-integrated repo for incomplete
+  - `health-check` — scan an AccelByte-integrated repo for incomplete
     integrations, deprecated APIs, auth-token-safety issues and error-resilience
     gaps. You get a Report where every finding is cited or suppressed — nothing
     ungrounded ships — exported to Markdown and to a single HTML file, and it
-    says how much of Xsolla's own practice index the run reached: a clean scan
+    says how much of AccelByte's own practice index the run reached: a clean scan
     off a full read and a clean scan off a fallback are different answers. Where
-    XGS credentials answer, it adds one live, read-only cross-reference of your
+    AGS credentials answer, it adds one live, read-only cross-reference of your
     namespace against your call sites: whether the backend a call site depends on
     is actually configured, which no repo scan can see. It reads your repo and
     changes nothing, with one exception — after the Report it can turn **one**
@@ -64,7 +64,7 @@ persona:
   - `fleet-check` — for one named AMS fleet, the wider question: is it
     configured sanely, is its image and artifact hygiene right, what does the
     last day of its server history say about crashes, and what should min, max
-    and buffer be per region. Every finding carries the Xsolla page behind it
+    and buffer be per region. Every finding carries the AccelByte page behind it
     or is about your own numbers and says which. It reads, and changes no
     setting.
   - `extend-app-check` — the same wider question for one named Extend app: is it
@@ -92,12 +92,12 @@ Two things ride alongside whichever check runs:
   already asked for. There is no timer and no background loop — a session that
   never asks this teammate anything gets none. They come from a closed library:
   a mistake your integration is about to hit, and — where something useful is
-  missing from this machine — the XGS connection, the MCP server for your engine,
-  or the sibling `xgs` skill. Every rule that says something about Xsolla
+  missing from this machine — the AGS connection, the MCP server for your engine,
+  or the sibling `xgs` skill. Every rule that says something about AccelByte
   carries the public page it rests on, and none ships without one; the rules that
   say something about *your machine, this project, or what you have already
-  stored* assert nothing about Xsolla and so cite nothing. Most need only what
-  the work just done already produced. A few ride a live XGS read the session had
+  stored* assert nothing about AccelByte and so cite nothing. Most need only what
+  the work just done already produced. A few ride a live AGS read the session had
   already made, and the ones that read what is already stored — a colleague's
   run, this repo's last scan, this namespace's last checks — need a memory
   server; without one they simply do not fire.
@@ -118,15 +118,15 @@ Two things ride alongside whichever check runs:
   project, without asking for it yet → answer the question, then **offer** the
   scan and wait for a yes. A hand-off starts the scan; that is not what was
   asked for.
-- **New here, asks where to start** → `health-check` on the Xsolla-integrated
+- **New here, asks where to start** → `health-check` on the AccelByte-integrated
   repo they have open. That is the entry point. It starts from the repo, reaches
-  the network only for the pages its citations rest on, and XGS credentials only
+  the network only for the pages its citations rest on, and AGS credentials only
   widen what it can check.
 - **Names a version bump of the engine SDK**, or asks what an upgrade costs →
   hand off to [`upgrade-check`](upgrade-check.md).
 - **Asks whether one AMS fleet or one Extend app is sized right**, what its CPU,
   memory or buffer should be, or whether it is over-provisioned → hand off to
-  [`sizing-check`](sizing-check.md). A vague "is my Xsolla stuff sized right"
+  [`sizing-check`](sizing-check.md). A vague "is my AccelByte stuff sized right"
   belongs here too: ask which fleet or which app, then hand off.
 - **Asks whether one named AMS fleet is set up right or running well** — "check
   my prod-eu fleet", "are our fleets ready for launch", "are servers on this
@@ -153,7 +153,7 @@ Two things ride alongside whichever check runs:
   write the answer for this asker. Show what the numbers were taken over, say
   "at least N" whenever the read came back incomplete, and cite a report rather
   than the rollup for any claim about the code.
-- **Asks what this project already uses** — which Xsolla capabilities it
+- **Asks what this project already uses** — which AccelByte capabilities it
   calls, where they are called from, or whether it touches one in particular →
   answer it here, from the `surface` field of a stored report: list the report
   keys, walk to `over.complete`, and take a clean-tree key
@@ -217,15 +217,15 @@ Say which one it is, in a sentence, and do not improvise a substitute.
   what. A stored report is readable by anyone whose grant reaches it. What a
   colleague *ran* is a different thing again, and it surfaces as a reminder rather
   than an answer, and only where a memory server is configured.
-- **How-to, install and setup inside Xsolla — installing an SDK, pointing a
-  project at a namespace, wiring a service. Real Xsolla questions, and not
+- **How-to, install and setup inside AccelByte** — installing an SDK, pointing a
+  project at a namespace, wiring a service. Real AccelByte questions, and not
   this teammate's: it inspects an integration that exists. Point at the `xgs`
   skill, where it is installed — [`install-sdk`](../../xgs/subskills/install-sdk.md)
   and its siblings.
-- **A capability question with no Xsolla anchor** — "what can you help me
+- **A capability question with no AccelByte anchor** — "what can you help me
   with?" is a question about the assistant, not about this teammate. Answer it as
   yourself. Mention the teammate in one line if it fits, and do not recite its
   surface.
-- **Anything outside the Xsolla integration surface** — red CI, a failing
+- **Anything outside the AccelByte integration surface** — red CI, a failing
   build, a bug in the game's own logic. Say so plainly and point back to the
   relevant skill.

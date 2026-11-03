@@ -8,7 +8,7 @@ see-also:
 - '[resources.md](../references/production/resources.md)'
 ---
 
-# XGS Extend Designer
+# AGS Extend Designer
 
 Help the developer shape a multi-app Extend project before they scaffold. Walk them through pattern composition (which patterns, how many apps) and resource sizing at design time — without writing any code or running any tools. The output is a design brief the developer hands to `/xgs-extend init` or `/xgs-extend wizard`, which use it during the Step 5 implementation-plan drafting.
 
@@ -43,7 +43,7 @@ Output is a design brief in three blocks, printed once at the end:
 Apps:
   1. <app-name> — <pattern> / <language>
      Purpose: <one sentence>
-     Key interactions: <inbound from XGS / outbound to XGS / external>
+     Key interactions: <inbound from AGS / outbound to AGS / external>
   2. <app-name> — <pattern> / <language>
      ...
 
@@ -54,7 +54,7 @@ Apps:
 | <app> | 250 | 256 | 1 | Override starts small; tune after observation |
 | <app> | 500 | 512 | 1 | Service Extension with DB access |
 
-(Values grounded in references/init/resource-defaults.md. `ags extend create-app`'s `--json` payload accepts `cpu.requestCPU` and `memory.requestMemory` as initial values (not `--cpu`/`--memory` flags); once the app exists, changes go through the XGS Admin Portal (app detail → resource configuration) or CSM API. There is no checked-in resources file.)
+(Values grounded in references/init/resource-defaults.md. `ags extend create-app`'s `--json` payload accepts `cpu.requestCPU` and `memory.requestMemory` as initial values (not `--cpu`/`--memory` flags); once the app exists, changes go through the AGS Admin Portal (app detail → resource configuration) or CSM API. There is no checked-in resources file.)
 
 ## Apps outline
 
@@ -93,7 +93,7 @@ The brief is complete when:
 
 <empty_result_recovery>
 
-If the developer's goal doesn't map to any Extend pattern (wants direct XGS DB access, wants to customize Admin Portal, wants to replace XGS entirely), say so plainly and name the non-Extend alternative (own backend + XGS SDK; Xsolla support for Portal; full migration discussion with Xsolla). Do not invent a pattern combination to avoid saying no.
+If the developer's goal doesn't map to any Extend pattern (wants direct AGS DB access, wants to customize Admin Portal, wants to replace AGS entirely), say so plainly and name the non-Extend alternative (own backend + AGS SDK; Xsolla support for Portal; full migration discussion with AccelByte). Do not invent a pattern combination to avoid saying no.
 
 </empty_result_recovery>
 
@@ -105,10 +105,10 @@ Ask what the developer is building. Keep it to one question if they've already s
 
 | Vague said | Decisive follow-up |
 |---|---|
-| "A matchmaking thing" | "Is XGS calling into your logic mid-match-search, or are you reacting after matches end?" |
-| "A new API for our clients" | "Does it need to be in-namespace with XGS, or would a separate backend work?" |
+| "A matchmaking thing" | "Is AGS calling into your logic mid-match-search, or are you reacting after matches end?" |
+| "A new API for our clients" | "Does it need to be in-namespace with AGS, or would a separate backend work?" |
 | "Rewards and notifications on events" | "Is it one event → one behavior, or multiple reactions that should live together for a reason?" |
-| "Like a microservices architecture" | "How many distinct feature boundaries, and do any of them need to block XGS calls?" |
+| "Like a microservices architecture" | "How many distinct feature boundaries, and do any of them need to block AGS calls?" |
 
 Stop asking after one clarifying question per turn. Move to Step 2 with whatever the developer gave you.
 
@@ -140,7 +140,7 @@ Respect hard limits from `references/init/resource-defaults.md` (Override + Serv
 
 Pull the relevant warnings from `references/faq.md#limits-that-bite`:
 
-- If any Override is present: note Override-latency-is-XGS-latency. Point at `references/faq.md`.
+- If any Override is present: note Override-latency-is-AGS-latency. Point at `references/faq.md`.
 - If any Service Extension exposes large uploads: note the 4.5 MB HTTP request cap.
 - If the project will need audit logs >30 days: note the log-retention cap.
 - If any single app may serve peak player traffic synchronously: note the 60-replica ceiling.
@@ -181,13 +181,13 @@ vip-experience — VIP matchmaking priority + post-match notifications + interna
 Apps:
   1. matchmaking-priority-override — Override / Go
      Purpose: weight VIP players higher in matchmaking queue
-     Key interactions: XGS → this app (GetPriority), this app → XGS (VIP tier lookup)
+     Key interactions: AGS → this app (GetPriority), this app → AGS (VIP tier lookup)
   2. match-notification-handler — Event Handler / Go
      Purpose: post to Discord webhook when match ends
-     Key interactions: XGS Kafka → this app (Match.Completed)
+     Key interactions: AGS Kafka → this app (Match.Completed)
   3. leaderboard-service — Service Extension / Go
      Purpose: REST API for the client to read top players; Event Handler updates scores
-     Key interactions: game client → this app; XGS events → this app (via a second Event Handler instance, but packaging inside the Service Extension via a shared event subscription — see overview.md combining patterns)
+     Key interactions: game client → this app; AGS events → this app (via a second Event Handler instance, but packaging inside the Service Extension via a shared event subscription — see overview.md combining patterns)
 
   Actually pull the Event Handler out: two apps is cleaner. Revised →
 
@@ -218,7 +218,7 @@ apps (each is its own directory with Makefile + Dockerfile + per-app .env):
 
 ## Trade-offs noted
 
-- Override latency is XGS latency. Keep the VIP tier lookup fast (cache, or local lookup from Event-Handler-populated data). See references/faq.md#override-latency-is-ags-latency.
+- Override latency is AGS latency. Keep the VIP tier lookup fast (cache, or local lookup from Event-Handler-populated data). See references/faq.md#override-latency-is-ags-latency.
 - Leaderboard-service requires its own storage backend — apply the nosql-go patch during wizard. See references/patches/nosql-go.md.
 - 4 apps share the namespace VM resource pool. Sum of replicas × resources must fit within the namespace allocation; if you saturate, the 60-replica ceiling bites per-app.
 
@@ -251,18 +251,18 @@ Nothing else to redesign. If you're planning a third app (say, a stats API for y
 
 ```
 User: /xgs-extend design
-  I need to add a custom column to the XGS player table.
+  I need to add a custom column to the AGS player table.
 
-Skill: Direct XGS storage modification isn't something any Extend pattern gives you — see references/overview.md on what Extend does/doesn't do.
+Skill: Direct AGS storage modification isn't something any Extend pattern gives you — see references/overview.md on what Extend does/doesn't do.
 
-The closest Extend shape: Service Extension owns its own database keyed on user_id, and syncs via either direct XGS SDK calls (when your app needs the data) or an Event Handler that subscribes to relevant XGS events (to keep data fresh). If this matches your real need, run `/xgs-extend design` again with that framing and we'll shape a project around it.
+The closest Extend shape: Service Extension owns its own database keyed on user_id, and syncs via either direct AGS SDK calls (when your app needs the data) or an Event Handler that subscribes to relevant AGS events (to keep data fresh). If this matches your real need, run `/xgs-extend design` again with that framing and we'll shape a project around it.
 ```
 
 ### Scope question — redirect
 
 ```
 User: /xgs-extend design
-  Should I even be on XGS for this?
+  Should I even be on AGS for this?
 
-Skill: That's a scope question, not a design question. Run `/xgs-extend ask` — it'll help you decide whether Extend is the right tool, and whether XGS fits the broader goal.
+Skill: That's a scope question, not a design question. Run `/xgs-extend ask` — it'll help you decide whether Extend is the right tool, and whether AGS fits the broader goal.
 ```

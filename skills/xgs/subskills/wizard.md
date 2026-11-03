@@ -1,7 +1,7 @@
 ---
 name: xgs-wizard
-description: 'Checklist-driven XGS feature planner: verifies init prerequisites, reads
-  the project, confirms game context with the user, suggests the next XGS-backed feature
+description: 'Checklist-driven AGS feature planner: verifies init prerequisites, reads
+  the project, confirms game context with the user, suggests the next AGS-backed feature
   slice, iterates on an implementation plan, and writes an approved plan document.'
 allowed-tools: Read Write Glob Bash
 model: sonnet
@@ -17,11 +17,11 @@ see-also:
 - '[integrate.md](integrate.md)'
 ---
 
-# XGS Project Wizard
+# AGS Project Wizard
 
-Checklist-driven planner for choosing the next useful XGS-backed feature slice in an already initialized project. The wizard reads the codebase, confirms what it inferred with the user, suggests a small set of next features, iterates on an implementation plan, and writes the approved plan to disk.
+Checklist-driven planner for choosing the next useful AGS-backed feature slice in an already initialized project. The wizard reads the codebase, confirms what it inferred with the user, suggests a small set of next features, iterates on an implementation plan, and writes the approved plan to disk.
 
-This subskill is mostly read-only, but it may write the final approved plan document. It does not install SDKs, configure portal values, call Xsolla Gaming Services APIs, or edit game/runtime code.
+This subskill is mostly read-only, but it may write the final approved plan document. It does not install SDKs, configure portal values, call AccelByte APIs, or edit game/runtime code.
 
 ## Checklist
 
@@ -37,7 +37,7 @@ This subskill is mostly read-only, but it may write the final approved plan docu
 
 <grounding_rules>
 
-- Start from the actual project, not a generic XGS module tour.
+- Start from the actual project, not a generic AGS module tour.
 - Recommendations must trace to:
   - `references/init/modules-checklist.md` for module selection.
   - `references/catalogs/marketing-to-service.md` for purpose-built service selection when a feature could otherwise be modeled as generic storage.
@@ -57,7 +57,7 @@ This subskill is mostly read-only, but it may write the final approved plan docu
 <tool_usage_rules>
 
 - `Glob` and `Bash` are allowed for inspection only: project files, Git status, directory layout, config existence, package/project metadata, and lightweight searches.
-- `Read` project files and XGS references needed to understand the project and ground suggestions.
+- `Read` project files and AGS references needed to understand the project and ground suggestions.
 - `Write` only for the final approved plan document under `docs/xgs-plans/`.
 - Do not edit source code, engine config, `.env`, MCP config, plugin files, or portal resources.
 - Do not read other subskills except `init.md` when explaining the prerequisite gate and `integrate.md` when pointing to the next implementation phase.
@@ -70,19 +70,19 @@ Wizard requires the project to have completed `/xgs init` or equivalent setup fi
 
 For all project types, check:
 
-- XGS project config values exist somewhere appropriate for the project: base URL, namespace, and client ID.
-- XGS SDK/plugin is installed or the project has equivalent SDK dependencies.
-- XGS CLI status is known, or the user has explicitly chosen manual portal management.
+- AGS project config values exist somewhere appropriate for the project: base URL, namespace, and client ID.
+- AGS SDK/plugin is installed or the project has equivalent SDK dependencies.
+- AGS CLI status is known, or the user has explicitly chosen manual portal management.
 
 For Unreal, check:
 
 - A `.uproject` exists.
 - `Plugins/AccelByte/OnlineSubsystemAccelByte`, `Plugins/AccelByte/AccelByteUe4Sdk`, or equivalent `.uproject` plugin references exist.
-- `Config/DefaultEngine.ini` has real Xsolla config values, including quoted URL-like fields such as `RedirectURI="..."` and `BaseUrl="..."`.
+- `Config/DefaultEngine.ini` has real AccelByte config values, including quoted URL-like fields such as `RedirectURI="..."` and `BaseUrl="..."`.
 
 For Unity, Godot, Roblox, Web, or custom engines, check for their expected SDK/config markers from the install subskills or project convention.
 
-If required plugins, SDKs, tools, or XGS config are not present and the user asked to plan only, offer two paths:
+If required plugins, SDKs, tools, or AGS config are not present and the user asked to plan only, offer two paths:
 
 1. Proceed with planning only, with missing setup called out as prerequisites in the plan.
 2. Run `/xgs init` first, then rerun `/xgs wizard` for an implementation-ready plan.
@@ -97,7 +97,7 @@ The wizard is a planning tool.
 
 - Do not modify implementation files.
 - Do not install anything.
-- Do not call XGS APIs.
+- Do not call AGS APIs.
 - Do not write the final plan document until the user explicitly approves the plan.
 - If the user asks to implement immediately, stop and point at the approved plan plus `/xgs integrate` as the execution phase.
 
@@ -115,7 +115,7 @@ During the workflow, produce:
 Final response after writing the approved plan:
 
 ```text
-XGS wizard plan written.
+AGS wizard plan written.
 
   Plan:       docs/xgs-plans/<yyyy-mm-dd>-<slug>.md
   Project:    <detected project type and name>
@@ -133,7 +133,7 @@ The wizard is complete when:
 
 1. The checklist has been mirrored into the host-native progress tracker or a visible checklist fallback.
 2. Init prerequisites are verified, or the wizard has recorded the user's explicit choice to continue with planning-only caveats.
-3. The project has been inspected enough to infer game type, engine/runtime, existing XGS-related code/config, and likely next integration points.
+3. The project has been inspected enough to infer game type, engine/runtime, existing AGS-related code/config, and likely next integration points.
 4. The user has confirmed or corrected the inferred game context.
 5. The user has approved one feature slice to plan.
 6. The user has approved the implementation plan, or requested revisions that were incorporated and re-approved.
@@ -159,7 +159,7 @@ Set only `Verify init prerequisites` to `in_progress`; all other steps start as 
 
 ### Step 1: Verify init prerequisites
 
-Detect project type and XGS setup artifacts.
+Detect project type and AGS setup artifacts.
 
 Project-shape checks:
 
@@ -172,19 +172,19 @@ Get-ChildItem -Recurse -Include *.rbxlx,*.rbxl -File
 Get-ChildItem -Recurse -Filter package.json
 ```
 
-XGS setup checks should be scoped to the detected project. Examples:
+AGS setup checks should be scoped to the detected project. Examples:
 
 - Unreal: `.uproject`, `Plugins/AccelByte/`, `Config/DefaultEngine.ini`, project `Source/` build files.
-- Unity: `Packages/manifest.json`, `Assets/`, `ProjectSettings/`, XGS package references.
-- Web: `package.json`, XGS SDK dependency, `.env` or app config.
-- Generic/custom: `.env`, SDK dependency, and code references to Xsolla/XGS.
+- Unity: `Packages/manifest.json`, `Assets/`, `ProjectSettings/`, AGS package references.
+- Web: `package.json`, AGS SDK dependency, `.env` or app config.
+- Generic/custom: `.env`, SDK dependency, and code references to AccelByte/AGS.
 
 If init prerequisites are missing, ask:
 
 ```text
 Stopped at checklist item: Verify init prerequisites
 
-This project is not ready for XGS feature planning yet. Required XGS SDK/plugin/tools/config are missing or not verified.
+This project is not ready for AGS feature planning yet. Required AGS SDK/plugin/tools/config are missing or not verified.
 
 Choose one:
 1. Planning only - I will continue and list missing setup as prerequisites.
@@ -204,7 +204,7 @@ Inspect:
 - Project metadata: `.uproject`, `package.json`, Unity package manifest, Godot project file, or equivalent.
 - Existing source layout: `Source/`, `Assets/Scripts/`, `src/`, `Scripts/`, UI/menu/login folders.
 - Existing gameplay words in class/file names: player, match, lobby, session, score, stats, leaderboard, achievement, inventory, store, save, profile.
-- Existing XGS/Xsolla references and config.
+- Existing AGS/AccelByte references and config.
 - Git status to avoid planning against uncommitted or generated noise without awareness.
 
 Summarize what was learned in plain language. Do not infer beyond evidence.
@@ -220,7 +220,7 @@ This is what I learned from the project:
 
 - Project type: <Unreal / Unity / Godot / Roblox / Web / custom>
 - Apparent game shape: <single-player / co-op / competitive / live-service / crossplay / unknown>
-- Existing XGS setup: <SDK/config/tool markers found>
+- Existing AGS setup: <SDK/config/tool markers found>
 - Likely integration points: <login screen, player stats, leaderboard UI, etc.>
 
 Can you confirm whether this project is single-player, co-op, competitive multiplayer, live-service, crossplay, or something else? Feel free to add more information so I can get better context.
@@ -232,9 +232,9 @@ When the context is confirmed, mark `Confirm game context` completed and `Sugges
 
 ### Step 4: Suggest first features
 
-Use the project evidence and user confirmation to suggest one or two practical first XGS feature slices. Keep suggestions small and executable.
+Use the project evidence and user confirmation to suggest one or two practical first AGS feature slices. Keep suggestions small and executable.
 
-Prefer a purpose-built XGS service before Cloud Save. If the project evidence shows scores, XP, MMR, wins/losses, counters, milestones, rewards, inventory, entitlements, legal consent, analytics, friends/presence, sessions, or matchmaking inputs, suggest the matching native module first. Suggest Cloud Save only for save slots, opaque save blobs, preferences, drafts, or custom unstructured data that does not need Statistics, Leaderboards, Achievements, Store/Entitlements, Inventory, Rewards, Legal/GDPR, Analytics, Lobby, Session, Matchmaking, or another native XGS workflow.
+Prefer a purpose-built AGS service before Cloud Save. If the project evidence shows scores, XP, MMR, wins/losses, counters, milestones, rewards, inventory, entitlements, legal consent, analytics, friends/presence, sessions, or matchmaking inputs, suggest the matching native module first. Suggest Cloud Save only for save slots, opaque save blobs, preferences, drafts, or custom unstructured data that does not need Statistics, Leaderboards, Achievements, Store/Entitlements, Inventory, Rewards, Legal/GDPR, Analytics, Lobby, Session, Matchmaking, or another native AGS workflow.
 
 Examples:
 
@@ -257,7 +257,7 @@ Draft a concrete plan for the chosen feature. The plan should include:
 
 - Goal and non-goals.
 - Files/areas likely to change.
-- XGS module(s) involved.
+- AGS module(s) involved.
 - Data/config needed.
 - Implementation steps.
 - Verification steps.
@@ -299,7 +299,7 @@ Approved feature: <feature slice>
 
 ## Affected Areas
 
-## XGS Modules
+## AGS Modules
 
 ## Implementation Steps
 
@@ -314,8 +314,8 @@ After writing the file, mark `Write plan document` completed and print the final
 
 ## Error Handling
 
-- **Init not run / missing XGS setup** - offer planning-only with caveats, or stop and ask the user to run `/xgs init` first.
+- **Init not run / missing AGS setup** - offer planning-only with caveats, or stop and ask the user to run `/xgs init` first.
 - **Multiple projects detected** - ask which project to plan for before reading deeply.
 - **Codebase too large or ambiguous** - summarize what was inspected, then ask one clarifying question.
-- **User wants a feature XGS does not own** - route to the appropriate peer skill or explain the boundary.
+- **User wants a feature AGS does not own** - route to the appropriate peer skill or explain the boundary.
 - **User asks to implement before approving a plan** - stop at planning and ask for explicit approval first.

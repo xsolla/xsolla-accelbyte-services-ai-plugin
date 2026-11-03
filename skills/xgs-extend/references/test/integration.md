@@ -11,17 +11,17 @@ see-also:
 
 # Integration Tests
 
-Integration tests exercise the full handler path against real (or realistic) external dependencies. For Extend apps, "real" usually means a dev namespace in XGS. "Realistic" usually means docker-compose sidecars (mongo, redis) for local storage.
+Integration tests exercise the full handler path against real (or realistic) external dependencies. For Extend apps, "real" usually means a dev namespace in AGS. "Realistic" usually means docker-compose sidecars (mongo, redis) for local storage.
 
 Distinct from unit tests (see `unit-<language>.md`): integration tests are allowed to be slow, require setup, and can fail for reasons unrelated to the code under test (network flake, stale credentials, missing subscription).
 
 ## Two flavors
 
-**Live XGS integration.** Tests call a real XGS namespace. Exercises the XGS SDK wiring, permissions, event subscriptions, override registration. Requires real credentials + a dev namespace you can safely write to.
+**Live AGS integration.** Tests call a real AGS namespace. Exercises the AGS SDK wiring, permissions, event subscriptions, override registration. Requires real credentials + a dev namespace you can safely write to.
 
-**Local-stack integration.** Tests bring up docker-compose sidecars and exercise the app end-to-end without touching XGS. Exercises handler logic against real infrastructure (mongo, redis, kafka) without flaky XGS dependencies.
+**Local-stack integration.** Tests bring up docker-compose sidecars and exercise the app end-to-end without touching AGS. Exercises handler logic against real infrastructure (mongo, redis, kafka) without flaky AGS dependencies.
 
-Most Extend projects benefit from both. Local-stack is faster and runs in CI; live XGS is slower and usually gated to manual or scheduled runs.
+Most Extend projects benefit from both. Local-stack is faster and runs in CI; live AGS is slower and usually gated to manual or scheduled runs.
 
 ## Directory convention
 
@@ -39,7 +39,7 @@ Integration tests should NOT run with a bare `go test` / `pytest` / `./gradlew t
 - **Java:** separate Gradle source set (`integrationTest`). Run with `./gradlew integrationTest`.
 - **C#:** `[Trait("Category", "Integration")]`. Run with `dotnet test --filter "Category=Integration"`.
 
-## Prerequisites (live XGS flavor)
+## Prerequisites (live AGS flavor)
 
 Before running, verify:
 
@@ -49,7 +49,7 @@ Before running, verify:
    - `AB_CLIENT_ID`
    - `AB_CLIENT_SECRET`
 2. The IAM client has the permissions the tests exercise. Missing permissions surface as `401 unauthorized` or `403 forbidden`.
-3. For Override tests that go through the full XGS call path, the override is registered in the dev namespace's Admin Portal. Otherwise XGS won't route to your handler.
+3. For Override tests that go through the full AGS call path, the override is registered in the dev namespace's Admin Portal. Otherwise AGS won't route to your handler.
 4. For Event Handler tests that rely on actual event delivery, the event subscription is configured in the dev namespace.
 
 This subskill's dependency_checks flag missing values; the developer fixes them before retrying.
@@ -79,7 +79,7 @@ Integration tests in CI typically:
 
 The `subskills/ci.md` template defaults integration tests to `workflow_dispatch` only. Upgrade to on-push for `main` when the team is ready for it.
 
-## Example — Go live-XGS integration test
+## Example — Go live-AGS integration test
 
 ```go
 //go:build integration
@@ -97,9 +97,9 @@ import (
 
 func TestIntegration_GetPlayer(t *testing.T) {
     if os.Getenv("AB_CLIENT_ID") == "" {
-        t.Skip("AB_CLIENT_ID not set; skipping live-XGS test")
+        t.Skip("AB_CLIENT_ID not set; skipping live-AGS test")
     }
-    // configure SDK from env, call XGS, assert...
+    // configure SDK from env, call AGS, assert...
 }
 ```
 
@@ -147,6 +147,6 @@ def test_leaderboard_submit_score_persists():
 
 - The logic is a pure transformation (input → output) with no I/O. That's a unit test.
 - The integration is a single SDK call you're not customizing. Trust the SDK's own tests; don't duplicate them.
-- You're testing XGS's behavior, not yours. If the test's real subject is "does XGS match-complete fire when X happens," that's XGS's responsibility, not yours.
+- You're testing AGS's behavior, not yours. If the test's real subject is "does AGS match-complete fire when X happens," that's AGS's responsibility, not yours.
 
 Write integration tests when the risk is a wiring-level failure (auth config, connection string, event-subscription setup) that unit tests can't catch.

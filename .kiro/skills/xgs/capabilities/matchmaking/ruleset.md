@@ -10,9 +10,9 @@ see-also:
 - '[faq.md](references/faq.md)'
 ---
 
-# XGS Matchmaking — Ruleset Author
+# AGS Matchmaking — Ruleset Author
 
-Write and tune XGS Matchmaking rulesets — the JSON documents that describe alliance shape, matching criteria, flexing, role composition, and rebalance strategy. Produces a complete ruleset JSON the user can paste into the Admin Portal.
+Write and tune AGS Matchmaking rulesets — the JSON documents that describe alliance shape, matching criteria, flexing, role composition, and rebalance strategy. Produces a complete ruleset JSON the user can paste into the Admin Portal.
 
 ## Behavior Constraints
 

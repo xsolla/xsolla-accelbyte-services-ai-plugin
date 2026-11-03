@@ -2,7 +2,7 @@
 last-verified: 2026-05-26
 ---
 
-# XGS Dependency Map
+# AGS Dependency Map
 
 Use this map when a request crosses product-module boundaries.
 

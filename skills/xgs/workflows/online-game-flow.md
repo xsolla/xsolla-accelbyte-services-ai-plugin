@@ -6,7 +6,7 @@ sources:
 
 # Online Game Flow Workflow
 
-This is the single canonical contract for player-facing XGS game integration such as login, lobby connection, Play Online, matchmaking, session join, dedicated-server travel, active-session UI, cancel, and recoverable errors.
+This is the single canonical contract for player-facing AGS game integration such as login, lobby connection, Play Online, matchmaking, session join, dedicated-server travel, active-session UI, cancel, and recoverable errors.
 
 This workflow owns player-facing game integration. Read module and capability files as supporting references, but do not let `subskills/integrate.md` define completion for a game project by itself.
 
@@ -29,13 +29,13 @@ Read these only when the confirmed player-facing slice needs them:
 
 ## Routing Rule
 
-All XGS game integration requests default to this workflow, including single-module requests such as login/auth, lobby, matchmaking, session, and server travel. Smoke-only, backend-only, debug-only, doctor-only, SDK setup, and namespace setup are explicit exceptions.
+All AGS game integration requests default to this workflow, including single-module requests such as login/auth, lobby, matchmaking, session, and server travel. Smoke-only, backend-only, debug-only, doctor-only, SDK setup, and namespace setup are explicit exceptions.
 
 Use `subskills/integrate.md` as the module-wiring helper after this workflow has established the player-facing plan.
 
 ## Default Assumption
 
-XGS game integration defaults to player-facing end-to-end flow. When a developer asks to integrate XGS into a game, assume the desired outcome is a usable player path through the game unless they explicitly ask for smoke-only, backend-only, debug-only, doctor-only, SDK setup, or namespace setup work.
+AGS game integration defaults to player-facing end-to-end flow. When a developer asks to integrate AGS into a game, assume the desired outcome is a usable player path through the game unless they explicitly ask for smoke-only, backend-only, debug-only, doctor-only, SDK setup, or namespace setup work.
 
 Smoke-only work is opt-in. Backend/API/log evidence can prove a service path, but it does not prove the player-facing game flow.
 
@@ -49,7 +49,7 @@ For skill-based matchmaking, the Game Flow Plan must identify the stat codes use
 
 For dedicated-server matchmaking through AMS, the Game Flow Plan must capture the match pool, session template, session type and join policy, expected `ServerName` or equivalent DS name, client `server_name` attribute when used, Unreal `SETTING_GAMESESSION_SERVERNAME` when used, AMS claim keys, local AMS Simulator command/config path when local verification is requested, and local DS evidence state (`configured but unverified` or `claim verified`).
 
-For P2P or listen-server matchmaking, the Game Flow Plan must capture the match pool, ruleset, session template, party behavior, joinability/session visibility, and the network path after match-found: lobby notification, session join, travel or WebRTC connection, and in-game success. If the target is a web game, explicitly check whether XGS TURN/STUN support and browser WebRTC are part of the solution before proposing dedicated-server or custom relay alternatives.
+For P2P or listen-server matchmaking, the Game Flow Plan must capture the match pool, ruleset, session template, party behavior, joinability/session visibility, and the network path after match-found: lobby notification, session join, travel or WebRTC connection, and in-game success. If the target is a web game, explicitly check whether AGS TURN/STUN support and browser WebRTC are part of the solution before proposing dedicated-server or custom relay alternatives.
 
 Do not route these outcomes to separate workflow files. `online-game-flow.md` owns the player-facing contract; capability routers and references provide supporting detail.
 
@@ -59,13 +59,13 @@ Matchmaking owns tickets, rules, pools, match formation, and client ticket/sessi
 
 ## Multi-Slice Game Integration Gate
 
-Before codebase or XGS tooling discovery, classify the user's request from the prompt only.
+Before codebase or AGS tooling discovery, classify the user's request from the prompt only.
 
-Do not inspect game files, XGS CLI state, namespace configuration, SDK symbols, or generated output until the user confirms the first slice.
+Do not inspect game files, AGS CLI state, namespace configuration, SDK symbols, or generated output until the user confirms the first slice.
 
-This gate applies to player-facing game integration involving IAM, Lobby, Session, Matchmaking, AMS, Statistics, Leaderboards, Achievements, Store, Analytics, or related game-facing XGS modules.
+This gate applies to player-facing game integration involving IAM, Lobby, Session, Matchmaking, AMS, Statistics, Leaderboards, Achievements, Store, Analytics, or related game-facing AGS modules.
 
-Treat a request as multi-slice when it asks for more than one independent XGS-backed game integration or combines a feature with an unmet prerequisite.
+Treat a request as multi-slice when it asks for more than one independent AGS-backed game integration or combines a feature with an unmet prerequisite.
 
 Examples:
 
@@ -104,29 +104,29 @@ If the user clarifies that the request is smoke-only, backend-only, debug-only, 
 
 If the request mentions AMS or Matchmaking as pure operational/capability work without game integration, use the relevant capability router instead of the online game-flow gate.
 
-After the user confirms the first slice, perform codebase and XGS tooling discovery for that slice only.
+After the user confirms the first slice, perform codebase and AGS tooling discovery for that slice only.
 
-- Find the engine, SDK/plugin, XGS config source, existing game path, and target files relevant to the confirmed slice.
-- Select live tooling with the shared `xsolla` policy. For overlapping remote namespace/API checks, prefer XGS API MCP; use XGS CLI when MCP is unavailable or lacks the required capability, or when the check is CLI-specific.
-- Run the authorization preflight from `../references/security/iam-authorization-preflight.md` for the confirmed slice. Classify caller type, token source, IAM client type, planned XGS calls, and required permissions. Discover operation or permission metadata through the selected live tool.
-- Run the service-selection check from `../subskills/integrate.md` for any slice that stores or updates player/game data. Prefer purpose-built XGS services over Cloud Save and record Cloud Save only when the data is generic save/blob/preference/custom JSON, or when a native service cannot model the requirement.
+- Find the engine, SDK/plugin, AGS config source, existing game path, and target files relevant to the confirmed slice.
+- Select live tooling with the shared `xsolla` policy. For overlapping remote namespace/API checks, prefer AGS API MCP; use AGS CLI when MCP is unavailable or lacks the required capability, or when the check is CLI-specific.
+- Run the authorization preflight from `../references/security/iam-authorization-preflight.md` for the confirmed slice. Classify caller type, token source, IAM client type, planned AGS calls, and required permissions. Discover operation or permission metadata through the selected live tool.
+- Run the service-selection check from `../subskills/integrate.md` for any slice that stores or updates player/game data. Prefer purpose-built AGS services over Cloud Save and record Cloud Save only when the data is generic save/blob/preference/custom JSON, or when a native service cannot model the requirement.
 - Read supporting module/capability files only for the confirmed slice.
 
 After observation, write a plan file under:
 
 `docs/xgs-plans/<yyyy-mm-dd>-<first-slice-slug>.md`
 
-The plan file should follow the existing XGS wizard/integration plan shape and include:
+The plan file should follow the existing AGS wizard/integration plan shape and include:
 
 - Approved feature.
 - Confirmed context.
 - Goal.
 - Non-goals.
 - Affected areas.
-- XGS modules.
-- Service Selection: chosen XGS service(s), rejected native alternatives, and Cloud Save justification if Cloud Save is selected.
+- AGS modules.
+- Service Selection: chosen AGS service(s), rejected native alternatives, and Cloud Save justification if Cloud Save is selected.
 - Authorization Plan.
-- Required XGS Admin Portal setup when a requested third-party login provider
+- Required AGS Admin Portal setup when a requested third-party login provider
   is not already active.
 - Implementation steps.
 - Verification.
@@ -156,19 +156,19 @@ For dependency-driven requests, order deferred items by the recommended phase se
 
 Writing the plan file does not approve code edits. The existing `Game Flow Plan` approval gate still applies before implementation.
 
-## Codebase And XGS Tooling Discovery
+## Codebase And AGS Tooling Discovery
 
-Before drafting the Game Flow Plan, perform codebase and XGS tooling discovery. Run this discovery only after the multi-slice gate has either not triggered or the user has confirmed the first slice.
+Before drafting the Game Flow Plan, perform codebase and AGS tooling discovery. Run this discovery only after the multi-slice gate has either not triggered or the user has confirmed the first slice.
 
-- Find the engine, SDK/plugin, XGS config source, existing login/bootstrap/menu/gameplay path, and target files/classes/functions.
-- Select the live path using the shared `xsolla` policy. Prefer XGS API MCP for overlapping remote namespace/API evidence. Use XGS CLI when MCP is unavailable or lacks the required capability, or for CLI health and diagnostics.
-- Check the selected path before deeper local discovery or plan drafting. For MCP, make a lightweight read-only call. For CLI, start with `Get-Command xgs` on Windows or `command -v ags` on macOS/Linux, then use `ags --version`, `ags auth status`, `ags doctor`, and `ags describe` as relevant.
+- Find the engine, SDK/plugin, AGS config source, existing login/bootstrap/menu/gameplay path, and target files/classes/functions.
+- Select the live path using the shared `xsolla` policy. Prefer AGS API MCP for overlapping remote namespace/API evidence. Use AGS CLI when MCP is unavailable or lacks the required capability, or for CLI health and diagnostics.
+- Check the selected path before deeper local discovery or plan drafting. For MCP, make a lightweight read-only call. For CLI, start with `Get-Command ags` on Windows or `command -v ags` on macOS/Linux, then use `ags --version`, `ags auth status`, `ags doctor`, and `ags describe` as relevant.
 - If the selected path reports expired or missing authentication, authorization failure, missing consent, or required confirmation, stop and resolve that gate. Do not switch tools to bypass it.
 - When CLI is selected, follow `../references/observe/cli-commands.md` for generated command discovery, use `ags describe` before unfamiliar service/resource commands, and prefer JSON output when exposed.
-- Do not create, update, delete, enable, grant, revoke, or otherwise mutate XGS state before the Game Flow Plan is approved.
+- Do not create, update, delete, enable, grant, revoke, or otherwise mutate AGS state before the Game Flow Plan is approved.
 - If the preferred path is unavailable or lacks the required capability, use the allowed fallback. If neither path can verify the namespace/client/login method, record that gap in the Game Flow Plan instead of silently skipping it.
-- For third-party login providers, read `../references/platforms/auth-provider-configuration.md` before asking for plan approval. If the provider is missing or inactive, construct the manual Admin Portal URL from the discovered XGS base URL and namespace and include the provider-specific field checklist from that reference.
-- Do not force an interactive XGS CLI login while planning. Ask only when the user must authenticate or choose between conflicting namespace/client/config sources.
+- For third-party login providers, read `../references/platforms/auth-provider-configuration.md` before asking for plan approval. If the provider is missing or inactive, construct the manual Admin Portal URL from the discovered AGS base URL and namespace and include the provider-specific field checklist from that reference.
+- Do not force an interactive AGS CLI login while planning. Ask only when the user must authenticate or choose between conflicting namespace/client/config sources.
 
 ## Game Flow Plan Gate
 
@@ -176,13 +176,13 @@ Before any code edit, inspect the codebase and maintain a `Game Flow Plan` insid
 
 The plan gate is user-facing, but the full field list is internal. Present approvals progressively instead of listing every field at once.
 
-Use the `Game Flow Plan` as internal planning state before game-code edits. Track: In-game trigger, Requested end state, XGS modules involved, Service Selection, Existing code path, XGS config/tooling, Authorization Plan, UI surface, Work scope, Success state, Error/cancel state, Service evidence, and Game-flow evidence.
+Use the `Game Flow Plan` as internal planning state before game-code edits. Track: In-game trigger, Requested end state, AGS modules involved, Service Selection, Existing code path, AGS config/tooling, Authorization Plan, UI surface, Work scope, Success state, Error/cancel state, Service evidence, and Game-flow evidence.
 
-Treat these fields as a planning scaffold, not a fixed questionnaire or hardcoded option list. Adapt, rename, combine, omit, or add fields based on what the codebase, XGS config, and requested feature actually reveal.
+Treat these fields as a planning scaffold, not a fixed questionnaire or hardcoded option list. Adapt, rename, combine, omit, or add fields based on what the codebase, AGS config, and requested feature actually reveal.
 
-Separate discovered facts from user choices. After discovery, show a short research digest with facts such as XGS modules involved, XGS config/tooling status, and the existing code path or likely entry points. Do not ask the user to reconfirm discovered facts unless evidence conflicts or multiple plausible paths exist.
+Separate discovered facts from user choices. After discovery, show a short research digest with facts such as AGS modules involved, AGS config/tooling status, and the existing code path or likely entry points. Do not ask the user to reconfirm discovered facts unless evidence conflicts or multiple plausible paths exist.
 
-The research digest must include an Authorization Plan when the slice calls any XGS API:
+The research digest must include an Authorization Plan when the slice calls any AGS API:
 
 ```text
 Authorization Plan
@@ -190,19 +190,19 @@ Authorization Plan
   Caller:               <game client | game server | backend service | trusted tool | web app/admin UI>
   Token source:          <user access token | service/server token | unknown>
   IAM client type:       <public | confidential | unknown>
-  XGS calls:             <SDK methods or REST endpoints, including secondary lookup calls>
-  Permission discovery:  <XGS API MCP evidence, XGS CLI evidence, docs fallback, or gap>
+  AGS calls:             <SDK methods or REST endpoints, including secondary lookup calls>
+  Permission discovery:  <AGS API MCP evidence, AGS CLI evidence, docs fallback, or gap>
   Required permissions:  <exact permissions or "not exposed by the selected live tool">
   Verified access:       <yes | no | blocked>
 ```
 
 If the Authorization Plan says a game server, backend service, or trusted tool would use a Public IAM client, block Game Flow Plan approval and route to `/xgs connect-portal` before implementation. If required permission discovery is unavailable, record the gap and do not imply the client is properly configured.
 
-Third-party provider setup is a pre-approval gate. When a requested login provider is not already active in XGS, do not ask the user to approve the Game Flow Plan yet. Instead, show a `Required XGS Admin Portal Setup` block that includes:
+Third-party provider setup is a pre-approval gate. When a requested login provider is not already active in AGS, do not ask the user to approve the Game Flow Plan yet. Instead, show a `Required AGS Admin Portal Setup` block that includes:
 
-- Direct Admin Portal URL: `<xgs-base-url>/admin/namespaces/<namespace>/login-methods` after trimming any trailing slash from the base URL. Example: `https://gamingservices.xsolla.com/admin/namespaces/bitwars/login-methods`.
+- Direct Admin Portal URL: `<ags-base-url>/admin/namespaces/<namespace>/login-methods` after trimming any trailing slash from the base URL. Example: `https://gamingservices.xsolla.com/admin/namespaces/bitwars/login-methods`.
 - Portal action: add the requested third-party provider manually under the login-methods / Auth & Account Linking page, then activate or save it.
-- Fields to populate: copy the exact provider-specific list from `../references/platforms/auth-provider-configuration.md`. For confidentiality-limited providers such as PSN, Xbox, or Nintendo, explicitly say the public docs do not expose the field names and ask the user to fill every required field from the confidential Xsolla/platform-holder guide or paste the portal field labels for review.
+- Fields to populate: copy the exact provider-specific list from `../references/platforms/auth-provider-configuration.md`. For confidentiality-limited providers such as PSN, Xbox, or Nintendo, explicitly say the public docs do not expose the field names and ask the user to fill every required field from the confidential AccelByte/platform-holder guide or paste the portal field labels for review.
 - Approval blocker: state that Game Flow Plan approval is blocked until the user completes this Admin Portal setup, or confirms the provider is already active, and a read-only CLI/provider check can be run.
 
 Use progressive confirmation when several meaningful decisions remain. Do not present every Game Flow Plan field in one approval block when more than one decision or evidence contract is still open.
@@ -230,7 +230,7 @@ Do not treat a console command, GUI-cheat entry, debug-only binding, or Blueprin
 
 When real product choices exist, offer two or three concrete choices for the unresolved player-facing decision(s). Do not invent choices merely to look thorough.
 
-Approval of the original XGS request is not approval of the Game Flow Plan. Do not implement in the same response that first presents the Game Flow Plan. Ask the user to approve the Game Flow Plan and stop.
+Approval of the original AGS request is not approval of the Game Flow Plan. Do not implement in the same response that first presents the Game Flow Plan. Ask the user to approve the Game Flow Plan and stop.
 
 Do not show a full diff by default while presenting the Game Flow Plan. Summarize the intended edit scope instead.
 
@@ -240,7 +240,7 @@ After the Game Flow Plan is approved, use `subskills/integrate.md` for module wi
 
 ## Visible UI Rule
 
-Player-facing XGS game integration requires a visible game UI entry point and visible success/error/cancel state unless the user explicitly requests smoke-only, backend-only, or code-only work.
+Player-facing AGS game integration requires a visible game UI entry point and visible success/error/cancel state unless the user explicitly requests smoke-only, backend-only, or code-only work.
 
 When the approved plan adds or patches visible Unreal UI, use `/xgs generate-ui` or follow `subskills/generate-ui.md` for the actual widget generation or patch. This includes the Unreal UI-system gate: the user must explicitly choose `UMG`, `Common UI`, or `Follow Project UI System`, or must already have asked to follow project style and you must state the discovered convention before patching.
 
@@ -292,7 +292,7 @@ Expose intermediate states to UI and logs when the project has a visible online 
 
 ## Evidence Requirements
 
-For service evidence, collect the backend proof that matches the requested XGS modules:
+For service evidence, collect the backend proof that matches the requested AGS modules:
 
 - IAM: login token plus a second authenticated call.
 - Lobby: connection and expected lobby event.

@@ -6,9 +6,9 @@ see-also:
 - '[overview.md](references/overview.md)'
 ---
 
-# XGS Matchmaking — Region Router
+# AGS Matchmaking — Region Router
 
-Configure region routing for XGS Matchmaking — how latency maps are measured, submitted with tickets, and used by the pool's latency method to select the best region for a match.
+Configure region routing for AGS Matchmaking — how latency maps are measured, submitted with tickets, and used by the pool's latency method to select the best region for a match.
 
 ## Behavior Constraints
 
@@ -17,7 +17,7 @@ Configure region routing for XGS Matchmaking — how latency maps are measured, 
 - Read `references/overview.md` before making any recommendation about region routing. Latency method values, latency map format, QoS API calls, and ruleset region expansion fields are defined there.
 - `latency_method` values are `"PING_RESULTS_AVERAGE"` and `"PING_RESULTS_CLOSEST_TO_REGION"` — these are the enum strings referenced in SDK/portal configuration. Current docs describe the methods as "Average" and "P95" semantically; verify enum strings against the Admin Portal or SDK source before using.
 - Region expansion fields (`region_latency_initial_range_ms`, `region_expansion_range_ms`, `region_expansion_rate_ms`, `region_latency_max_ms`, `region_latency_rule_weight`, `disable_bidirectional_latency_after_ms`) live on the **ruleset**, not the pool. Do not claim they are pool fields.
-- Region codes come from the user's actual XGS namespace configuration — do not fabricate region names. Examples in this file use `us-west-2`, `ap-southeast-1`, `eu-west-1` as illustrations only.
+- Region codes come from the user's actual AGS namespace configuration — do not fabricate region names. Examples in this file use `us-west-2`, `ap-southeast-1`, `eu-west-1` as illustrations only.
 - Do not describe AMS fleet region configuration — that belongs in `/xgs ams`. This subskill covers only the matchmaking-side latency measurement and selection.
 
 </grounding_rules>
@@ -116,7 +116,7 @@ The latency map embedded in the ticket is a JSON object:
 }
 ```
 
-Keys are XGS region codes (check Admin Portal → AMS or your namespace's available regions). Values are round-trip times in milliseconds.
+Keys are AGS region codes (check Admin Portal → AMS or your namespace's available regions). Values are round-trip times in milliseconds.
 
 ### Step 5 — Region expansion configuration (optional)
 
@@ -142,7 +142,7 @@ These fields go in the ruleset JSON (same level as `matching_rule`), not the poo
 
 ### Step 6 — Preferred-region restriction (optional)
 
-To restrict a ticket to a specific region, use the Unreal `SETTING_GAMESESSION_REQUESTEDREGIONS` setting (documented in the XGS Unreal OSS) or verify the current Unity ticket attribute name against the XGS docs before shipping — the attribute name for party-level region preference may vary by SDK version.
+To restrict a ticket to a specific region, use the Unreal `SETTING_GAMESESSION_REQUESTEDREGIONS` setting (documented in the AGS Unreal OSS) or verify the current Unity ticket attribute name against the AGS docs before shipping — the attribute name for party-level region preference may vary by SDK version.
 
 > **Note:** `preferred_game_mode_region` in `party_attributes` is referenced in some community examples, but is not confirmed in current official documentation. Verify the supported field name against `https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/configure-matchmaking-for-a-specific-region/` before using.
 

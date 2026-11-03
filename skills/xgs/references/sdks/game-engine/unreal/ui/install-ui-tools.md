@@ -1,5 +1,5 @@
 ---
-description: Install the AccelByteUITools Unreal editor plugin supplied by the Xsolla
+description: Install the AccelByteUITools Unreal editor plugin supplied by the AccelByte
   Unreal SDK MCP server into an Unreal project. Use when the user wants to generate
   or patch UMG Widget Blueprints deterministically from JSON specs and needs the generator
   package copied from the installed Unreal SDK MCP server data directory.
@@ -11,25 +11,25 @@ see-also:
 - '[unreal-install.md](../install.md)'
 ---
 
-# Unreal UI - Xsolla UI Tools Installer
+# Unreal UI - AccelByte UI Tools Installer
 
-Install the reusable Unreal plugin that generates and patches Widget Blueprints through the Unreal SDK MCP bridge tools, an editor localhost bridge, a commandlet, and the bundled Python CLI. The package is supplied by the installed Xsolla Unreal SDK MCP server, not by this skill repository.
+Install the reusable Unreal plugin that generates and patches Widget Blueprints through the Unreal SDK MCP bridge tools, an editor localhost bridge, a commandlet, and the bundled Python CLI. The package is supplied by the installed AccelByte Unreal SDK MCP server, not by this skill repository.
 
 The expected package location is:
 
 `<unreal-sdk-mcp-server>/data/AccelByteUITools`
 
-The plugin folder is the complete reusable package: `AccelByteUITools.uplugin`, `Source/`, `Content/`, and `Tools/` travel together. The latest package sets `CanContainContent: true` and includes neutral XGS UI fallback Widget Blueprints under `Content/AGSUI`.
+The plugin folder is the complete reusable package: `AccelByteUITools.uplugin`, `Source/`, `Content/`, and `Tools/` travel together. The latest package sets `CanContainContent: true` and includes neutral AGS UI fallback Widget Blueprints under `Content/AGSUI`.
 
 ## Behavior Constraints
 
 <grounding_rules>
 
-- The Xsolla UI Tools package comes from the Xsolla Unreal SDK MCP server declared by this plugin's `Xsolla Unreal SDK MCP Server` entry.
+- The AccelByte UI Tools package comes from the AccelByte Unreal SDK MCP server declared by this plugin's `AccelByte Unreal SDK MCP Server` entry.
 - Do not assume a user-specific MCP install path. Discover the MCP server checkout/cache location, then use its `data/AccelByteUITools` directory.
 - For Codex, first check the preferred local clone path from `/xgs init`: `.codex/mcp/unreal-sdk-mcp-server/data/AccelByteUITools`.
 - For non-Codex IDEs where the server is managed by the published MCP declaration, discover the checkout/cache location through the IDE's MCP status, the configured command, or a targeted cache search. The published declaration may run `uvx --from git+https://github.com/AccelByte/unreal-sdk-mcp-server@main accelbyte-unreal-sdk-mcp-server`, but Codex should prefer the local clone path unless the user explicitly chose the `uvx` fallback.
-- If the Unreal SDK MCP server or `data/AccelByteUITools` package is missing, route the user to the plugin MCP install/setup flow first (`/xgs install-mcp` or the plugin `INSTALL.md`) so the `Xsolla Unreal SDK MCP Server` entry is installed and started. Do not invent a download source.
+- If the Unreal SDK MCP server or `data/AccelByteUITools` package is missing, route the user to the plugin MCP install/setup flow first (`/xgs install-mcp` or the plugin `INSTALL.md`) so the `AccelByte Unreal SDK MCP Server` entry is installed and started. Do not invent a download source.
 - Read the discovered package `README.md` and `Tools/README.md` before installing if present.
 - Install by copying the package into an Unreal project as `Plugins/AccelByteUITools`.
 - Enable the plugin in the `.uproject` `Plugins` array with `Enabled: true` and `TargetAllowList: ["Editor"]`.
@@ -57,7 +57,7 @@ The plugin folder is the complete reusable package: `AccelByteUITools.uplugin`, 
 Before installing:
 
 1. Confirm exactly one Unreal project root, or ask which `.uproject` to target.
-2. Confirm the Unreal SDK MCP server is installed or available through the user's AI IDE MCP configuration. For Codex, check `.codex/mcp/unreal-sdk-mcp-server` first. For non-Codex IDEs, the published MCP declaration is this plugin's `Xsolla Unreal SDK MCP Server` entry and may run `uvx --from git+https://github.com/AccelByte/unreal-sdk-mcp-server@main accelbyte-unreal-sdk-mcp-server`.
+2. Confirm the Unreal SDK MCP server is installed or available through the user's AI IDE MCP configuration. For Codex, check `.codex/mcp/unreal-sdk-mcp-server` first. For non-Codex IDEs, the published MCP declaration is this plugin's `AccelByte Unreal SDK MCP Server` entry and may run `uvx --from git+https://github.com/AccelByte/unreal-sdk-mcp-server@main accelbyte-unreal-sdk-mcp-server`.
 3. Discover the MCP server package directory and confirm `data/AccelByteUITools` exists and contains:
    - `AccelByteUITools.uplugin`
    - `Source/`
@@ -86,7 +86,7 @@ This install copies a plugin directory, edits `.uproject`, rebuilds the editor t
 End with an "installed" block:
 
 ```
-Xsolla UI Tools installed
+AccelByte UI Tools installed
 
   Project:        <path to .uproject>
   Source path:    <discovered MCP package>/data/AccelByteUITools
@@ -151,7 +151,7 @@ On macOS/Linux, use the same logic with `find`:
 find "$HOME" -type f -path "*/data/AccelByteUITools/AccelByteUITools.uplugin" 2>/dev/null
 ```
 
-If no package is found, stop and tell the user to install/start the Xsolla Unreal SDK MCP server from the plugin's MCP configuration first. For Codex, route them through `/xgs init` so the local clone is created. For non-Codex IDEs, the server is declared as `Xsolla Unreal SDK MCP Server` and is sourced from `git+https://github.com/AccelByte/unreal-sdk-mcp-server@main`.
+If no package is found, stop and tell the user to install/start the AccelByte Unreal SDK MCP server from the plugin's MCP configuration first. For Codex, route them through `/xgs init` so the local clone is created. For non-Codex IDEs, the server is declared as `AccelByte Unreal SDK MCP Server` and is sourced from `git+https://github.com/AccelByte/unreal-sdk-mcp-server@main`.
 
 Read the discovered package `README.md` and `Tools/README.md` if present.
 
@@ -279,17 +279,17 @@ Generate requests include `mode: "generate"`, `force`, `spec`, and `report_path`
 
 Patch requests include `mode: "patch"`, `asset_path`, `parent_widget_name`, `widget`, and `report_path`.
 
-The MVP supports `CanvasPanel`, `Overlay`, `VerticalBox`, `HorizontalBox`, `SizeBox`, `Border`, `Button`, `SafeZone`, `ScaleBox`, `ScrollBox`, `WidgetSwitcher`, `UniformGridPanel`, `WrapBox`, `TextBlock`, `EditableTextBox`, `Image`, `Spacer`, and arbitrary Widget Blueprint classes loaded through `class_path`. The latest package also ships a native-UMG neutral XGS UI kit under plugin content.
+The MVP supports `CanvasPanel`, `Overlay`, `VerticalBox`, `HorizontalBox`, `SizeBox`, `Border`, `Button`, `SafeZone`, `ScaleBox`, `ScrollBox`, `WidgetSwitcher`, `UniformGridPanel`, `WrapBox`, `TextBlock`, `EditableTextBox`, `Image`, `Spacer`, and arbitrary Widget Blueprint classes loaded through `class_path`. The latest package also ships a native-UMG neutral AGS UI kit under plugin content.
 
-Generated project widgets default to Unreal virtual content paths such as `/Game/XGS/UI/Generated/WBP_AGS_LoginPanel`, which correspond to on-disk assets under `<project-root>/Content/XGS/UI/Generated/`. Generated/temp request specs default to `<project-root>/Saved/Generated/Spec/<AssetName>.json`; bundled sample specs and recipes remain under `Plugins/AccelByteUITools/Tools/specs/`. Bundled XGS kit widgets live under plugin content paths such as `/AccelByteUITools/AGSUI/Core/WBP_AGS_BaseButton`.
+Generated project widgets default to Unreal virtual content paths such as `/Game/AGS/UI/Generated/WBP_AGS_LoginPanel`, which correspond to on-disk assets under `<project-root>/Content/AGS/UI/Generated/`. Generated/temp request specs default to `<project-root>/Saved/Generated/Spec/<AssetName>.json`; bundled sample specs and recipes remain under `Plugins/AccelByteUITools/Tools/specs/`. Bundled AGS kit widgets live under plugin content paths such as `/AccelByteUITools/AGSUI/Core/WBP_AGS_BaseButton`.
 
-The bundled XGS UI kit includes reusable Core, Lists, and FeatureBlocks widgets under `Content/AGSUI`, with source specs in `Tools/specs/components/agsui` and fallback recipes in `Tools/specs/recipes`. Use the CLI recipe selector when choosing a fallback layout:
+The bundled AGS UI kit includes reusable Core, Lists, and FeatureBlocks widgets under `Content/AGSUI`, with source specs in `Tools/specs/components/agsui` and fallback recipes in `Tools/specs/recipes`. Use the CLI recipe selector when choosing a fallback layout:
 
 ```powershell
 python Plugins/AccelByteUITools/Tools/accelbyte_ui_tools.py select-ags-recipe "friends list panel"
 ```
 
-When restyling or replacing bundled XGS widgets, preserve stable `class_path` references and bound widget names used by the focused parent classes, such as `StateSwitcher`, `InteractiveButton`, `ButtonText`, `LabelText`, `ValueText`, `ValueInput`, `SubmitButton`, `ConfirmButton`, `CancelButton`, `RetryButton`, `IdlePanel`, `LoadingPanel`, `SuccessPanel`, `EmptyPanel`, and `ErrorPanel`.
+When restyling or replacing bundled AGS widgets, preserve stable `class_path` references and bound widget names used by the focused parent classes, such as `StateSwitcher`, `InteractiveButton`, `ButtonText`, `LabelText`, `ValueText`, `ValueInput`, `SubmitButton`, `ConfirmButton`, `CancelButton`, `RetryButton`, `IdlePanel`, `LoadingPanel`, `SuccessPanel`, `EmptyPanel`, and `ErrorPanel`.
 
 ## Error handling
 

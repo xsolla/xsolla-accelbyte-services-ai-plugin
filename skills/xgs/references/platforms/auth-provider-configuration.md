@@ -38,16 +38,16 @@ provider values listed below, and give the official setup reference.
 For game-flow planning, provider setup is also a plan-approval gate. If the
 requested third-party login provider is missing or inactive, do not ask the user
 to approve the Game Flow Plan yet. First ask the user to manually add and
-activate the provider in the XGS Admin Portal.
+activate the provider in the AGS Admin Portal.
 
-The common XGS Admin Portal path is:
+The common AGS Admin Portal path is:
 
 `Game Setup > 3rd Party Configuration > Auth & Account Linking > Add New > <Provider> > Create > Activate`
 
-When XGS CLI or project config reveals both the base URL and namespace, also
+When AGS CLI or project config reveals both the base URL and namespace, also
 construct the direct Admin Portal URL:
 
-`<xgs-base-url-without-trailing-slash>/admin/namespaces/<namespace>/login-methods`
+`<ags-base-url-without-trailing-slash>/admin/namespaces/<namespace>/login-methods`
 
 Example: `https://gamingservices.xsolla.com/admin/namespaces/gamestudio-bytewars/login-methods`
 
@@ -59,7 +59,7 @@ values must already exist before any mutation.
 Use this handoff shape before plan approval:
 
 ```text
-Required XGS Admin Portal setup before plan approval:
+Required AGS Admin Portal setup before plan approval:
 
 1. Open: <direct Admin Portal URL>
 2. Add provider: <Portal option>
@@ -74,24 +74,24 @@ Required XGS Admin Portal setup before plan approval:
 Do not collapse this to "confirm provider setup." Show the direct URL and the
 fields the user needs to populate. For confidentiality-limited providers, say
 that the public docs do not expose the exact field names, then ask the user to
-fill every required field from the confidential Xsolla/platform-holder guide
+fill every required field from the confidential AccelByte/platform-holder guide
 or paste the portal field labels for review.
 
 ## Coverage Rules
 
-- XGS Public Cloud supports in-game login for the providers listed on the
+- AGS Public Cloud supports in-game login for the providers listed on the
   authentication overview, but web login is not supported there.
 - Web login setup in these guides is Private Cloud / publisher-namespace work
   unless the specific provider guide says otherwise.
 - Device ID is for development and debugging unless the game deliberately
   accepts account-loss risk. Prompt the user to plan account upgrade/linking.
-- Console and confidentiality-limited providers require the user, Xsolla
+- Console and confidentiality-limited providers require the user, AccelByte
   Xsolla Support, platform representative, or confidential guide to provide
   missing platform fields. Do not infer those fields.
 
 ## Provider Stop Points
 
-Use the "ask the user for" list as the handoff prompt before trying XGS
+Use the "ask the user for" list as the handoff prompt before trying AGS
 configuration.
 
 ### Steam
@@ -125,17 +125,17 @@ configuration.
 
 ### PlayStation Network
 
-- Public guide status: the public XGS docs say to contact Xsolla for access.
-- Ask the user for: the confidential Xsolla/PlayStation setup guide outcome
-  and any XGS-required PSN credential fields from that guide.
+- Public guide status: the public AGS docs say to contact Xsolla for access.
+- Ask the user for: the confidential AccelByte/PlayStation setup guide outcome
+  and any AGS-required PSN credential fields from that guide.
 - Runtime token: PSN auth code/token, as required by the SDK/platform flow.
 - Stop if missing: confidential-guide values or platform-holder approval.
 
 ### Xbox
 
-- Public guide status: the public XGS docs say to contact Xsolla for access.
-- Ask the user for: the confidential Xsolla/Xbox setup guide outcome and any
-  XGS-required Xbox credential fields from that guide.
+- Public guide status: the public AGS docs say to contact Xsolla for access.
+- Ask the user for: the confidential AccelByte/Xbox setup guide outcome and any
+  AGS-required Xbox credential fields from that guide.
 - Runtime token: Xbox/XSTS token, as required by the SDK/platform flow.
 - Stop if missing: confidential-guide values or platform-holder approval.
 
@@ -145,7 +145,7 @@ configuration.
   as supported, but the public authentication navigation does not expose a
   Nintendo setup guide.
 - Ask the user for: Nintendo developer credentials and the confidential
-  Xsolla/Nintendo setup requirements.
+  AccelByte/Nintendo setup requirements.
 - Stop if missing: confidential-guide values or platform-holder approval.
 
 ### Apple
@@ -168,24 +168,24 @@ configuration.
   - Google OAuth client ID.
   - Google OAuth client secret.
   - Redirect URI: `http://127.0.0.1` for in-game login; web login uses the
-    XGS Google web callback URIs from the public guide.
+    AGS Google web callback URIs from the public guide.
 - Google-side prerequisite: Google Cloud project, OAuth consent screen with
-  `openid`, OAuth credentials, and authorized redirect URIs including the XGS
+  `openid`, OAuth credentials, and authorized redirect URIs including the AGS
   Google authenticate/link URLs.
 - Runtime credential: an authorization code, not an access token and not an ID
   token. Google's three credentials are not interchangeable, and passing an
-  access token where the code is expected fails at the XGS token exchange with
+  access token where the code is expected fails at the AGS token exchange with
   `invalid_grant` / `Malformed auth code`, not at the browser.
 - In Google Identity Services, `initTokenClient()` returns an access token and
   is the wrong client for this flow; the authorization-code flow uses
   `initCodeClient()` with `requestCode()`. Keep the Google OAuth client and its
   authorized redirect URI aligned with the client and redirect URI configured
-  for the XGS flow, or the code is issued to an audience XGS will not accept.
-- The public XGS Unreal Android flow explicitly requests a Google server
+  for the AGS flow, or the code is issued to an audience AGS will not accept.
+- The public AGS Unreal Android flow explicitly requests a Google server
   authorization code and supplies it alongside the ID token. The public guide
   does not establish a direct browser-token login contract: for browser login,
-  use the documented XGS-hosted web flow where available, or verify the exact
-  credential handoff against the confidential guide or with the Xsolla
+  use the documented AGS-hosted web flow where available, or verify the exact
+  credential handoff against the confidential guide or with the AccelByte
   Xsolla Support before implementing it.
 - Stop if missing: OAuth client ID or client secret.
 
@@ -224,12 +224,12 @@ configuration.
 - Ask the user for:
   - Discord App Client ID.
   - Discord App Client Secret.
-  - Redirect URI: `<BaseURL>` in the XGS form; Discord OAuth redirect URLs must
-    include the XGS Discord authenticate/link URLs from the public guide.
+  - Redirect URI: `<BaseURL>` in the AGS form; Discord OAuth redirect URLs must
+    include the AGS Discord authenticate/link URLs from the public guide.
 - Discord-side prerequisite: Discord Developer application and OAuth2 client
   secret.
-- Important: for in-game login, XGS requires the game to implement Discord
-  OAuth and obtain the authorization code; XGS does not handle that login flow
+- Important: for in-game login, AGS requires the game to implement Discord
+  OAuth and obtain the authorization code; AGS does not handle that login flow
   for the game.
 - Stop if missing: Client ID, Client Secret, or a game-side OAuth plan/code path
   for in-game login.
@@ -311,7 +311,7 @@ configuration.
   - UserInfo Endpoint URL.
   - UserInfo HTTP method.
   - Claim mapping.
-- OIDC-side prerequisite: redirect URIs in the IdP must include the XGS
+- OIDC-side prerequisite: redirect URIs in the IdP must include the AGS
   authenticate and link URLs for the chosen Platform ID.
 - Stop if missing: auth type choice or any required URLs/claim mapping.
 
@@ -330,9 +330,9 @@ configuration.
 
 ### Device ID
 
-- Portal option: Device ID / anonymous login when exposed by the XGS version.
+- Portal option: Device ID / anonymous login when exposed by the AGS version.
 - Ask the user for: no external provider credentials. Ask whether Device ID is
   development-only or intentionally part of the product flow.
-- Runtime token: XGS token minted from a game-provided unique device ID.
+- Runtime token: AGS token minted from a game-provided unique device ID.
 - Stop if: the user intends production login but has no account-upgrade or
   account-linking plan.

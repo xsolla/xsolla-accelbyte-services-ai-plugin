@@ -40,11 +40,11 @@ Create `pkg/proto/task_scheduler/task_scheduler.proto`:
 ```proto
 syntax = "proto3";
 
-package xsolla.extend.task_scheduler.v1;
+package accelbyte.extend.task_scheduler.v1;
 // Version v1.0.0
 
 option csharp_namespace = "AccelByte.Extend.TaskScheduler";
-option go_package = "xsolla.net/extend/taskscheduler";
+option go_package = "accelbyte.net/extend/taskscheduler";
 option java_multiple_files = true;
 option java_package = "net.accelbyte.extend.taskscheduler";
 

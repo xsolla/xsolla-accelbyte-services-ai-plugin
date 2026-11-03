@@ -85,7 +85,7 @@ The scariest class. Code compiles. Tests might catch it; they might not. Example
 - **Retry behavior changed.** Old SDK retried 3x by default; new SDK retries once. Code that relied on silent retries now fails more often.
 - **Pagination changed.** Old SDK returned all results; new SDK returns paged results and you now need to iterate.
 
-**Fix pattern:** read the release notes closely. Behavior changes are usually called out. If not, integration tests against a real XGS namespace are the safety net.
+**Fix pattern:** read the release notes closely. Behavior changes are usually called out. If not, integration tests against a real AGS namespace are the safety net.
 
 ## Diagnosis workflow
 
@@ -103,8 +103,8 @@ Everything in classes 1–4 must be fixed before the bump can be committed. The 
 
 Class 5 is harder — you don't know it's broken until something behaves wrong. Two strategies:
 
-- **Integration tests.** Run the full test suite (`/xgs-extend test integration`) after bump. Real XGS calls exercise real wire-format contracts.
-- **Canary deploy.** Deploy the bumped version to a single replica first, observe for anomalies, then roll out. XGS doesn't have a built-in canary — the closest approximation is a separate staging namespace with a subset of traffic.
+- **Integration tests.** Run the full test suite (`/xgs-extend test integration`) after bump. Real AGS calls exercise real wire-format contracts.
+- **Canary deploy.** Deploy the bumped version to a single replica first, observe for anomalies, then roll out. AGS doesn't have a built-in canary — the closest approximation is a separate staging namespace with a subset of traffic.
 
 ## Common trap: accidentally crossing a major version
 
@@ -123,7 +123,7 @@ This is normal. Run the build repeatedly; the error list shrinks with each itera
 
 ## When the release notes are missing / unhelpful
 
-If Xsolla's release notes don't explain a breaking change (rare but possible):
+If AccelByte's release notes don't explain a breaking change (rare but possible):
 
 1. Read the diff of the SDK between the two versions. GitHub's compare view works: `https://github.com/AccelByte/<sdk-repo>/compare/v<old>...v<new>`.
 2. Focus on `BREAKING CHANGES`, `BREAKING`, or uppercase markers in commit messages.

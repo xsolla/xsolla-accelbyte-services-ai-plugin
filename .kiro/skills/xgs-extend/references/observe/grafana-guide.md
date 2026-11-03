@@ -15,7 +15,7 @@ see-also:
 
 # Grafana Cloud for Extend Logs
 
-Deployed Extend apps send their logs and metrics to **Grafana Cloud**, provided by Xsolla as part of the Extend package. Use Grafana to search app logs with LogQL (30 days of history), view metrics, and build dashboards. For recent and live lines straight from the container — including the previous container's output after a crash — `ags extend logs stream` or the Admin Portal's **Live app logs** card avoids Grafana's ingestion lag (see `references/deploy/cli-commands.md#stream-app-logs`). To download a file of past logs (up to 7 days per export), use **Download historical logs** on the app's **Logs** tab in the Admin Portal (see `references/deploy/cli-commands.md#logs-in-the-admin-portal`). This guide covers getting in, finding your app's logs, and querying them, plus the one gotcha that makes logs look "missing" when they aren't.
+Deployed Extend apps send their logs and metrics to **Grafana Cloud**, provided by AccelByte as part of the Extend package. Use Grafana to search app logs with LogQL (30 days of history), view metrics, and build dashboards. For recent and live lines straight from the container — including the previous container's output after a crash — `ags extend logs stream` or the Admin Portal's **Live app logs** card avoids Grafana's ingestion lag (see `references/deploy/cli-commands.md#stream-app-logs`). To download a file of past logs (up to 7 days per export), use **Download historical logs** on the app's **Logs** tab in the Admin Portal (see `references/deploy/cli-commands.md#logs-in-the-admin-portal`). This guide covers getting in, finding your app's logs, and querying them, plus the one gotcha that makes logs look "missing" when they aren't.
 
 ## Read this first: logs are not instant
 
@@ -43,7 +43,7 @@ The instance lives at a URL of the form `https://<your-stack>.grafana.net`.
 |---|---|---|
 | Grafana access | Scoped to **your AMS / Extend resources only** | Unrestricted |
 | Entry point | AMS menu, or the **individual Extend app detail page** → "Open Grafana Cloud" | Also from the Admin Portal sidebar (Foundations → Tools & Utilities → Grafana Cloud) |
-| General XGS service metrics / Game Health dashboards | Not available | Available |
+| General AGS service metrics / Game Health dashboards | Not available | Available |
 | Requires | The full AMS or Extend package (free-trial users unlock it once the tier is unlocked) | — |
 
 Both tiers use the **same** managed Grafana Cloud instance — Public Cloud just sees a scoped slice of it.
@@ -54,9 +54,9 @@ Both tiers use the **same** managed Grafana Cloud instance — Public Cloud just
 
 ## Programmatic access: the Grafana MCP server
 
-On **Private Cloud**, you can query Loki directly instead of clicking through Explore — XGS brokers a short-lived read-only token and Grafana's own MCP server turns it into callable tools. Worth setting up when you are reading a deployed app's logs repeatedly; for a single look, the browser flow above is faster.
+On **Private Cloud**, you can query Loki directly instead of clicking through Explore — AGS brokers a short-lived read-only token and Grafana's own MCP server turns it into callable tools. Worth setting up when you are reading a deployed app's logs repeatedly; for a single look, the browser flow above is faster.
 
-Setup is owned by `/ags` and documented once, in [grafana-mcp.md](../../../xgs/references/observe/grafana-mcp.md#step-1--broker-a-token) — brokering, the `406` workaround, the read-only MCP config, reload, and expiry. Read it there rather than restating any of it from memory, and route setup requests to `/xgs install-mcp`.
+Setup is owned by `/xgs` and documented once, in [grafana-mcp.md](../../../xgs/references/observe/grafana-mcp.md#step-1--broker-a-token) — brokering, the `406` workaround, the read-only MCP config, reload, and expiry. Read it there rather than restating any of it from memory, and route setup requests to `/xgs install-mcp`.
 
 Not available on Public Cloud: the broker rejects those tenants by design. Use the browser flow.
 
@@ -77,7 +77,7 @@ Two surfaces matter for troubleshooting:
 
 Data sources you'll use in Explore:
 
-- **Logs:** a Loki data source. In your studio's Grafana — Public or Private Cloud alike — it's named **`log-<studio>`** (and metrics is `metrics-<studio>`); only Xsolla's own internal Grafana shows it as `grafanacloud-logs`. The name is the only thing that varies, so if neither matches what you see, just pick the single Loki / logs source from the data-source dropdown.
+- **Logs:** a Loki data source. In your studio's Grafana — Public or Private Cloud alike — it's named **`log-<studio>`** (and metrics is `metrics-<studio>`); only AccelByte's own internal Grafana shows it as `grafanacloud-logs`. The name is the only thing that varies, so if neither matches what you see, just pick the single Loki / logs source from the data-source dropdown.
 - **Metrics:** a Prometheus-style data source for the same signals the dashboards chart.
 
 For "why is my app misbehaving," you want **Explore → the Loki logs data source.**
@@ -90,7 +90,7 @@ For "why is my app misbehaving," you want **Explore → the Loki logs data sourc
    ```
    {app_name="<Your-App-Name>"}
    ```
-   `app_name` is your app's registered name, in its original casing (e.g. `My-Extend-App`). Other labels available on Extend log streams: `namespace` (auto-generated per deployment, shaped like `ext-<game-namespace>-<id>` — don't hardcode it, let `app_name` do the work), `game_namespace` (your XGS namespace), `container` (`service`), `cluster` / `environment_name`, and `service_name` (a generated `ext-<hash>` id). `pod_name` lives in the log entry's attributes, not as a stream label. Use Grafana's **label browser** to see the exact values in your environment.
+   `app_name` is your app's registered name, in its original casing (e.g. `My-Extend-App`). Other labels available on Extend log streams: `namespace` (auto-generated per deployment, shaped like `ext-<game-namespace>-<id>` — don't hardcode it, let `app_name` do the work), `game_namespace` (your AGS namespace), `container` (`service`), `cluster` / `environment_name`, and `service_name` (a generated `ext-<hash>` id). `pod_name` lives in the log entry's attributes, not as a stream label. Use Grafana's **label browser** to see the exact values in your environment.
 4. Set the **time range** (top-right picker) to **Last 30 minutes** — or wider if you just deployed, because of ingestion lag.
 5. Run the query. Newest lines are at the top.
 
@@ -140,4 +140,4 @@ Explore supports **Live** tailing (toggle at the top of the Explore view) — a 
 | Metrics show but no log lines | You're on the metrics data source — switch Explore to the Loki logs source |
 | A saved query with `namespace="extend-accelbyte-custom-service"` returns nothing | That namespace value was wrong — the real namespace is auto-generated per deployment (`ext-<game-namespace>-<id>`). Scope by `app_name="<your-app>"` instead. |
 | Can't open Grafana at all (Public Cloud) | Extend/AMS package not unlocked for the namespace — tier/entitlement, contact Xsolla |
-| Anything wrong with the Grafana MCP server — broker errors, missing tools, sudden 401s | Owned by `/ags`. See [grafana-mcp.md](../../../xgs/references/observe/grafana-mcp.md#common-confusions). |
+| Anything wrong with the Grafana MCP server — broker errors, missing tools, sudden 401s | Owned by `/xgs`. See [grafana-mcp.md](../../../xgs/references/observe/grafana-mcp.md#common-confusions). |

@@ -1,6 +1,6 @@
 ---
 name: xgs-install-cli
-description: Install the XGS CLI for namespace and IAM management, and for the full
+description: Install the AGS CLI for namespace and IAM management, and for the full
   Extend app lifecycle via `ags extend`. Required by `/xgs connect-portal` (for IAM
   client provisioning), and by `/xgs observe` (for read-only namespace queries).
 allowed-tools: Read Bash Glob
@@ -15,9 +15,9 @@ see-also:
 - '[observe.md](observe.md)'
 ---
 
-# XGS CLI Installer
+# AGS CLI Installer
 
-Install the XGS CLI on the user's machine. The current CLI binary is `ags` (`ags.exe` on Windows). It is used for namespace, IAM, profile, authentication, diagnostics, and generated XGS API commands.
+Install the AGS CLI on the user's machine. The current CLI binary is `ags` (`ags.exe` on Windows). It is used for namespace, IAM, profile, authentication, diagnostics, and generated AGS API commands.
 
 > This installs the single `ags` CLI, which also covers the full Extend app lifecycle via `ags extend` (build, deploy, logs, config). If you were pointed here from `/xgs-extend install-cli`, you're in the right place — that subskill is now a thin pointer to this one.
 
@@ -25,7 +25,7 @@ Install the XGS CLI on the user's machine. The current CLI binary is `ags` (`ags
 
 <grounding_rules>
 
-- XGS CLI is distributed as prebuilt release archives from `https://github.com/AccelByte/accelbyte-ags-cli/releases/latest`.
+- AGS CLI is distributed as prebuilt release archives from `https://github.com/AccelByte/accelbyte-ags-cli/releases/latest`.
 - Always fetch the latest release metadata first, then select the asset that matches the user's OS and architecture. Do not pin to a historical release unless the user asks for that version.
 - Compare the semantic version reported by `ags --version` with the latest release `tag_name` after removing a leading `v`. Treat malformed or missing version output as unparseable; never infer freshness from the binary's presence alone.
 - Use only assets from the official `AccelByte/accelbyte-ags-cli` GitHub release. Do not install from package managers, mirrors, local caches, or the old Bitbucket source checkout as the primary path.
@@ -85,7 +85,7 @@ If the download succeeds but checksum verification, extraction, or `ags --versio
 End with an "installed" block:
 
 ```
-XGS CLI installed
+AGS CLI installed
 
   OS / arch:          <os> <arch>
   Installed version:  <version or unknown>
@@ -105,7 +105,7 @@ Next step: /xgs connect-portal (if you haven't done it yet)
 The install is complete when:
 
 1. `ags --version` succeeds **from a new shell** — not the shell that ran the install — confirming the binary is actually on `PATH` and not just present in the install directory. If it fails in a new shell but the exact binary path is known, the install used a fallback directory: say so explicitly and state the exact PATH step still needed. Do not declare completion on a same-shell check alone.
-2. `ags describe` returns structured XGS CLI discovery output (or `ags --help` as a final fallback if `describe` is unavailable).
+2. `ags describe` returns structured AGS CLI discovery output (or `ags --help` as a final fallback if `describe` is unavailable).
 3. `ags auth login` (interactive) or `ags auth login --grant client-credentials` (headless) has actually been run, and `ags auth status` reports a signed-in session. Do not finish merely having told the user the command exists — run it (interactively, don't automate the browser flow for them) and confirm the resulting status.
 4. The "installed" block is printed, with `Authenticated: yes` (not "no - run `ags auth login`...").
 
@@ -171,7 +171,7 @@ If multiple `ags` executables are discoverable, report every path and version be
 
 ### Step 3: Resolve the release asset
 
-Map the platform to the release asset name pattern. Select the actual matching asset from the latest release metadata, plus its matching `.sha256` asset — always resolve the exact name from the fetched release JSON (`.assets[].name`) rather than hardcoding it, since the naming pattern itself has changed across releases (0.4.0 published `xgs-<target>.tar.gz` with the binary at the archive root; 0.5.0+ publishes `accelbyte-ags-cli-<target>.tar.xz`, xz-compressed, extracting into a directory named after the archive with `ags` inside — the Windows `.zip` is the exception and still holds `ags.exe` at the root):
+Map the platform to the release asset name pattern. Select the actual matching asset from the latest release metadata, plus its matching `.sha256` asset — always resolve the exact name from the fetched release JSON (`.assets[].name`) rather than hardcoding it, since the naming pattern itself has changed across releases (0.4.0 published `ags-<target>.tar.gz` with the binary at the archive root; 0.5.0+ publishes `accelbyte-ags-cli-<target>.tar.xz`, xz-compressed, extracting into a directory named after the archive with `ags` inside — the Windows `.zip` is the exception and still holds `ags.exe` at the root):
 
 | Platform | Architecture | Current (0.5.0+) asset pattern |
 |---|---|---|
@@ -195,7 +195,7 @@ Choose a user-writable directory that is or can become part of user `PATH`:
 Show the plan before downloading:
 
 ```
-Will install XGS CLI from the latest GitHub release.
+Will install AGS CLI from the latest GitHub release.
 
   Release:      <tag_name>
   Asset:        <asset name>
@@ -216,7 +216,7 @@ curl -fsSL "<asset-browser-download-url>" -o "$tmpdir/<asset>"
 curl -fsSL "<sha256-browser-download-url>" -o "$tmpdir/<asset>.sha256"
 (cd "$tmpdir" && shasum -a 256 -c "<asset>.sha256")
 # <asset> is a .tar.xz on 0.5.0+ and extracts into a subdirectory named after
-# the archive (e.g. <asset without .tar.xz>/xgs), not the archive root.
+# the archive (e.g. <asset without .tar.xz>/ags), not the archive root.
 tar -xJf "$tmpdir/<asset>" -C "$tmpdir"
 chmod +x "$tmpdir/<asset-dir>/ags"
 "$tmpdir/<asset-dir>/ags" --version
@@ -307,7 +307,7 @@ Step 8 may not run until `ags auth status` reports a signed-in session. If the u
 
 Per `output_contract`. Do not reach this step until Step 7's verification (`ags auth status` reporting a signed-in session, or an explicit user decline) has actually happened.
 
-Before saying that the XGS CLI does not support a requested command or flag, use `ags describe` (or the relevant `--help` fallback) and the freshness result. If the installation is outdated, offer the upgrade first; after an approved upgrade, retry discovery. If the user declines, report the version gap instead of declaring the capability universally unsupported. Authentication and authorization errors remain auth problems and must not be routed through an upgrade.
+Before saying that the AGS CLI does not support a requested command or flag, use `ags describe` (or the relevant `--help` fallback) and the freshness result. If the installation is outdated, offer the upgrade first; after an approved upgrade, retry discovery. If the user declines, report the version gap instead of declaring the capability universally unsupported. Authentication and authorization errors remain auth problems and must not be routed through an upgrade.
 
 ## Examples
 
@@ -321,7 +321,7 @@ Skill: Checking for existing install...
        OK latest official release is v0.5.1
        OK auth status checked with `ags auth status`
 
-       XGS CLI installed
+       AGS CLI installed
 
          OS / arch:          darwin arm64
          Installed version:  0.5.1
@@ -358,7 +358,7 @@ Skill: OK checksum verified
 
 User: n, later
 
-Skill: XGS CLI installed
+Skill: AGS CLI installed
 
          OS / arch:          windows x86_64
          Installed version:  0.5.1
@@ -384,7 +384,7 @@ Skill: You're in the right place - installing `ags` covers `ags extend`
 
        [... runs the normal install-cli flow above ...]
 
-       XGS CLI installed
+       AGS CLI installed
 
          OS / arch:          darwin arm64
          Installed version:  0.5.1
@@ -395,7 +395,7 @@ Skill: You're in the right place - installing `ags` covers `ags extend`
 
        Next step: /xgs-extend deploy - it owns the Extend app deploy
        workflow end-to-end. (This subskill just installs the shared
-       CLI binary both `/ags` and `/xgs-extend` build on.)
+       CLI binary both `/xgs` and `/xgs-extend` build on.)
 ```
 
 ## Error handling

@@ -6,16 +6,16 @@ sources:
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/
 ---
 
-# AMS Fleet Setup via XGS CLI
+# AMS Fleet Setup via AGS CLI
 
 Use this synthetic reference for terminal-driven AMS fleet configuration with the `ags` CLI.
 This is separate from the AMS binary (`ams`) and is not a replacement for SDK build steps.
 
-This reference includes observed XGS CLI structured discovery output (`ags describe`) and fallback command help from May 26, 2026. Re-run discovery in the user's environment before mutating fleet state.
+This reference includes observed AGS CLI structured discovery output (`ags describe`) and fallback command help from May 26, 2026. Re-run discovery in the user's environment before mutating fleet state.
 
 ## Scope and Constraints
 
-- `ags` is the XGS CLI (`xgs <service> <resource> <method>`). It can create and update fleets through `ams` service commands.
+- `ags` is the AGS CLI (`ags <service> <resource> <method>`). It can create and update fleets through `ams` service commands.
 - Use this when a user wants CLI commands for fleet lifecycle operations and not only portal clicks.
 - Do not rely on memory for flags or payload fields. Use `ags describe` in the user environment before mutating anything; fall back to command help only when `describe` does not expose the needed detail.
 - If a method is missing in discovery output, stop and switch to Admin Portal-guided steps.
@@ -46,7 +46,7 @@ If `ags ams account get --namespace <namespace>` does not return an account, rou
 
 ## Preflight Checks
 
-1. Confirm namespace linkage and XGS environment:
+1. Confirm namespace linkage and AGS environment:
 
 ```bash
 ags auth status --format json

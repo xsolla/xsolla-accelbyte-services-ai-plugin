@@ -11,7 +11,7 @@ How to gate new behavior in Extend apps. Primary value: canary rollout without c
 
 ## Why feature flags for Extend
 
-XGS doesn't support per-replica canary deploys directly (see `references/production/rollout.md#canary-approximations-for-ags`). Feature flags fill that gap:
+AGS doesn't support per-replica canary deploys directly (see `references/production/rollout.md#canary-approximations-for-ags`). Feature flags fill that gap:
 
 - Ship the new code path to all replicas.
 - Gate it behind a flag read at call time.
@@ -55,7 +55,7 @@ Where to set the value depends on which stage you're flipping:
 
 **Local dev / debugging (`make run`, `docker-compose up`, `/xgs-extend debug`)** — edit the app's local `.env` file. That's the source the local process reads at startup; restart the local process to pick up the change. This is the right path while the user is iterating on the new code path.
 
-**Deployed app (running in XGS)** — local `.env` is irrelevant; it's not bundled into the image and isn't read by the deployed process. Use one of these (see `references/deploy/cli-commands.md`):
+**Deployed app (running in AGS)** — local `.env` is irrelevant; it's not bundled into the image and isn't read by the deployed process. Use one of these (see `references/deploy/cli-commands.md`):
 
 - `ags extend update-var --namespace {ns} --app {app} --key USE_NEW_MATCHMAKER --value true` (or `update-secret` for sensitive values), then restart the app to pick up the change.
 - Admin Portal → app detail → environment variables / secrets, edit there, then restart.

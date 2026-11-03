@@ -10,7 +10,7 @@ sources:
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/guilds-clans/enable-group-notifications/
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/chat/configuring-chat-with-the-admin-portal/
 - https://raw.githubusercontent.com/AccelByte/accelbyte-go-sdk/main/spec/group.json
-- https://www.npmjs.com/package/@xsolla/sdk-groups
+- https://www.npmjs.com/package/@accelbyte/sdk-groups
 see-also:
 - '[social.md](social.md)'
 - '[chat.md](chat.md)'
@@ -20,7 +20,7 @@ see-also:
 
 # Module — Group (Guilds & Clans)
 
-Persistent player groups: clans, guilds, crews. The XGS **Group** service (`group`, `justice-group-service`) is what the public docs call **Guilds & Clans**, under Multiplayer. It is native — a clan or guild system does not need Extend or a custom backend.
+Persistent player groups: clans, guilds, crews. The AGS **Group** service (`group`, `justice-group-service`) is what the public docs call **Guilds & Clans**, under Multiplayer. It is native — a clan or guild system does not need Extend or a custom backend.
 
 ---
 
@@ -58,7 +58,7 @@ Admin Portal: **Multiplayer > Guilds & Clans > Configuration**. Over the API, `P
 |---|---|
 | Unity | `AccelByteSDK.GetClientRegistry().GetApi().GetGroup()` — e.g. `CreateGroupV2`, `AssignRoleToMemberV2` |
 | Unreal | `ApiClient->Group` — e.g. `CreateV2Group`, `AssignV2MemberRole` |
-| TypeScript Web SDK | `@xsolla/sdk-groups` (plural) — `GroupApi`, `GroupMemberApi`, `GroupRolesApi`, `MemberRequestApi`, plus admin variants |
+| TypeScript Web SDK | `@accelbyte/sdk-groups` (plural) — `GroupApi`, `GroupMemberApi`, `GroupRolesApi`, `MemberRequestApi`, plus admin variants |
 | Extend SDKs | `group` service — route Extend work to `/xgs-extend` |
 
 The REST API has `/group/v1/...` and `/group/v2/...` paths; v2 scopes membership operations by `groupId`, while group search and single-group reads remain on v1 public endpoints.
@@ -67,7 +67,7 @@ The REST API has `/group/v1/...` and `/group/v2/...` paths; v2 scopes membership
 
 | Module | Relationship |
 |---|---|
-| **IAM** | Members are XGS player identities |
+| **IAM** | Members are AGS player identities |
 | **Lobby** | Delivers group notifications over its WebSocket |
 | **Chat** | The Chat configuration has a **Clan Chat** feature for members of a clan, disabled by default — see `chat.md` |
 | **Social** | Friends and blocking are Social; durable multi-player membership is Group |

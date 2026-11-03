@@ -13,7 +13,7 @@ see-also:
 # The call-site map
 
 One static read of the project, producing the map every detector afterwards
-works from: which XGS capabilities the code calls, and where each call is.
+works from: which AGS capabilities the code calls, and where each call is.
 
 It is a pure read. Nothing here runs a live service, needs a credential, or
 depends on which mode the run is in.

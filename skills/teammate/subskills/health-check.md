@@ -1,8 +1,8 @@
 ---
 name: teammate-health-check
-description: Scan an Xsolla-integrated repo — map SDK call sites, run the incomplete-integrations,
+description: Scan an AccelByte-integrated repo — map SDK call sites, run the incomplete-integrations,
   deprecated-apis, auth-token-safety and error-resilience detectors, cross-reference
-  the live namespace when XGS credentials are present, ground every finding, and emit
+  the live namespace when AGS credentials are present, ground every finding, and emit
   a cited Report as Markdown and single-file HTML.
 allowed-tools: Bash Edit Read Glob Grep ToolSearch TaskCreate TaskUpdate AskUserQuestion
 model: sonnet
@@ -30,7 +30,7 @@ see-also:
 
 # Health check
 
-The dev-persona scan. Read an Xsolla-integrated repo, run the detectors over
+The dev-persona scan. Read an AccelByte-integrated repo, run the detectors over
 its SDK call sites, and emit a Report where **every finding is cited or
 suppressed** — nothing ungrounded ships.
 
@@ -40,12 +40,12 @@ not a setting the user picks:
 - **code-only** — the repo and nothing else. No backend credentials, no live
   reads, no network beyond the sources a citation needs.
 - **config-aware** — code-only plus **one live, GET-only cross-reference** of the
-  XGS namespace against the call-site map (Stage 3). It answers what a repo scan
+  AGS namespace against the call-site map (Stage 3). It answers what a repo scan
   structurally cannot: whether the backend a call site depends on is actually
   configured.
 
 Stage 1 decides which by probing for credentials, so the user does not have to.
-Neither mode mutates XGS, and neither mode touches the repo through Stage 6 —
+Neither mode mutates AGS, and neither mode touches the repo through Stage 6 —
 the scan is read-only right up to the point a human says otherwise.
 
 **Stage 7 is the exception, and it is the only one.** After the Report is
@@ -57,7 +57,7 @@ work in it. Everything about how lives in
 [`pr-composer.md`](../references/pr-composer.md).
 
 The seven stages are: **1** connect the repo *(**1b** check for a prior report
-and ask)* · **2** map SDK call sites · **3** connect XGS *(config-aware only)* ·
+and ask)* · **2** map SDK call sites · **3** connect AGS *(config-aware only)* ·
 **4** detect · **5** ground · **6** report · **7** one fix *(approval-gated)*.
 Code-only runs 1, 1b, 2, 4, 5, 6; config-aware adds 3; either may end at 7.
 
@@ -106,7 +106,7 @@ Code-only runs 1, 1b, 2, 4, 5, 6; config-aware adds 3; either may end at 7.
 - `Glob` / `Grep` — locate the SDK and map call sites by file:line. This is the
   whole of Stage 2 and Stage 4's static channel.
 - `Read` — read the matched files and the detector playbooks.
-- **XGS API MCP** — the Stage 1 mode probe and every Stage 3 read, and nothing
+- **AGS API MCP** — the Stage 1 mode probe and every Stage 3 read, and nothing
   else. `get_token_info` for the namespace, then `search-apis` → `describe-apis`
   → `run-apis` with a **GET** for each live read: discover the operation through
   the first two and never compose a method and path from memory, the same
@@ -144,7 +144,7 @@ Code-only runs 1, 1b, 2, 4, 5, 6; config-aware adds 3; either may end at 7.
   developer's yes. Without any one of those the run describes the fix and stops,
   leaving the project exactly as it found it
   ([pr-composer.md](../references/pr-composer.md)).
-- **Read-only over the namespace as well.** Stage 3 reads XGS config; it never
+- **Read-only over the namespace as well.** Stage 3 reads AGS config; it never
   writes it. And it never sends repo contents to the MCP: what leaves the machine
   is the identifiers the Stage 2 map already found — a capability, a stat code, a
   match-pool name — never a snippet, a secret, or a file.
@@ -256,7 +256,7 @@ a finding to:
     Replace every one of them with a single step for serving the stored report
     and closing out memory: flush the log, append one `reused-report` entry,
     write nothing else.
-  - **No XGS SDK found at Stage 2** — the run stops there
+  - **No AGS SDK found at Stage 2** — the run stops there
     (*empty-result recovery*), so *Run the detectors*, *Ground every candidate*
     and *Validate, export, and write memory* come off — and so does
     *Cross-reference the live namespace* on a config-aware run, which was seeded
@@ -306,7 +306,7 @@ Health check complete (code-only).
   Report:       <path to the exported .md>  (+ .html)
   Grounded:     every shipped finding cites an openable https:// source; <S> suppressed by design
   Not stored:   <why nothing was written to memory>
-  Not run here: Stage 3 live cross-reference (needs XGS creds), Stage 7 fix PR (<declined | no eligible finding | no push credentials | dirty worktree>)
+  Not run here: Stage 3 live cross-reference (needs AGS creds), Stage 7 fix PR (<declined | no eligible finding | no push credentials | dirty worktree>)
   Next step:    <the single highest-value fixable finding, by severity×confidence>
 ```
 
@@ -398,7 +398,7 @@ shipped at them — so it is reported, not quietly discarded.
 
 **A relabeled run says the live half was attempted.** When Stage 1's probe answered
 but every Stage 3 read failed, the run is code-only and the Report carries no
-namespace — but the first template's `(needs XGS creds)` would tell a developer
+namespace — but the first template's `(needs AGS creds)` would tell a developer
 their credentials are missing when they are not. Use this third shape, which is
 the only place the attempt is recorded: the artifact carries what was read, and the
 transcript carries what was tried.
@@ -527,7 +527,7 @@ the `Coverage:` row is what tells them apart.
 
 <empty_result_recovery>
 
-- **No XGS SDK found.** Say so plainly, name where you looked (the Stage 2 globs),
+- **No AGS SDK found.** Say so plainly, name where you looked (the Stage 2 globs),
   and stop — there is nothing to health-check. Do not manufacture findings.
 - **SDK present, no findings.** Emit a zero-finding Report. That is the good case.
 - **A candidate has no citation.** It does not ship. Suppress it (record it,
@@ -627,7 +627,7 @@ user provides and note the Report is not commit-pinned.
 Report's own field *and* one segment of that key, so it has to be settled here
 rather than discovered at Stage 3.
 
-Probe the XGS API MCP with one authenticated read — the lightweight
+Probe the AGS API MCP with one authenticated read — the lightweight
 availability-and-auth check the `xsolla` live-auth-preflight policy already
 prescribes, rather than a new one:
 
@@ -812,7 +812,7 @@ Three things decided here rather than there, because they belong to this stage:
 
 ### Stage 2 — Map the SDK call sites
 
-Detect the XGS SDK and build the call-site inventory — the map every detector
+Detect the AGS SDK and build the call-site inventory — the map every detector
 reads, and the Report's `surface` field. It is a pure static read: no live
 service, no credential, the same work in either mode.
 
@@ -826,7 +826,7 @@ One thing this stage decides, because it belongs to the run rather than to the
 map: the output feeds **both** of the next two stages — Stage 3 cross-references
 it against the live namespace, Stage 4 detects against it — so build it once.
 
-### Stage 3 — Connect XGS *(config-aware only)*
+### Stage 3 — Connect AGS *(config-aware only)*
 
 Skip this stage in code-only mode. Stage 1's probe already decided, and there is
 nothing here to attempt without credentials — note the skip in the run summary
@@ -856,7 +856,7 @@ deleted.
 #### Reading the namespace
 
 Discover each operation before running it, and never compose a method and path
-from memory — the `search-apis` → `describe-apis` → `run-apis` discipline the XGS
+from memory — the `search-apis` → `describe-apis` → `run-apis` discipline the AGS
 family already owns, in `xgs/subskills/observe.md` and
 `xgs/references/observe/cli-commands.md`, read directly from that skill where it is
 installed. Every call is a **GET**.
@@ -974,7 +974,7 @@ has no unreadability to explain.
 
 Some signals **no live read can settle**, because the missing piece is in the
 client: `matchmaking-no-notification-handler`, `matchmaking-empty-qos`,
-`ams-no-drain-handler`, `web-token-in-localstorage`, `xgs-call-per-frame`,
+`ams-no-drain-handler`, `web-token-in-localstorage`, `ags-call-per-frame`,
 `no-websocket-recovery`, `unchecked-result-callback`,
 `matchmaking-no-failure-path` and `no-critical-path-telemetry` are code shapes,
 and a namespace has no opinion about them. Do not go hunting for a read that
@@ -1030,7 +1030,7 @@ states the discriminator, and a read cannot supply a page
   in that mode), re-compose the memory key for the mode the run actually is, take
   *Cross-reference the live namespace* off the progress list, and end on the
   relabeled summary shape
-  (`<output_contract>`) rather than the plain code-only one, whose *needs XGS creds*
+  (`<output_contract>`) rather than the plain code-only one, whose *needs AGS creds*
   line is false here. Two consequences carry into Stage 6, because the run is now
   writing under a key nothing looked up: the report key must be **read before it is
   written**, and the activity entry's `namespace` is `unknown`. What is lost by
@@ -1049,12 +1049,12 @@ not which detectors run:
 | `incomplete-integrations` | [incomplete-integrations.md](../references/detectors/incomplete-integrations.md) | A capability is called but its required companion wiring is absent. |
 | `deprecated-apis` | [deprecated-apis.md](../references/detectors/deprecated-apis.md) | Usage of an SDK API or module that is deprecated or far behind GA. |
 | `auth-token-safety` | [auth-token-safety.md](../references/detectors/auth-token-safety.md) | Secrets or tokens handled unsafely for a shipped client. |
-| `error-resilience` | [error-resilience.md](../references/detectors/error-resilience.md) | An XGS call on a critical path with no path for that call failing. |
+| `error-resilience` | [error-resilience.md](../references/detectors/error-resilience.md) | An AGS call on a critical path with no path for that call failing. |
 
 `deprecated-apis` looks each call site up rather than matching it against a list.
 Which of its three channels answers depends on what was called and what is
 installed — the **Extend SDK MCP** for a server/admin operation when that MCP is
-present, and for a client (Unity/Unreal) call the XGS release notes or the SDK
+present, and for a client (Unity/Unreal) call the AGS release notes or the SDK
 source at the version the project has, neither of which needs an MCP. The
 channels, and what a deprecation looks like in each engine's source, are laid out
 in [deprecated-apis.md](../references/detectors/deprecated-apis.md) and mapped in
@@ -1063,7 +1063,7 @@ hand-maintained list behind any of them, and a call the release notes never
 mention is still a finding when the SDK source deprecates it.
 
 `error-resilience` **discovers its signal set** instead of reading it off a list.
-It walks Xsolla's graceful-disruption-handling index first — public pages,
+It walks AccelByte's graceful-disruption-handling index first — public pages,
 channel A, no MCP and no credentials — and takes each page's stated obligations as
 the things to check the call map against
 ([error-resilience.md](../references/detectors/error-resilience.md) § *Where the
@@ -1344,7 +1344,7 @@ absent — the grounding tools are a separate surface and decide none of this:
   your own key, so a later run of yours at this commit can offer it back — and
   it sits in the studio's shared memory, where a colleague's run can read it.
   What it holds: the paths, titles and severities of these findings, and the
-  call sites of the Xsolla capabilities this project uses. Not the code.
+  call sites of the AccelByte capabilities this project uses. Not the code.
   ```
 
   **One question covers both records.** The answer here decides the report and
@@ -1572,7 +1572,7 @@ indistinguishable from one that never happened. This is the run's only write to
 the colleague feed and the only flush of its trail. Both happen here, together,
 so both can name what actually occurred rather than what was expected to.
 
-**Silent before the detectors.** A run that stops in Stages 1–3 — no XGS SDK
+**Silent before the detectors.** A run that stops in Stages 1–3 — no AGS SDK
 found at Stage 2 is the ordinary case — writes nothing here and flushes nothing.
 It has no finding to report and no scan to claim, and a row in the feed would
 tell colleagues a health check ran on a repo where none did. Say so in the
@@ -1652,7 +1652,7 @@ User: /teammate health-check
 Skill: [locates $TOOL, validates sample] [seeds the 6-step progress list]
        [get_token_info → no credentials; code-only, no cross-reference row to add]
        [git rev-parse HEAD → a1b2c3d] [no stored report for example-game@<full-sha>:code-only]
-       [Grep maps 41 XGS call sites across Assets/]
+       [Grep maps 41 AGS call sites across Assets/]
        [error-resilience walks the practice index → 9 of 9 pages] [runs 4 detectors]
        [fingerprints + redacts each candidate] [grounds each; 1 suppressed uncited]
        [validate $RUNDIR/report.json → ok] [export md + html] [6/6 steps done]
@@ -1666,7 +1666,7 @@ Health check complete (code-only).
   Suppressed:   1 of 4 suppression-only rows fired (sdk-behind-ga)
   Report:       $RUNDIR/teammate-report.md  (+ .html)
   Grounded:     every shipped finding cites an openable https:// source; 1 suppressed by design
-  Not run here: Stage 3 live cross-reference (needs XGS creds), Stage 7 fix PR (<declined | no eligible finding | no push credentials | dirty worktree>)
+  Not run here: Stage 3 live cross-reference (needs AGS creds), Stage 7 fix PR (<declined | no eligible finding | no push credentials | dirty worktree>)
   Next step:    Rotate the confidential client secret in Assets/Config/DefaultAccelByte.ini
                 and switch the client to Public (auth-token-safety, critical/high).
 ```
@@ -1681,7 +1681,7 @@ Skill: [locates $TOOL, validates sample] [seeds the 6-step progress list]
        [get_token_info → example-studio-shooter; adds the cross-reference row, 7]
        [git rev-parse HEAD → a1b2c3d]
        [no stored report for example-game@<full-sha>:config-aware]
-       [Grep maps 41 XGS call sites across Assets/]
+       [Grep maps 41 AGS call sites across Assets/]
        [search-apis "statistics stat config" → describe-apis → run-apis GET
         /v1/admin/namespaces/{ns}/stats/wins; `wins` is Set By: client]
        [search-apis "achievement" → describe-apis → run-apis GET …/achievements
@@ -1747,15 +1747,15 @@ inventory reached are counted on the `Cross-ref` line.
 | Situation | Response |
 |---|---|
 | Install not located | Stop; state the skill install could not be found. Never fabricate `$TOOL`. |
-| No XGS SDK in the repo | "No Xsolla Gaming Services SDK found under <globs> — nothing to health-check." Stop. |
+| No AGS SDK in the repo | "No AccelByte SDK found under <globs> — nothing to health-check." Stop. |
 | `validate` fails at Stage 6 | The Report is not done. Print the validator's messages, fix the offending finding (usually a missing citation → suppress or drop), re-validate. |
 | User asks for a fix / PR | That is Stage 7, and it is one finding, one branch, one approval — never a second PR in a run and never a fix applied to the branch they are on. If the scan is done and a finding is eligible, offer it; if the scan has not run, run it first. Without push credentials the offer degrades to propose-only: show the diff, open nothing. |
-| XGS API MCP absent or unauthenticated at the Stage 1 probe | Run **code-only** and say so once. Not a blocked run and not a degraded one: state which cross-reference the mode gives up, and point at `/xgs install-mcp` if they want it next time. |
+| AGS API MCP absent or unauthenticated at the Stage 1 probe | Run **code-only** and say so once. Not a blocked run and not a degraded one: state which cross-reference the mode gives up, and point at `/xgs install-mcp` if they want it next time. |
 | A single Stage 3 read fails or is unauthorized | That row is *not readable*: the candidates it would have settled keep their code-only disposition and say the read was unavailable. Write `unreadable_reason` — `errored` or `unauthorized` — and the `read` attempted, or the row cannot be told apart from one nobody looked at. Log the attempt. Never read an error as a refutation. |
 | Every Stage 3 read fails | The cross-reference did not happen, so the run is code-only — relabel `mode`, drop `namespace` and `cross_reference`, re-key memory (reading the new key before writing it), write `unknown` as the activity `namespace`, and end on the relabeled summary shape, which says the live half was attempted (Stage 3 § *When the live half fails*). Never export a `config-aware` report that read nothing. |
 | The MCP's namespace differs from the repo's config | Ask which environment they meant. It is a question, not a finding — and `namespace-env-mismatch` stays suppressed either way, for want of a public page. |
 | Wiki MCP **memory tools** absent (`wiki_memory_*`) | Proceed with no memory: scan and report as normal; say prior-report reuse and colleague activity are unavailable. The prior-report stage is skipped and every memory write is silently dropped. Seed the list per **No Wiki MCP** under `<user_updates_spec>`, which is where the seeding rule lives. Grounding is untouched — do not report a lost citation layer that was never lost. |
-| Wiki MCP **grounding tools** absent (`wiki_search` / `wiki_read` / `wiki_read_source` / `wiki_list`) — Xsolla's global, public documentation corpus | Proceed with no live corpus: **degrade silently** to the detector playbooks' own citations, which is the always-available grounding path. Memory is untouched — reuse, suppressions and activity all still work, and the seeded list is unaffected. Say it once in the summary; never let it suppress a finding that the playbook already grounds. |
-| Wiki MCP **studio pages** (`wiki_studio_*`) present, absent, or the only wiki toolset answering | Neither a grounding corpus nor memory, so on its own it settles nothing. Present, it does not make the row above stop applying: unless the four bare names are answering, the grounding corpus is absent and the scan degrades exactly as that row says. Absent, no stage stops — grounding and memory are both unaffected, and what is lost is orientation, not a citation. Never cite a studio page for a claim about Xsolla behaviour. |
+| Wiki MCP **grounding tools** absent (`wiki_search` / `wiki_read` / `wiki_read_source` / `wiki_list`) — AccelByte's global, public documentation corpus | Proceed with no live corpus: **degrade silently** to the detector playbooks' own citations, which is the always-available grounding path. Memory is untouched — reuse, suppressions and activity all still work, and the seeded list is unaffected. Say it once in the summary; never let it suppress a finding that the playbook already grounds. |
+| Wiki MCP **studio pages** (`wiki_studio_*`) present, absent, or the only wiki toolset answering | Neither a grounding corpus nor memory, so on its own it settles nothing. Present, it does not make the row above stop applying: unless the four bare names are answering, the grounding corpus is absent and the scan degrades exactly as that row says. Absent, no stage stops — grounding and memory are both unaffected, and what is lost is orientation, not a citation. Never cite a studio page for a claim about AccelByte behaviour. |
 | All three Wiki MCP toolsets absent | The rows above apply, and none of them is a blocked run. This is the common case and the one the skill is written to work in: it scans, it grounds from the playbooks, and it reports. Say it once, not three times. |
-| Extend SDK / XGS API MCP fails on auth (stale DCR, invalid client) | Recover via the family playbook — `xsolla/references/mcp-auth-recovery.md`, the same recovery `xgs`/`xgs-extend` route to; do not reinvent it. If recovery fails, degrade to the playbook's own citations and note the live source was unavailable. |
+| Extend SDK / AGS API MCP fails on auth (stale DCR, invalid client) | Recover via the family playbook — `xsolla/references/mcp-auth-recovery.md`, the same recovery `xgs`/`xgs-extend` route to; do not reinvent it. If recovery fails, degrade to the playbook's own citations and note the live source was unavailable. |

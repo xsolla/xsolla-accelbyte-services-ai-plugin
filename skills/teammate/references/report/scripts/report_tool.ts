@@ -111,7 +111,7 @@ const RESULT_MAX = 200;
 
 /**
  * The characters a report key is built out of. A value carrying one of them
- * cannot go into a key without making the key ambiguous — `xgs@rps@sha:mode`
+ * cannot go into a key without making the key ambiguous — `ags@rps@sha:mode`
  * has no single reading — so every field that reaches a key is checked against
  * this first. `+` joins the actor segment onto the commit, so it is a separator
  * too.
@@ -299,7 +299,7 @@ interface Report {
   // What the live half of a config-aware run settled, including the candidates
   // it removed. Paired with `mode` in both directions, like `namespace`.
   cross_reference?: CrossReference;
-  // Which XGS capabilities this commit calls, and where. Deliberately *not*
+  // Which AGS capabilities this commit calls, and where. Deliberately *not*
   // paired with `mode`: Stage 2 is a static read that runs in both, so a
   // code-only report carries one too, and a run whose live half fails relabels
   // itself code-only without losing it. Only the per-capability `config` edge
@@ -309,7 +309,7 @@ interface Report {
 }
 
 /**
- * The Stage 2 call-site index: which XGS capabilities the code calls, and at
+ * The Stage 2 call-site index: which AGS capabilities the code calls, and at
  * what `file:line`. Derived every run since the skill existed, rendered by
  * neither exporter until generation 6 — while the MVP requirements baseline
  * asked for a *Services in use* section with a clickable location per service
@@ -335,13 +335,13 @@ interface Surface {
 }
 
 interface SurfaceCapability {
-  capability: string; // the XGS capability called — `statistics`, `matchmaking`
+  capability: string; // the AGS capability called — `statistics`, `matchmaking`
   // At least one. A capability with no call site behind it is an assertion, and
   // this object exists to be the evidence rather than the claim.
   call_sites: CallSite[];
   // What the namespace answered about this capability, and when. The one part
   // of the index that can be wrong while the commit is unchanged — a studio
-  // edits XGS configuration in the Admin Portal without touching the repo — so
+  // edits AGS configuration in the Admin Portal without touching the repo — so
   // it carries the instant it was read and is never rendered as current
   // (ADR-0024). Same shape as a cross-reference candidate's evidence pair,
   // deliberately: a second spelling of `read`/`result` would be a second thing
@@ -2082,7 +2082,7 @@ function validateSurface(
       );
     }
     // Dated, always. This is what keeps the edge from being served as current:
-    // a studio edits XGS configuration in the Admin Portal without touching a
+    // a studio edits AGS configuration in the Admin Portal without touching a
     // commit, so the SHA the record is pinned to says nothing about how old
     // this half is (ADR-0024). Both exporters print the instant beside it.
     if (
@@ -2453,7 +2453,7 @@ export function validateReport(data: unknown): string[] {
   } else if (generation >= 6) {
     v.fail(
       "$.surface",
-      "must record which XGS capabilities this commit calls and where, from " +
+      "must record which AGS capabilities this commit calls and where, from " +
         "schema_version 6 on — Stage 2 derives it on every run, and a report " +
         "without it cannot answer what the project uses without a rescan",
     );
@@ -2706,7 +2706,7 @@ export const RESTS_ON = [
 /** What a signal owes, and how often it may fire. */
 export interface ResourceSignal {
   /**
-   * `true`: the claim is about Xsolla, so the finding needs an `https://`
+   * `true`: the claim is about AccelByte, so the finding needs an `https://`
    * citation — the mechanical form of grounded-or-suppressed for a kind with
    * no `suppressed` axis. The validator never classifies prose; it reads this.
    * `false`: the claim is the studio's own numbers, cited through `evidence`.
@@ -3298,8 +3298,8 @@ function validateResourceFinding(
     );
   }
 
-  // page: the mechanical form of "an uncited Xsolla claim is refused". The
-  // table says which signals make a claim about Xsolla; nothing here reads
+  // page: the mechanical form of "an uncited AccelByte claim is refused". The
+  // table says which signals make a claim about AccelByte; nothing here reads
   // the prose to decide.
   const citations = f.citations;
   const cited =
@@ -3308,7 +3308,7 @@ function validateResourceFinding(
   if (row?.page && !cited) {
     v.fail(
       `${path}.citations`,
-      `signal '${f.signal}' makes a claim about Xsolla, so it needs >=1 ` +
+      `signal '${f.signal}' makes a claim about AccelByte, so it needs >=1 ` +
         "citation with an https:// source — the page the claim rests on",
     );
   }
@@ -3767,7 +3767,7 @@ function surfaceMarkdown(report: Report): string[] {
     );
   }
   if (surface.capabilities.length === 0) {
-    lines.push("_No XGS capability call sites were found._", "");
+    lines.push("_No AGS capability call sites were found._", "");
     return lines;
   }
   for (const c of surface.capabilities) {
@@ -3983,7 +3983,7 @@ function surfaceHtml(report: Report): string {
         )}.</em></p>`
       : "";
   if (surface.capabilities.length === 0) {
-    return `${head}${bound}\n<p><em>No XGS capability call sites were found.</em></p>`;
+    return `${head}${bound}\n<p><em>No AGS capability call sites were found.</em></p>`;
   }
   const items = surface.capabilities
     .map((c) => {

@@ -7,11 +7,11 @@ see-also:
 
 # Rate Limiting Pattern
 
-How to protect downstream dependencies (your DB, external APIs, XGS calls) from bursty Extend app traffic.
+How to protect downstream dependencies (your DB, external APIs, AGS calls) from bursty Extend app traffic.
 
 ## Why rate-limit inside the app
 
-XGS doesn't rate-limit per-handler calls in a way you control. At 60 replicas each receiving traffic, your handler can fan out 60x the incoming RPS to downstream services. Most downstream services don't handle that.
+AGS doesn't rate-limit per-handler calls in a way you control. At 60 replicas each receiving traffic, your handler can fan out 60x the incoming RPS to downstream services. Most downstream services don't handle that.
 
 Rate limiting is about protecting *downstream*, not protecting the handler itself. If the handler can handle 1000 RPS but the DB can only handle 100, you want to shed load *before* it hits the DB, not have the DB fall over.
 
@@ -131,7 +131,7 @@ Evict entries for idle users; don't grow the map unbounded.
 
 ## What to do when the limit hits
 
-- **Override:** return an error. XGS treats it as a handler failure; callers see degraded XGS response. Alternative: synthesize a "default" response if your semantics allow (e.g., no-op the override and let XGS default apply).
+- **Override:** return an error. AGS treats it as a handler failure; callers see degraded AGS response. Alternative: synthesize a "default" response if your semantics allow (e.g., no-op the override and let AGS default apply).
 - **Event Handler:** sleep and retry within the handler, or let the event re-consume (requires at-least-once semantics — see `references/cookbook/idempotency.md`).
 - **Service Extension:** return HTTP 429 with `Retry-After` header. Clients should back off.
 

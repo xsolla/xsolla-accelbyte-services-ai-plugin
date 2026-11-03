@@ -10,7 +10,7 @@ see-also:
 
 # Resource Defaults
 
-CPU, memory, and replica starting points for XGS Extend apps. `ags extend create-app`'s `--json` payload accepts `cpu.requestCPU` (60–1415m) and `memory.requestMemory` (100–2382 MB) to set initial values at creation time — see `references/deploy/cli-commands.md`. There are no `--cpu`/`--memory` flags on this or any other command. Once the app exists, resource changes are made in the XGS Admin Portal (app detail → resource configuration) or via the CSM API. `deploy-app`, `start-app`, and `stop-app` do NOT accept resource flags at all. There is no project-level manifest — these values configure the app directly.
+CPU, memory, and replica starting points for AGS Extend apps. `ags extend create-app`'s `--json` payload accepts `cpu.requestCPU` (60–1415m) and `memory.requestMemory` (100–2382 MB) to set initial values at creation time — see `references/deploy/cli-commands.md`. There are no `--cpu`/`--memory` flags on this or any other command. Once the app exists, resource changes are made in the AGS Admin Portal (app detail → resource configuration) or via the CSM API. `deploy-app`, `start-app`, and `stop-app` do NOT accept resource flags at all. There is no project-level manifest — these values configure the app directly.
 
 ## Starting Recommendations
 
@@ -21,10 +21,10 @@ CPU, memory, and replica starting points for XGS Extend apps. `ags extend create
 | Service Extension | 500 | 512 | 1 |
 
 **Reasoning:**
-- Override is synchronous — XGS waits for your response. Keep it lean to minimize added latency.
+- Override is synchronous — AGS waits for your response. Keep it lean to minimize added latency.
 - Event Handler and Service Extension have higher reserved overhead per replica from the gRPC and asynchronous delivery stack.
 
-## Hard Limits (from XGS docs)
+## Hard Limits (from AGS docs)
 
 | Type | CPU min–max (m) | Memory min–max (MB) | Max replicas |
 |---|---|---|---|

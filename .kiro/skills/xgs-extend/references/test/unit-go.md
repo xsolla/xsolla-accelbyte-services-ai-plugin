@@ -134,8 +134,8 @@ Standard `go test ./...` skips tagged tests. To include them: `go test -tags=int
 | `import cycle not allowed` when importing production code | Test file uses `package handler_test` but also imports the production package. Use internal package (`package handler`) or restructure. |
 | Flaky test (passes locally, fails in CI) | Usually ordering-dependent state (package-level vars, time-based assumptions, unordered map iteration). Fix: reset state per-test with `t.Cleanup`; use fixed times via an injected clock. |
 
-## When handlers call XGS
+## When handlers call AGS
 
-Unit tests shouldn't actually call XGS. Inject the XGS client as an interface and provide a fake in tests. If the template's handler takes a concrete SDK struct directly (hard to fake), refactor to take an interface that the SDK struct satisfies.
+Unit tests shouldn't actually call AGS. Inject the AGS client as an interface and provide a fake in tests. If the template's handler takes a concrete SDK struct directly (hard to fake), refactor to take an interface that the SDK struct satisfies.
 
 For full end-to-end coverage against a real dev namespace, use integration tests (`references/test/integration.md`) — not unit tests.

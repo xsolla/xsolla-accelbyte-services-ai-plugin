@@ -1,6 +1,6 @@
 ---
 name: teammate-upgrade-check
-description: Use when the user is about to move the Xsolla Unity or Unreal SDK
+description: Use when the user is about to move the AccelByte Unity or Unreal SDK
   to a newer version and wants to know what it breaks — diffs the symbols their code
   actually calls between the version they have and the one they are moving to, and
   reports each break at file:line.
@@ -198,7 +198,7 @@ omission.
 <empty_result_recovery>
 
 - **No SDK entry in the manifest, no SDK embedded in a local package, and no
-  Xsolla plugin folder at any depth under `Plugins/`.** Say where you looked —
+  AccelByte plugin folder at any depth under `Plugins/`.** Say where you looked —
   every place — and stop. There is no version to move from.
 - **The pinned ref is a branch, not a version** (Unity). There is no fixed
   current surface, so there is no diff to take. Say that, name the ref, and stop
@@ -293,7 +293,7 @@ tagged.
 
 What this run needs is which SDK symbols the project calls, and where, at
 `file:line` precision. A stored health check already holds that map for the
-commit it ran on — the Report's `surface` field, one entry per XGS capability,
+commit it ran on — the Report's `surface` field, one entry per AGS capability,
 each carrying at least one `{ path, line }`
 ([report-schema.md](../references/report/report-schema.md) § Integration
 surface). Where one was stored for the commit you are on, it says where to look

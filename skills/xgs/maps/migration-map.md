@@ -2,13 +2,13 @@
 last-verified: 2026-05-26
 ---
 
-# XGS Skill Migration Map
+# AGS Skill Migration Map
 
 This map records the public skill consolidation.
 
 | Old entry point | New canonical entry point | Notes |
 | --- | --- | --- |
-| `/xgs` | `/xgs` | Unchanged and now owns deep XGS workflows. |
+| `/xgs` | `/xgs` | Unchanged and now owns deep AGS workflows. |
 | `/xgs-matchmaking ask` | `/xgs matchmaking ask` | Canonical router: `../capabilities/matchmaking/router.md`. |
 | `/xgs-matchmaking plan` | `/xgs matchmaking plan` | Plan-first gate remains required for build, tune, and change requests. |
 | `/xgs-matchmaking ruleset` | `/xgs matchmaking ruleset` | Native rules stay under `/xgs`; Extend override deployment remains `/xgs-extend`. |

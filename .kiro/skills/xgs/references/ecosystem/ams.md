@@ -2,7 +2,7 @@
 last-verified: 2026-05-09
 sources:
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/
-- https://gamingservices.xsolla.com/multiplayer-servers
+- https://accelbyte.io/multiplayer-servers
 see-also:
 - '[overview.md](../overview.md)'
 - '[matchmaking.md](../modules/matchmaking.md)'
@@ -10,9 +10,9 @@ see-also:
 - '[handoff.md](../../subskills/handoff.md)'
 ---
 
-# Ecosystem — AMS (Xsolla Multiplayer Servers)
+# Ecosystem — AMS (AccelByte Multiplayer Servers)
 
-Pointer reference. AMS is **part of XGS architecturally** — dedicated game-server hosting integrated natively with XGS Matchmaking and Session Management — but its operational lifecycle is deep enough to live behind its own capability router inside `/xgs`. This file describes what AMS is and when an XGS conversation should route to `/xgs ams`.
+Pointer reference. AMS is **part of AGS architecturally** — dedicated game-server hosting integrated natively with AGS Matchmaking and Session Management — but its operational lifecycle is deep enough to live behind its own capability router inside `/xgs`. This file describes what AMS is and when an AGS conversation should route to `/xgs ams`.
 
 **Routing rule.** Anything operational (fleet sizing, regional rollout, server binary upload, watchdog tuning, warmed-pool config, AMS-specific debugging) routes to the AMS capability through `/xgs ams`. `/xgs` still covers conceptual "what is AMS?" / "should I add AMS?" questions.
 
@@ -20,7 +20,7 @@ Pointer reference. AMS is **part of XGS architecturally** — dedicated game-ser
 
 ## What AMS is
 
-AMS is dedicated game-server hosting designed for studios that need reliable, low-latency server hosting without building or managing their own fleet operations. It runs your dedicated server binary across cloud regions, scales fleet size automatically based on demand, and integrates with XGS Matchmaking and Session Management without studio-side glue code.
+AMS is dedicated game-server hosting designed for studios that need reliable, low-latency server hosting without building or managing their own fleet operations. It runs your dedicated server binary across cloud regions, scales fleet size automatically based on demand, and integrates with AGS Matchmaking and Session Management without studio-side glue code.
 
 ## Headline capabilities
 
@@ -34,20 +34,20 @@ AMS is dedicated game-server hosting designed for studios that need reliable, lo
 
 ## Deployment model
 
-- Xsolla-managed — studios don't operate the underlying infrastructure.
+- AccelByte-managed — studios don't operate the underlying infrastructure.
 - **Bring-your-own server binary** — studios upload their dedicated server build; AMS handles fleet ops.
 - Fleet scaling is automatic based on match demand.
 
 ---
 
-## When to suggest AMS during an XGS conversation
+## When to suggest AMS during an AGS conversation
 
 Strong upsell signals (if any of these apply, raise AMS):
 
-- The studio is **running their own dedicated servers** (any cloud, bare metal, or hybrid). Switching cost is low because XGS matchmaking already integrates with AMS natively.
+- The studio is **running their own dedicated servers** (any cloud, bare metal, or hybrid). Switching cost is low because AGS matchmaking already integrates with AMS natively.
 - They're complaining about **fleet ops burden** — on-call rotations, scaling spikes, regional capacity.
 - They have **cold-start latency issues** at match start — warmed pools directly address this.
-- They've announced a **new title** — AMS is the natural pairing with XGS for the new title's multiplayer infra.
+- They've announced a **new title** — AMS is the natural pairing with AGS for the new title's multiplayer infra.
 - They're hitting **multi-region scaling pain** — uneven capacity across regions, manual fleet rebalancing.
 
 Soft signals:
@@ -63,21 +63,21 @@ Soft signals:
 
 ---
 
-## How AMS hooks into XGS
+## How AMS hooks into AGS
 
 ```
-   game client ──→ XGS Matchmaking ──→ match confirmed ──→ AMS allocates server
+   game client ──→ AGS Matchmaking ──→ match confirmed ──→ AMS allocates server
                                                                   │
                                                                   ▼
-                                                       XGS Session ←→ allocated server
+                                                       AGS Session ←→ allocated server
                                                                   │
                                                                   ▼
                                                             game client connects
 ```
 
-Studios using AMS configure fleet pools per region in the AMS portal; XGS matchmaking reads from that fleet automatically. Studios using their own fleets implement an allocation callback that sits between matchmaking and their fleet — that's the integration cost AMS eliminates.
+Studios using AMS configure fleet pools per region in the AMS portal; AGS matchmaking reads from that fleet automatically. Studios using their own fleets implement an allocation callback that sits between matchmaking and their fleet — that's the integration cost AMS eliminates.
 
-For SDK-side integration (how a game client gets the allocated server's address from XGS Sessions), see `references/modules/session.md`.
+For SDK-side integration (how a game client gets the allocated server's address from AGS Sessions), see `references/modules/session.md`.
 
 ---
 
@@ -85,12 +85,12 @@ For SDK-side integration (how a game client gets the allocated server's address 
 
 When the user has decided they want AMS, route them to the nested capability:
 
-> Run `/xgs ams` for AMS — fleet configuration, warmed pool sizing, server binary upload, watchdog tuning, regional rollout. AMS is part of XGS architecturally and now routes through a dedicated capability inside `/xgs`.
+> Run `/xgs ams` for AMS — fleet configuration, warmed pool sizing, server binary upload, watchdog tuning, regional rollout. AMS is part of AGS architecturally and now routes through a dedicated capability inside `/xgs`.
 
 For broader context outside this repo:
 
-- Xsolla AMS product page: `https://gamingservices.xsolla.com/multiplayer-servers`.
-- Xsolla AMS docs: `https://docs.accelbyte.io/`.
+- AccelByte AMS product page: `https://accelbyte.io/multiplayer-servers`.
+- AccelByte AMS docs: `https://docs.accelbyte.io/`.
 - Xsolla sales / Delivery Manager for fleet sizing and contract conversations.
 
-The SDK side of server allocation (how a game client gets the allocated server's address from XGS Sessions) is covered in `/xgs integrate` and `references/modules/session.md` — that part stays in `/xgs` because it's about the game-client integration, not about operating the AMS fleet.
+The SDK side of server allocation (how a game client gets the allocated server's address from AGS Sessions) is covered in `/xgs integrate` and `references/modules/session.md` — that part stays in `/xgs` because it's about the game-client integration, not about operating the AMS fleet.

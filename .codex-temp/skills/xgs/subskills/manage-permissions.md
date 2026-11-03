@@ -1,8 +1,8 @@
 ---
 name: xgs-manage-permissions
-description: Add, update, or delete IAM/OAuth client permissions on an existing XGS
+description: Add, update, or delete IAM/OAuth client permissions on an existing AGS
   client. Uses the authorization preflight to scope the exact resource/action and
-  environment, then applies the change via the XGS CLI or the XGS API MCP server under
+  environment, then applies the change via the AGS CLI or the AGS API MCP server under
   a confirmation gate. For first-time namespace/client bootstrap use connect-portal
   instead.
 allowed-tools: Read Bash Glob
@@ -20,17 +20,17 @@ see-also:
 - '[install-mcp.md](install-mcp.md)'
 ---
 
-# XGS IAM Client Permission Management
+# AGS IAM Client Permission Management
 
 Add, update, or remove permissions on an **existing** IAM/OAuth client. This is the operational CRUD path for client permissions — distinct from `connect-portal`, which sets a client's initial permissions while *creating* it during project bootstrap.
 
-Every change here is scoped by the authorization preflight first, then applied through a discover → confirm → execute → verify loop, using either the XGS CLI or the XGS API MCP server. This subskill **never widens permissions beyond what the user asked for** and **never mutates without explicit confirmation**.
+Every change here is scoped by the authorization preflight first, then applied through a discover → confirm → execute → verify loop, using either the AGS CLI or the AGS API MCP server. This subskill **never widens permissions beyond what the user asked for** and **never mutates without explicit confirmation**.
 
 ## Behavior Constraints
 
 <grounding_rules>
 
-Scope every change through `references/security/iam-authorization-preflight.md` before touching a client. Don't invent permission resource strings, action values, `groupId`s, or command/body shapes. Select the live tool using the shared `xsolla` policy, then discover the exact required resource/action and mutation operation from that tool — XGS API MCP `describe-apis`, or `ags describe` with generated help only as a fallback — not from memory or from another XGS version. For Public Cloud, map the resource to a permission group with `references/synthetic/public-cloud-client-permission-groups.md`; do not use that group model until environment detection resolves to Public Cloud.
+Scope every change through `references/security/iam-authorization-preflight.md` before touching a client. Don't invent permission resource strings, action values, `groupId`s, or command/body shapes. Select the live tool using the shared `xsolla` policy, then discover the exact required resource/action and mutation operation from that tool — AGS API MCP `describe-apis`, or `ags describe` with generated help only as a fallback — not from memory or from another AGS version. For Public Cloud, map the resource to a permission group with `references/synthetic/public-cloud-client-permission-groups.md`; do not use that group model until environment detection resolves to Public Cloud.
 
 If the exact mutation operation for the environment isn't exposed by the CLI or the MCP server, say so and route to the Admin Portal owner. Do not approximate a write you can't verify.
 
@@ -40,11 +40,11 @@ If the exact mutation operation for the environment isn't exposed by the CLI or 
 
 - `Read` for `references/security/iam-authorization-preflight.md`, `references/synthetic/public-cloud-client-permission-groups.md`, and `references/observe/cli-commands.md`.
 - `Glob` to locate project runtime config when the target namespace must come from a game project on disk.
-- `Bash` for the XGS CLI when it's installed and authenticated. Use read-only discovery (`ags describe` first, `--help` only as fallback, `ags iam clients get/list`, `ags iam client-config list-permissions`) freely; run state-changing commands only after showing the command/body and receiving explicit confirmation.
-- When the XGS API MCP server is configured for this environment, prefer its `search-apis` / `describe-apis` / `run-apis` tools for overlapping remote operations. Use the CLI when MCP is unavailable or lacks the required capability. Treat `run-apis` write operations (`POST` / `PUT` / `PATCH` / `DELETE`) as mutations under the same confirmation gate; the tool itself also prompts for consent.
+- `Bash` for the AGS CLI when it's installed and authenticated. Use read-only discovery (`ags describe` first, `--help` only as fallback, `ags iam clients get/list`, `ags iam client-config list-permissions`) freely; run state-changing commands only after showing the command/body and receiving explicit confirmation.
+- When the AGS API MCP server is configured for this environment, prefer its `search-apis` / `describe-apis` / `run-apis` tools for overlapping remote operations. Use the CLI when MCP is unavailable or lacks the required capability. Treat `run-apis` write operations (`POST` / `PUT` / `PATCH` / `DELETE`) as mutations under the same confirmation gate; the tool itself also prompts for consent.
 - After selecting a path, an authentication or authorization failure, missing consent, or required confirmation is a stop condition on that path. Do not switch tools to bypass it.
 - Don't read other subskills except when redirecting (see Error handling).
-- Don't write project files. This subskill changes XGS-side client state only.
+- Don't write project files. This subskill changes AGS-side client state only.
 
 </tool_usage_rules>
 
@@ -52,7 +52,7 @@ If the exact mutation operation for the environment isn't exposed by the CLI or 
 
 Before changing anything, confirm:
 
-1. Select the discovery + mutation path using the shared `xsolla` policy, then verify that path's availability and auth state. Prefer the XGS API MCP server for overlapping remote operations; use the XGS CLI (`ags --version`, `ags auth status`) only when MCP is unavailable or lacks the required capability. If the selected path has an auth, consent, or confirmation failure, stop on that path. If neither tool has the capability, route to `/xgs install-cli` or `/xgs install-mcp`, or hand the change to the Admin Portal owner, and stop.
+1. Select the discovery + mutation path using the shared `xsolla` policy, then verify that path's availability and auth state. Prefer the AGS API MCP server for overlapping remote operations; use the AGS CLI (`ags --version`, `ags auth status`) only when MCP is unavailable or lacks the required capability. If the selected path has an auth, consent, or confirmation failure, stop on that path. If neither tool has the capability, route to `/xgs install-cli` or `/xgs install-mcp`, or hand the change to the Admin Portal owner, and stop.
 2. The target **client ID** is known. If the user only describes the client ("my dedicated server client"), discover it read-only (`ags iam clients list --namespace <ns> --format json` or the MCP equivalent) and confirm which client before mutating.
 3. The target **namespace** is known. For game projects, derive it from project runtime config (Unreal `Config/DefaultEngine.ini`, Unity SDK config asset/json, Web/custom `.env`) before CLI defaults. For pure ops contexts, take it from explicit user input. If project config and CLI profile disagree, stop and report the mismatch.
 4. The **environment model** is resolved (Public Cloud vs Private Cloud / BYOC vs unknown) per the preflight, because it decides whether the change is expressed as a permission group or a free-form resource/action.
@@ -88,7 +88,7 @@ Permission change applied
   Client:           <client-id> (<public | confidential>)
   Operation:        <add | update | delete>
   Permission:       <resource [actions]>  |  <module / group / groupId / actions>
-  Path used:        <XGS CLI | XGS API MCP run-apis | Admin Portal handoff>
+  Path used:        <AGS CLI | AGS API MCP run-apis | Admin Portal handoff>
   Verified:         <yes — re-read client permissions | no | blocked>
 ```
 
@@ -121,8 +121,8 @@ Read `references/security/iam-authorization-preflight.md` and follow it to:
 - Classify the caller the permission is for (game client / game server / backend / trusted tool / web-admin) and confirm the client kind matches (server-side ⇒ confidential).
 - Detect the environment (Public Cloud vs Private Cloud / BYOC vs unknown). If unknown, report the missing evidence instead of guessing the format.
 - Discover the exact resource and action the change concerns through the selected path, rather than guessing the string:
-  - **XGS API MCP server** — `search-apis` / `describe-apis` for the operation and its auth requirements; preferred for overlapping remote discovery.
-  - **XGS CLI** — `ags describe <service> <resource> <method>`, generated `--help` only as fallback, and JSON output; use when MCP is unavailable or lacks the required capability.
+  - **AGS API MCP server** — `search-apis` / `describe-apis` for the operation and its auth requirements; preferred for overlapping remote discovery.
+  - **AGS CLI** — `ags describe <service> <resource> <method>`, generated `--help` only as fallback, and JSON output; use when MCP is unavailable or lacks the required capability.
 
 For Public Cloud, map the discovered resource to its permission group with `references/synthetic/public-cloud-client-permission-groups.md` (catalog command `ags iam client-config list-permissions --exclude-permissions false --output -`, endpoint `GET /iam/v3/admin/clientConfig/permissions`). The action bits are `1=CREATE 2=READ 4=UPDATE 8=DELETE`.
 
@@ -196,7 +196,7 @@ Skill: ✓ Applied. Re-read client abc123 — AMS:LOCALDS [CREATE] present.
          Client:       abc123 (confidential)
          Operation:    add
          Permission:   NAMESPACE:myteam-prod:AMS:LOCALDS [CREATE]
-         Path used:    XGS CLI
+         Path used:    AGS CLI
          Verified:     yes
 ```
 
@@ -240,10 +240,10 @@ Skill: Environment: Public Cloud (base URL on gamingservices.xsolla.com) ⇒ per
 ```
 User: /xgs manage-permissions — add a permission to client abc123.
 
-Skill: XGS CLI not installed and no XGS API MCP server configured for this environment.
+Skill: AGS CLI not installed and no AGS API MCP server configured for this environment.
 
        Run /xgs install-cli or /xgs install-mcp, or have your Admin Portal owner
-       add it manually. Once you tell me the XGS call this client needs to make,
+       add it manually. Once you tell me the AGS call this client needs to make,
        I can scope the exact resource/action (Private Cloud) or module/group
        (Public Cloud) for them to apply.
 ```

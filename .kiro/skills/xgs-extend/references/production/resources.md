@@ -16,7 +16,7 @@ see-also:
 
 ## Tune, don't guess
 
-Resource settings (CPU, memory, replica min/max) are per-app configuration in the XGS Admin Portal (app detail → resource configuration). `ags extend create-app`'s `--json` payload accepts `cpu.requestCPU` and `memory.requestMemory` as initial values at creation time — there are no `--cpu`/`--memory` flags on this or any other command; once the app exists, resource changes must be made in the Admin Portal or via the CSM API (the CLI has no "update resources" subcommand) — see `references/deploy/cli-commands.md`. To apply new resource settings, edit them in the Admin Portal or CSM API, then redeploy with `ags extend deploy-app` to pick up the new configuration.
+Resource settings (CPU, memory, replica min/max) are per-app configuration in the AGS Admin Portal (app detail → resource configuration). `ags extend create-app`'s `--json` payload accepts `cpu.requestCPU` and `memory.requestMemory` as initial values at creation time — there are no `--cpu`/`--memory` flags on this or any other command; once the app exists, resource changes must be made in the Admin Portal or via the CSM API (the CLI has no "update resources" subcommand) — see `references/deploy/cli-commands.md`. To apply new resource settings, edit them in the Admin Portal or CSM API, then redeploy with `ags extend deploy-app` to pick up the new configuration.
 
 Reference values for a Service Extension with DB access (use `references/init/resource-defaults.md` for the full per-pattern table):
 
@@ -40,7 +40,7 @@ Don't raise these numbers preemptively. Every millicore and MB you reserve is re
 ## Signals that say "bump CPU"
 
 - **High latency on sync handlers (Override).** Handler takes longer under load than under quiet conditions.
-- **CPU throttling metrics nonzero.** If XGS's metrics show your app hitting its CPU limit, you're throttled — the app is running slower than it would with more CPU.
+- **CPU throttling metrics nonzero.** If AGS's metrics show your app hitting its CPU limit, you're throttled — the app is running slower than it would with more CPU.
 - **Queue backup on Event Handlers.** Events arriving faster than you process them. Either bump CPU or bump replicas (usually replicas — Event Handlers parallelize well).
 
 ## Signals that say "bump replicas"
@@ -76,7 +76,7 @@ If you're brushing these ceilings, vertical scale has run out:
 
 ## Latency, specifically for Override
 
-Override latency = XGS call latency. Every millisecond you add to the override handler adds to the matchmaking call (or whichever XGS surface invokes it).
+Override latency = AGS call latency. Every millisecond you add to the override handler adds to the matchmaking call (or whichever AGS surface invokes it).
 
 Targets by percentile:
 
@@ -105,12 +105,12 @@ Hit the 60-replica ceiling or the per-replica max? Options in order of effort:
 1. **Optimize the hot path.** Profile. Common wins: eliminate redundant allocations, batch work that's currently per-request, cache lookups.
 2. **Move work off the critical path.** Override doing a database lookup per call? Cache it. Handler doing an external API call? Fire-and-forget to a Service Extension instead.
 3. **Split the app.** Two Override handlers in one app that have different resource profiles → two apps with independent scaling.
-4. **Rethink the pattern.** Some problems don't fit Override. An Override that needs 20 different external data sources probably belongs in a Service Extension that front-runs XGS.
+4. **Rethink the pattern.** Some problems don't fit Override. An Override that needs 20 different external data sources probably belongs in a Service Extension that front-runs AGS.
 
 ## What resource changes do NOT fix
 
 - **Correctness bugs.** More memory doesn't fix a handler that returns the wrong result.
-- **Intermittent external failures.** More CPU doesn't help when XGS's dependency flakes.
+- **Intermittent external failures.** More CPU doesn't help when AGS's dependency flakes.
 - **Credential / permission errors.** Bumping resources doesn't authorize you.
 - **Proto contract mismatches.** See `upgrade/breaking-changes.md`.
 

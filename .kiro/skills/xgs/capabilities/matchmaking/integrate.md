@@ -10,9 +10,9 @@ see-also:
 - '[unreal-verification.md](../../references/sdks/game-engine/unreal-verification.md)'
 ---
 
-# XGS Matchmaking — SDK Integrator
+# AGS Matchmaking — SDK Integrator
 
-Wire XGS Matchmaking into a game using the Unreal or Unity SDK. Covers QoS measurement, ticket submission, cancellation, match notification, session join, and travel/connect handling for the planned session outcome. When an approved `docs/xgs/matchmaking/*-plan.md` or a legacy matchmaking plan is referenced, execute that plan in project code. Otherwise, produce working code snippets the user can adapt.
+Wire AGS Matchmaking into a game using the Unreal or Unity SDK. Covers QoS measurement, ticket submission, cancellation, match notification, session join, and travel/connect handling for the planned session outcome. When an approved `docs/xgs/matchmaking/*-plan.md` or a legacy matchmaking plan is referenced, execute that plan in project code. Otherwise, produce working code snippets the user can adapt.
 
 ## Behavior Constraints
 
@@ -28,7 +28,7 @@ Wire XGS Matchmaking into a game using the Unreal or Unity SDK. Covers QoS measu
 - Follow the `/xgs generate-ui` Unreal Editor lifecycle in `../../xgs/references/sdks/game-engine/unreal/ui/generate-ui.md`: inspect existing Blueprint assets first only when using `Follow Project UI System`, patching an existing widget, or targeting an unknown widget container. For new UI with clear requirements, code/spec/backing-class preparation may happen before requiring the editor bridge; the bridge is still required for actual Blueprint generation or patching.
 - For visible Unreal UI changes (adding a button, screen, panel, widget, or patching an existing widget asset), prefer the `/xgs generate-ui` workflow. Do not hand-roll runtime widget insertion or repurpose an existing button as the first approach.
 - Runtime insertion is a fallback only. Use it only when AccelByteUITools cannot target the asset cleanly (for example, the destination panel is not named or patchable), and either the user approves that fallback or the user already asked for a code-only workaround. When using the fallback, explain why the Blueprint route was not used.
-- Use the namespace from project runtime config for XGS mutations and generated backend instructions. If CLI auth points at a different namespace, mention the mismatch only as a caution; do not switch away from project config unless the user explicitly asks.
+- Use the namespace from project runtime config for AGS mutations and generated backend instructions. If CLI auth points at a different namespace, mention the mismatch only as a caution; do not switch away from project config unless the user explicitly asks.
 - If the integration uses DS matchmaking with local DS, `server_name`, AMS Simulator, or local server registration, implementation is not complete after code/config changes. Final answers must use one of two local DS states: `configured but unverified` when code/config is prepared but `amssim` logs were not inspected, or when watchdog evidence exists without a post-ready claim attempt or equivalent portal/session evidence; or `claim verified` when watchdog evidence plus a post-ready claim attempt or equivalent portal/session evidence exists. Do not imply `amssim` logs alone prove full local DS claimability.
 - Use the game-flow completion vocabulary from `../../workflows/online-game-flow.md`: `Smoke-verified`, `Game-flow integrated`, and `Complete`. A backend smoke test is not a manual in-game path.
 
@@ -38,7 +38,7 @@ Wire XGS Matchmaking into a game using the Unreal or Unity SDK. Covers QoS measu
 
 - Use `Read` to read existing project files the user points to (e.g. a session settings header, a lobby manager class).
 - Use `Read` to read an approved `docs/xgs/matchmaking/*-plan.md` or referenced legacy matchmaking plan before reading SDK references when the user references a plan or exactly one plan exists.
-- Use `Bash` to check whether the XGS SDK is already installed: `find . -name "AccelByteUe4Sdk.uplugin" 2>/dev/null` (Unreal) or `find . -name "com.accelbyte.unity.sdk*" 2>/dev/null` (Unity).
+- Use `Bash` to check whether the AGS SDK is already installed: `find . -name "AccelByteUe4Sdk.uplugin" 2>/dev/null` (Unreal) or `find . -name "com.accelbyte.unity.sdk*" 2>/dev/null` (Unity).
 - Use `Edit` or `Write` to apply code changes for an approved plan, or to produce code snippets into project files when the user asks.
 - Do not run builds or package managers from this subskill — redirect to `/xgs install-sdk` if the SDK isn't installed.
 
@@ -49,7 +49,7 @@ Wire XGS Matchmaking into a game using the Unreal or Unity SDK. Covers QoS measu
 When executing an approved plan, end with:
 
 ```text
-XGS matchmaking integrated.
+AGS matchmaking integrated.
 
   Plan:           docs/xgs/matchmaking/<file>.md
   Integrated:     <where the feature is wired: UI entry, manager/class, widget/scene/prefab, config constant, session join/travel path>
@@ -62,7 +62,7 @@ XGS matchmaking integrated.
   Next step:      <single concrete command/action the user should run next>
 ```
 
-Do not wait for the user to ask "what's left?" after completing code/UI work. The final response must proactively name the integration points and the next step. If XGS backend config was drafted but not applied, say exactly which namespace/ruleset/pool remains. If verification was blocked by Live Coding, editor state, missing credentials, or missing backend config, say that plainly and make the next step the most useful unblocker. For visible UI changes, include the exact manual smoke test path because the agent cannot fully prove in-game visibility without a user/editor runtime test. Do not end with an open-ended question.
+Do not wait for the user to ask "what's left?" after completing code/UI work. The final response must proactively name the integration points and the next step. If AGS backend config was drafted but not applied, say exactly which namespace/ruleset/pool remains. If verification was blocked by Live Coding, editor state, missing credentials, or missing backend config, say that plainly and make the next step the most useful unblocker. For visible UI changes, include the exact manual smoke test path because the agent cannot fully prove in-game visibility without a user/editor runtime test. Do not end with an open-ended question.
 
 When no approved plan exists, produce working code snippets with:
 1. **QoS measurement** — measure region latencies before submitting a ticket.
@@ -71,7 +71,7 @@ When no approved plan exists, produce working code snippets with:
 4. **Ticket cancellation** — how to cancel if the player backs out.
 5. **Session join and travel/connect** — how to join the session created by the match and move the player into the resulting session/server/peer flow.
 
-For Unreal: C++ snippets with the Online Subsystem Xsolla Gaming Services API.
+For Unreal: C++ snippets with the Online Subsystem AccelByte API.
 For Unity: C# snippets with the `MatchmakingV2` namespace.
 
 After the snippets:
@@ -221,7 +221,7 @@ SessionInterface->JoinSession(0, NAME_GameSession, MatchResult);
 **Step A — QoS measurement**
 
 ```csharp
-using Xsolla.Api;
+using AccelByte.Api;
 using AccelByte.Core;
 
 QosManager qosManager = AccelByteSDK.GetClientRegistry().GetApi().GetQosManager();
@@ -355,6 +355,6 @@ Integration checklist:
 | Situation | Response |
 |---|---|
 | SDK not installed | Direct to `/xgs install-sdk`. Stop. |
-| User asks about a different engine (Godot, Roblox) | "The reference covers Unreal and Unity. For Godot/Roblox, see the XGS REST API docs at https://docs.accelbyte.io/ — matchmaking uses the `POST /v1/public/namespaces/{namespace}/tickets` endpoint (verify against the XGS API reference for the exact path)." |
+| User asks about a different engine (Godot, Roblox) | "The reference covers Unreal and Unity. For Godot/Roblox, see the AGS REST API docs at https://docs.accelbyte.io/ — matchmaking uses the `POST /v1/public/namespaces/{namespace}/tickets` endpoint (verify against the AGS API reference for the exact path)." |
 | User asks about the Extend Override match function wiring | "That's an Extend topic — the `match_function` field in the pool config points to the Override app. Run `/xgs-extend` for the override deployment lifecycle. The SDK integration for ticket submission is the same regardless." |
 | Match notification not firing | "Verify the Lobby websocket is connected before the ticket is submitted. The notification only arrives over the websocket, not via polling." |

@@ -2,7 +2,7 @@
 name: teammate-resource-signals-extend-app
 description: The signals `extend-app-check` looks for on one Extend app — what each
   fires on, which read settles it, what it is worth, and the public page behind every
-  claim about Xsolla. Read before Stage 3.
+  claim about AccelByte. Read before Stage 3.
 last-verified: 2026-10-09
 sources:
 - https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-lifecycle/
@@ -37,7 +37,7 @@ prints; a signal this file names and that table does not is refused at
 
 **Signal set bounded by:** the signals written into this file.
 
-No Xsolla index enumerates an Extend app's configuration obligations. The
+No AccelByte index enumerates an Extend app's configuration obligations. The
 pages below state them inside prose about how an app is created, scaled, scanned
 and paid for, so there is nothing to walk, and a clean result from this playbook
 means *none of these thirteen* rather than *nothing wrong with the app*
@@ -94,7 +94,7 @@ closed table can fire on. It is quoted under the finding it explains — the fai
 deployment, the app that is down — and the read is recorded either way, because a
 tool that never answered, a tool that answers `--help` without listing a `logs`
 command, and a container that printed nothing are three different facts — the
-middle one is `errored`, and the report tells the reader to update the XGS CLI.
+middle one is `errored`, and the report tells the reader to update the AGS CLI.
 
 `resource-limits list` is per environment and states no permission of its own. A
 403 from it is recorded as `unauthorized` and the ceiling is reported as unknown;
@@ -228,11 +228,11 @@ Whether another environment returns the two absent fields is not settled by one
 namespace; what is settled is that a run may not assume them. Read what came
 back, fire on what is there, and record the rest as unreadable.
 
-**Two numbers here are this playbook's, not Xsolla's.** The 45-image floor
+**Two numbers here are this playbook's, not AccelByte's.** The 45-image floor
 under `image-count-near-cap` and the equality tests under `cannot-scale` and
 `pinned-at-max-replica` are chosen here so the signals are runnable and so two
 runs on one app mean the same thing. A finding says the bar it crossed and whose
-bar it is. What Xsolla's own pages settle is what happens *at* the cap and
+bar it is. What AccelByte's own pages settle is what happens *at* the cap and
 what horizontal scaling does, and that is what the citation is for.
 
 **`pinned-at-max-replica` is point-in-time by definition.** `currentReplica` is
@@ -247,10 +247,10 @@ Every row whose Page column says `yes` makes a claim about how Extend behaves, s
 it carries the public page that states it. The bullets below are grouped by page
 rather than one per row, because one page settles several rows and every one of
 the twelve is named in the bullet that covers it. The one dash —
-`namespace-packing-estimate` — asserts nothing about Xsolla on its own: it is
+`namespace-packing-estimate` — asserts nothing about AccelByte on its own: it is
 a sum over the studio's own settings, cited through `evidence`. The arithmetic it
 uses *is* published, and the finding cites those pages in its own text; what it
-may not do is present the sum as a figure Xsolla states.
+may not do is present the sum as a figure AccelByte states.
 
 - **What a failed or timed-out app means, and what to do about it.**
   [extend-app-lifecycle](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-app-lifecycle/)
@@ -269,10 +269,10 @@ may not do is present the sum as a figure Xsolla states.
   what it means is stated on the notifications page below — "Downtime: If the app
   experiences any outages or downtime" — so a `deployment-down` finding cites
   that page for what *down* is, and the lifecycle page for nothing.
-- **Critical findings are scanned for, and surfaced, by XGS itself.**
+- **Critical findings are scanned for, and surfaced, by AGS itself.**
   [vulnerability-scanning](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/performance-and-security/vulnerability-scanning/):
-  "XGS scans each image immediately after upload, then runs periodic scans every
-  Sunday at 00:00 UTC", and "If XGS detects critical vulnerabilities in the
+  "AGS scans each image immediately after upload, then runs periodic scans every
+  Sunday at 00:00 UTC", and "If AGS detects critical vulnerabilities in the
   current (latest deployed) image of an Extend app, a banner appears at the top of
   the app's details page." The severity table on that page is what `CRITICAL`
   means — "vulnerabilities could lead to a complete system compromise. Immediate
@@ -313,13 +313,13 @@ may not do is present the sum as a figure Xsolla states.
   "Downtime: If the app experiences any outages or downtime, you'll receive an
   email alert", and the three options are "All", "Down Status" and "Image
   Vulnerability". That is `no-alert-subscribers` — an empty list means the two
-  alerts XGS already produces reach no one. `low`, because nothing is broken; it
+  alerts AGS already produces reach no one. `low`, because nothing is broken; it
   is worth saying because the app's own monitoring is switched off by omission
   rather than by choice.
 - **At the image cap the oldest image is replaced, silently.**
   [extend-usage-limits](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-usage-limits/):
-  "Up to 100 images can be uploaded for each Extend App by XGS Private Cloud
-  customers, and up to 50 images can be uploaded by XGS Public Cloud customers.
+  "Up to 100 images can be uploaded for each Extend App by AGS Private Cloud
+  customers, and up to 50 images can be uploaded by AGS Public Cloud customers.
   When this limit is reached, the oldest image will be replaced with the new one."
   That sentence is what `image-count-near-cap` cites, and it is worth reading
   carefully before writing the finding: nothing fails at the cap, and an upload is

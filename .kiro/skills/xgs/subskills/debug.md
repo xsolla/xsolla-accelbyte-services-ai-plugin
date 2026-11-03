@@ -1,9 +1,9 @@
 ---
 name: xgs-debug
-description: 'Run a game / app locally against XGS and trace integration failures:
+description: 'Run a game / app locally against AGS and trace integration failures:
   auth errors, lobby disconnects, matchmaking timeouts, store call failures, etc.
   Use when something is broken during local dev and the user needs to narrow down
-  whether it''s their code, the SDK, or XGS-side.'
+  whether it''s their code, the SDK, or AGS-side.'
 allowed-tools: Read Bash Glob Edit Write
 model: sonnet
 last-verified: 2026-06-24
@@ -22,9 +22,9 @@ see-also:
 - '[observe.md](observe.md)'
 ---
 
-# XGS Local Debug
+# AGS Local Debug
 
-Diagnose a failing XGS integration by running the game / app locally, watching what happens, and narrowing the failure to: client-side code, SDK config, IAM client setup, namespace state, or XGS-side incident.
+Diagnose a failing AGS integration by running the game / app locally, watching what happens, and narrowing the failure to: client-side code, SDK config, IAM client setup, namespace state, or AGS-side incident.
 
 This subskill **does** make changes (apply fixes, edit configs, run binaries). Compared to `subskills/doctor.md` which is read-only diagnosis, `debug` is the place where fixes get applied.
 
@@ -37,7 +37,7 @@ Diagnosis trees trace to:
 - `references/debug/auth-failures.md` for auth issues.
 - `references/debug/lobby-disconnects.md` for lobby connection issues.
 - `references/debug/matchmaking-timeouts.md` for match-formation issues.
-- `references/security/iam-authorization-preflight.md` for caller type, token source, IAM client kind, XGS CLI permission discovery, and missing-permission diagnosis.
+- `references/security/iam-authorization-preflight.md` for caller type, token source, IAM client kind, AGS CLI permission discovery, and missing-permission diagnosis.
 - `references/reliability/5xx-diagnosis.md` for **any** unexplained `5xx` response, regardless of which endpoint returned it. Read this before stating a cause — a 5xx identifies a failure class, not a root cause. Gather the evidence checklist there (endpoint, method, response body, request/trace ID, timestamp, namespace, deployment model, logs) before hypothesizing, and recommend Xsolla Support before presenting any unconfirmed hypothesis.
 - `references/modules/legal.md` for GDPR / account-deletion / data-portability work specifically. Confirm the deployment model before diagnosing — this module is not supported on Public Cloud at all.
 
@@ -47,11 +47,11 @@ Don't fabricate error signatures or make up causes. When something doesn't fit a
 
 <tool_usage_rules>
 
-- `Bash` to run / build the game-or-app, tail logs, hit XGS endpoints with `curl` for testing, run the XGS CLI for read-only namespace queries.
+- `Bash` to run / build the game-or-app, tail logs, hit AGS endpoints with `curl` for testing, run the AGS CLI for read-only namespace queries.
 - `Read` the relevant `references/debug/<topic>.md`.
 - `Edit` / `Write` for fixes — show diffs first.
 - `Glob` for finding logs and config files.
-- Follow `references/observe/cli-commands.md#rules-of-engagement-for-llms` for XGS CLI discovery and JSON output.
+- Follow `references/observe/cli-commands.md#rules-of-engagement-for-llms` for AGS CLI discovery and JSON output.
 
 </tool_usage_rules>
 
@@ -72,7 +72,7 @@ Edits user code and config. Specifically:
 
 - For each candidate fix, show the diff and confirm with the user before applying.
 - Don't restart / kill long-running processes (game servers, dev servers) without confirmation.
-- If a fix is a permission change on an existing, correctly-typed IAM client, tell the user `/xgs manage-permissions` can apply it and route there. If a fix changes the IAM client kind, creates a client, or edits `.env`, route to `/xgs connect-portal`. Either way, advise and confirm before changing XGS state.
+- If a fix is a permission change on an existing, correctly-typed IAM client, tell the user `/xgs manage-permissions` can apply it and route there. If a fix changes the IAM client kind, creates a client, or edits `.env`, route to `/xgs connect-portal`. Either way, advise and confirm before changing AGS state.
 
 </action_safety>
 
@@ -145,20 +145,20 @@ Pick a starting reference:
 
 Apply the reference's diagnosis tree to the user's specific symptom. Generate hypotheses, test each, capture evidence.
 
-For auth/login failures after SDK install and code integration are complete, classify backend configuration before editing code again. In particular, if login code compiles and runtime login returns HTTP 400 `invalid_request`, check IAM client kind, namespace, and whether the attempted login method is enabled/implemented via XGS CLI read-only discovery. If the backend setting is missing or unclear, route to `/xgs connect-portal`; do not keep adding client-side error guards as the main fix.
+For auth/login failures after SDK install and code integration are complete, classify backend configuration before editing code again. In particular, if login code compiles and runtime login returns HTTP 400 `invalid_request`, check IAM client kind, namespace, and whether the attempted login method is enabled/implemented via AGS CLI read-only discovery. If the backend setting is missing or unclear, route to `/xgs connect-portal`; do not keep adding client-side error guards as the main fix.
 
-For permission-shaped failures after login succeeds, run the authorization preflight before editing code. Identify caller type, token source, IAM client type, exact SDK method or REST endpoint, and secondary calls. Use XGS CLI discovery to query the generated command/API permission when exposed. If the client is the right kind but lacks the permission, tell the user you can add it via `/xgs manage-permissions` and route there instead of retrying code changes. If the client *kind* is wrong (e.g. a public client doing server-side work), route to `/xgs connect-portal`. Don't reflexively add a permission to fix a wrong-client-kind problem.
+For permission-shaped failures after login succeeds, run the authorization preflight before editing code. Identify caller type, token source, IAM client type, exact SDK method or REST endpoint, and secondary calls. Use AGS CLI discovery to query the generated command/API permission when exposed. If the client is the right kind but lacks the permission, tell the user you can add it via `/xgs manage-permissions` and route there instead of retrying code changes. If the client *kind* is wrong (e.g. a public client doing server-side work), route to `/xgs connect-portal`. Don't reflexively add a permission to fix a wrong-client-kind problem.
 
-For leaderboard, ranking, friends, party, or session UI that only shows `userId` when it should show display name, treat the display-name/profile lookup as a separate XGS call. Verify that the code actually performs the lookup and that the caller has permission for that lookup; do not assume leaderboard/query permission also covers profile enrichment.
+For leaderboard, ranking, friends, party, or session UI that only shows `userId` when it should show display name, treat the display-name/profile lookup as a separate AGS call. Verify that the code actually performs the lookup and that the caller has permission for that lookup; do not assume leaderboard/query permission also covers profile enrichment.
 
 Common testing patterns:
 
 - **Decode the JWT** — `echo "<token>" | cut -d. -f2 | base64 -d` (Linux) or `base64 -D` (macOS) to see the namespace, scope, exp claims.
-- **Hit an XGS endpoint with curl** — bypass the SDK to confirm whether the failure is SDK-side or XGS-side.
+- **Hit an AGS endpoint with curl** — bypass the SDK to confirm whether the failure is SDK-side or AGS-side.
 - **Tail logs** during a reproducer run.
 - **Use the CLI** to confirm namespace / IAM client state matches what the SDK is sending.
 - **Use CLI command discovery** — `ags describe iam`, `ags describe iam clients list`, and generated read-only IAM/login-method queries with `--format json`.
-- **Use CLI permission discovery** — start from the planned XGS service/resource/method, run `ags describe` first, use generated command help only as a fallback, and capture the required permission when the current CLI exposes it.
+- **Use CLI permission discovery** — start from the planned AGS service/resource/method, run `ags describe` first, use generated command help only as a fallback, and capture the required permission when the current CLI exposes it.
 
 ### Step 4: Apply the fix
 
@@ -261,5 +261,5 @@ Skill: Evidence:    No background-foreground reconnect logic.
 - **Symptom is intermittent / can't reproduce** — route to `subskills/observe.md` to look at namespace-level events; without a reproducer, debugging is observation rather than fix-and-verify.
 - **A permission is missing on an existing, correctly-typed client** — let the user know `/xgs manage-permissions` can add or update it, and route there.
 - **Fix exceeds local debug scope** (e.g. an IAM client kind or login method needs to change) — route to `/xgs connect-portal`.
-- **Xsolla-side incident suspected** — check Xsolla support channels or the Admin Portal for incident notifications; open a support ticket if confirmed.
+- **AccelByte-side incident suspected** — check Xsolla support channels or the Admin Portal for incident notifications; open a support ticket if confirmed.
 - **User insists the cause is something the diagnosis doesn't support** — surface the inconsistency. Don't apply a fix you can't justify.

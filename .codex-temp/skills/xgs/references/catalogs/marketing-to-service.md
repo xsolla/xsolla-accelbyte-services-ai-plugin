@@ -15,7 +15,7 @@ see-also:
 
 # Catalog — Marketing Names ↔ Service Names
 
-The customer-facing XGS docs (`docs.accelbyte.io/gaming-services/modules/...`) group functionality under marketing names like **Foundations / Online / Multiplayer**, with subcategories like **Identity & Access**, **Wallets & Payments**, **Parties & Presence**.
+The customer-facing AGS docs (`docs.accelbyte.io/gaming-services/modules/...`) group functionality under marketing names like **Foundations / Online / Multiplayer**, with subcategories like **Identity & Access**, **Wallets & Payments**, **Parties & Presence**.
 
 The actual REST/OpenAPI surface — and the code Extend SDKs (Go / Python / C# / Java) and the upcoming Game Engine SDK rewrites are generated from — uses **service names** like `iam`, `platform`, `lobby`, `session`. These are the filenames in [`accelbyte-go-sdk/spec/`](https://github.com/AccelByte/accelbyte-go-sdk/tree/main/spec) and the URL prefixes you see in the API Explorer.
 
@@ -26,13 +26,13 @@ This catalog is the canonical translation table. Use it whenever a user asks "wh
 ## Notes on the source-of-truth conventions
 
 - **Marketing taxonomy** is taken from the live left-nav at [docs.accelbyte.io/gaming-services/modules/](https://docs.accelbyte.io/gaming-services/modules/).
-- **Service name** is the spec filename (and the URL prefix). It is the canonical name used by the SDKs and by the Xsolla engineering org.
+- **Service name** is the spec filename (and the URL prefix). It is the canonical name used by the SDKs and by the AccelByte engineering org.
 - **Spec title** comes from `info.title` inside each spec JSON. Strip the leading `justice-` and trailing `-service` — those are legacy/internal naming and do not appear in any customer-facing surface.
 - **Spec description** is `info.description`, first line.
 - **External docs URL** (where present) is `externalDocs.url` in the spec.
 - The API Explorer page lists the spec JSON URLs alphabetically. A few API Explorer-only groupings (e.g. **Reporting & Moderation**) do not match the docs taxonomy and are listed separately at the bottom.
 
-> ⚠ **Naming gotcha:** `social.json` is **not** a "Social" service. Its `info.title` is `justice-statistics-service` and its endpoints live under `/social/...` for legacy reasons. Treat it as the **Statistics** service with the URL/filename `social`. This is the single biggest naming trap in the XGS surface.
+> ⚠ **Naming gotcha:** `social.json` is **not** a "Social" service. Its `info.title` is `justice-statistics-service` and its endpoints live under `/social/...` for legacy reasons. Treat it as the **Statistics** service with the URL/filename `social`. This is the single biggest naming trap in the AGS surface.
 
 > ⚠ **Naming gotcha:** `lobby.json` is one big spec that backs **Friends**, **Presence**, **Parties & Presence**, **Multiplayer Notifications**, and **Player Blocks** all at once. Do not assume one subcategory ↔ one spec.
 
@@ -47,7 +47,7 @@ This catalog is the canonical translation table. Use it whenever a user asks "wh
 | **Identity & Access** | `iam` | `justice-iam-service` (→ **IAM**) | Accounts, OAuth 2.0, namespaces, authentication, authorization, roles & permissions, account linking, ban management. The single biggest service in the surface. |
 | Identity & Access (auxiliary) | `gdpr` | `justice-gdpr-service` (→ **GDPR**) | Player data export & erasure under Identity & Access in some doc cuts; under Legal & Privacy in others. Exposed in both. |
 | Identity & Access (auxiliary) | `basic` | `justice-basic-service` (→ **Basic**) | User profiles, namespace configs, country groups, file storage. Shared by IAM-adjacent flows. |
-| **Game Analytics** | `gametelemetry` | `Analytics Game Telemetry` (→ **Game Telemetry**) | Event ingestion endpoints, the API surface behind the XGS Analytics dashboards. |
+| **Game Analytics** | `gametelemetry` | `Analytics Game Telemetry` (→ **Game Telemetry**) | Event ingestion endpoints, the API surface behind the AGS Analytics dashboards. |
 | **Legal & Privacy** | `legal` | `justice-legal-service` (→ **Legal**) | Legal agreements (ToS, EULA, Privacy Policy), age gate config. |
 | Legal & Privacy (auxiliary) | `gdpr` | `justice-gdpr-service` (→ **GDPR**) | GDPR / CCPA data portability and erasure. |
 | **Tools & Utilities** | `loginqueue` | `justice-login-queue-service` (→ **Login Queue**) | Player traffic queueing during peak load. |
@@ -82,22 +82,22 @@ This catalog is the canonical translation table. Use it whenever a user asks "wh
 | **Guilds & Clans** | `group` | `justice-group-service` (→ **Group**) | Player groups (used to back the Guilds & Clans feature). |
 | **Matchmaking** | `match2` | `Justice Match Service v2` (→ **Match v2**) | Rule-based matchmaking, ticket lifecycle, backfill. The `2` reflects the v2 generation; the v1 matchmaking service is deprecated and not in the public spec list. Deep matchmaking work routes through `/xgs matchmaking`. |
 | **Multiplayer Notifications** | `lobby` | (→ **Lobby**) | Client and server notifications run through the Lobby + DS Hub websockets. |
-| **Multiplayer Servers** | `ams` | `fleet-commander` (→ **AMS / Fleet Commander**) | Xsolla Multiplayer Servers — fleet management, dedicated server lifecycle. The spec title is `fleet-commander` (the control component). The product name is **AMS**. Deep AMS work routes through `/xgs ams`. |
+| **Multiplayer Servers** | `ams` | `fleet-commander` (→ **AMS / Fleet Commander**) | AccelByte Multiplayer Servers — fleet management, dedicated server lifecycle. The spec title is `fleet-commander` (the control component). The product name is **AMS**. Deep AMS work routes through `/xgs ams`. |
 | **Parties & Presence** | `lobby` | (→ **Lobby**) | Party lifecycle, party invites, presence. Same spec as Friends. |
 | **Peer-to-Peer** | `session` | `justice-session-service` (→ **Session**) | P2P matches are modeled as P2P sessions in the Session service; there is no standalone P2P spec. |
 | **Session** | `session` | `justice-session-service` (→ **Session**) | Game session lifecycle, server allocation, reconnection, persistent sessions. |
 | Session (auxiliary) | `sessionhistory` | `justice-session-history-service` (→ **Session History**) | Read-only history of matchmaking tickets and session telemetry (only 2 endpoints; very narrow). |
 
-## Xsolla Intelligence Service (AIS)
+## AccelByte Intelligence Service (AIS)
 
-AIS is a top-level peer module, not a Foundations / Online / Multiplayer subcategory. AIS is **only available to existing customers** — for new customers, Xsolla directs analytics needs to XGS Analytics (`gametelemetry`) instead.
+AIS is a top-level peer module, not a Foundations / Online / Multiplayer subcategory. AIS is **only available to existing customers** — for new customers, AccelByte directs analytics needs to AGS Analytics (`gametelemetry`) instead.
 
 | Subcategory | Primary services (spec filename) | Notes |
 |---|---|---|
 | AIS Dashboard | (no public REST spec) | Out-of-box dashboards in the Admin Portal and Grafana. |
-| AIS Data Warehouse | (no public REST spec) | Single-tenant data warehouse; consumption is via Snowflake / Redshift / S3 connectors, not via an XGS-public REST API. |
-| AIS Data Connector | (no public REST spec) | Configuration-driven; same pipeline pattern as XGS Analytics' Data Connector V2. |
-| AIS Infrastructure / Custom Dashboard | (no public REST spec) | Operated by Xsolla; customers do not call REST endpoints directly. |
+| AIS Data Warehouse | (no public REST spec) | Single-tenant data warehouse; consumption is via Snowflake / Redshift / S3 connectors, not via an AGS-public REST API. |
+| AIS Data Connector | (no public REST spec) | Configuration-driven; same pipeline pattern as AGS Analytics' Data Connector V2. |
+| AIS Infrastructure / Custom Dashboard | (no public REST spec) | Operated by AccelByte; customers do not call REST endpoints directly. |
 
 ## API Explorer-only groupings (no docs-taxonomy equivalent)
 
@@ -107,7 +107,7 @@ The API Explorer page (`docs.accelbyte.io/api-explorer`) renders some additional
 |---|---|---|
 | **Reporting** _(also labelled 'Reporting & Moderation' in some UI views)_ | `reporting` (`justice-reporting-service`) — player-on-player reports, automated moderation actions. Adjacent moderation features land in `iam` (bans, sanctions), `chat` (chat moderation hooks), and the **Profanity Filter** under Foundations → Tools & Utilities. | No single subcategory. The Reporting service has no module page; the moderation surface is split across IAM (bans / sanctions), Chat (chat moderation), and Tools & Utilities (profanity filter). |
 
-If a user asks specifically about `reporting.json` or "the Reporting service", the answer is: it's a real service (`reporting`, title `justice-reporting-service`) that handles player-submitted reports and moderation workflows, but Xsolla does not publish a top-level module page for it; it is grouped into a sidebar bucket on the API Explorer alongside IAM-driven moderation features.
+If a user asks specifically about `reporting.json` or "the Reporting service", the answer is: it's a real service (`reporting`, title `justice-reporting-service`) that handles player-submitted reports and moderation workflows, but AccelByte does not publish a top-level module page for it; it is grouped into a sidebar bucket on the API Explorer alongside IAM-driven moderation features.
 
 ---
 

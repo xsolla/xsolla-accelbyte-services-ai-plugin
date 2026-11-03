@@ -15,7 +15,7 @@ This reference was verified against AMS Simulator 1.41.765.2026.March.30.f48b5c8
 ## Rules That Prevent Confusion
 
 - `-dsid` must use a simulator-provided `ds_<uuid>` value. Do not use a friendly local server name as `-dsid`.
-- `ServerName` / `server_name` is for XGS local-server claim targeting, not watchdog identity.
+- `ServerName` / `server_name` is for AGS local-server claim targeting, not watchdog identity.
 - `amssim run --configPath <file>` is the config-file flag. Do not use `--config`.
 - `amssim run` creates `config.json` if it is missing.
 - `amssim ds status` is the first truth check after launching the DS.
@@ -76,7 +76,7 @@ The server command should include:
 
 DDC is not an AMS product requirement. Use this only when `UnrealEditor-Cmd.exe` crashes before map load because the default DDC or Zen cache is invalid or unwritable. Retry with `-DDC=NoZenLocalFallback -LocalDataCachePath=Saved/DDC` and report that as an environment fallback, not a product requirement.
 
-Configure the server-side XGS credentials in `Config/DefaultEngine.ini` instead of passing them on the command line:
+Configure the server-side AGS credentials in `Config/DefaultEngine.ini` instead of passing them on the command line:
 
 ```ini
 [/Script/AccelByteUe4Sdk.AccelByteServerSettings]
@@ -86,12 +86,12 @@ Namespace=<game-namespace>
 PublisherNamespace=<publisher-namespace>
 ; nosemgrep: detect-insecure-http -- OAuth loopback redirect URI is local-only and required by the client flow.
 RedirectURI="http://127.0.0.1"
-BaseUrl="https://<xgs-environment-host>"
+BaseUrl="https://<ags-environment-host>"
 ```
 
 Prefer ignored local config or environment-specific config handling for server secrets. `DefaultEngine.ini` is acceptable only when the project treats the value as local and ignored. Command-line credentials are easy to leak through process listings, terminal history, logs, and copied launch commands. Never commit real secrets into a public repository.
 
-The Unreal SDK accepts AMS values from command-line switches. Known accepted forms include `-watchdog_url=...` / `-WatchdogUrl=...` and `-dsid=...`. Missing DS ID should produce a log that asks for `-dsid=${dsid}` or the Xsolla DS ID switch.
+The Unreal SDK accepts AMS values from command-line switches. Known accepted forms include `-watchdog_url=...` / `-WatchdogUrl=...` and `-dsid=...`. Missing DS ID should produce a log that asks for `-dsid=${dsid}` or the AccelByte DS ID switch.
 
 ## Ordered Diagnosis
 
@@ -99,7 +99,7 @@ When local AMS testing fails, diagnose in this order:
 
 1. **Simulator running**: `amssim run` is still open, shows `Ready to accept local DS`, and `info` shows the expected watchdog URL.
 2. **Valid DS launch args**: Unreal server command includes `-server`, `-dsid=ds_<uuid>`, `-watchdog_url=...`, and `-port` if the project needs it.
-3. **Server XGS config**: `Config/DefaultEngine.ini` has valid `[/Script/AccelByteUe4Sdk.AccelByteServerSettings]` values for base URL, namespace, publisher namespace, confidential client ID, and secret. A public game client ID is not enough for the DS.
+3. **Server AGS config**: `Config/DefaultEngine.ini` has valid `[/Script/AccelByteUe4Sdk.AccelByteServerSettings]` values for base URL, namespace, publisher namespace, confidential client ID, and secret. A public game client ID is not enough for the DS.
 4. **SDK AMS enabled**: `bServerUseAMS=True` is loaded by the server process.
 5. **Watchdog connection**: `amssim ds status` reports a connected DS.
 6. **Ready signal and DS Hub path**: only after the DS is connected, confirm DS Hub/session registration and `SendServerReady()` or auto-ready behavior. If DS Hub returns 404 or another backend error before ready, stop and report `watchdog connected; ready path blocked by DS Hub; claim/travel not verified`.
@@ -128,7 +128,7 @@ Common interpretations:
 | Signal | Likely Cause |
 |---|---|
 | `DS Id is not defined` | Missing or malformed `-dsid`; use the `ds_<uuid>` printed by `amssim`. |
-| `no connected dedicated server` in `amssim` | DS never completed watchdog connection; check DS ID, watchdog URL, stale server processes, and server XGS config. |
+| `no connected dedicated server` in `amssim` | DS never completed watchdog connection; check DS ID, watchdog URL, stale server processes, and server AGS config. |
 | Invalid OAuth URL such as `/iam/v3/oauth/token` | Base URL is missing or not loaded by the server process. |
 | `Failed to authenticate server` / `LoginWithClientCredentials` failure | Server client credentials are missing, wrong, public-client credentials were used, or namespace/base URL is wrong. |
 | WebSocket close `1006` | Watchdog connection opened but closed abnormally; inspect surrounding auth/config and AMS logs before assuming ready/heartbeat code is wrong. |

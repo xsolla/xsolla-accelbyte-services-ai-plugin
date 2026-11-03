@@ -1,11 +1,11 @@
 ---
 name: teammate
-description: "Use when the user wants an AI colleague for their Xsolla integration — a health check of an XGS-integrated repo (incomplete integrations, deprecated APIs, auth-token safety, error resilience, cross-referenced against the live namespace when credentials are present), what an engine SDK upgrade would break, whether one AMS fleet or Extend app is sized right ('check my AMS or Extend app CPU and memory usage and advise the optimal settings'), whether one named AMS fleet is configured and running well ('check my prod-eu fleet', 'are our fleets ready for launch'), whether one named Extend app is healthy ('is my matchmaking-override app healthy', 'check my Extend app before we go live'), why one dedicated server or one Extend deployment stopped ('why did server ds-01j2 die', 'my app went down after the last deploy'), wants a document kept in the studio's memory ('remember this technical design'), or asks what the teammate can do. Umbrella router for the dev and liveops teammate personas; routes to exactly one subskill per invocation."
+description: "Use when the user wants an AI colleague for their AccelByte or Xsolla integration — a health check of an AGS-integrated repo (incomplete integrations, deprecated APIs, auth-token safety, error resilience, cross-referenced against the live namespace when credentials are present), what an engine SDK upgrade would break, whether one AMS fleet or Extend app is sized right ('check my AMS or Extend app CPU and memory usage and advise the optimal settings'), whether one named AMS fleet is configured and running well ('check my prod-eu fleet', 'are our fleets ready for launch'), whether one named Extend app is healthy ('is my matchmaking-override app healthy', 'check my Extend app before we go live'), why one dedicated server or one Extend deployment stopped ('why did server ds-01j2 die', 'my app went down after the last deploy'), wants a document kept in the studio's memory ('remember this technical design'), or asks what the teammate can do. Umbrella router for the dev and liveops teammate personas; routes to exactly one subskill per invocation."
 ---
 
 # Teammate
 
-An AI colleague for a studio's Xsolla integration. This file is the single
+An AI colleague for a studio's AccelByte integration. This file is the single
 entry point and router: it reads the invocation, picks **exactly one** subskill,
 hands control to it, and otherwise stays out of the way. Personas are subskill
 families — **dev** first, **liveops** later — under this one umbrella so a
@@ -53,11 +53,11 @@ procedure is not a use, and adds nothing.
 
 | # | Subskill | Route when the user… |
 |---|---|---|
-| 1 | [`subskills/health-check.md`](subskills/health-check.md) | wants their Xsolla-integrated repo scanned — "check my integration", "is my XGS setup healthy", "any deprecated APIs / unsafe token handling". |
+| 1 | [`subskills/health-check.md`](subskills/health-check.md) | wants their AccelByte-integrated repo scanned — "check my integration", "is my AGS setup healthy", "any deprecated APIs / unsafe token handling". |
 | 2 | [`subskills/upgrade-check.md`](subskills/upgrade-check.md) | names a version bump of the engine SDK — "what breaks if we move to X", "we're two versions behind, what's the cost", "is this upgrade safe". |
 | 3 | [`subskills/sizing-check.md`](subskills/sizing-check.md) | asks what one named AMS fleet or Extend app should be set to — "check my AMS/Extend app CPU and memory usage and advise the optimal settings", "is this app over-provisioned", "what buffer should this fleet run". One named thing, not a repo. |
 | 4 | [`subskills/remember.md`](subskills/remember.md) | hands over a document to keep — a technical design, a milestone plan, meeting notes, a postmortem, a spec. "remember this", "ingest our plan", "add these notes to memory". It writes one record and stops; it does not scan and does not summarise. |
-| 5 | [`subskills/ask.md`](subskills/ask.md) | asks what the teammate is or can do, asks what the team keeps getting wrong across past scans, asks what this project already uses — "which Xsolla services do we call" — or the intent isn't yet a concrete scan. Explain, answer from a stored scan, and route; it reads what is stored and never scans, so a question that needs a fresh read goes to row 1. |
+| 5 | [`subskills/ask.md`](subskills/ask.md) | asks what the teammate is or can do, asks what the team keeps getting wrong across past scans, asks what this project already uses — "which AccelByte services do we call" — or the intent isn't yet a concrete scan. Explain, answer from a stored scan, and route; it reads what is stored and never scans, so a question that needs a fresh read goes to row 1. |
 | 6 | [`subskills/fleet-check.md`](subskills/fleet-check.md) | asks whether one named AMS fleet is set up right or running well — "check my prod-eu fleet", "are our fleets ready for launch", "are servers on this fleet crashing". Configuration, image and artifact hygiene, the crash picture from history, and min/max/buffer for one fleet. Row 3 owns the bare sizing question about a fleet; this row owns the rest of it. |
 | 7 | [`subskills/extend-app-check.md`](subskills/extend-app-check.md) | asks whether one named Extend app is healthy or safe to ship — "is my matchmaking-override app healthy", "check my Extend app before we go live", "why is my Extend app not running", "is our Extend app image safe". State, last deployments, image scan results, configuration drift, debug and alert hygiene, and CPU, memory and replicas for one app. Row 3 owns the bare sizing question about an app; this row owns the rest of it. |
 | 8 | [`subskills/why-did-it-die.md`](subskills/why-did-it-die.md) | asks why one thing that was running stopped — "server ds-01j2 died at 14:20, why", "my party-eh app went down after the last deploy, what happened", "why did this deployment fail", "what killed this dedicated server". One AMS dedicated server or one Extend deployment: the timeline first, then the causes that can be grounded, then the log or artifact that settles the rest. Row 7's "why is my Extend app not running" is the state it is in **now**, and stays there; this row is for one named thing that already stopped and the timeline behind it. |
@@ -76,7 +76,7 @@ the first one. It holds the gate, the two limits, and the three reads a nudge
 may rest on;
 [nudge-library.md](references/nudge-library.md) holds the closed set of rules a
 nudge may be drawn from, and the public page behind each rule that says
-something about Xsolla.
+something about AccelByte.
 
 Three things this file decides, so they are stated here rather than left to the
 subskill: a nudge never displaces or delays the answer, never lands on a
@@ -92,7 +92,7 @@ just done already produced, or it does not match.
   mechanically by `report_tool.ts validate`
   ([report-schema.md](references/report/report-schema.md)), not left to
   discipline.
-- A citation comes from the authoritative Xsolla source that owns the fact —
+- A citation comes from the authoritative AccelByte source that owns the fact —
   deprecations from the Extend SDK MCP, best-practices from the module docs
   ([grounding-sources.md](references/grounding-sources.md)) — queried at scan time,
   never a hand-curated copy.
@@ -102,7 +102,7 @@ just done already produced, or it does not match.
   (`wiki_search` / `wiki_read` / `wiki_read_source` / `wiki_list`) are a
   **separate surface that fails separately**, and your studio's own pages
   (`wiki_studio_*`) are a third — so ask which toolsets answer, never whether a
-  server is up. Only the four bare names reach Xsolla's global documentation,
+  server is up. Only the four bare names reach AccelByte's global documentation,
   and only that corpus grounds a finding
   ([grounding-rules.md](references/grounding-rules.md)).
 
@@ -111,11 +111,11 @@ just done already produced, or it does not match.
 `health-check` runs the 7-stage scan today: map SDK call sites, run the
 incomplete-integrations / deprecated-apis / auth-token-safety / error-resilience
 detectors, ground every finding, and emit a cited Report. `error-resilience` reads
-what to look for from Xsolla's own practice index at scan time rather than from
+what to look for from AccelByte's own practice index at scan time rather than from
 a list, so the summary says how much of that index the run reached — a scan that
 found nothing off a full read and one that found nothing off a fallback are
 different answers. It picks its own mode — **config-aware**
-when XGS credentials answer, adding one live GET-only cross-reference of the
+when AGS credentials answer, adding one live GET-only cross-reference of the
 namespace against the call sites (Stage 3), and **code-only** when they do not.
 When memory holds a report worth offering — this commit, your own scan of your
 uncommitted edits, or a clean one a commit or two back — it ranks what it found
@@ -153,7 +153,7 @@ the fleet, the image it deploys, the artifacts it collected and the transitions
 its servers went through, and reports what is misconfigured or failing beside
 the min, max and buffer each region should carry — the sizing arithmetic is
 `sizing-check`'s, run inside the check rather than copied. Every finding either
-carries the Xsolla page it rests on or is about your own numbers and says so,
+carries the AccelByte page it rests on or is about your own numbers and says so,
 and each run is stored under the fleet it is about so the next one can open with
 what changed. It reads, and it changes no setting.
 `extend-app-check` is the same shape on the other side: for one named Extend
@@ -176,7 +176,7 @@ owns it, and where the honest answer is that the evidence was not kept it says
 which sampling rule decided that. Proactive
 nudges ride any response this family produces — at most one per session, drawn
 only from [nudge-library.md](references/nudge-library.md). Every rule that says
-something about Xsolla carries the public page it rests on, and none ships
+something about AccelByte carries the public page it rests on, and none ships
 without one; the rules that say something about your own machine, this project
-or what your studio has already stored assert nothing about Xsolla and so
+or what your studio has already stored assert nothing about AccelByte and so
 cite nothing. The liveops `observe` persona is not available yet.

@@ -1,6 +1,6 @@
 ---
 name: teammate-cross-repo-surface
-description: 'How to answer which of a studio''s projects call a given Xsolla capability:
+description: 'How to answer which of a studio''s projects call a given AccelByte capability:
   the `list` over `surface` folded in this session, what its envelope means, and why
   the answer is never stored. Read before answering any question that spans more than
   one repository.'
@@ -160,7 +160,7 @@ its own.
 So *"four of your projects call matchmaking — `{studio}-{game}` at
 `Assets/Scripts/Match.cs:88`"* is the fold speaking, and it is fine as long as
 the row's commit rides with it. *"…and that call needs a server-authoritative
-session"* is a claim about Xsolla, and it needs the page, fetched and read.
+session"* is a claim about AccelByte, and it needs the page, fetched and read.
 *"`{studio}-{game}` still calls it today"* is a claim about a working tree that
 nobody in this read has seen, and the record cannot support it: every row is a
 true statement about the commit it names and about no other tree. This read
@@ -188,7 +188,7 @@ location that no longer holds a call is dropped, not carried.
   it; the right response is to narrow the question and ask again.
 - **No config edge is served as current.** An edge carries the instant it was
   read; render it in the past tense with that instant beside it, because a
-  studio edits Xsolla configuration without touching a commit.
+  studio edits AccelByte configuration without touching a commit.
 
 ## When there is nothing
 

@@ -14,18 +14,18 @@ How to invoke a locally-running Extend app and verify it's working correctly.
 
 ## Override
 
-An Override app intercepts gRPC calls from XGS. To test locally, you need to either:
+An Override app intercepts gRPC calls from AGS. To test locally, you need to either:
 
-**Option A: Use the XGS Test Environment**
+**Option A: Use the AGS Test Environment**
 
-Configure your XGS namespace to route override calls to your local machine. This requires:
+Configure your AGS namespace to route override calls to your local machine. This requires:
 1. A tunnel tool like `ngrok` to expose localhost to the internet (the gRPC server is on `:6565`):
    ```bash
    ngrok tcp 6565
    ```
 2. Register the forwarding address in the Admin Portal under your Override app settings.
 
-XGS will then route real calls through your local server. Watch the logs.
+AGS will then route real calls through your local server. Watch the logs.
 
 **Option B: Send gRPC calls directly with grpcurl**
 
@@ -48,11 +48,11 @@ Use the proto files in the app directory to find the service and method names.
 
 ## Event Handler
 
-An Event Handler subscribes to XGS events. Local testing options:
+An Event Handler subscribes to AGS events. Local testing options:
 
-**Option A: Publish test events from XGS**
+**Option A: Publish test events from AGS**
 
-Trigger the relevant action in XGS (e.g. a match completing, a player leveling up). With your local event handler running and exposed via ngrok, XGS will route the event payload to your server.
+Trigger the relevant action in AGS (e.g. a match completing, a player leveling up). With your local event handler running and exposed via ngrok, AGS will route the event payload to your server.
 
 **Option B: Send a mock event payload directly**
 

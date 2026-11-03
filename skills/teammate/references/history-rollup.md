@@ -104,7 +104,7 @@ fourteen keys can be checked, and one that names five cannot. Use those keys to
 
 So: *"auth-token-safety in `Assets/Scripts/Auth.cs`, six times across four
 repos"* is a rollup speaking, and it is fine. *"…and the docs say client-written
-stats need server authority"* is a claim about Xsolla, and it needs the page,
+stats need server authority"* is a claim about AccelByte, and it needs the page,
 fetched and read.
 
 ## Suppressions, and what the numbers already account for

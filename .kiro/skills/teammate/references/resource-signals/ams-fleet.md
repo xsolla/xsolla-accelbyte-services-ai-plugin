@@ -2,7 +2,7 @@
 name: teammate-resource-signals-ams-fleet
 description: The signals `fleet-check` looks for on one AMS fleet — what each fires
   on, which read settles it, what it is worth, and the public page behind every claim
-  about Xsolla. Read before Stage 3.
+  about AccelByte. Read before Stage 3.
 last-verified: 2026-09-04
 sources:
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/
@@ -35,7 +35,7 @@ adding one means adding it in all three places in one change.
 
 **Signal set bounded by:** the signals written into this file.
 
-No Xsolla index enumerates a fleet's configuration obligations. The pages
+No AccelByte index enumerates a fleet's configuration obligations. The pages
 below state them inside prose about how a fleet is created and sized, so there
 is nothing to walk, and a clean result from this playbook means *none of these
 thirteen* rather than *nothing wrong with the fleet*
@@ -104,10 +104,10 @@ that the condition holds — `high` where one field settles it, `medium` where t
 finding rests on a share, on a threshold this file chose, or on a comparison
 across two reads that can disagree for reasons neither read shows.
 
-**Two thresholds here are this playbook's, not Xsolla's.** The 10 % failed-artifact
+**Two thresholds here are this playbook's, not AccelByte's.** The 10 % failed-artifact
 share and the 20 % crash share, and both floors under them, are chosen here so the
 signals are runnable and so two runs on one fleet mean the same thing. A finding
-says the bar it crossed and whose bar it is. What Xsolla's own page settles is
+says the bar it crossed and whose bar it is. What AccelByte's own page settles is
 the *definition* underneath — what counts as a crash — and that is what the
 citation is for. A run must not present either percentage as a published limit.
 
@@ -164,7 +164,7 @@ prefer it.
 Every row whose Page column says `yes` makes a claim about how AMS behaves, so it
 carries the public page that states it, and there is a bullet below for each of
 the eleven. The two dashes — `idle-min-servers` and `image-storage-near-quota` —
-assert nothing about Xsolla: each reports two of the studio's own numbers and
+assert nothing about AccelByte: each reports two of the studio's own numbers and
 is cited through `evidence` alone.
 
 - **Scaling that cannot warm.** [fleet-sizing](https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/fleet-sizing/)
@@ -314,10 +314,10 @@ part of the finding.
   for informative purposes only" — so enforcement here is not something to infer
   from a sibling quota. `image-storage-near-quota` reports the ratio and points at
   the 30-day auto-delete as the lever.
-- **Neither threshold is presented as Xsolla's.** The 10 % failed-artifact share
+- **Neither threshold is presented as AccelByte's.** The 10 % failed-artifact share
   and the 20 % crash share are this file's, and a finding that quotes one without
   saying whose bar it is has attributed a number to a page that does not carry it.
-- **No cost figure.** The Cost Usage dashboard is an estimate Xsolla labels as
+- **No cost figure.** The Cost Usage dashboard is an estimate AccelByte labels as
   one, and this check cannot read it.
 - **No crash cause per server.** A share over a window is a fleet-level number.
   One server's death is `why-did-it-die`, and this playbook does not name a cause

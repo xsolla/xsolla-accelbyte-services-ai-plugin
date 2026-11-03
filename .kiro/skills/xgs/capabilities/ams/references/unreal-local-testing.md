@@ -27,7 +27,7 @@ For AMS upload and fleets, package a **Linux x86/x64** dedicated server build. W
 
 ## AMS Simulator Setup
 
-1. Download AMS Simulator for Windows from the Admin Portal: Multiplayer / Xsolla Multiplayer Servers > Download Resource.
+1. Download AMS Simulator for Windows from the Admin Portal: Multiplayer / AccelByte Multiplayer Servers > Download Resource.
 2. Create an IAM client for AMS Simulator using the Dedicated Server Tools template, then ensure it has `NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]`.
 3. Generate the simulator config:
 
@@ -37,7 +37,7 @@ For AMS upload and fleets, package a **Linux x86/x64** dedicated server build. W
 
 For full `amssim` command and interactive-control details, see `synthetic/amssim-command-reference.md` before running.
 
-4. Fill in `config.json` with the target XGS environment, namespace, IAM client ID/secret, local DS host/port, claim keys, and `ServerName`.
+4. Fill in `config.json` with the target AGS environment, namespace, IAM client ID/secret, local DS host/port, claim keys, and `ServerName`.
 5. Start the simulator from the directory that contains `config.json`:
 
 ```powershell
@@ -48,7 +48,7 @@ For full `amssim` command and interactive-control details, see `synthetic/amssim
 
 ## ServerName Requirement For Local DS Claims
 
-`ServerName` is the identifier XGS uses to target a specific registered local DS. To make a client/session claim this local server instead of a fleet server:
+`ServerName` is the identifier AGS uses to target a specific registered local DS. To make a client/session claim this local server instead of a fleet server:
 
 1. Set `ServerName` in `config.json`, for example:
 

@@ -9,7 +9,7 @@ see-also:
 - '[cli-commands.md](../references/deploy/cli-commands.md)'
 ---
 
-# XGS Extend CI Wirer
+# AGS Extend CI Wirer
 
 Wire `ags extend image-upload` and `deploy-app` into the developer's CI system. Generates or updates a workflow file for GitHub Actions or GitLab CI, sets up the secrets the pipeline needs, and produces a runnable template the developer commits and iterates on.
 
@@ -144,10 +144,10 @@ To verify the pipeline:
 
 | Situation | Response |
 |---|---|
-| Host is Azure Pipelines / CircleCI / Bitbucket Pipelines | The references don't cover these. Describe the generic shape (container with `xgs` installed + secrets) and direct the developer to translate from the GitHub Actions reference. |
+| Host is Azure Pipelines / CircleCI / Bitbucket Pipelines | The references don't cover these. Describe the generic shape (container with `ags` installed + secrets) and direct the developer to translate from the GitHub Actions reference. |
 | Workflow file exists already and has deploy steps for other apps | Extend the file — add a new job or step scoped to the Extend app. Don't touch existing jobs. Show the diff before applying. |
 | Developer wants "push to main → deploy to prod" | Push to `main` auto-deploying to prod is risky — always. Offer the middle-ground: push to `main` deploys to *dev* namespace, tag-based releases deploy to prod with manual approval. If they insist on auto-prod-deploy, warn about the blast radius and let them decide. |
-| Developer doesn't have a dev namespace | Stop and direct to `/xgs-extend ask` — namespace setup is an XGS admin task, not an Extend task. |
+| Developer doesn't have a dev namespace | Stop and direct to `/xgs-extend ask` — namespace setup is an AGS admin task, not an Extend task. |
 | Multi-app project — which app's CI? | Ask. Often each app has its own workflow file so deploys are independent; one combined file is an option if the developer wants all-or-nothing releases. |
 | Developer asks about CLI auth flags | `ags auth login --grant client-credentials` accepts `--base-url`/`--client-id`/`--client-secret` directly, but CI should prefer the `AGS_BASE_URL`/`AGS_CLIENT_ID`/`AGS_CLIENT_SECRET` environment variables instead (the CLI has no `.env` file support). CI must call `ags auth login --grant client-credentials` explicitly before any `ags extend` command. Direct them to `references/deploy/cli-commands.md#authentication`. |
 

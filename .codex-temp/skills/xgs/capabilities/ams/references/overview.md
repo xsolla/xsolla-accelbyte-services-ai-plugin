@@ -17,19 +17,19 @@ see-also:
 
 # AMS Overview
 
-Xsolla Multiplayer Servers (AMS) is a dynamic dedicated game-server manager. It runs your dedicated server (DS) binary across cloud regions, scales fleet size automatically based on demand, integrates natively with XGS Matchmaking and Session Management, and eliminates the operational overhead of running your own fleet.
+AccelByte Multiplayer Servers (AMS) is a dynamic dedicated game-server manager. It runs your dedicated server (DS) binary across cloud regions, scales fleet size automatically based on demand, integrates natively with AGS Matchmaking and Session Management, and eliminates the operational overhead of running your own fleet.
 
-AMS is architecturally part of XGS — not a separate product. It gets its own skill because the DS lifecycle (binary upload, fleet configuration, watchdog integration, regional rollout) is deep enough to warrant one.
+AMS is architecturally part of AGS — not a separate product. It gets its own skill because the DS lifecycle (binary upload, fleet configuration, watchdog integration, regional rollout) is deep enough to warrant one.
 
 ---
 
 ## Architecture
 
 ```
-game client ──→ XGS Matchmaking ──→ match confirmed ──→ AMS allocates server
+game client ──→ AGS Matchmaking ──→ match confirmed ──→ AMS allocates server
                                                                │
                                                                ▼
-                                                    XGS Session ←→ allocated DS
+                                                    AGS Session ←→ allocated DS
                                                                │
                                                                ▼
                                                          game client connects
@@ -88,9 +88,9 @@ Rules:
 - Heartbeat interval: every 15 seconds
 - Ready message: sent once when the server finishes loading
 - Drain: gracefully handled — if In Session, finish the session then exit; if Ready (idle), exit immediately
-- Self-claim: the DS can claim itself (useful when the DS creates the game session, not XGS matchmaking)
+- Self-claim: the DS can claim itself (useful when the DS creates the game session, not AGS matchmaking)
 
-The Xsolla Gaming Services Game SDK wraps this protocol. Use the SDK instead of raw WebSocket unless your engine doesn't have SDK support.
+The AGS Game SDK wraps this protocol. Use the SDK instead of raw WebSocket unless your engine doesn't have SDK support.
 
 ---
 
@@ -129,7 +129,7 @@ Recommendation: prefer larger instance types with more DS per VM over many small
 
 ## Claim Keys
 
-Claim keys are string identifiers that link session templates to fleets. When XGS Session requests a DS, it passes claim keys in priority order; AMS searches matching fleets for a ready server.
+Claim keys are string identifiers that link session templates to fleets. When AGS Session requests a DS, it passes claim keys in priority order; AMS searches matching fleets for a ready server.
 
 Common patterns:
 - **Version routing** — fleet gets claim key `1.2`; game client submits `client_version: 1.2` in matchmaking → automatically routes to the right fleet per DS version
@@ -142,7 +142,7 @@ Common patterns:
 
 Build configs are dev-fleet-only constructs that let you test a specific DS image without a dedicated fleet. When a session claims from a dev fleet with a matching build config:
 - If a DS started with that build config exists → it gets claimed
-- If not → AMS starts one on demand (first request typically fails unless the DS starts within 8 seconds; XGS Session retries after 60 seconds)
+- If not → AMS starts one on demand (first request typically fails unless the DS starts within 8 seconds; AGS Session retries after 60 seconds)
 
 Naming convention: match the build config name to your game client's `client_version` attribute (e.g. `240506.2.main`).
 
@@ -183,9 +183,9 @@ See `references/cli-commands.md` for full flag reference and IAM permission requ
 
 ---
 
-## How AMS Fits the Rest of XGS
+## How AMS Fits the Rest of AGS
 
 - **Matchmaking** → creates sessions → sessions claim DS from AMS. Matchmaking is the demand side; AMS is the supply side.
 - **Session Management** → tracks which DS each session is using; feeds DS IP/port back to game clients.
 - **Extend** → can automate fleet creation and DS uploads via CI/CD (Service Extension or Automation scripts).
-- **XGS SDK** → wraps the watchdog protocol for Unreal and Unity; provides `SendServerReady()` / `SendReadyMessage()`.
+- **AGS SDK** → wraps the watchdog protocol for Unreal and Unity; provides `SendServerReady()` / `SendReadyMessage()`.

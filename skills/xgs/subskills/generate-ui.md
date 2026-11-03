@@ -1,7 +1,7 @@
 ---
 name: xgs-generate-ui
-description: Detect the game engine and route XGS UI generation to the engine-specific
-  UI workflow. Supports Unreal through AccelByteUITools and Unity through the Xsolla
+description: Detect the game engine and route AGS UI generation to the engine-specific
+  UI workflow. Supports Unreal through AccelByteUITools and Unity through the AccelByte
   Unity MCP server; Godot UI generation is not supported yet.
 allowed-tools: Read Write Edit Bash Glob
 model: sonnet
@@ -18,7 +18,7 @@ see-also:
 
 # Generate UI
 
-Engine-neutral XGS UI generation gate. Detect the user's game engine, then read exactly one engine-specific UI reference before taking action.
+Engine-neutral AGS UI generation gate. Detect the user's game engine, then read exactly one engine-specific UI reference before taking action.
 
 ## Engine Detection
 
@@ -48,10 +48,10 @@ Do not infer an engine from a requested UI feature alone. A "leaderboard widget"
 
 ## Behavior Constraints
 
-- `/xgs generate-ui` is the only public XGS UI generation command.
-- Do not route to removed legacy UI subskills; `/xgs generate-ui` is the only public XGS UI generation command.
+- `/xgs generate-ui` is the only public AGS UI generation command.
+- Do not route to removed legacy UI subskills; `/xgs generate-ui` is the only public AGS UI generation command.
 - Keep engine-specific implementation details inside the engine-specific UI reference docs.
-- For Unreal, the Xsolla UI Tools docs remain authoritative for style discovery, editor lifecycle, spec authoring, validation, generation, and plugin install.
+- For Unreal, the AccelByte UI Tools docs remain authoritative for style discovery, editor lifecycle, spec authoring, validation, generation, and plugin install.
 - For script-backed Unreal UI, use `mcp__accelbyte-unreal-sdk__unreal_live_coding_compile` when available. Ask once for user approval to run the current task's Live Coding verification and in-scope repair loop, then call `unreal_live_coding_compile` with `waitForCompletion: true` after writing C++. Continue automatically after `success` or `no_changes`; fix and retry only when diagnostics point to current task files, otherwise stop and report the blocker.
 - For script-backed Unreal UI that requires a full rebuild, use `unreal_editor_status`, `unreal_close_editor`, `unreal_build_editor`, and `unreal_launch_editor` when available. Ask for explicit user approval before closing Unreal Editor, rebuilding/recompiling, force-closing the editor, or launching the editor. If `unreal_build_editor` reports compile errors, fix only the current generated UI files from this task; stop and report errors outside those files.
 - Do NOT suggest `Build.bat` as the first/default path while Unreal Editor Live Coding is active.
@@ -64,10 +64,10 @@ When routing succeeds, state the detected engine and the engine-specific referen
 When Godot is selected, end with:
 
 ```text
-XGS UI generation is not supported for Godot yet.
+AGS UI generation is not supported for Godot yet.
 
   Engine:      Godot
   Status:      unsupported
   Reference:   references/sdks/game-engine/godot/ui/generate-ui.md
-  Supported:   Unreal via Xsolla UI Tools; Unity via Xsolla Unity MCP
+  Supported:   Unreal via AccelByte UI Tools; Unity via AccelByte Unity MCP
 ```

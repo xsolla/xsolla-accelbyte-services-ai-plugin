@@ -13,7 +13,7 @@ see-also:
 
 # Integrate — Lobby ↔ Session
 
-End-to-end shape for going from "two players in a party" to "two players connected in a game session". Three XGS modules plus either P2P session travel or, for dedicated-server outcomes, usually AMS.
+End-to-end shape for going from "two players in a party" to "two players connected in a game session". Three AGS modules plus either P2P session travel or, for dedicated-server outcomes, usually AMS.
 
 ---
 
@@ -78,12 +78,12 @@ For Unreal P2P, read `references/sdks/game-engine/unreal-p2p.md` before implemen
 ## Common gotchas
 
 - **Reconnection windows** — Session has a configurable window for a dropped player to rejoin. Set this carefully; too short and you punish flaky networks, too long and you tie up server capacity.
-- **Stale party → match transitions** — if a party member leaves between matchmaking submission and match confirmation, the rule set may stop being satisfied. Exact behavior (re-queue, match failure, or proceed) varies — test against your XGS version to confirm.
+- **Stale party → match transitions** — if a party member leaves between matchmaking submission and match confirmation, the rule set may stop being satisfied. Exact behavior (re-queue, match failure, or proceed) varies — test against your AGS version to confirm.
 - **Server endpoint propagation** — game clients need the server endpoint promptly after allocation. Session Management notifies players of the server endpoint; ensure the session notification channel is healthy at this moment.
-- **Crossplay matchmaking** — region routing must respect platform-policy constraints (e.g. PSN ↔ Xbox crossplay rules apply at platform-level, not XGS-level).
+- **Crossplay matchmaking** — region routing must respect platform-policy constraints (e.g. PSN ↔ Xbox crossplay rules apply at platform-level, not AGS-level).
 
 ## When custom logic is needed
 
 - Custom matchmaking decision (priority, scoring, segmentation) → Extend Override; route to `/xgs matchmaking` first to confirm native rules can't express it, then `/xgs-extend ask`.
 - Custom backfill → Extend Service Extension or Event Handler; route to `/xgs-extend ask`.
-- Custom server fleet (non-AMS) → integration is on the studio side; XGS Session Management exposes hooks for allocation callbacks.
+- Custom server fleet (non-AMS) → integration is on the studio side; AGS Session Management exposes hooks for allocation callbacks.

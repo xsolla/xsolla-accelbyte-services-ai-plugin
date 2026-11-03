@@ -35,7 +35,7 @@ The CLI is distributed as binary releases. The verbatim command help is bundled 
 
 ## Authentication
 
-`ags extend` shares authentication with the rest of the XGS CLI.
+`ags extend` shares authentication with the rest of the AGS CLI.
 
 ### Mode 1: interactive login (preferred when the user is at a terminal)
 
@@ -65,7 +65,7 @@ AGS_CLIENT_SECRET='xxxxxxxxxx'
 
 Resolution order: `--base-url` → `AGS_BASE_URL` → the CLI's own config → an interactive prompt (same pattern for `--client-id`/`AGS_CLIENT_ID`; `--client-secret`/`AGS_CLIENT_SECRET` falls back to the OS keychain instead of config before prompting).
 
-This requires a **confidential** IAM client, distinct from the public client used for interactive login. The client must have these Extend permissions. For XGS Private Cloud:
+This requires a **confidential** IAM client, distinct from the public client used for interactive login. The client must have these Extend permissions. For AGS Private Cloud:
 
 - `ADMIN:NAMESPACE:{namespace}:EXTEND:APP [CREATE, READ, UPDATE, DELETE]`
 - `ADMIN:NAMESPACE:{namespace}:EXTEND:DEPLOYMENT [CREATE]`
@@ -74,15 +74,15 @@ This requires a **confidential** IAM client, distinct from the public client use
 - `ADMIN:NAMESPACE:{namespace}:EXTEND:VARIABLE [CREATE, READ, UPDATE]`
 - `ADMIN:NAMESPACE:{namespace}:EXTEND:TUNNEL [READ]`
 
-(Unchanged from `extend-helper-cli` — these IAM permission resources are unchanged by the app lifecycle commands' move to the CSM v5 contract. See [CSM API version](#csm-api-version) below for which commands moved.) For XGS Public Cloud, the equivalent grouped permissions are: App Management (CRUD), Deployment Management (Create), Extend app image repository access (Read), Configuration Secret Management (Read, Create, Update), Configuration Variable Management (Read, Create, Update), TCP Tunneling (Read).
+(Unchanged from `extend-helper-cli` — these IAM permission resources are unchanged by the app lifecycle commands' move to the CSM v5 contract. See [CSM API version](#csm-api-version) below for which commands moved.) For AGS Public Cloud, the equivalent grouped permissions are: App Management (CRUD), Deployment Management (Create), Extend app image repository access (Read), Configuration Secret Management (Read, Create, Update), Configuration Variable Management (Read, Create, Update), TCP Tunneling (Read).
 
 ## Presence and freshness check
 
-`ags --version` and `xgs -V` are top-level version flags:
+`ags --version` and `ags -V` are top-level version flags:
 
 ```bash
 ags --version
-xgs -V
+ags -V
 ```
 
 Output on 0.5.3: `ags 0.5.3 (workflow protocol 1.0.0)` — the semver first, then the workflow-protocol version in parentheses. Parse the leading semver for freshness comparisons; the parenthetical is a separate, independently-versioned protocol number, not part of the CLI's own release version.
@@ -100,7 +100,7 @@ ags --help       # successful fallback means legacy/pre-version
 
 Fetch the latest release metadata from `https://api.github.com/repos/AccelByte/accelbyte-ags-cli/releases/latest`, remove a leading `v` from `tag_name`, and compare it semantically with the installed version. `ags auth status` remains the *login* status command; it does not report the CLI version.
 
-**Whether this binary has `logs stream`.** Run `ags extend --help`, or `ags extend logs stream --help`. `logs` must be listed. If it is not, tell the reader to update the XGS CLI to the latest release. Do not tell them to run or install `extend-helper-cli`. `stream` is the only `logs` subcommand. A file of past logs is the Admin Portal's **Download historical logs** card, under [Stream App Logs](#stream-app-logs).
+**Whether this binary has `logs stream`.** Run `ags extend --help`, or `ags extend logs stream --help`. `logs` must be listed. If it is not, tell the reader to update the AGS CLI to the latest release. Do not tell them to run or install `extend-helper-cli`. `stream` is the only `logs` subcommand. A file of past logs is the Admin Portal's **Download historical logs** card, under [Stream App Logs](#stream-app-logs).
 
 ## Verbosity (global)
 
@@ -143,7 +143,7 @@ The commands that forward to CSM — `create-app`, `get-app-info`, `list-images`
 
 `update-secret` and `update-var` carry no CSM version at all and take no `--api-version` flag. `docker-login`, `image-upload`, `database-tunnel`, and `clone-template` take none either.
 
-**`--cpu` and `--memory` are inputs only on `create-app`** — via its `--json` payload, not as flags on any command. They're not accepted in any form by `deploy-app`, `start-app`, or `stop-app`. To change CPU or memory on an *existing* app, use the XGS Admin Portal (app detail → resource configuration) or call CSM API directly. The CLI does not have an "update resources" subcommand today.
+**`--cpu` and `--memory` are inputs only on `create-app`** — via its `--json` payload, not as flags on any command. They're not accepted in any form by `deploy-app`, `start-app`, or `stop-app`. To change CPU or memory on an *existing* app, use the AGS Admin Portal (app detail → resource configuration) or call CSM API directly. The CLI does not have an "update resources" subcommand today.
 
 ## Replicas
 
@@ -269,7 +269,7 @@ Output:
 
 Concurrent stream limit: 10 live log streams per namespace by default, Admin Portal and CLI combined. A normal stop releases that seat when the server handler returns, within about 5 seconds. A stream that ends because the server process died, without that release, keeps the seat until a 90-second lease expires. When the limit is reached, the CLI exits `3`.
 
-**Exit `3` is not only the stream limit.** Exit `3` means the server rejected the stream, and the error message starts with `HTTP <status>`. Not signed in or session expired is `HTTP 401`, which exits `2`: that is the auth error in the Exit codes list of [help-output.md](../cli/help-output.md) (`2` = auth error), the same list every other `xgs` command uses. Read the status before saying what went wrong:
+**Exit `3` is not only the stream limit.** Exit `3` means the server rejected the stream, and the error message starts with `HTTP <status>`. Not signed in or session expired is `HTTP 401`, which exits `2`: that is the auth error in the Exit codes list of [help-output.md](../cli/help-output.md) (`2` = auth error), the same list every other `ags` command uses. Read the status before saying what went wrong:
 
 | Exit `3` with | Meaning | What to do |
 |---|---|---|
@@ -478,7 +478,7 @@ These are the most common invented commands and flags. If you're tempted to writ
 - `--permissions` on any command — OAuth client permissions are configured on the IAM client itself in the Admin Portal.
 - `--client-id` / `--client-secret` on any `ags extend` command (`image-upload`, `deploy-app`, `create-app`, etc.) — these subcommands take no such flags; the session is resolved once via `ags auth login`. (`--client-id` and `--client-secret` **are** real flags, but only on `ags auth login --grant client-credentials` itself — see Authentication above — where they resolve before the `AGS_CLIENT_ID` / `AGS_CLIENT_SECRET` environment variables.)
 - `ags extend status {app-name}` — there is no per-app `status` under `ags extend`; login/session status is `ags auth status`. For app status: `get-app-info --format json | jq -r .appStatus`.
-- `--path {json-pointer}` on `get-app-info` (or any command) — carried over from `extend-helper-cli`; `xgs` has no field-selection flag. Pipe `--format json` through `jq` instead (see Get App Info above).
+- `--path {json-pointer}` on `get-app-info` (or any command) — carried over from `extend-helper-cli`; `ags` has no field-selection flag. Pipe `--format json` through `jq` instead (see Get App Info above).
 - `ags extend create-app --scenario {value}` / `ags extend deploy-app --image-tag {tag}` — these flags were retired; both commands take `--json` payloads now (see Create/Deploy above).
 - `--confirm` on `create-app` or `delete-app` — no such flag exists on this release; `delete-app` uses `--forced true` instead (see Delete an Extend App above), and `create-app` has no confirmation step to skip.
 - `-v` meaning "print version" — `-v` is short for `--verbose` (trace/debug logging); the version flag is `-V` (capital) or `--version` (see Presence and freshness check above).

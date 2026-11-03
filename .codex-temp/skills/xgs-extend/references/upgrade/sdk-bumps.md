@@ -1,10 +1,10 @@
 ---
 last-verified: 2026-05-09
-note: SDK package names are per Xsolla's observed repo naming. The current latest
+note: SDK package names are per AccelByte's observed repo naming. The current latest
   version per package is NOT tracked here — pull from the SDK's GitHub releases page
   at bump time.
 sources:
-- https://github.com/Xsolla
+- https://github.com/AccelByte
 - https://docs.accelbyte.io/gaming-services/modules/foundations/extend/
 see-also:
 - '[breaking-changes.md](breaking-changes.md)'
@@ -15,7 +15,7 @@ see-also:
 
 Consumed by `subskills/upgrade.md`. Gives the canonical command shape per language; the specific version to target is fetched at runtime.
 
-## Xsolla Gaming Services SDK packages
+## AccelByte SDK packages
 
 | Language | Package | GitHub release page |
 |---|---|---|
@@ -24,7 +24,7 @@ Consumed by `subskills/upgrade.md`. Gives the canonical command shape per langua
 | Java | `net.accelbyte.sdk:sdk` | `https://github.com/AccelByte/accelbyte-java-sdk/releases` |
 | C# | `AccelByte.Sdk` (NuGet) | `https://github.com/AccelByte/accelbyte-csharp-sdk/releases` |
 
-Package names are per Xsolla's observed conventions. If an install fails with "package not found," the name has drifted — check the release page URL.
+Package names are per AccelByte's observed conventions. If an install fails with "package not found," the name has drifted — check the release page URL.
 
 ## Bump commands
 
@@ -118,7 +118,7 @@ dotnet test
 
 ## Picking the target version
 
-For a clean bump, pick the most recent non-major version. All Xsolla Gaming Services SDKs are currently pre-v1.0 (e.g. Go: v0.87.x, Python: v0.83.x, Java: v0.80.x, C#: v0.79.x). Under pre-v1.0 SemVer, **minor bumps may include breaking changes** — review the release notes before applying.
+For a clean bump, pick the most recent non-major version. All AccelByte SDKs are currently pre-v1.0 (e.g. Go: v0.87.x, Python: v0.83.x, Java: v0.80.x, C#: v0.79.x). Under pre-v1.0 SemVer, **minor bumps may include breaking changes** — review the release notes before applying.
 
 For example, if current is `v0.87.0`:
 

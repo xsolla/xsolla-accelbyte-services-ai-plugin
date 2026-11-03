@@ -44,7 +44,7 @@ Walk a developer through integrating their dedicated server (DS) binary with AMS
 Before advising on SDK calls:
 
 1. Confirm the DS is built for or targeting **Linux x86/x64**. ARM is not supported.
-2. Confirm the Xsolla Gaming Services Game SDK is installed (Unreal plugin or Unity package). If not, tell the user to run `/xgs install-sdk` first.
+2. Confirm the AGS Game SDK is installed (Unreal plugin or Unity package). If not, tell the user to run `/xgs install-sdk` first.
 3. Determine the SDK version — method names differ slightly between major versions. Ask if unsure.
 
 </dependency_checks>
@@ -70,11 +70,11 @@ uname -sm   # confirm Linux is the target or cross-compile target
 ```
 
 Ask if not obvious from context:
-> Which game engine are you using — Unreal Engine or Unity? And do you already have the Xsolla Gaming Services Game SDK installed?
+> Which game engine are you using — Unreal Engine or Unity? And do you already have the AGS Game SDK installed?
 
 ### Step 2 — Apply engine-specific integration
 
-#### Unreal Engine (XGS Unreal OSS / AccelByteUe4Sdk)
+#### Unreal Engine (AGS Unreal OSS / AccelByteUe4Sdk)
 
 **Configuration** (`DefaultEngine.ini`):
 
@@ -115,7 +115,7 @@ void UMyGameMode::OnDrainReceived()
 
 The SDK sends heartbeats automatically when `bServerUseAMS=True` is set. No manual heartbeat code needed.
 
-#### Unity (XGS Unity SDK)
+#### Unity (AGS Unity SDK)
 
 **DS ID from command line** — AMS passes the DS ID at launch. Read it on startup:
 
@@ -155,7 +155,7 @@ void HandleDrain()
 
 Read `references/synthetic/engine-agnostic-ams-connection-flow.md` before advising on this path.
 
-If the engine has no XGS SDK, the DS must implement the watchdog protocol directly:
+If the engine has no AGS SDK, the DS must implement the watchdog protocol directly:
 
 1. On startup, read `DS_ID` from environment.
 2. Open WebSocket to `ws://localhost:5555/watchdog` with header `ams-dsid: <DS_ID>`. <!-- nosemgrep: detect-insecure-websocket -- AMS watchdog is local to the DS host and intentionally uses ws://. -->
@@ -168,13 +168,13 @@ See `references/overview.md#watchdog-protocol` for the full message shapes.
 
 ### Step 3 — Self-claim scenario (optional)
 
-If the DS creates its own game session (rather than XGS Session claiming it), the DS must self-claim after a player joins:
+If the DS creates its own game session (rather than AGS Session claiming it), the DS must self-claim after a player joins:
 
 ```json
 { "claim": { "sessionId": "<session-id>" } }
 ```
 
-This is the non-XGS flow. Most studios use the XGS Session / Matchmaking flow where the Session service claims the DS — self-claim is only needed when the DS creates sessions independently.
+This is the non-AGS flow. Most studios use the AGS Session / Matchmaking flow where the Session service claims the DS — self-claim is only needed when the DS creates sessions independently.
 
 ### Step 4 — Exit behavior
 
@@ -196,7 +196,7 @@ AMS injects these flags into the DS at launch. The DS must accept them (even if 
 | `-port` | `${default_port}` — game listen port |
 | `-watchdog_url` | `${watchdog_url}` — watchdog WebSocket URL |
 
-If using the XGS SDK, the SDK reads these automatically. For raw WebSocket, parse them at startup.
+If using the AGS SDK, the SDK reads these automatically. For raw WebSocket, parse them at startup.
 
 ### Step 6 — Confirm integration checklist
 
@@ -218,7 +218,7 @@ Once all items are checked:
 | Situation | Response |
 |---|---|
 | DS built for Windows or ARM | Stop. AMS requires Linux x86/x64. A Linux build target is required before proceeding. |
-| XGS SDK not installed | Direct to `/xgs install-sdk`. Don't attempt raw WebSocket as a workaround unless the user confirms no SDK is possible. |
+| AGS SDK not installed | Direct to `/xgs install-sdk`. Don't attempt raw WebSocket as a workaround unless the user confirms no SDK is possible. |
 | SDK version unknown | Ask before suggesting specific method names — they differ across major versions. |
 | DS crashes during session (non-drain) | Suggest enabling log sampling in fleet config. Core dumps help. See `/xgs ams observe`. |
 | Heartbeat timeout: what value? | 15 seconds is the required interval. There's no configurable heartbeat period. |

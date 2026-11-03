@@ -24,7 +24,7 @@ The workflow expects these in Settings → Secrets and variables → Actions:
 
 - `AGS_CLIENT_ID` — IAM client ID from the Admin Portal
 - `AGS_CLIENT_SECRET` — IAM client secret
-- `AGS_BASE_URL` — XGS base URL, e.g. `https://gamingservices.xsolla.com`
+- `AGS_BASE_URL` — AGS base URL, e.g. `https://gamingservices.xsolla.com`
 - `AGS_NAMESPACE` — target namespace
 
 Mask the secret values in the GitHub UI (automatic for anything added via the secrets page).
@@ -73,7 +73,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.24"
-      - name: Install xgs
+      - name: Install ags
         run: |
           # 0.5.0+ publishes accelbyte-ags-cli-<target>.tar.xz, extracting into a
           # directory named after the archive (not the archive root). Resolve the
@@ -81,8 +81,8 @@ jobs:
           # preinstalled on GitHub-hosted runners.
           asset=$(curl -fsSL https://api.github.com/repos/AccelByte/accelbyte-ags-cli/releases/latest \
             | jq -r '.assets[].name | select(test("^accelbyte-ags-cli-x86_64-unknown-linux-gnu\\.tar\\.xz$"))')
-          curl -fsSL "https://github.com/AccelByte/accelbyte-ags-cli/releases/latest/download/${asset}" -o /tmp/xgs.tar.xz
-          tar -xJf /tmp/xgs.tar.xz -C /tmp
+          curl -fsSL "https://github.com/AccelByte/accelbyte-ags-cli/releases/latest/download/${asset}" -o /tmp/ags.tar.xz
+          tar -xJf /tmp/ags.tar.xz -C /tmp
           chmod +x "/tmp/${asset%.tar.xz}/ags"
           sudo mv "/tmp/${asset%.tar.xz}/ags" /usr/local/bin/ags
           command -v ags && ags --version
@@ -107,12 +107,12 @@ jobs:
     environment: production   # uses GitHub's environment-protection rules
     steps:
       - uses: actions/checkout@v4
-      - name: Install xgs
+      - name: Install ags
         run: |
           asset=$(curl -fsSL https://api.github.com/repos/AccelByte/accelbyte-ags-cli/releases/latest \
             | jq -r '.assets[].name | select(test("^accelbyte-ags-cli-x86_64-unknown-linux-gnu\\.tar\\.xz$"))')
-          curl -fsSL "https://github.com/AccelByte/accelbyte-ags-cli/releases/latest/download/${asset}" -o /tmp/xgs.tar.xz
-          tar -xJf /tmp/xgs.tar.xz -C /tmp
+          curl -fsSL "https://github.com/AccelByte/accelbyte-ags-cli/releases/latest/download/${asset}" -o /tmp/ags.tar.xz
+          tar -xJf /tmp/ags.tar.xz -C /tmp
           chmod +x "/tmp/${asset%.tar.xz}/ags"
           sudo mv "/tmp/${asset%.tar.xz}/ags" /usr/local/bin/ags
           command -v ags && ags --version

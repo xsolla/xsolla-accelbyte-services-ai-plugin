@@ -1,8 +1,8 @@
 ---
 name: xgs-init
-description: 'Checklist-driven XGS initializer: project check, SDK/plugin install,
-  XGS CLI setup, optional engine SDK MCP setup, connect-portal with user-supplied
-  base URL/namespace/client ID, optional XGS API MCP URL setup, and final summary.'
+description: 'Checklist-driven AGS initializer: project check, SDK/plugin install,
+  AGS CLI setup, optional engine SDK MCP setup, connect-portal with user-supplied
+  base URL/namespace/client ID, optional AGS API MCP URL setup, and final summary.'
 allowed-tools: Read Write Edit Bash Glob
 model: sonnet
 last-verified: 2026-05-09
@@ -18,9 +18,9 @@ see-also:
 - '[install-mcp.md](install-mcp.md)'
 ---
 
-# XGS Project Initializer
+# AGS Project Initializer
 
-Checklist-driven guide for getting an existing game or app project ready for XGS integration. This initializer is intentionally procedural: expose the checklist, mirror it into the host-native progress tracker, then execute one step at a time.
+Checklist-driven guide for getting an existing game or app project ready for AGS integration. This initializer is intentionally procedural: expose the checklist, mirror it into the host-native progress tracker, then execute one step at a time.
 
 ## Checklist
 
@@ -28,7 +28,7 @@ Checklist-driven guide for getting an existing game or app project ready for XGS
 - [ ] Install game SDK/plugins
 - [ ] Set up tools
 - [ ] Connect portal
-- [ ] Configure XGS API MCP
+- [ ] Configure AGS API MCP
 - [ ] Final summary
 
 ## Behavior Constraints
@@ -39,8 +39,8 @@ Checklist-driven guide for getting an existing game or app project ready for XGS
 - Do not run the older `wizard` flow from this initializer. This flow starts from project detection, then installs what the detected project needs.
 - Do not invent project types. Detect Unreal, Unity, Godot, Roblox, Web, or "other/custom" from files on disk, then report what was found.
 - Never auto-install language runtimes, game engines, Docker, Node, or IDEs. Detect and report missing prerequisites.
-- `connect-portal` must use user-supplied XGS values for base URL, namespace, and client ID. Ask for those values at that stage if they were not already supplied.
-- The optional XGS API MCP URL is derived from the connect-portal base URL by appending `/mcp` after trimming a trailing slash.
+- `connect-portal` must use user-supplied AGS values for base URL, namespace, and client ID. Ask for those values at that stage if they were not already supplied.
+- The optional AGS API MCP URL is derived from the connect-portal base URL by appending `/mcp` after trimming a trailing slash.
 
 </grounding_rules>
 
@@ -61,7 +61,7 @@ This initializer can install SDK plugins, edit game/app config, install global t
 - Report what changed before moving to the next checklist item.
 - If any required step fails, stop immediately and print a "Stopped at checklist item" block. Do not continue to later steps.
 - Ask before editing user-scoped or workspace-scoped IDE MCP config.
-- Do not create or change XGS portal resources until the user has provided or confirmed base URL, namespace, and client ID.
+- Do not create or change AGS portal resources until the user has provided or confirmed base URL, namespace, and client ID.
 
 </action_safety>
 
@@ -70,19 +70,19 @@ This initializer can install SDK plugins, edit game/app config, install global t
 Final summary format:
 
 ```text
-Done initializing XGS integration.
+Done initializing AGS integration.
 
   Project:           <Unreal / Unity / Godot / Roblox / Web / other> (<path or detection note>)
   Plugins/SDK:       installed / already present / skipped - <reason>
-  XGS CLI:           installed / already present / declined / failed - <reason>
+  AGS CLI:           installed / already present / declined / failed - <reason>
   Engine SDK MCP:    configured / already present / unsupported / skipped - <reason>
   Base URL:          <base-url>
   Namespace:         <namespace>
   Client ID:         <client-id>
-  XGS API MCP:       configured at <base-url>/mcp / declined / skipped - <reason>
+  AGS API MCP:       configured at <base-url>/mcp / declined / skipped - <reason>
 
 Next:
-  - /xgs integrate - wire IAM, then the next XGS module you need.
+  - /xgs integrate - wire IAM, then the next AGS module you need.
   - /xgs debug - run locally and diagnose auth or runtime failures.
 ```
 
@@ -96,10 +96,10 @@ Do not print this summary if the flow stopped early. Print the stop block instea
 
 1. The checklist has been mirrored into the host-native progress tracker or a visible checklist fallback.
 2. Project type has been detected and reported.
-3. Required XGS game SDK/plugins for the detected project have been installed or confirmed already present.
-4. XGS CLI and any applicable engine SDK MCP tooling have been installed/configured, reported unsupported, or explicitly skipped with a reason.
+3. Required AGS game SDK/plugins for the detected project have been installed or confirmed already present.
+4. AGS CLI and any applicable engine SDK MCP tooling have been installed/configured, reported unsupported, or explicitly skipped with a reason.
 5. `connect-portal` has run with confirmed base URL, namespace, and client ID.
-6. The user has been asked whether to configure the XGS API MCP. If yes, the MCP URL uses the confirmed base URL plus `/mcp`.
+6. The user has been asked whether to configure the AGS API MCP. If yes, the MCP URL uses the confirmed base URL plus `/mcp`.
 7. The final summary has been printed.
 
 </completeness_contract>
@@ -114,7 +114,7 @@ Before Step 1, mirror these exact plan steps into the host-native progress track
 2. Install game SDK/plugins
 3. Set up tools
 4. Connect portal
-5. Configure XGS API MCP
+5. Configure AGS API MCP
 6. Final summary
 
 Set only `Project check` to `in_progress`; all other steps start as `pending`.
@@ -153,7 +153,7 @@ Use the detected project type to run the unified SDK installer. Read `subskills/
 - Unity -> `/xgs install-sdk`, reading `references/sdks/game-engine/unity/install.md`.
 - Godot, Roblox, Web, or other/custom -> `/xgs install-sdk`, reading the matching SDK reference.
 
-This step must check whether the relevant XGS SDK/plugin is already installed. If it is missing, install it through `/xgs install-sdk`. If it is already present, verify enough to report "already present" with evidence.
+This step must check whether the relevant AGS SDK/plugin is already installed. If it is missing, install it through `/xgs install-sdk`. If it is already present, verify enough to report "already present" with evidence.
 
 If plugin/SDK installation or verification fails, stop here and print:
 
@@ -170,10 +170,10 @@ When verified, mark `Install game SDK/plugins` completed and `Set up tools` in p
 
 Set up required and optional tools:
 
-1. XGS CLI.
+1. AGS CLI.
 2. Engine SDK MCP only when supported and useful for the detected project.
 
-For XGS CLI:
+For AGS CLI:
 
 - Check `ags --version`.
 - If present, record "already present".
@@ -185,7 +185,7 @@ For Engine SDK MCP:
 - Unreal -> read `references/sdks/game-engine/unreal/mcp.md` and follow that workflow when the user is running an IDE that supports MCP, or record "skipped" with the exact reason.
 - Unity -> read `references/sdks/game-engine/unity/mcp.md` and follow that workflow when the user is running an IDE that supports MCP, or record "skipped" with the exact reason.
 - Godot, Roblox, Web, or other/custom -> record "unsupported - no engine SDK MCP is available for this project type"; do not run Unreal or Unity SDK MCP setup.
-- XGS API MCP is handled later in Step 5 and remains available for every project type.
+- AGS API MCP is handled later in Step 5 and remains available for every project type.
 
 
 An unsupported or skipped Engine SDK MCP is non-blocking. Continue to `connect-portal` after recording that status. Stop here only if a failed tool setup prevents the project from reaching `connect-portal`.
@@ -194,22 +194,22 @@ An unsupported or skipped Engine SDK MCP is non-blocking. Continue to `connect-p
 
 Before reading or running `connect-portal`, ensure these values are known:
 
-- `base_url`: XGS environment base URL, for example `https://gamingservices.xsolla.com` or a studio/private-cloud base URL.
-- `namespace`: XGS namespace to use.
+- `base_url`: AGS environment base URL, for example `https://gamingservices.xsolla.com` or a studio/private-cloud base URL.
+- `namespace`: AGS namespace to use.
 - `client_id`: IAM client ID to write into the project config.
 
 Ask the user for any missing value. Do not guess. Then read `subskills/connect-portal.md` and run it with those confirmed values.
 
 The connect-portal stage should write or verify the project runtime configuration for the detected project type. For Unreal projects, the authoritative runtime config is `Config/DefaultEngine.ini`; do not treat `.env` alone as complete for Unreal.
 
-When connect-portal has verified the config, mark `Connect portal` completed and `Configure XGS API MCP` in progress.
+When connect-portal has verified the config, mark `Connect portal` completed and `Configure AGS API MCP` in progress.
 
-### Step 5: Configure XGS API MCP
+### Step 5: Configure AGS API MCP
 
 Ask:
 
 ```text
-Do you want to configure the XGS API MCP for this project? If yes, I will use:
+Do you want to configure the AGS API MCP for this project? If yes, I will use:
 <base_url-without-trailing-slash>/mcp
 ```
 
@@ -227,7 +227,7 @@ If the user says yes:
 
 If the user says no, record "declined". If the plugin MCP config is not installed yet, record "skipped - plugin MCP config not installed" and tell the user they can run `/xgs install-mcp` later.
 
-When the MCP decision is recorded and any requested config is verified, mark `Configure XGS API MCP` completed and `Final summary` in progress.
+When the MCP decision is recorded and any requested config is verified, mark `Configure AGS API MCP` completed and `Final summary` in progress.
 
 ### Step 6: Final summary
 
@@ -252,7 +252,7 @@ Do not re-run plugin/SDK installers, tool installers, or connect-portal if their
 - **Multiple project types detected** - ask which project should be initialized.
 - **No project type detected** - treat as other/custom only after telling the user no Unreal, Unity, Godot, Roblox, or Web project markers were found.
 - **SDK/plugin installer unavailable for project type** - stop at `Install game SDK/plugins` and point to `/xgs install-sdk`.
-- **XGS CLI install declined** - continue only if connect-portal can proceed from the user-provided base URL, namespace, and client ID.
+- **AGS CLI install declined** - continue only if connect-portal can proceed from the user-provided base URL, namespace, and client ID.
 - **Engine SDK MCP setup skipped or unsupported** - continue, but record the skip or unsupported reason in the final summary.
 - **Missing base URL, namespace, or client ID** - ask. Do not run connect-portal until all three are known.
-- **XGS API MCP declined** - record declined and finish.
+- **AGS API MCP declined** - record declined and finish.

@@ -19,7 +19,7 @@ see-also:
 
 # Detector: incomplete integrations
 
-**`detector_id: incomplete-integrations`.** An XGS capability is *called* but the
+**`detector_id: incomplete-integrations`.** An AGS capability is *called* but the
 companion wiring it depends on is *missing* — the integration compiles and half
 works, then fails at the moment the missing piece was supposed to run. Every
 signal here is **channel A** (static: read the call-site map from Stage 2). Two of

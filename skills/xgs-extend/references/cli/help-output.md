@@ -19,9 +19,9 @@ This file is the output of `ags --help` (the global flags every command accepts)
 ## `ags` (global flags)
 
 ```
-Xsolla Gaming Services CLI
+AccelByte Gaming Services CLI
 
-Manage your Xsolla backend from the terminal. Authenticate,
+Manage your AccelByte backend from the terminal. Authenticate,
 call any admin API, and automate cross-service workflows.
 
 Usage:
@@ -782,7 +782,7 @@ Options:
 ```
 Create an Extend App UI
 
-Creates a new App UI configuration. The App UI can be hosted by Xsolla (the default) or externally.
+Creates a new App UI configuration. The App UI can be hosted by AccelByte (the default) or externally.
 
 Canonical command: ags csm app-ui create
 This shortcut forwards to it. Both addresses are supported.

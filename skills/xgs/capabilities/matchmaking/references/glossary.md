@@ -8,7 +8,7 @@ sources:
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/matchmaking-x-ray-guide/
 ---
 
-# XGS Matchmaking — Glossary
+# AGS Matchmaking — Glossary
 
 Terms in encounter order: concepts first, then configuration objects, then runtime objects.
 
@@ -26,7 +26,7 @@ A player's or party's matchmaking request. Contains the target pool name, a late
 The result of a successful evaluation — a set of tickets grouped into alliances that satisfies all ruleset constraints. After a match is formed, a game session is created.
 
 **Alliance**
-A team within a match. A ruleset defines how many alliances a match has and how many players each alliance requires. "Alliance" is the XGS term for what most games call a "team."
+A team within a match. A ruleset defines how many alliances a match has and how many players each alliance requires. "Alliance" is the AGS term for what most games call a "team."
 
 **Ticket expiration**
 The maximum time a ticket stays in the queue before being discarded. Controlled by `ticket_expiration_second` on the pool.
@@ -79,7 +79,7 @@ After `role_flexing_second` seconds, allow `role_flexing_player` players to fill
 Configuration object linking a ruleset, session template, match function, and timing parameters. Players submit tickets targeting a pool by name.
 
 **`session_template`**
-The XGS Session template used to create a game session when a match is formed.
+The AGS Session template used to create a game session when a match is formed.
 
 **`match_function`**
 `"default"` for native matchmaking, or the name of a deployed Extend Override app for custom logic.
@@ -112,7 +112,7 @@ If `true`, cross-platform tickets only match other cross-platform tickets.
 JSON object in a ticket or session attribute mapping region codes to round-trip times in milliseconds: `{"us-west-2": 44, "ap-southeast-1": 120}`.
 
 **QoS (Quality of Service) API**
-XGS API for measuring latency to all available regions. Returns a latency map that clients submit with their tickets. Unreal: `QueryServerRegions()`. Unity: `QosManager.GetServerLatencies()`.
+AGS API for measuring latency to all available regions. Returns a latency map that clients submit with their tickets. Unreal: `QueryServerRegions()`. Unity: `QosManager.GetServerLatencies()`.
 
 **`preferred_game_mode_region`**
 Party attribute that restricts a ticket to a specific region. Tickets with different preferred regions don't match each other.

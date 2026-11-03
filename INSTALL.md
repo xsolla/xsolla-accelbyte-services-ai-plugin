@@ -1,6 +1,6 @@
 # Install Guide — xsolla-ai-plugins
 
-AI coding agents, skills, and MCP servers for Xsolla Gaming Services.
+AI coding agents, skills, and MCP servers for AccelByte Gaming Services (AGS) on Xsolla.
 
 Source: `xsolla/xsolla-gaming-services-ai-plugin`
 
@@ -176,34 +176,28 @@ npx skills add xsolla/xsolla-gaming-services-ai-plugin
 
 These MCP servers are intended to be installed via a skill included in this plugin. Use one of those skills to add only the MCP entries your project needs.
 
-### XGS API MCP Server
+### AGS API MCP Server
 
-Use when the user needs answers specific to their live XGS environment — namespace config, IAM client state, API responses, or session state. Provides real data instead of general guidance. Requires the MCP URL to be configured for the user's own XGS environment. The endpoint carries no namespace.
+Use when the user needs answers specific to their live AGS environment — namespace config, IAM client state, API responses, or session state. Provides real data instead of general guidance. Requires the MCP URL to be configured for the user's own AGS environment. The endpoint carries no namespace.
 
 ```
-Set the URL for the user's own XGS environment: https://gamingservices.xsolla.com/mcp
+Set the URL for the user's own AGS environment: https://gamingservices.xsolla.com/mcp
 The endpoint carries no namespace. An admin's access can span more than one namespace, so do not ask which namespace to use and do not append one to the path.
 ```
 
-### XGS Extend SDK MCP Server
+### AGS Extend SDK MCP Server
 
-Use when generating or reviewing Xsolla Extend service code. Provides accurate SDK types, function signatures, and models for Go, Java, Python, and C# — prevents hallucinated API shapes in generated Extend code.
-
-Set the following environment variables:
-
-- `CONFIG_DIR`
+Use when generating or reviewing AccelByte Extend service code. Provides accurate SDK types, function signatures, and models for Go, Java, Python, and C# — prevents hallucinated API shapes in generated Extend code.
 
 ```
-Requires Docker. Set `CONFIG_DIR` to your SDK language:
-- `config/go` (default)
-- `config/java`
-- `config/python`
-- `config/csharp`
+Hosted — no Docker and no sign-in. Replace `go` at the end of the URL with your Extend app's language: `go`, `java`, `python`, or `csharp`.
+Public Cloud:  https://gamingservices.xsolla.com/extend-mcp/{language}
+Private Cloud: https://{domain}/extend-mcp/{language}  ({domain} is your environment's own domain)
 ```
 
-### Xsolla Unity MCP
+### AccelByte Unity MCP
 
-Use when integrating Xsolla into a Unity project. Provides Unity-specific XGS UI prefab generation now and is structured for Unity SDK symbols, snippets, and installer assistance as the server evolves.
+Use when integrating AccelByte into a Unity project. Provides Unity-specific AGS UI prefab generation now and is structured for Unity SDK symbols, snippets, and installer assistance as the server evolves.
 
 ````
 Requires `uvx` (https://docs.astral.sh/uv/) and a matching Unity editor installation.
@@ -216,9 +210,9 @@ Add the embedded UI tools package to your Unity project's `Packages/manifest.jso
 Unity Package Manager resolves and downloads the package automatically on next editor open.
 ````
 
-### Xsolla Unreal SDK MCP Server
+### AccelByte Unreal SDK MCP Server
 
-Use when integrating Xsolla into an Unreal Engine project. Indexes real SDK symbols, code snippets, and Slate UI examples (Login, Achievements, Matchmaking) so lookups use actual SDK content instead of guesses. For SDK installation flows, use `/xgs install-sdk`.
+Use when integrating AccelByte into an Unreal Engine project. Indexes real SDK symbols, code snippets, and Slate UI examples (Login, Achievements, Matchmaking) so lookups use actual SDK content instead of guesses. For SDK installation flows, use `/xgs install-sdk`.
 
 ```
 Requires `uvx` (https://docs.astral.sh/uv/) to launch this MCP server.

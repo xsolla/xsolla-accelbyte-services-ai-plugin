@@ -4,9 +4,9 @@ see-also:
 - '[init.md](init.md)'
 ---
 
-# XGS AMS Capability Router
+# AGS AMS Capability Router
 
-This router owns Xsolla Multiplayer Servers work inside the canonical `/xgs` skill.
+This router owns AccelByte Multiplayer Servers work inside the canonical `/xgs` skill.
 
 ## Route Order
 
@@ -25,7 +25,7 @@ This router owns Xsolla Multiplayer Servers work inside the canonical `/xgs` ski
 ## Cross-Service Gates
 
 - If an AMS request includes multiple player-facing game integration slices, stop and route to `../../workflows/online-game-flow.md` before reading deeper capability files.
-- Do not inspect fleets, server runtime config, simulator config, SDK code, or XGS state for multi-slice game integration until the first slice is confirmed.
+- Do not inspect fleets, server runtime config, simulator config, SDK code, or AGS state for multi-slice game integration until the first slice is confirmed.
 - Dedicated-server matchmaking and session travel must coordinate with `../matchmaking/router.md`, `../../references/modules/session.md`, and `../../workflows/online-game-flow.md` for player-facing flows.
 - Session claim routing must coordinate with `../matchmaking/pool.md` and `../../references/modules/session.md`.
 - Player-facing game flow verification must use `../../workflows/online-game-flow.md`.

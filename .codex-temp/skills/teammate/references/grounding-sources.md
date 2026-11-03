@@ -1,8 +1,8 @@
 ---
 name: teammate-grounding-sources
 description: Where a teammate finding's citation legitimately comes from — the authoritative
-  Xsolla sources the detectors query at scan time (Extend SDK MCP, Xsolla docs,
-  the optional Wiki), how to cite each, why a live XGS read is evidence and never
+  AccelByte sources the detectors query at scan time (Extend SDK MCP, AccelByte docs,
+  the optional Wiki), how to cite each, why a live AGS read is evidence and never
   a citation, and the honest coverage gaps.
 last-verified: 2026-08-18
 sources:
@@ -25,7 +25,7 @@ see-also:
 
 [`grounding-rules.md`](grounding-rules.md) says every finding is **cited or
 suppressed**. This file says *where a citation legitimately comes from*. The
-teammate is a **consumer** of Xsolla's own authoritative data, never a curator
+teammate is a **consumer** of AccelByte's own authoritative data, never a curator
 of a parallel copy — a hand-maintained list would duplicate the source, drift out
 of date, and invite the exact fabrication the grounding rule forbids. So each
 detector reads its facts from the source that already owns them, at scan time.
@@ -36,20 +36,20 @@ of whoever wrote the playbook.
 ## The sources, by detection channel
 
 The channels match the family's model: **A** static code read (always available),
-**B** live XGS read via the XGS API MCP (needs credentials), **C** a
+**B** live AGS read via the AGS API MCP (needs credentials), **C** a
 tool/MCP the studio has installed.
 
 | Source | Channel | Grounds | Availability |
 |---|---|---|---|
 | **Extend SDK MCP** (`search-symbols` / `describe-symbols`) | C | Deprecations of server / Extend / admin **operations** — authoritative, per-operation | Offline, no credentials, all four SDK languages |
-| **XGS release notes** (`.../knowledge-base/release-notes/`) | A | Deprecations of **client** (Unity/Unreal) SDK calls — per version, with the removal version | Public, always available |
+| **AGS release notes** (`.../knowledge-base/release-notes/`) | A | Deprecations of **client** (Unity/Unreal) SDK calls — per version, with the removal version | Public, always available |
 | **Engine SDK source at the version the project has** | A | Client SDK calls the source deprecates — `[Obsolete]` on Unity; on Unreal a rare `[[deprecated]]` attribute or, far more often, a doc comment — including an overload deprecated in-place that no release note announces | Public. On Unity the ref comes from the repo's own manifest; on Unreal there is no pin, and the version is self-reported by the plugin copy |
-| **XGS API MCP** (`get_token_info`, GET `run-apis`; `search-apis` / `describe-apis`) | B / A | **Nothing.** It supplies live config (enabled-vs-called) as *evidence* — moving `confidence`, refuting candidates — and the non-deprecated API surface for discovery | Live reads need credentials (Stage 3); surface enumeration is offline |
-| Xsolla docs** (`docs.accelbyte.io/gaming-services/modules/…`) | A | Per-module integration best-practices and public reference | Public, always available — the floor when no MCP is present |
-| Xsolla knowledge base and policies** (`…/knowledge-base/…`, `…/policies/rate-limit/`) | A | Cross-service practices no single module owns — retry, reconnection, rate limits, disruption handling, and the SDK versions each became automatic in | Public, always available |
-| **`xgs` skill references** | A | Module facts, security/auth rules, SDK-detection heuristics — the XGS family's maintained representation of Xsolla facts. Reason from these; they are **not** a citable target | Present when the XGS family is installed alongside this skill |
-| **Wiki grounding tools** (`wiki_search` / `wiki_read` / `wiki_read_source` / `wiki_list`) | C | Cross-cutting prose from Xsolla's global, public documentation corpus — one deployment, the same for every studio. **Not** your studio's own material, which reaches you under two other prefixes and grounds nothing (rows below) | Optional; degrades silently when absent, and independently of whether either studio-scoped toolset is available |
-| **Your studio's pages** (`wiki_studio_*`) | C | **Nothing.** Your own memory rewritten as pages. It orients a run and it is not a citation: a claim about Xsolla behaviour is not made true by your own notes, rewritten or not | Optional; its absence costs no citation, and its presence supplies none — a session holding only these has no grounding corpus |
+| **AGS API MCP** (`get_token_info`, GET `run-apis`; `search-apis` / `describe-apis`) | B / A | **Nothing.** It supplies live config (enabled-vs-called) as *evidence* — moving `confidence`, refuting candidates — and the non-deprecated API surface for discovery | Live reads need credentials (Stage 3); surface enumeration is offline |
+| **AccelByte docs** (`docs.accelbyte.io/gaming-services/modules/…`) | A | Per-module integration best-practices and public reference | Public, always available — the floor when no MCP is present |
+| **AccelByte knowledge base and policies** (`…/knowledge-base/…`, `…/policies/rate-limit/`) | A | Cross-service practices no single module owns — retry, reconnection, rate limits, disruption handling, and the SDK versions each became automatic in | Public, always available |
+| **`xgs` skill references** | A | Module facts, security/auth rules, SDK-detection heuristics — the AGS family's maintained representation of AccelByte facts. Reason from these; they are **not** a citable target | Present when the AGS family is installed alongside this skill |
+| **Wiki grounding tools** (`wiki_search` / `wiki_read` / `wiki_read_source` / `wiki_list`) | C | Cross-cutting prose from AccelByte's global, public documentation corpus — one deployment, the same for every studio. **Not** your studio's own material, which reaches you under two other prefixes and grounds nothing (rows below) | Optional; degrades silently when absent, and independently of whether either studio-scoped toolset is available |
+| **Your studio's pages** (`wiki_studio_*`) | C | **Nothing.** Your own memory rewritten as pages. It orients a run and it is not a citation: a claim about AccelByte behaviour is not made true by your own notes, rewritten or not | Optional; its absence costs no citation, and its presence supplies none — a session holding only these has no grounding corpus |
 | **Your studio's memory** (`wiki_memory_*`) | C | **Nothing.** Prior reports, scan history, suppressions, the documents your team handed the teammate, and the activity feed ([memory-contract.md](memory-contract.md)) | Optional; degrades silently when absent, and independently of the two rows above |
 
 ### Deprecations → the operation source and the two client sources
@@ -59,10 +59,10 @@ Three authoritative surfaces, split by where the call lives:
 - **Server / Extend / admin operations → the Extend SDK MCP.** A deprecated symbol
   carries *"the endpoint is going to be deprecated,"* the **substitute endpoint**,
   and a real SDK **source link** in its `files:` field — cite that link. The flags
-  originate in Xsolla's OpenAPI specs and flow into every generated SDK, so the
+  originate in AccelByte's OpenAPI specs and flow into every generated SDK, so the
   answer is authoritative and current (a curated internal pin records the
   mechanism).
-- **Client (Unity/Unreal) SDK calls → the XGS release notes.** Each XGS release
+- **Client (Unity/Unreal) SDK calls → the AGS release notes.** Each AGS release
   publishes a "Deprecated and removed features" section that names the exact
   engine-SDK interface and the version it is **removed** in — cite the page that
   names the interface (the announcing release, not the removal version, which often
@@ -96,7 +96,7 @@ deprecations still have two full channel-A sources, and there is no fourth list 
 fall back on. The Wiki corpus, if present, can raise confidence but is not a
 grounding source on its own.
 
-### Live config → the XGS API MCP (Stage 3)
+### Live config → the AGS API MCP (Stage 3)
 
 `get_token_info` gives the namespace; the enabled-vs-called read is discovered with
 `search-apis` / `describe-apis` and run as a GET through `run-apis`. This is channel
@@ -112,7 +112,7 @@ positive removed costs the studio nothing to act on. A claim whose only backing 
 the live read has no openable source, so it is **suppressed** — in a config-aware
 run just as in a code-only one, because running the read does not produce a source
 ([grounding-rules.md](grounding-rules.md)).
-Note: the XGS API MCP is **not** a deprecation source — its bundled specs omit
+Note: the AGS API MCP is **not** a deprecation source — its bundled specs omit
 deprecated operations by design.
 
 ### Best-practices → the module docs, and the knowledge base
@@ -124,9 +124,9 @@ can corroborate a practice at the client-method level, but **cite the live modul
 docs, not the knowledge base's own `source_url`** — those links may be stale.
 
 `error-resilience` cites a second family of public pages, because the practices it
-asserts are not per-module: Xsolla states them once, for every service at once,
+asserts are not per-module: AccelByte states them once, for every service at once,
 under `docs.accelbyte.io/gaming-services/knowledge-base/…` (the *graceful
-disruption handling* pages and *XGS best practices*) and under
+disruption handling* pages and *AGS best practices*) and under
 `docs.accelbyte.io/policies/rate-limit/`. These are as citable as the module docs
 and carry the same requirement — cite the page that states the practice, at the
 depth it is stated. They are also **version-bearing**: the retry and reconnection
@@ -139,7 +139,7 @@ That family is **enumerable**, and `error-resilience` uses it that way: the
 the detector walks it at scan time and takes the obligations it finds rather than
 carrying a copied list. Follow the links the index gives — never build a page path
 from a pattern, the same rule the release notes get above. This is what keeps the
-detector's **coverage** current and not only its citations: a page Xsolla adds
+detector's **coverage** current and not only its citations: a page AccelByte adds
 is a signal the next scan checks, with no edit to this skill. Where the walk
 cannot reach the index, the playbook's own rows are the floor and the run says it
 fell back to them ([`error-resilience.md`](detectors/error-resilience.md)).
@@ -149,7 +149,7 @@ obligation sits inside integration prose and the page set has no bounded index �
 so `incomplete-integrations` and `auth-token-safety` still read fixed lists of
 signals. That is a known asymmetry, not a preference.
 
-### XGS module facts → the `xgs` skill references
+### AGS module facts → the `xgs` skill references
 
 The `xgs` skill maintains detailed, versioned references for the same facts these
 detectors assert — e.g. `security/iam-authorization-preflight.md` (Public vs
@@ -176,7 +176,7 @@ a parallel copy that drifts.
 
 - A **deprecated operation** → the SDK source link the Extend SDK MCP returns (a
   real `https://` GitHub source page).
-- A **deprecated client SDK call** → the XGS release-notes version page that names
+- A **deprecated client SDK call** → the AGS release-notes version page that names
   it, quoting the removal version it states.
 - A **deprecated client SDK call the release notes do not name** → the SDK source
   file at a tag or commit, quoting what deprecates it: on Unity the `[Obsolete]`
@@ -197,7 +197,7 @@ a parallel copy that drifts.
 
 - **No queryable client-SDK index yet.** Server / Extend / admin deprecations
   match automatically via the Extend SDK MCP. Client (Unity/Unreal) deprecations
-  are grounded either by the **XGS release notes** (which add the removal version)
+  are grounded either by the **AGS release notes** (which add the removal version)
   or by **what the SDK source says at the version the project has** — an
   `[Obsolete]` marker on Unity, an attribute or a doc comment on Unreal — but with
   no structured symbol index, matching a call site means reading those sources, not

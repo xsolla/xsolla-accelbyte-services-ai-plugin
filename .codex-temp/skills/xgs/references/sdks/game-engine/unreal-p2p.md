@@ -20,7 +20,7 @@ see-also:
 
 Use this reference when an Unreal project needs peer-to-peer session connectivity through `OnlineSubsystemAccelByte`. This covers both player-created/joinable sessions and matchmaking-created sessions.
 
-The P2P path is not a standalone Unreal integration. It needs the normal XGS Unreal plugin set plus the AccelByte Network Utilities net driver:
+The P2P path is not a standalone Unreal integration. It needs the normal AGS Unreal plugin set plus the AccelByte Network Utilities net driver:
 
 - `OnlineSubsystemAccelByte`
 - `AccelByteUe4Sdk`
@@ -66,7 +66,7 @@ Without this setting, Unreal's base `UIpConnection` path can try DNS resolution 
 There are two common ways to arrive at the same P2P travel path:
 
 - **Custom / joinable session** - one player creates a P2P game session, other players browse or find sessions, then join the selected session.
-- **Matchmaking-created session** - the client starts matchmaking, XGS creates or returns a P2P game session when a match is found, then each matched player joins that result.
+- **Matchmaking-created session** - the client starts matchmaking, AGS creates or returns a P2P game session when a match is found, then each matched player joins that result.
 
 In both paths, the project still needs the required config above, a P2P session template, `JoinSession(...)`, and host/member travel handling.
 
@@ -77,7 +77,7 @@ Use this path for player-created sessions, custom lobbies, match browsers, invit
 Create session:
 
 1. Get the subsystem with `Online::GetSubsystem(GetWorld())`.
-2. Get the Xsolla OSS Session V2 interface.
+2. Get the AccelByte OSS Session V2 interface.
 3. Build `FOnlineSessionSettings` for the game mode.
 4. Set the session template/name expected by the project and backend configuration.
 5. Ensure the chosen backend session template uses server type `P2P`.
@@ -98,10 +98,10 @@ Byte Wars' Joinable Sessions with P2P module separates this into an Online Sessi
 
 ## Matchmaking Flow
 
-Start P2P matchmaking through the Xsolla OSS Session V2 interface:
+Start P2P matchmaking through the AccelByte OSS Session V2 interface:
 
 1. Get the subsystem with `Online::GetSubsystem(GetWorld())`.
-2. Get the session interface and cast it to the Xsolla Session V2 interface type used by the installed OSS version.
+2. Get the session interface and cast it to the AccelByte Session V2 interface type used by the installed OSS version.
 3. Create `FOnlineSessionSearchAccelByte`.
 4. Set `SETTING_SESSION_MATCHPOOL` to the target match pool name.
 5. Call `SetIsP2PMatchmaking(true)` on the search handle so TURN QoS/P2P matchmaking is used.
@@ -123,7 +123,7 @@ For matchmaking, `OnMatchmakingComplete` gives you a search result. For custom/j
 When `OnJoinSessionComplete` succeeds:
 
 1. Read the named game session from the session interface.
-2. Cast `SessionInfo` to the Xsolla Session V2 session info type used by the installed OSS version.
+2. Cast `SessionInfo` to the AccelByte Session V2 session info type used by the installed OSS version.
 3. Confirm `SessionInfo->GetServerType()` is `P2P`.
 4. Resolve the connect string with `GetResolvedConnectString(SessionName, TravelUrl, NAME_GamePort)`.
 5. If `IsPlayerP2PHost(...)` returns true, the host travels to the map with `?listen`.

@@ -5,7 +5,7 @@ sources:
 - https://docs.accelbyte.io/gaming-services/modules/online/leaderboards/
 - https://docs.accelbyte.io/gaming-services/modules/online/leaderboards/new-cycled-leaderboard/
 - https://docs.accelbyte.io/gaming-services/modules/online/leaderboards/new-leaderboard-specific-ranking/
-- https://www.npmjs.com/package/@xsolla/sdk-leaderboard
+- https://www.npmjs.com/package/@accelbyte/sdk-leaderboard
 see-also:
 - '[statistics.md](statistics.md)'
 - '[achievements.md](achievements.md)'
@@ -27,7 +27,7 @@ Global and seasonal leaderboards, score ingestion. Tracks player scores per lead
 
 ## API version — use v3
 
-XGS has two leaderboard versions. The **new** one is v3: new namespaces can only create configurations in it, and the docs say to use the v3 endpoints. v1 and v2 are the **legacy** version, still callable by namespaces that already used it. The docs call v1/v2 legacy, not deprecated — say legacy.
+AGS has two leaderboard versions. The **new** one is v3: new namespaces can only create configurations in it, and the docs say to use the v3 endpoints. v1 and v2 are the **legacy** version, still callable by namespaces that already used it. The docs call v1/v2 legacy, not deprecated — say legacy.
 
 v3 is all-time plus **statistic cycles**: a time-windowed ranking (daily, weekly, seasonal) comes from a cycle on the underlying statistic, read by cycle ID, rather than from v1's separate today/week/month/season endpoints.
 
@@ -37,7 +37,7 @@ v3 public reads (`/leaderboard/v3/public/namespaces/{namespace}/leaderboards/{le
 
 | SDK | v3 — use this | Legacy — don't default to it |
 |---|---|---|
-| TypeScript Web SDK (`@xsolla/sdk-leaderboard`) | `LeaderboardDataV3Api`: `getAlltime_ByLeaderboardCode_v3` (top N), `getUser_ByLeaderboardCode_ByUserId_v3` (one player's rank), `getCycle_ByLeaderboardCode_ByCycleId_v3`, `createUserBulk_ByLeaderboardCode_v3`; `LeaderboardConfigurationV3Api` for configs | `LeaderboardDataApi`: `getAlltime_ByLeaderboardCode`, `getUser_ByLeaderboardCode_ByUserId`, `getToday_…`/`getWeek_…`/`getMonth_…`/`getSeason_…` (v1); `getAlltime_ByLeaderboardCode_v2` (v2) |
+| TypeScript Web SDK (`@accelbyte/sdk-leaderboard`) | `LeaderboardDataV3Api`: `getAlltime_ByLeaderboardCode_v3` (top N), `getUser_ByLeaderboardCode_ByUserId_v3` (one player's rank), `getCycle_ByLeaderboardCode_ByCycleId_v3`, `createUserBulk_ByLeaderboardCode_v3`; `LeaderboardConfigurationV3Api` for configs | `LeaderboardDataApi`: `getAlltime_ByLeaderboardCode`, `getUser_ByLeaderboardCode_ByUserId`, `getToday_…`/`getWeek_…`/`getMonth_…`/`getSeason_…` (v1); `getAlltime_ByLeaderboardCode_v2` (v2) |
 | Unity | `GetApi().GetLeaderboard()`: `GetRankingsV3`, `GetUserRankingV3` | The unsuffixed ranking methods |
 | Unreal | `ApiClient->Leaderboard`: `GetRankingsV3`, `GetUserRankingV3` | The unsuffixed ranking methods |
 
@@ -59,10 +59,10 @@ When the user asks to integrate Statistics and Leaderboards together, wire Stati
 
 ## When custom leaderboard logic is needed
 
-Common pattern: a studio wants score ingestion to do something more than the native leaderboard supports — anti-cheat validation, rolling averages, MMR-shaped ranking. That's an **Extend Service Extension** (own API for posting scores, internally writes to XGS Leaderboards) or **Extend Event Handler** (react to a score-posted event and post-process). Route to `/xgs-extend ask` after the user confirms the native leaderboard can't express what they need.
+Common pattern: a studio wants score ingestion to do something more than the native leaderboard supports — anti-cheat validation, rolling averages, MMR-shaped ranking. That's an **Extend Service Extension** (own API for posting scores, internally writes to AGS Leaderboards) or **Extend Event Handler** (react to a score-posted event and post-process). Route to `/xgs-extend ask` after the user confirms the native leaderboard can't express what they need.
 
-For worked examples of custom ranking logic (e.g. MMR-based ranking on top of XGS Leaderboards), check the current Extend Apps Directory — verify the app name and URL at https://docs.accelbyte.io/ as names may change.
+For worked examples of custom ranking logic (e.g. MMR-based ranking on top of AGS Leaderboards), check the current Extend Apps Directory — verify the app name and URL at https://docs.accelbyte.io/ as names may change.
 
 ## Where to look in the docs
 
-- Xsolla Leaderboards docs: `https://docs.accelbyte.io/`
+- AccelByte Leaderboards docs: `https://docs.accelbyte.io/`

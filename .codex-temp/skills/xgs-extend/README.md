@@ -1,7 +1,8 @@
 ---
-last-verified: 2026-09-22
+last-verified: 2026-11-02
 sources:
 - https://docs.accelbyte.io/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/advanced-topics/extend-mcp-servers/
 see-also:
 - '[SKILL.md](SKILL.md)'
 - '[overview.md](references/overview.md)'
@@ -20,12 +21,12 @@ One skill, one entry point. `/xgs-extend <subskill>` covers everything from unde
  1. design       — shape a multi-app project before scaffolding (optional; read-only)
  2. wizard       — interview → clone templates → apply patches
  3. install-dep  — install project dependencies (go mod tidy, pip install, etc.)
- 4. install-cli  — install the XGS CLI (`ags`, required to deploy)
+ 4. install-cli  — install the AGS CLI (`ags`, required to deploy)
  5. install-mcp  — install Extend MCP servers for AI IDE integration (optional)
  6. proto        — regenerate proto-derived code after contract or SDK changes
  7. debug        — run and test locally before shipping
  8. test         — unit / integration / contract tests
- 9. deploy       — build, push, and deploy to XGS
+ 9. deploy       — build, push, and deploy to AGS
 10. ci           — wire deploys into GitHub Actions / GitLab CI
 11. observe      — check logs, health, and live metrics
 12. doctor       — read-only diagnosis: symptoms → likely causes → next step
@@ -56,13 +57,13 @@ One skill, one entry point. `/xgs-extend <subskill>` covers everything from unde
 | `design` | Read-only multi-app design session: shapes pattern combinations and data/contract boundaries before scaffolding |
 | `wizard` | Guides you through what you want to build, clones the right templates, applies patches |
 | `install-dep` | Checks language runtimes and installs project-level dependencies |
-| `install-cli` | Points to `/xgs install-cli` to install the XGS CLI (`xgs`), required before deploy |
+| `install-cli` | Points to `/xgs install-cli` to install the AGS CLI (`ags`), required before deploy |
 | `install-mcp` | Installs the two Extend MCP servers (xgs-api and xgs-extend-sdk) for AI IDE integration |
 | `init` | End-to-end setup: runs wizard → install-dep → install-cli → install-mcp |
 | `proto` | Regenerates proto-derived code (Go/Python/Java/C#) after contract or SDK bumps |
 | `debug` | Runs an Extend app locally and guides you through testing it |
 | `test` | Writes and runs unit, integration, or contract tests |
-| `deploy` | Builds, pushes, and deploys one or more apps to XGS |
+| `deploy` | Builds, pushes, and deploys one or more apps to AGS |
 | `ci` | Wires `ags extend image-upload` + `deploy` into GitHub Actions or GitLab CI |
 | `observe` | Fetches logs, health status, and runtime signals for deployed apps |
 | `doctor` | Read-only symptom → cause diagnosis; hands off to the subskill that owns the fix |
@@ -149,5 +150,5 @@ xgs-extend/
 
 - `references/patches/` — structured prompts used by `wizard` to modify templates (e.g. NoSQL setup). Not diff files — written as prompts so they survive template churn.
 - `install-dep` detects runtimes but does not install them. If a runtime is missing it gives you the download link and skips that app.
-- `install-mcp` configures two MCP servers: `xgs-api` (XGS API via Docker) and `xgs-extend-sdk` (Extend SDK context via Docker). Supports Claude Code, Cursor, Windsurf, Kiro, and Codex.
-- `install-cli` does not install its own binary — it points to `/xgs install-cli`, which installs the unified XGS CLI (`xgs`) used for both `ags extend` commands and general XGS admin/observability.
+- `install-mcp` configures two MCP servers: `xgs-api` (AGS API via Docker) and `xgs-extend-sdk` (Extend SDK context from a hosted endpoint — no Docker). Supports Claude Code, Cursor, Windsurf, Kiro, and Codex.
+- `install-cli` does not install its own binary — it points to `/xgs install-cli`, which installs the unified AGS CLI (`ags`) used for both `ags extend` commands and general AGS admin/observability.

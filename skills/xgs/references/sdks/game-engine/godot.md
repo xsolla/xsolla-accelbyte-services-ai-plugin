@@ -13,7 +13,7 @@ see-also:
 
 # SDK — Godot
 
-The XGS **Godot SDK** for game clients and dedicated game servers built on Godot Engine. Note: the Godot SDK is not listed in the main XGS docs portal (setup-game-sdk page) — confirm SDK status and GitHub URL before recommending it to a studio. Wraps the same XGS REST + OpenAPI surface as the Unreal and Unity SDKs.
+The AGS **Godot SDK** for game clients and dedicated game servers built on Godot Engine. Note: the Godot SDK is not listed in the main AGS docs portal (setup-game-sdk page) — confirm SDK status and GitHub URL before recommending it to a studio. Wraps the same AGS REST + OpenAPI surface as the Unreal and Unity SDKs.
 
 > **Versions move.** Confirm the supported Godot engine version range against `https://docs.accelbyte.io/` and the SDK's GitHub release notes.
 
@@ -21,8 +21,8 @@ The XGS **Godot SDK** for game clients and dedicated game servers built on Godot
 
 ## What's in scope here
 
-- Installation paths: addon install via Godot Asset Library / GitHub release, or a manual copy of the SDK addon directory into the project. (Verify the GitHub release URL and Godot Asset Library status — no public XGS docs source confirmed.)
-- Module shape: services exposed per XGS module (IAM, Lobby, Matchmaking, …) — same logical layout as the other Game Engine SDKs.
+- Installation paths: addon install via Godot Asset Library / GitHub release, or a manual copy of the SDK addon directory into the project. (Verify the GitHub release URL and Godot Asset Library status — no public AGS docs source confirmed.)
+- Module shape: services exposed per AGS module (IAM, Lobby, Matchmaking, …) — same logical layout as the other Game Engine SDKs.
 - Convention: signal-based async, fitting Godot's idioms. (Unverified — confirm against SDK GitHub README.)
 - Build target shape: client builds use a public IAM client; dedicated server builds use a confidential IAM client with a server secret.
 
@@ -31,7 +31,7 @@ The XGS **Godot SDK** for game clients and dedicated game servers built on Godot
 ## Notes
 
 - Godot 4.x and Godot 3.x have meaningful differences in scripting and signal APIs; the SDK release notes specify which Godot major version is supported.
-- The Godot SDK is the newest Game Engine SDK in the XGS family — feature parity with Unreal / Unity may lag for new XGS capabilities; check release notes for any module-specific gaps.
+- The Godot SDK is the newest Game Engine SDK in the AGS family — feature parity with Unreal / Unity may lag for new AGS capabilities; check release notes for any module-specific gaps.
 
 ## Checking a method is current
 
@@ -45,4 +45,4 @@ The deprecation marking convention for the Godot SDK is not established here. Tr
 ## Where to look in the docs
 
 - AccelByte Godot SDK docs: `https://docs.accelbyte.io/`
-- SDK source / releases: Xsolla's GitHub.
+- SDK source / releases: AccelByte's GitHub.

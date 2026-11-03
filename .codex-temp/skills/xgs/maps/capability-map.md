@@ -2,13 +2,13 @@
 last-verified: 2026-05-26
 ---
 
-# XGS Capability Map
+# AGS Capability Map
 
-Use this map after the top-level `/xgs` router selects XGS as the owning product.
+Use this map after the top-level `/xgs` router selects AGS as the owning product.
 
 | User intent | Owner |
 | --- | --- |
-| What is XGS, what module should I use, deployment model, pricing, high-level comparison | `../subskills/ask.md` |
+| What is AGS, what module should I use, deployment model, pricing, high-level comparison | `../subskills/ask.md` |
 | Connect Admin Portal, namespace, CLI, MCP, SDK install, UI generator | `../subskills/connect-portal.md`, `../subskills/install-cli.md`, `../subskills/install-mcp.md`, `../subskills/install-sdk.md`, `../subskills/generate-ui.md` |
 | Broad game-code integration across auth, lobby, session, matchmaking, travel, UI | `../workflows/online-game-flow.md` (planning gate), then `../subskills/integrate.md` (module wiring helper) |
 | Skill-based matchmaking, MMR, rule tuning, tickets, X-Ray, backfill | `../capabilities/matchmaking/router.md` |

@@ -1,6 +1,6 @@
 {
   "name": "xsolla",
-  "description": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services.",
+  "description": "AI coding agents, skills, and MCP servers for AccelByte Gaming Services (AGS) on Xsolla.",
   "owner": {
     "name": "Xsolla",
     "url": "https://gamingservices.xsolla.com"
@@ -9,7 +9,7 @@
     {
       "name": "xsolla-ai-plugins",
       "source": "./",
-      "description": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services."
+      "description": "AI coding agents, skills, and MCP servers for AccelByte Gaming Services (AGS) on Xsolla."
     }
   ]
 }

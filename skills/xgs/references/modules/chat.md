@@ -9,7 +9,7 @@ sources:
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/chat/system-inbox-notifications/
 - https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/master/Source/AccelByteUe4Sdk/Private/Api/AccelByteChatApi.cpp
 - https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/master/Source/AccelByteUe4Sdk/Private/Core/AccelByteSettings.cpp
-- https://www.npmjs.com/package/@xsolla/sdk-chat
+- https://www.npmjs.com/package/@accelbyte/sdk-chat
 see-also:
 - '[lobby.md](lobby.md)'
 - '[session.md](session.md)'
@@ -19,9 +19,9 @@ see-also:
 
 # Module — Chat
 
-Text chat between players: **personal chat** (direct messages), **party chat**, and **session chat**, plus system notifications sent by the game's admins. Chat is its own XGS service (`chat`), separate from Lobby — it has its own WebSocket connection, its own configuration, and its own Admin Portal section (**Multiplayer > Chat**).
+Text chat between players: **personal chat** (direct messages), **party chat**, and **session chat**, plus system notifications sent by the game's admins. Chat is its own AGS service (`chat`), separate from Lobby — it has its own WebSocket connection, its own configuration, and its own Admin Portal section (**Multiplayer > Chat**).
 
-Voice chat is not part of XGS Chat. See "Where Chat ends" below.
+Voice chat is not part of AGS Chat. See "Where Chat ends" below.
 
 ---
 
@@ -39,7 +39,7 @@ Messages are sent **to a topic ID**, not to a user ID. For a DM that means: crea
 
 ### Party and session chat come from the session
 
-Parties are sessions in XGS (see `session.md`), so party chat and session chat work the same way. A session gets a chat topic when **text chat is enabled for it**:
+Parties are sessions in AGS (see `session.md`), so party chat and session chat work the same way. A session gets a chat topic when **text chat is enabled for it**:
 
 - on its **session template** — set `textChat` to `true` on the template; or
 - on the **create request** of a session made without a template (e.g. `TextChat = true` on an Unreal party create request, or `SETTING_SESSION_TEXTCHAT` in the OSS session settings).
@@ -56,7 +56,7 @@ When text chat is enabled, the topic is created with the session — including s
 
 The docs' integration guide shows the calls per engine — creating a personal topic (`CreatePersonalTopic`), sending to a topic (`SendChat` in Unreal), and the new-message and added-to-topic delegates or events. Check the exact names against the SDK version the project pins before writing them; see `../sdks/deprecation-check.md`.
 
-The **TypeScript SDK** (`@xsolla/sdk-chat`) wraps Chat's REST API — topics, chat history, mute, ban, moderation, configuration — and does not include a Chat WebSocket client. A browser client that needs realtime chat has to open the WebSocket itself; do not invent a TypeScript helper for it.
+The **TypeScript SDK** (`@accelbyte/sdk-chat`) wraps Chat's REST API — topics, chat history, mute, ban, moderation, configuration — and does not include a Chat WebSocket client. A browser client that needs realtime chat has to open the WebSocket itself; do not invent a TypeScript helper for it.
 
 ## Configuration (Admin Portal → Multiplayer → Chat → Chat Configurations)
 
@@ -81,11 +81,11 @@ So "players flooding a channel with the same message" is the **spam limit**, and
 
 - **Party membership, presence and invitations** are Parties & Presence and Session — see `lobby.md` and `session.md`. Chat only carries messages for the party's topic.
 - **Friends and blocking** are Social — see `social.md`.
-- **Voice chat** is not XGS Chat. Studios integrate a third-party voice SDK, typically with an Extend Service Extension for authorization — that conversation belongs in `/xgs-extend`.
+- **Voice chat** is not AGS Chat. Studios integrate a third-party voice SDK, typically with an Extend Service Extension for authorization — that conversation belongs in `/xgs-extend`.
 
 ## Common mistakes
 
-- **Treating Chat as part of Lobby.** Lobby's WebSocket protocol also defines party and personal chat messages, but topics, session chat, the chat configuration and moderation above belong to XGS Chat, which has its own connection. A client connected only to Lobby is not connected to Chat.
+- **Treating Chat as part of Lobby.** Lobby's WebSocket protocol also defines party and personal chat messages, but topics, session chat, the chat configuration and moderation above belong to AGS Chat, which has its own connection. A client connected only to Lobby is not connected to Chat.
 - **Sending to a user ID.** Messages go to a topic ID; create the personal topic first.
 - **Managing party topic membership by hand.** Enable text chat on the session and let joins and leaves drive membership.
 - **Forgetting the session template.** A party or session created from a template without `textChat` gets no chat topic.

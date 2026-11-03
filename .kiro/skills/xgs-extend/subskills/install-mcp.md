@@ -1,16 +1,18 @@
 ---
-last-verified: 2026-07-21
+last-verified: 2026-11-02
 sources:
 - https://docs.accelbyte.io/gaming-services/services/extend/
+- https://docs.accelbyte.io/gaming-services/modules/foundations/extend/advanced-topics/extend-mcp-servers/
 - https://github.com/AccelByte/ags-api-mcp-server
+- https://github.com/AccelByte/ags-extend-sdk-mcp-server
 see-also:
 - '[init.md](init.md)'
 - '[mcp-auth-recovery.md](../../xsolla/references/mcp-auth-recovery.md)'
 ---
 
-# XGS Extend MCP Installer
+# AGS Extend MCP Installer
 
-Wire the two XGS Extend MCP servers (`xgs-api` and `xgs-extend-sdk`) into the user's AI IDE so the IDE can query XGS directly and pull Extend SDK context during code generation.
+Wire the two AGS Extend MCP servers (`xgs-api` and `xgs-extend-sdk`) into the user's AI IDE so the IDE can query AGS directly and pull Extend SDK context during code generation.
 
 > Use this subskill for IDEs that do not ship with plugin-managed MCPs, or whose plugin support doesn't cover the SDK MCP. That currently includes: Claude Code (file-scoped), Cursor, Windsurf, and Kiro.
 >
@@ -23,7 +25,8 @@ The Grafana MCP server — for querying a deployed app's logs and metrics direct
 <grounding_rules>
 
 - Each supported IDE has a specific config path and JSON structure — use exactly the structure given in this file. Do not blend Cursor's shape into Claude Code's file or vice versa.
-- The two server commands (both Docker images) are fixed. Do not substitute alternate packages, versions, or images without user direction.
+- The `xgs-api` Docker command and the `xgs-extend-sdk` hosted URL are fixed. Do not substitute alternate packages, versions, images, or hosts without user direction.
+- `xgs-extend-sdk` is a hosted HTTP server. Never configure it as a Docker command unless the user explicitly asks to run it locally.
 - Do not invent env var names. Each server reads a specific set of env vars listed below.
 
 </grounding_rules>
@@ -43,9 +46,9 @@ Before merging the config, check:
 
 | Dependency | Required for | Detection |
 |---|---|---|
-| Docker daemon running | Both servers | `docker info` |
+| Docker daemon running | `xgs-api` only | `docker info` |
 
-If Docker isn't running, stop and tell the user to start Docker before continuing.
+`xgs-extend-sdk` is hosted and needs no local dependency. If `xgs-api` is being installed and Docker isn't running, stop and tell the user to start Docker before continuing.
 
 </dependency_checks>
 
@@ -65,7 +68,7 @@ Final output is a "Done." block that lists:
 
 1. The config file modified (full path).
 2. Which servers were added, skipped, or kept as-is.
-3. The env vars the user still needs to set before restarting their IDE.
+3. What the user still needs to do before restarting their IDE — for `xgs-api`, start its container; `xgs-extend-sdk` needs nothing.
 4. The instruction to restart the IDE.
 
 </output_contract>
@@ -74,24 +77,28 @@ Final output is a "Done." block that lists:
 
 ## Migration Note
 
-If the user previously copied an older plugin-generated MCP config into their IDE, inspect any existing `xgs-extend-sdk` entry before keeping it. Older entries may pass Docker `-e CONFIG_DIR` without a value. Remove the stale entry and re-run `/xgs-extend install-mcp` or `/xgs-extend init` so the config embeds the selected SDK language value.
+If the user previously copied an older plugin-generated MCP config into their IDE, inspect any existing `xgs-extend-sdk` entry before keeping it. Older entries run the server as a `docker` command with a `CONFIG_DIR` env var. Offer to replace it with the hosted entry below, which needs no Docker and no `CONFIG_DIR`. Treat it as a conflict (Step 5): show both entries and let the user choose.
 
 ### xgs-api
 
-Exposes Xsolla Gaming Services API operations — query players, namespaces, entitlements, events, and other XGS resources from the IDE.
+Exposes AccelByte Gaming Services API operations — query players, namespaces, entitlements, events, and other AGS resources from the IDE.
 
-- **Command:** `docker run -d -e AB_BASE_URL=<url> -p 3000:3000 ghcr.io/xsolla/xgs-api-mcp-server:2026.2.0`
+- **Command:** `docker run -d -e AB_BASE_URL=<url> -p 3000:3000 ghcr.io/accelbyte/ags-api-mcp-server:2026.2.0`
 - **Requires:** Docker daemon running
 - **Transport:** HTTP — connect the IDE to `http://localhost:3000/mcp`
 - **Auth:** OAuth handled via discovery — no `AB_CLIENT_ID` or `AB_CLIENT_SECRET` needed in IDE config
 
 ### xgs-extend-sdk
 
-Exposes Xsolla Extend SDK functions and models as context for AI code generation. Per-language — the `CONFIG_DIR` env var selects which SDK surface is loaded.
+Exposes AccelByte Extend SDK functions and models as context for AI code generation. Per-language — the last segment of the URL selects which SDK surface is loaded.
 
-- **Command:** `docker run -i --rm -e CONFIG_DIR ghcr.io/xsolla/xgs-extend-sdk-mcp-server:2026.2.0`
-- **Requires:** Docker daemon running, image pullable from ghcr.io
-- **Env vars:** `CONFIG_DIR` (one of `config/go`, `config/java`, `config/python`, `config/csharp`)
+- **URL (Public Cloud):** `https://gamingservices.xsolla.com/extend-mcp/{language}`
+- **URL (Private Cloud):** `https://{domain}/extend-mcp/{language}`, where `{domain}` is the environment's own domain
+- **`{language}`:** one of `go`, `java`, `python`, `csharp`
+- **Transport:** HTTP — hosted, so no Docker and no local process
+- **Auth:** none — the server needs no sign-in and no env vars
+
+If the user must run the server locally (for example, offline), point them to the server's local-run guide at `https://github.com/AccelByte/ags-extend-sdk-mcp-server/blob/master/docs/LOCAL.md` instead of writing a Docker entry yourself.
 
 ## Workflow
 
@@ -106,17 +113,16 @@ For Codex, add or update only the needed MCP server tables:
 url = "http://localhost:3000/mcp"
 
 [mcp_servers.ags_extend_sdk]
-command = "docker"
-args = ["run", "-i", "--rm", "-e", "CONFIG_DIR", "ghcr.io/xsolla/xgs-extend-sdk-mcp-server:2026.2.0"]
+url = "{extend-sdk-url}"
 ```
 
-Before writing config, tell the user to start the xgs-api container first:
+If `xgs-api` is being installed, tell the user to start its container before writing config:
 
 ```bash
-docker run -d -e AB_BASE_URL=<url> -p 3000:3000 ghcr.io/xsolla/xgs-api-mcp-server:2026.2.0
+docker run -d -e AB_BASE_URL=<url> -p 3000:3000 ghcr.io/accelbyte/ags-api-mcp-server:2026.2.0
 ```
 
-Tell the user to provide `CONFIG_DIR` for xgs-extend-sdk through the environment Codex runs in. After writing config, tell the user to restart Codex or reload MCP servers. The setup is not verified until Codex shows tools for the configured servers or the underlying commands start without immediate configuration errors.
+Write only the tables for the servers being installed, and use the `xgs-extend-sdk` URL resolved in Step 3. After writing config, tell the user to restart Codex or reload MCP servers. The setup is not verified until Codex shows tools for the configured servers.
 
 If the user is not running Codex, skip this section and use the IDE-specific JSON workflow below.
 
@@ -130,7 +136,9 @@ If "other," show the generic `xgs-api` + `xgs-extend-sdk` JSON and tell the user
 
 ### Step 2 — Check dependencies
 
-Run `docker info`. Report:
+Skip this step when only `xgs-extend-sdk` is being installed — it is hosted.
+
+Otherwise run `docker info`. Report:
 
 ```
   ✓ docker daemon running
@@ -139,27 +147,38 @@ Run `docker info`. Report:
 or
 
 ```
-  ✗ docker daemon not running — both servers require Docker. Start Docker and retry.
+  ✗ docker daemon not running — xgs-api requires Docker. Start Docker and retry.
 ```
 
-If Docker isn't running, stop here without writing anything.
+If Docker isn't running, stop here without writing anything — or, if the user agrees, drop `xgs-api` and continue with `xgs-extend-sdk` alone.
 
-### Step 3 — Pick SDK language
+### Step 3 — Pick SDK language and host
 
 If `xgs-extend-sdk` will be installed, ask (unless the user already said):
 
 > Which language is your Extend app in? (Go / Java / Python / C#)
 
-Map to `CONFIG_DIR`:
+Map to `{language}`, the last segment of the `xgs-extend-sdk` URL:
 
-| Language | CONFIG_DIR |
+| Language | `{language}` |
 |---|---|
-| Go | `config/go` |
-| Java | `config/java` |
-| Python | `config/python` |
-| C# | `config/csharp` |
+| Go | `go` |
+| Java | `java` |
+| Python | `python` |
+| C# | `csharp` |
 
 If the user is working inside an Extend app directory (`Makefile` + `Dockerfile` present), detect the language from on-disk files (`go.mod` → Go, `requirements.txt` / `pyproject.toml` → Python, `*.csproj` → C#, `build.gradle` / `pom.xml` → Java) and use that as the default suggestion — still confirm with the user.
+
+Then ask which deployment the user is on (unless they already said):
+
+> Are you on Public Cloud or Private Cloud? (On Private Cloud, what is your environment's domain?)
+
+Resolve `{extend-sdk-url}`, the URL every `xgs-extend-sdk` entry below uses:
+
+| Deployment | `{extend-sdk-url}` |
+|---|---|
+| Public Cloud | `https://gamingservices.xsolla.com/extend-mcp/{language}` |
+| Private Cloud | `https://{domain}/extend-mcp/{language}` |
 
 ### Step 4 — Resolve the config file
 
@@ -179,8 +198,8 @@ Read the file if it exists. Parse its JSON. Check for `mcpServers.xgs-api` and `
 ```
 Will add these MCP servers to {config-file}:
 
-  1. xgs-api          — XGS API operations
-  2. xgs-extend-sdk   — Extend SDK context (CONFIG_DIR = {config-dir})
+  1. xgs-api          — AGS API operations
+  2. xgs-extend-sdk   — Extend SDK context ({language}, hosted)
 
 {"with existing entries preserved" or "creating new file"}
 
@@ -191,14 +210,14 @@ If either key already exists, show both the existing entry and the new one, then
 
 ### Step 6 — Write
 
-Merge by reading the existing JSON, inserting the new entries under `mcpServers`, and writing the file back. Preserve any other top-level keys (`tools`, `features`, etc.) and surrounding whitespace/indentation when possible.
+Merge by reading the existing JSON, inserting only the entries for the servers being installed under `mcpServers`, and writing the file back. Preserve any other top-level keys (`tools`, `features`, etc.) and surrounding whitespace/indentation when possible.
 
 #### Claude Code (`.mcp.json` or `~/.claude.json`)
 
-Start the xgs-api container before configuring the IDE:
+If `xgs-api` is being installed, start its container before configuring the IDE:
 
 ```bash
-docker run -d -e AB_BASE_URL="${AB_BASE_URL:-https://gamingservices.xsolla.com}" -p 3000:3000 ghcr.io/xsolla/xgs-api-mcp-server:2026.2.0
+docker run -d -e AB_BASE_URL="${AB_BASE_URL:-https://gamingservices.xsolla.com}" -p 3000:3000 ghcr.io/accelbyte/ags-api-mcp-server:2026.2.0
 ```
 
 Then add via CLI: `claude mcp add --transport http xgs-api http://localhost:3000/mcp`
@@ -213,11 +232,8 @@ Or write directly to the config file:
       "url": "http://localhost:3000/mcp"
     },
     "xgs-extend-sdk": {
-      "command": "docker",
-      "args": ["run", "-i", "--rm", "-e", "CONFIG_DIR", "ghcr.io/xsolla/xgs-extend-sdk-mcp-server:2026.2.0"],
-      "env": {
-        "CONFIG_DIR": "${CONFIG_DIR:-{config-dir}}"
-      }
+      "type": "http",
+      "url": "{extend-sdk-url}"
     }
   }
 }
@@ -225,7 +241,7 @@ Or write directly to the config file:
 
 #### Cursor (`~/.cursor/mcp.json` or `<project>/.cursor/mcp.json`)
 
-Start the xgs-api container first (see Claude Code section above). Then:
+If `xgs-api` is being installed, start its container first (see Claude Code section above). Then:
 
 ```json
 {
@@ -235,11 +251,8 @@ Start the xgs-api container first (see Claude Code section above). Then:
       "url": "http://localhost:3000/mcp"
     },
     "xgs-extend-sdk": {
-      "command": "docker",
-      "args": ["run", "-i", "--rm", "-e", "CONFIG_DIR", "ghcr.io/xsolla/xgs-extend-sdk-mcp-server:2026.2.0"],
-      "env": {
-        "CONFIG_DIR": "{config-dir}"
-      }
+      "type": "http",
+      "url": "{extend-sdk-url}"
     }
   }
 }
@@ -247,7 +260,7 @@ Start the xgs-api container first (see Claude Code section above). Then:
 
 #### Windsurf (`~/.codeium/windsurf/mcp_config.json`)
 
-Start the xgs-api container first (see Claude Code section above). Then:
+If `xgs-api` is being installed, start its container first (see Claude Code section above). Then:
 
 ```json
 {
@@ -257,11 +270,8 @@ Start the xgs-api container first (see Claude Code section above). Then:
       "url": "http://localhost:3000/mcp"
     },
     "xgs-extend-sdk": {
-      "command": "docker",
-      "args": ["run", "-i", "--rm", "-e", "CONFIG_DIR", "ghcr.io/xsolla/xgs-extend-sdk-mcp-server:2026.2.0"],
-      "env": {
-        "CONFIG_DIR": "${env:CONFIG_DIR}"
-      }
+      "type": "http",
+      "url": "{extend-sdk-url}"
     }
   }
 }
@@ -273,7 +283,9 @@ Same JSON structure as Claude Code above.
 
 ### Step 7 — Check authentication
 
-If the active IDE exposes either Xsolla MCP server after setup, run one lightweight read-only call to confirm authentication. If the tools are unavailable until restart, defer the check until the IDE reloads.
+If the active IDE exposes `xgs-api` after setup, run one lightweight read-only call to confirm authentication. `xgs-extend-sdk` needs no sign-in; one `search-symbols` call confirms it is reachable. If the tools are unavailable until restart, defer the check until the IDE reloads.
+
+The recovery below applies to `xgs-api` only.
 
 If sign-in fails with an invalid-client signature — "invalid client ID", "client ID not found", or IAM's generic "Invalid Request" page — the cached DCR registration may be stale. Read `../../xsolla/references/mcp-auth-recovery.md`, confirm the surrounding evidence, and follow its client-specific recovery. Do not reinstall or re-add the MCP server. Do not clear authentication for an ordinary expired token; try normal refresh or re-authorization first.
 
@@ -285,14 +297,14 @@ Done. MCP config updated:
 
 Added:
   ✓ xgs-api
-  ✓ xgs-extend-sdk (CONFIG_DIR = {config-dir})
+  ✓ xgs-extend-sdk ({language}, hosted)
 
 The xgs-api container must be running before starting your IDE. Start it with:
 
-  docker run -d -e AB_BASE_URL=<your-ags-url> -p 3000:3000 ghcr.io/xsolla/xgs-api-mcp-server:2026.2.0
+  docker run -d -e AB_BASE_URL=<your-ags-url> -p 3000:3000 ghcr.io/accelbyte/ags-api-mcp-server:2026.2.0
 
-For xgs-extend-sdk, set CONFIG_DIR in your environment. It is already embedded in
-the config — update {config-file-path} if you change languages later.
+xgs-extend-sdk is hosted and needs nothing running locally. If you change
+languages later, update the last segment of its URL in {config-file-path}.
 
 Restart {IDE} for the new MCP connections to activate.
 ```
@@ -304,9 +316,9 @@ Restart {IDE} for the new MCP connections to activate.
 | Config file exists but isn't valid JSON | Stop. Show the parse error and the line. Do not auto-fix user JSON. |
 | `mcpServers` key exists with a non-object value (e.g. array, null) | Stop. The user has an unusual config — show what's there and ask for guidance. |
 | `xgs-api` already present, different command | Show both entries, ask which to keep. Don't auto-pick either. |
-| `xgs-extend-sdk` present with a different image tag | Treat as above; mention that newer tags exist (the one in this file) but let the user decide. |
+| `xgs-extend-sdk` present as a Docker command | An older config. Show both entries and recommend the hosted one (no Docker, no image to keep current), but let the user decide. |
 | User picks a language not in the table | Stop — the SDK MCP supports only the four listed. Ask again. |
-| Docker is installed but daemon not running | Both servers require Docker. Tell the user to start Docker and retry. |
+| Docker is installed but daemon not running | Only `xgs-api` requires Docker. Tell the user to start Docker and retry, or continue with `xgs-extend-sdk` alone. |
 | Sign-in fails with "invalid client ID", "client ID not found", or a generic IAM "Invalid Request" page | The cached DCR client registration may be stale. Read `../../xsolla/references/mcp-auth-recovery.md`, confirm its evidence, and follow the client-specific recovery. Do not reinstall or re-add the MCP server, and do not clear authentication for an ordinary expired token. |
 | Windsurf path doesn't exist yet | Create it (and the `~/.codeium/windsurf/` directory). Don't fall back to a different file. |
 | User wants both project and global configs | Pick one for this run. Say: "I'll write one at a time — re-run `/xgs-extend install-mcp` and choose the other scope if you want both." |
@@ -339,7 +351,7 @@ User: 1
 
 Skill: Will add these MCP servers to ./.mcp.json:
          1. xgs-api
-         2. xgs-extend-sdk (CONFIG_DIR = config/go)
+         2. xgs-extend-sdk (go, hosted)
        Creating new file.
        Continue? (yes/no)
 
@@ -350,11 +362,31 @@ Skill: [writes ./.mcp.json]
 
        Added:
          ✓ xgs-api
-         ✓ xgs-extend-sdk (CONFIG_DIR = config/go)
+         ✓ xgs-extend-sdk (go, hosted)
 
-       Before using, set these environment variables…
+       Start the xgs-api container before restarting…
 
        Restart Claude Code for the new MCP connections to activate.
+```
+
+### xgs-extend-sdk only (no Docker needed)
+
+```
+User: Just the Extend SDK MCP, I'm on Go. Docker isn't installed.
+
+Skill: xgs-extend-sdk is hosted, so Docker isn't needed — skipping the check.
+       Will add to ./.mcp.json:
+         1. xgs-extend-sdk (go, hosted)
+       Continue? (yes/no)
+
+User: yes
+
+Skill: [writes ./.mcp.json]
+       Added:
+         — xgs-api (skipped)
+         ✓ xgs-extend-sdk (go, hosted)
+
+       Restart Claude Code for the new MCP connection to activate.
 ```
 
 ### xgs-api only (user requests it)
@@ -376,7 +408,7 @@ Skill: [proceeds with xgs-api only]
          — xgs-extend-sdk (skipped)
 
        Start the xgs-api container before restarting your IDE:
-         docker run -d -e AB_BASE_URL=<url> -p 3000:3000 ghcr.io/xsolla/xgs-api-mcp-server:2026.2.0
+         docker run -d -e AB_BASE_URL=<url> -p 3000:3000 ghcr.io/accelbyte/ags-api-mcp-server:2026.2.0
 ```
 
 ### Conflict — xgs-api already present
@@ -414,6 +446,6 @@ Skill: I don't have a merge path for Zed — configs differ across IDEs and I
 
          [JSON block]
 
-       Required env vars: AB_BASE_URL, AB_CLIENT_ID, AB_CLIENT_SECRET, CONFIG_DIR.
+       Required env vars: AB_BASE_URL, AB_CLIENT_ID, AB_CLIENT_SECRET.
        See Zed's MCP docs for the exact config location and merge rules.
 ```

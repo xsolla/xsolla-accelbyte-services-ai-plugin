@@ -10,7 +10,7 @@ see-also:
 
 # xgs
 
-The default landing skill for Xsolla Gaming Services (XGS). One entry point — `/xgs <subskill>` — covers everything from understanding what XGS is, to bootstrapping a namespace, integrating the SDK, debugging a live setup, planning Matchmaking, operating AMS fleets, and deciding whether you need to expand into Extend, ADT, or Access.
+The default landing skill for AccelByte Gaming Services (AGS). One entry point — `/xgs <subskill>` — covers everything from understanding what AGS is, to bootstrapping a namespace, integrating the SDK, debugging a live setup, planning Matchmaking, operating AMS fleets, and deciding whether you need to expand into Extend, ADT, or Access.
 
 For Extend-specific work (Override / Event Handler / Service Extension / App UI), use `/xgs-extend` instead. This skill defers the entire Extend lifecycle there.
 
@@ -21,7 +21,7 @@ For new Matchmaking and AMS work, use `/xgs matchmaking ...` and `/xgs ams ...`.
 ## Quick Start
 
 > [!NOTE]
-> - **/xgs init** - start here for a clean-slate setup. It scans the current project, detects the engine or app type, and guides the setup for XGS configuration, SDKs, the XGS CLI, MCP servers, namespace access, and IAM client settings
+> - **/xgs init** - start here for a clean-slate setup. It scans the current project, detects the engine or app type, and guides the setup for AGS configuration, SDKs, the AGS CLI, MCP servers, namespace access, and IAM client settings
 > - **/xgs <prompt>** - use this for every question, goal, or symptom after that, such as `/xgs help me add login and matchmaking` or `/xgs debug why tickets are timing out`.
 
 ---
@@ -29,26 +29,26 @@ For new Matchmaking and AMS work, use `/xgs matchmaking ...` and `/xgs ams ...`.
 ## Intended Workflow
 
 ```
- 0. ask            — understand what XGS is and which modules cover your needs
+ 0. ask            — understand what AGS is and which modules cover your needs
  1. explore        — read-only walkthrough of an existing namespace (optional)
  2. wizard         — interview → pick modules + SDK + target platforms
  3. connect-portal — bootstrap a namespace + IAM client + .env
  4. install-sdk    — detect SDK target and install Unreal, Unity, Godot, Roblox, Web SDK, or custom-engine REST fallback
-    generate-ui    — detect engine and generate XGS UI where supported
- 5. install-cli    — install the XGS CLI
- 6. install-mcp    — customize the XGS API MCP URL. The MCP server itself ships with the plugin.
+    generate-ui    — detect engine and generate AGS UI where supported
+ 5. install-cli    — install the AGS CLI
+ 6. install-mcp    — customize the AGS API MCP URL. The MCP server itself ships with the plugin.
  7. integrate      — module-by-module SDK wiring (auth, lobby, matchmaking, store, …)
  8. debug          — run the game locally and trace integration failures
  9. observe        — pull logs, metrics, and events from a live namespace
 10. doctor         — read-only diagnosis when something's off
-11. handoff        — decide when to bring in xgs-extend, ADT, Access, or deeper XGS capabilities
+11. handoff        — decide when to bring in xgs-extend, ADT, Access, or deeper AGS capabilities
 ```
 
 `init` runs steps 2–6 end-to-end for a clean-slate setup.
 
 `ask`, `explore`, `doctor`, and `handoff` are read-only and can be invoked at any phase. `ask` answers concept questions; `explore` walks an existing namespace; `doctor` narrows symptoms to a cause and hands off to whatever subskill owns the fix; `handoff` decides whether `/xgs` is even the right skill, whether you should use `/xgs ams ...`, whether Access packaging under IAM fits, or whether you should be in `/xgs-extend`, `/adt`, or talking to Xsolla sales.
 
-`install-mcp` is optional. It connects your AI IDE to XGS so the IDE can query the Xsolla Gaming Services API and reference SDK context while you code. Best set up before step 7 if you want it.
+`install-mcp` is optional. It connects your AI IDE to AGS so the IDE can query the AccelByte API and reference SDK context while you code. Best set up before step 7 if you want it.
 
 `install-cli` is a prerequisite for some `connect-portal` and `observe` flows. If you skip it, those subskills will detect the missing CLI and prompt you to run it.
 
@@ -81,20 +81,20 @@ For new Matchmaking and AMS work, use `/xgs matchmaking ...` and `/xgs ams ...`.
 
 | Subskill | What it does |
 |---|---|
-| `ask` | Answers questions about XGS — modules, deployment models, pricing shape, how it compares to EOS / PlayFab / DIY |
+| `ask` | Answers questions about AGS — modules, deployment models, pricing shape, how it compares to EOS / PlayFab / DIY |
 | `explore` | Read-only walkthrough of a customer's existing namespace: which modules are enabled, which IAM clients exist, which environments are configured |
 | `wizard` | Interview-driven planning: which modules you need, which SDK fits your engine, which target platforms, and a starter integration plan |
 | `connect-portal` | Bootstraps a namespace + IAM client + `.env` file for a new project |
 | `install-sdk` | Detects the target SDK and installs/scaffolds Unreal, Unity, Godot, Roblox, the standalone **TypeScript Web SDK**, or custom-engine REST fallback. Unreal and Unity specifics live in engine references under `references/sdks/game-engine/`. **Extend SDKs (Go, Python, C#, Java) are owned by `/xgs-extend`** — they're for Extend apps, not game clients. |
-| `generate-ui` | Detects the game engine and routes XGS UI generation to the engine-specific workflow. Unreal is supported through `AccelByteUITools`; Unity is supported through the Xsolla Unity MCP server; Godot is explicitly unsupported for now. |
-| `install-cli` | Installs the XGS CLI for namespace + IAM management |
-| `install-mcp` | Picks and applies the right XGS API MCP URL for the user's deployment. The `XGS API MCP Server` entry itself ships with this plugin; this subskill is the URL-customization conversation. |
+| `generate-ui` | Detects the game engine and routes AGS UI generation to the engine-specific workflow. Unreal is supported through `AccelByteUITools`; Unity is supported through the AccelByte Unity MCP server; Godot is explicitly unsupported for now. |
+| `install-cli` | Installs the AGS CLI for namespace + IAM management |
+| `install-mcp` | Picks and applies the right AGS API MCP URL for the user's deployment. The `AGS API MCP Server` entry itself ships with this plugin; this subskill is the URL-customization conversation. |
 | `init` | End-to-end setup: runs wizard → connect-portal → install-sdk → install-cli → optional install-mcp |
 | `integrate` | Module-by-module SDK wiring guide — auth, lobby, matchmaking, sessions, store, statistics, leaderboards, achievements, social, analytics |
-| `debug` | Runs a game locally against XGS and traces integration failures (auth errors, lobby disconnects, matchmaking timeouts) |
+| `debug` | Runs a game locally against AGS and traces integration failures (auth errors, lobby disconnects, matchmaking timeouts) |
 | `observe` | Fetches logs, metrics, and event signals from a deployed namespace |
 | `doctor` | Read-only symptom → cause diagnosis; hands off to the subskill that owns the fix |
-| `handoff` | Decides when XGS isn't the right tool for the request, when to use internal `/xgs ams ...`, when Access packaging under IAM fits, and when to point at `/xgs-extend`, `/adt`, or Xsolla support |
+| `handoff` | Decides when AGS isn't the right tool for the request, when to use internal `/xgs ams ...`, when Access packaging under IAM fits, and when to point at `/xgs-extend`, `/adt`, or Xsolla support |
 
 ---
 
@@ -105,7 +105,7 @@ xgs/
   SKILL.md              — router
   README.md             — this file
   workflows/
-    online-game-flow.md  — canonical player-facing XGS game-flow contract
+    online-game-flow.md  — canonical player-facing AGS game-flow contract
   capabilities/
     matchmaking/
       router.md
@@ -141,7 +141,7 @@ xgs/
     doctor.md
     handoff.md
   references/
-    overview.md                  — shared: what XGS is, the core modules, deployment models
+    overview.md                  — shared: what AGS is, the core modules, deployment models
     glossary.md                  — shared: namespace, IAM client, OAuth, PCCU, environments
     faq.md                       — shared: common questions (pricing shape, EOS coexistence, on-prem, …)
     modules/
@@ -165,12 +165,12 @@ xgs/
         unity/install.md         — Unity SDK install/scaffold flow used by /xgs install-sdk
         godot.md                 — Godot SDK setup & idioms
         roblox.md                — Roblox SDK setup & idioms
-        unreal/ui/               — Unreal XGS UI generation with AccelByteUITools
+        unreal/ui/               — Unreal AGS UI generation with AccelByteUITools
         unity/ui/                — Unity UI generation placeholder
         godot/ui/                — Godot UI generation placeholder
       web/
         typescript.md            — TypeScript SDK for web apps (standalone)
-        webrtc-p2p.md            — Browser WebRTC P2P using XGS TURN/STUN concepts
+        webrtc-p2p.md            — Browser WebRTC P2P using AGS TURN/STUN concepts
     platforms/
       auth-provider-configuration.md — Per-provider login setup gates and required values
       pc-steam-epic.md           — Steam, Epic Games Store specifics
@@ -183,16 +183,16 @@ xgs/
     pricing/
       pccu-bands.md              — PCCU bands and how they're metered
       tiers.md                   — Starter / Growth / Enterprise tiers
-    ecosystem/                   — Pointers to adjacent products and XGS capability context. Architecturally:
-                                 —   Extend, AMS, Matchmaking are all UNDER XGS.
+    ecosystem/                   — Pointers to adjacent products and AGS capability context. Architecturally:
+                                 —   Extend, AMS, Matchmaking are all UNDER AGS.
                                  —   Matchmaking and AMS route through nested /xgs capabilities.
                                  —   ADT is a separate AccelByte product.
-                                 —   Access is the standalone packaging of XGS IAM.
+                                 —   Access is the standalone packaging of AGS IAM.
       extend.md                  — Pointer to /xgs-extend; when to use Extend
       ams.md                     — Pointer to /xgs ams; when to use AMS
       matchmaking.md             — Pointer to /xgs matchmaking; when to dive deep on matchmaking
       adt.md                     — Pointer to /adt; when to add ADT (build dist + crash reporting)
-      access.md                  — Standalone Access packaging of XGS IAM
+      access.md                  — Standalone Access packaging of AGS IAM
     init/
       modules-checklist.md       — Decision aid for module selection
       sdk-quickstart.md          — Per-engine starter snippets
@@ -205,14 +205,14 @@ xgs/
       lobby-disconnects.md       — Lobby disconnect symptoms and causes
       matchmaking-timeouts.md    — Matchmaking timeout symptoms and causes
     observe/
-      cli-commands.md            — Operational commands via the XGS CLI
-      event-catalog.md           — Pointer to the XGS event catalog
+      cli-commands.md            — Operational commands via the AGS CLI
+      event-catalog.md           — Pointer to the AGS event catalog
     cookbook/
-      eos-coexistence.md         — Running XGS alongside Epic Online Services
+      eos-coexistence.md         — Running AGS alongside Epic Online Services
       headless-account-linking.md — Bridging EOS / Steam / PSN identities
-      live-ops-rollout.md        — Staged rollout patterns for XGS-backed features
+      live-ops-rollout.md        — Staged rollout patterns for AGS-backed features
     catalogs/
-      modules.md                 — Quick lookup: every XGS module + one-line description
+      modules.md                 — Quick lookup: every AGS module + one-line description
       sdks.md                    — SDK versions, supported platforms, install links
 ```
 
@@ -220,10 +220,10 @@ xgs/
 
 ## Notes
 
-- This skill is the **default entry point** for Xsolla questions, including deep Matchmaking and AMS work. Use `/xgs matchmaking ...` and `/xgs ams ...` for those lifecycles. Legacy Matchmaking and AMS compatibility shims remain for one release.
-- Architecture clarification: Extend, AMS, and Matchmaking are *part of* XGS; Matchmaking and AMS now live under this canonical `/xgs` entry point. Extend still has its own lifecycle skill, ADT is the only true sibling product, and Access is the standalone packaging of XGS IAM (a strict subset).
+- This skill is the **default entry point** for AccelByte questions, including deep Matchmaking and AMS work. Use `/xgs matchmaking ...` and `/xgs ams ...` for those lifecycles. Legacy Matchmaking and AMS compatibility shims remain for one release.
+- Architecture clarification: Extend, AMS, and Matchmaking are *part of* AGS; Matchmaking and AMS now live under this canonical `/xgs` entry point. Extend still has its own lifecycle skill, ADT is the only true sibling product, and Access is the standalone packaging of AGS IAM (a strict subset).
 - Subskills are kept small. When a topic has multiple sub-areas (modules, SDKs, deployment, ecosystem), the subskill points into the right `references/` subdirectory rather than inlining everything.
-- `references/modules/` covers the most common integration modules (IAM, Lobby, Chat, Matchmaking, Session, Statistics, Leaderboards, Achievements, Store/Entitlements, Rewards, Analytics, Social, Group, Legal & Privacy) plus the generic TURN/STUN/P2P connectivity model. XGS has many additional modules (Cloud Save, Inventory, Season Pass, Challenges, UGC, Multiplayer Notifications, and more) that are not covered by dedicated reference files here — point users to `https://docs.accelbyte.io/gaming-services/modules/` for the full list.
-- `references/ecosystem/` is intentionally light — those files tell you *when* to bring in another capability router, workflow, skill, or product, not *how* to use it. The actual usage docs live in the owning capability, skill, or Xsolla's docs.
+- `references/modules/` covers the most common integration modules (IAM, Lobby, Chat, Matchmaking, Session, Statistics, Leaderboards, Achievements, Store/Entitlements, Rewards, Analytics, Social, Group, Legal & Privacy) plus the generic TURN/STUN/P2P connectivity model. AGS has many additional modules (Cloud Save, Inventory, Season Pass, Challenges, UGC, Multiplayer Notifications, and more) that are not covered by dedicated reference files here — point users to `https://docs.accelbyte.io/gaming-services/modules/` for the full list.
+- `references/ecosystem/` is intentionally light — those files tell you *when* to bring in another capability router, workflow, skill, or product, not *how* to use it. The actual usage docs live in the owning capability, skill, or AccelByte's docs.
 - `connect-portal` does not create production namespaces autonomously. It produces the IAM client and `.env` configuration; namespace creation and tier upgrades stay in the Admin Portal flow with an authorized human in the loop.
-- Pricing references (PCCU bands, tier descriptions) are illustrative and grounded in Xsolla's published pricing. They go stale; subskills always point users at `https://gamingservices.xsolla.com/pricing` for the current numbers rather than quoting them as authoritative.
+- Pricing references (PCCU bands, tier descriptions) are illustrative and grounded in AccelByte's published pricing. They go stale; subskills always point users at `https://accelbyte.io/pricing` for the current numbers rather than quoting them as authoritative.

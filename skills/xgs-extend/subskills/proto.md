@@ -9,17 +9,17 @@ see-also:
 - '[proto-changes.md](../references/upgrade/proto-changes.md)'
 ---
 
-# XGS Extend Proto Regenerator
+# AGS Extend Proto Regenerator
 
-Regenerate proto-derived code in an existing Extend app after the developer adds a new `.proto` from `github.com/AccelByte/accelbyte-api-proto`, XGS publishes a contract change, or a template version bump ships updated protos. The canonical regen path is the template's `make proto` target — it dispatches to Docker (or to host tooling when running inside a devcontainer).
+Regenerate proto-derived code in an existing Extend app after the developer adds a new `.proto` from `github.com/AccelByte/accelbyte-api-proto`, AGS publishes a contract change, or a template version bump ships updated protos. The canonical regen path is the template's `make proto` target — it dispatches to Docker (or to host tooling when running inside a devcontainer).
 
 ## Behavior Constraints
 
 <grounding_rules>
 
-- The template's `Makefile` is the source of truth. Read it before running anything. Every Xsolla Extend template uses the same dual-branch pattern: `make proto` runs `proto.sh` inside a Docker container when run on a host, or runs `proto.sh` directly when run inside a devcontainer.
+- The template's `Makefile` is the source of truth. Read it before running anything. Every AccelByte Extend template uses the same dual-branch pattern: `make proto` runs `proto.sh` inside a Docker container when run on a host, or runs `proto.sh` directly when run inside a devcontainer.
 - Do not invent regen commands. If the working directory has no `Makefile`, or its `proto` target doesn't match the dual-branch pattern, stop and direct the user to the template's `README.md` instead of guessing.
-- Do not modify `.proto` files from this subskill. New protos come from `github.com/AccelByte/accelbyte-api-proto` (for XGS event payloads, override request/response types, XGS API messages) or from the developer's own design (Service Extension only). Adding or modifying a `.proto` is the developer's call; this subskill only regenerates code from existing protos.
+- Do not modify `.proto` files from this subskill. New protos come from `github.com/AccelByte/accelbyte-api-proto` (for AGS event payloads, override request/response types, AGS API messages) or from the developer's own design (Service Extension only). Adding or modifying a `.proto` is the developer's call; this subskill only regenerates code from existing protos.
 - Read `references/proto/workflow.md` for the canonical Makefile pattern and toolchain details. Read `references/proto/conventions.md` only if the user asks about naming or versioning.
 
 </grounding_rules>
@@ -318,12 +318,12 @@ Skill: pkg/proto/ contains only:
        github.com/AccelByte/accelbyte-api-proto:
 
          1. Find the event proto in accelbyte-api-proto under
-            `asyncapi/xsolla/<service>/` (e.g.
-            `asyncapi/xsolla/matchmaking/matchmaking/v1/matchmaking.proto`
+            `asyncapi/accelbyte/<service>/` (e.g.
+            `asyncapi/accelbyte/matchmaking/matchmaking/v1/matchmaking.proto`
             for Match events)
-         2. Copy `asyncapi/xsolla/{path}` into
+         2. Copy `asyncapi/accelbyte/{path}` into
             `./match-event-handler/pkg/proto/accelbyte-asyncapi/{path}` —
-            strip the repo's `asyncapi/xsolla/` prefix and use
+            strip the repo's `asyncapi/accelbyte/` prefix and use
             `accelbyte-asyncapi/` as the target prefix so `make proto` finds it
          3. Re-run /xgs-extend proto
 

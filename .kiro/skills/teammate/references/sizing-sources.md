@@ -1,7 +1,7 @@
 ---
 name: sizing-sources
 description: Which source answers which half of a sizing question — the configured
-  setting from the XGS API, the observed usage from the metrics backend — for an AMS
+  setting from the AGS API, the observed usage from the metrics backend — for an AMS
   fleet and for an Extend app, with the recommendation arithmetic each one already
   publishes.
 last-verified: 2026-09-04
@@ -20,7 +20,7 @@ see-also:
 # Sizing sources
 
 A sizing question has two halves and they come from different places. **What it
-is set to** is configuration, and the XGS API returns it. **What it actually
+is set to** is configuration, and the AGS API returns it. **What it actually
 uses** is measurement, and only the metrics backend has it. A recommendation
 needs both; a run that has one of them says which one it had.
 
@@ -45,7 +45,7 @@ tune — density is *only* instance type multiplied by servers-per-VM. A run tha
 reports "your AMS server is asking for too much memory" has invented a knob.
 
 Every operation name, field name and permission string below is a fact about the
-XGS API, so re-check it against the Extend SDK MCP at scan time rather than
+AGS API, so re-check it against the Extend SDK MCP at scan time rather than
 trusting this table — it is a convenience index, not the authority
 ([grounding-sources.md](grounding-sources.md)). The permissions in particular do
 not follow one pattern: one AMS read here sits outside the family the other three
@@ -53,7 +53,7 @@ share.
 
 ## Half one — the configured setting
 
-Read through the XGS API. A caller reads its own namespace with its own token.
+Read through the AGS API. A caller reads its own namespace with its own token.
 
 ### AMS fleet
 
@@ -113,7 +113,7 @@ in the subskill's Stage 4 are real, and a studio gets a useful answer from them.
 It is a reason never to phrase one as though a workload had been measured, and
 never to open a run by implying the measurement is usually there.
 
-The series below are the Xsolla-internal ones these numbers come from today.
+The series below are the AccelByte-internal ones these numbers come from today.
 They are named so a run knows what it is missing and can say so precisely.
 
 ### AMS fleet
@@ -244,7 +244,7 @@ whose own worked example subtracts them in that order:
 
 The per-replica figures are higher for an event handler for a stated reason —
 "each replica includes a Kafka Connect sidecar that handles event ingestion from
-XGS" — and the same page carries the tie-break a packing count needs: "If the CPU
+AGS" — and the same page carries the tie-break a packing count needs: "If the CPU
 and memory have different calculations on how many replicas a VM can host, the
 system will always follow the lower limit." Take the lower of the two counts;
 never the CPU one because it was computed first.

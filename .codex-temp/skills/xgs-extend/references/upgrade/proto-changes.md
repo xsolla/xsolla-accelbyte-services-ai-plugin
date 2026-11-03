@@ -10,7 +10,7 @@ see-also:
 
 # Proto Contract Changes
 
-When an XGS SDK bump, a template update, or an Xsolla contract release brings new `.proto` content, the regen produces a code diff. This reference catalogs what kinds of diffs you'll see and how to tell "safe" from "breaking."
+When an AGS SDK bump, a template update, or an AccelByte contract release brings new `.proto` content, the regen produces a code diff. This reference catalogs what kinds of diffs you'll see and how to tell "safe" from "breaking."
 
 ## The regen produces a diff. Classify it.
 
@@ -76,7 +76,7 @@ An existing message gains a new field:
 - message OldType { ... }
 ```
 
-**Impact:** severe. Any caller of the removed symbol fails to compile. Runtime behavior of deployed callers is undefined (depends on whether XGS still honors the wire format).
+**Impact:** severe. Any caller of the removed symbol fails to compile. Runtime behavior of deployed callers is undefined (depends on whether AGS still honors the wire format).
 
 **Action:** find and update every call site before this can ship. `subskills/upgrade.md` surfaces removals with file:line.
 
@@ -103,16 +103,16 @@ Only `-` lines on a symbol → bucket 5. Breaking, possibly severe.
 
 ## Coordinating with upstream
 
-XGS-side proto changes happen on Xsolla's release schedule. Two coordination points:
+AGS-side proto changes happen on AccelByte's release schedule. Two coordination points:
 
-- **Read the XGS release notes / changelog** before bumping. They list contract changes explicitly.
-- **Deploy order.** If an Override handler starts implementing a v2 method that XGS hasn't rolled out yet, XGS calls still use v1 — the v2 code is dead. Coordinate with Xsolla support for timing when a contract change is ambiguous.
+- **Read the AGS release notes / changelog** before bumping. They list contract changes explicitly.
+- **Deploy order.** If an Override handler starts implementing a v2 method that AGS hasn't rolled out yet, AGS calls still use v1 — the v2 code is dead. Coordinate with Xsolla support for timing when a contract change is ambiguous.
 
 For Service Extensions (where *you* own the contract), the coordination is inverted: deploy the service with the new contract before any client calls the new method.
 
 ## Version skew during rollout
 
-When XGS rolls new replicas of your Extend app:
+When AGS rolls new replicas of your Extend app:
 
 - Old replicas run v1 code, new replicas run v2 code.
 - Callers may hit either.
@@ -122,7 +122,7 @@ Mitigations:
 
 - Make v2 changes additive when possible (bucket 1 or 2). No skew problem.
 - For unavoidable renames / removes, deprecate first: keep the v1 symbol alongside v2 for a deploy window, drop v1 after all callers moved.
-- Canary: deploy to a single replica, verify, then roll out. XGS doesn't have a first-class canary primitive for Extend — if your team needs this, run a parallel app with a fraction of traffic routed to it.
+- Canary: deploy to a single replica, verify, then roll out. AGS doesn't have a first-class canary primitive for Extend — if your team needs this, run a parallel app with a fraction of traffic routed to it.
 
 ## When the diff looks wrong
 

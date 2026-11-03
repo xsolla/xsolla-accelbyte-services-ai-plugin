@@ -1,6 +1,6 @@
 ---
 last-verified: 2026-04-21
-source: Xsolla Extend template READMEs
+source: AccelByte Extend template READMEs
 note: Commands are per the template repo README. Verify against the app's own README
   — templates may update startup steps.
 sources:
@@ -111,9 +111,9 @@ The app reads from `.env` in its directory. Minimum required at runtime:
 
 | Variable | Description |
 |---|---|
-| `AB_BASE_URL` | XGS base URL (e.g. `https://gamingservices.xsolla.com`) — needed to call XGS APIs |
-| `AB_NAMESPACE` | XGS namespace (e.g. `my-studio-dev`) |
-| `AB_CLIENT_ID` | OAuth client ID — needed to call XGS APIs |
+| `AB_BASE_URL` | AGS base URL (e.g. `https://gamingservices.xsolla.com`) — needed to call AGS APIs |
+| `AB_NAMESPACE` | AGS namespace (e.g. `my-studio-dev`) |
+| `AB_CLIENT_ID` | OAuth client ID — needed to call AGS APIs |
 | `AB_CLIENT_SECRET` | OAuth client secret |
 
-The app will start without these, but calls to XGS will fail.
+The app will start without these, but calls to AGS will fail.

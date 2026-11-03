@@ -1,6 +1,6 @@
 ---
 last-verified: 2026-04-21
-note: General protobuf conventions as applied to Extend apps. Not Xsolla-specific
+note: General protobuf conventions as applied to Extend apps. Not AccelByte-specific
   — aligned with the widely-used google.aip.dev style and standard protoc-gen-go defaults.
 see-also:
 - '[workflow.md](workflow.md)'
@@ -140,10 +140,10 @@ rpc GetLeaderboard(GetLeaderboardRequest) returns (GetLeaderboardResponse);
 - **Don't encode enums as strings.** Use proto enums. They're cheaper on the wire and unambiguous.
 - **Don't nest messages more than 2 deep** unless the nesting is structurally meaningful. Flat messages are easier to read.
 - **Don't reuse request messages across methods.** `GetPlayerRequest` and `UpdatePlayerRequest` deserve to be different types even if they currently have the same fields. They'll diverge.
-- **Don't mix the Override contract with your own types.** If you're implementing an Override, the request/response types come from XGS. Don't shadow them with local copies.
+- **Don't mix the Override contract with your own types.** If you're implementing an Override, the request/response types come from AGS. Don't shadow them with local copies.
 
 ## When in doubt
 
-Look at the template's existing `.proto` files. Templates are Xsolla-maintained and follow internal conventions. When your edit looks out of place next to the existing style, the existing style is probably right.
+Look at the template's existing `.proto` files. Templates are AccelByte-maintained and follow internal conventions. When your edit looks out of place next to the existing style, the existing style is probably right.
 
 For deeper guidance, the community-standard reference is Google's API Improvement Proposals at https://google.aip.dev/ — relevant for Service Extensions in particular.

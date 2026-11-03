@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://gamingservices.xsolla.com/pricing
+- https://accelbyte.io/pricing
 see-also:
 - '[pccu-bands.md](pccu-bands.md)'
 - '[public-cloud.md](../deployment/public-cloud.md)'
@@ -11,11 +11,11 @@ see-also:
 
 # Pricing — Tiers
 
-XGS sells in three named tiers. Each tier maps to a deployment model and a support package.
+AGS sells in three named tiers. Each tier maps to a deployment model and a support package.
 
-> **Note:** As of 2026, XGS pricing uses a hosting × module bundle matrix rather than the Starter/Growth/Enterprise tier names below. Refer to `https://gamingservices.xsolla.com/pricing` for the current structure. The descriptions below are retained as historical reference.
+> **Note:** As of 2026, AGS pricing uses a hosting × module bundle matrix rather than the Starter/Growth/Enterprise tier names below. Refer to `https://accelbyte.io/pricing` for the current structure. The descriptions below are retained as historical reference.
 
-> **The descriptions below are illustrative.** Always direct customers at `https://gamingservices.xsolla.com/pricing` for current numbers. Treat in-repo descriptions as reference, not as authoritative quotes.
+> **The descriptions below are illustrative.** Always direct customers at `https://accelbyte.io/pricing` for current numbers. Treat in-repo descriptions as reference, not as authoritative quotes.
 
 ---
 
@@ -33,7 +33,7 @@ XGS sells in three named tiers. Each tier maps to a deployment model and a suppo
 
 - Pre-launch development.
 - Internal alphas / closed betas.
-- Studios validating XGS fit before committing.
+- Studios validating AGS fit before committing.
 - Bounded by the play-hour and time-window caps; not a production-launch tier for a successful title.
 
 ### Growth
@@ -60,6 +60,6 @@ For the wider Expansion ICP guidance (which signals to watch and which buyer per
 
 ## Where to look
 
-- `https://gamingservices.xsolla.com/pricing` — authoritative current pricing.
+- `https://accelbyte.io/pricing` — authoritative current pricing.
 - `references/pricing/pccu-bands.md` — PCCU bands within Growth.
 - `references/deployment/*.md` — what each deployment model means.

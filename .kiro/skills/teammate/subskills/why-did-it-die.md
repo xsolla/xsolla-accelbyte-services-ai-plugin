@@ -41,7 +41,7 @@ Read the playbook for the path this run is on before the detect stage:
 [ams-server.md](../references/resource-signals/ams-server.md) for a dedicated
 server, [extend-deployment.md](../references/resource-signals/extend-deployment.md)
 for a deployment. Each holds six cause classes, what each fires on, what each is
-worth, the public page behind every claim about Xsolla, and what each hands
+worth, the public page behind every claim about AccelByte, and what each hands
 to — all of which this file assumes rather than repeats.
 
 ## What this can and cannot see
@@ -56,7 +56,7 @@ instants, reasons and exit codes. They do not return what the process was doing
 when it stopped. Where the honest answer is "the transitions say it was killed
 and the log would say why", that is the answer, with the log handed over.
 
-**Only one exit code has a name.** 137 is the one Xsolla's own troubleshooting
+**Only one exit code has a name.** 137 is the one AccelByte's own troubleshooting
 page maps to a cause. Every other **non-negative** code is reported exactly as
 read, and a run that names 143 or 255 has invented a mapping. `-99` and `-1` are
 not codes at all — they are the history read's sentinels, and presenting either
@@ -252,12 +252,12 @@ credential rule and printed the command instead. They were right, and this is
 the rule saying so rather than leaving the next run to re-derive it.
 
 **On the Extend path**, one command-line tool reads what the container itself
-printed — `ags extend logs stream`, in the latest XGS CLI release — and this
-half runs **only** when the session already holds an `xgs` that has it: ask
+printed — `ags extend logs stream`, in the latest AGS CLI release — and this
+half runs **only** when the session already holds an `ags` that has it: ask
 `ags extend --help` (or `ags extend logs stream --help`) whether `logs` is
 listed, and take a non-answer as the ordinary case rather than going looking for
 it, installing it, upgrading it, or working around its absence. Where `logs` is
-not listed, the report tells the reader to update the XGS CLI. Never run or
+not listed, the report tells the reader to update the AGS CLI. Never run or
 install `extend-helper-cli` to get this read.
 
 ```bash
@@ -269,14 +269,14 @@ server answered a different question than what the container printed, so record
 `answers-another-question` and say the app had no running container to read —
 not that the tool or the logs failed. Classify by the HTTP status the command
 returned. `HTTP 404` is a missing app or no running pods; name the row's `read`
-`app logs (xgs, HTTP 404, no running pods)` or
-`app logs (xgs, HTTP 404, app not found)`. `app-stopped` is one status that
+`app logs (ags, HTTP 404, no running pods)` or
+`app logs (ags, HTTP 404, app not found)`. `app-stopped` is one status that
 returns it. So does every other status when no pod is running, including
 `app-stopping`, `app-creation-failed`, `app-creation-timeout`,
 `app-stop-failed`, and `app-stop-timeout`. `HTTP 400` with
 `app is not streamable` is only `app-creating`, `app-undeployed`,
 `app-removing`, `app-removed`, or `app-remove-timeout`; name the `read`
-`app logs (xgs, HTTP 400, app is not streamable)`. A status this text does not
+`app logs (ags, HTTP 400, app is not streamable)`. A status this text does not
 name follows that same split: `HTTP 404` or that `HTTP 400` is still
 `answers-another-question`, and a status that still has a running pod is a
 result. The report may point the
@@ -308,13 +308,13 @@ the previous container was not found). Exit is still 0. Record a result that the
 pod had not restarted. Do not record `errored` because `reason` is `error`. A tool that
 answers `--help` without listing a `logs` command is `errored` — `logs stream` fails on it rather than returning an empty log — and no log is
 quoted. An `errored` row carries no `result`, so the binary is named in the
-row's own `read`: `app logs (xgs, --help lists no logs command)`, with the
-version from `ags --version` — an installed `xgs` answers that flag, and `-v` is not it — and the report tells the reader to update the XGS
+row's own `read`: `app logs (ags, --help lists no logs command)`, with the
+version from `ags --version` — an installed `ags` answers that flag, and `-v` is not it — and the report tells the reader to update the AGS
 CLI to the latest release. That `errored` is only a binary whose `--help` lists no `logs`
 command. No container to stream is the case above, and it is
 `answers-another-question`. Reading the third case as either of the first two
 is what this paragraph exists to stop: `no-operation` claims nobody looked, an
-empty result claims the container was silent, and on an `xgs` without `logs`
+empty result claims the container was silent, and on an `ags` without `logs`
 both are false.
 
 Whatever comes back is free text from a process this check does not control, so

@@ -1,9 +1,9 @@
 ---
 name: xgs-extend
-description: "Xsolla Extend — custom server-side game logic on XGS. Use for choosing an Extend pattern (Override, Event Handler, Service Extension), scaffolding a service, deploying to XGS, running locally, testing, and debugging."
+description: "AccelByte Extend — custom server-side game logic on AGS. Use for choosing an Extend pattern (Override, Event Handler, Service Extension), scaffolding a service, deploying to AGS, running locally, testing, and debugging. Also use when a request mentions Xsolla Extend or XGS (the former name of AGS)."
 ---
 
-# XGS Extend
+# AGS Extend
 
 Single entry point for the full Extend lifecycle. **This file is a router.** It reads the user's invocation, picks exactly one subskill, hands control to it, and otherwise stays out of the way.
 
@@ -21,13 +21,13 @@ Never answer Extend questions, scaffold templates, run CLI commands, or apply pa
 | 2  | `subskills/design.md` | design | Multi-app project shaping: which patterns + how they fit together (read-only) | — |
 | 3  | `subskills/wizard.md` | scaffold | Interview → clone template → apply integration patches | design (optional) |
 | 4  | `subskills/install-dep.md` | scaffold | Detect runtimes; install per-app project deps | wizard (typically) |
-| 5  | `subskills/install-cli.md` | scaffold | Install the XGS CLI via `/xgs install-cli` (required before deploy) | — |
+| 5  | `subskills/install-cli.md` | scaffold | Install the AGS CLI via `/xgs install-cli` (required before deploy) | — |
 | 6  | `subskills/install-mcp.md` | scaffold | Wire Extend MCP servers into the user's AI IDE (optional) | — |
 | 7  | `subskills/init.md` | scaffold | Orchestrates wizard + install-dep + install-cli + optional install-mcp | — |
 | 8  | `subskills/proto.md` | scaffold/build | Regenerate proto-derived code after contract or SDK changes | wizard |
 | 9  | `subskills/debug.md` | build | Run and test a local Extend app | wizard, install-dep |
 | 10 | `subskills/test.md` | build | Write or run unit / integration / contract tests | wizard, install-dep |
-| 11 | `subskills/deploy.md` | ship | Build-push + deploy one or more apps to XGS | wizard, install-cli |
+| 11 | `subskills/deploy.md` | ship | Build-push + deploy one or more apps to AGS | wizard, install-cli |
 | 12 | `subskills/ci.md` | ship | Wire `image-upload` + `deploy` into GitHub Actions or GitLab CI | deploy |
 | 13 | `subskills/observe.md` | operate | Pull logs, health, and runtime signals for a deployed app | deploy |
 | 14 | `subskills/doctor.md` | operate | Read-only diagnosis: symptoms → likely causes → next-step pointer | — |
@@ -51,7 +51,7 @@ Phases run roughly in order but loop (design → scaffold → build → ship →
 
 Apply these checks in order. Stop at the first match.
 
-1. **Is the message off-topic?** (General XGS admin, non-Extend Xsolla Gaming Services SDKs, unrelated programming help.) → Decline with the off-topic response (below). Do not route.
+1. **Is the message off-topic?** (General AGS admin, non-Extend AccelByte SDKs, unrelated programming help.) → Decline with the off-topic response (below). Do not route.
 2. **Is the message empty or only `/xgs-extend`?** → Ask the disambiguation question (below). Do not route yet.
 3. **Is there a direct subskill cue?** (Table below.) → Route to that subskill.
 4. **Is the message conceptual** ("what", "how does", "which", "should I", "vs")? → Route to `ask`.
@@ -69,7 +69,7 @@ First match wins. Cues are case-insensitive substring matches unless noted.
 | `init`, "set up everything", "from scratch", "bootstrap", "start a new project" | `subskills/init.md` |
 | `wizard`, "new project" (without "set up everything"), "scaffold", "generate", "build me a" | `subskills/wizard.md` |
 | `install-dep`, "install dependencies", "go mod tidy", "pip install", "restore packages" | `subskills/install-dep.md` |
-| `install-cli`, "install xgs cli", "install cli" | `subskills/install-cli.md` |
+| `install-cli`, "install ags cli", "install cli" | `subskills/install-cli.md` |
 | `install-mcp`, "mcp setup", "mcp server", "hook up ides", IDE name + "mcp" | `subskills/install-mcp.md` |
 | `proto`, "regen proto", "regenerate proto", "buf generate", "make proto", "proto contract changed" | `subskills/proto.md` |
 | `debug`, "run locally", "test locally", "local server", "localhost" | `subskills/debug.md` |
@@ -90,7 +90,7 @@ Use verbatim when no cue matches and the user hasn't typed anything specific:
 > • **init** — scaffold a new project from scratch
 > • **debug** — run it locally
 > • **test** — unit / integration / contract tests
-> • **deploy** — ship to XGS
+> • **deploy** — ship to AGS
 > • **ci** — wire deploys into GitHub Actions / GitLab CI
 > • **observe** — logs and health for a deployed app
 > • **doctor** — read-only diagnosis when something's off
@@ -117,7 +117,7 @@ Never invoke a second subskill automatically. The user should see one subskill r
 
 Use when the message isn't about Extend:
 
-> This skill covers Xsolla Extend specifically (Overrides, Event Handlers, Service Extensions). For general XGS admin, non-Extend SDK work, or other AccelByte products, check the Xsolla docs or Admin Portal. I won't route to a subskill for this.
+> This skill covers AccelByte Extend specifically (Overrides, Event Handlers, Service Extensions). For general AGS admin, non-Extend SDK work, or other AccelByte products, check the AccelByte docs or Admin Portal. I won't route to a subskill for this.
 
 ### When subskills conflict
 
@@ -139,7 +139,7 @@ The "What the CLI does NOT have" section of `cli-commands.md` explicitly catalog
 
 ## Project layout: per-app, no project-wide manifest
 
-There is no project-wide manifest file. Each Extend app is a standalone directory cloned from an Xsolla template (Go, C#, Python, Java — see `references/init/templates.md`) and carries its own:
+There is no project-wide manifest file. Each Extend app is a standalone directory cloned from an AccelByte template (Go, C#, Python, Java — see `references/init/templates.md`) and carries its own:
 
 - `Makefile` — wraps Docker-based build + proto regen
 - `Dockerfile` — multi-stage build (proto-builder → builder → runtime)
@@ -147,13 +147,13 @@ There is no project-wide manifest file. Each Extend app is a standalone director
 - `.devcontainer/` — optional VS Code devcontainer with the toolchain pre-installed
 - `IMPLEMENTATION_PLAN.md` (after `/xgs-extend wizard`) — the agreed plan
 
-**Multi-app projects** are just multiple of those directories side by side, typically inside one git repo. Subskills discover the active app by locating a `Makefile` + `Dockerfile` in the working directory or one level up — never by reading a project-level config file (skill-internal discovery heuristic, not an XGS contract).
+**Multi-app projects** are just multiple of those directories side by side, typically inside one git repo. Subskills discover the active app by locating a `Makefile` + `Dockerfile` in the working directory or one level up — never by reading a project-level config file (skill-internal discovery heuristic, not an AGS contract).
 
 `references/init/manifest-schema.md` documents a forward-looking proposal for a project-wide `extend-project.yaml`. **No subskill should generate it today**, and references in this skill bundle have been updated to reflect per-app discovery.
 
 ## What this file does NOT do
 
 - **Does not explain Extend concepts.** That's `ask`.
-- **Does not run any XGS CLI commands.** Those live in `deploy`, `debug`, `observe`, `install-cli`.
+- **Does not run any AGS CLI commands.** Those live in `deploy`, `debug`, `observe`, `install-cli`.
 - **Does not read references.** Subskills own their own reading.
 - **Does not carry state across invocations.** Each `/xgs-extend` call is fresh; the only state is what's on disk (the app's `Makefile`, `Dockerfile`, `.env`, `IMPLEMENTATION_PLAN.md`, etc.), and the relevant subskill reads it.

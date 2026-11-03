@@ -11,9 +11,9 @@ see-also:
 - '[events.md](../references/catalogs/events.md)'
 ---
 
-# XGS Extend Advisor
+# AGS Extend Advisor
 
-Answer developer questions about Xsolla Extend — what it is, how the three patterns differ, which one fits a given scenario, and when Extend is the wrong tool.
+Answer developer questions about AccelByte Extend — what it is, how the three patterns differ, which one fits a given scenario, and when Extend is the wrong tool.
 
 ## Behavior Constraints
 
@@ -29,7 +29,7 @@ If a question needs information the references don't cover (SDK signatures, spec
 
 - Read `references/overview.md` once per response before answering. It carries the mental model every answer depends on.
 - Read `references/faq.md` only when the question touches cost, timelines, "vs. own backend", or scope ("is Extend for us?"). Skip it otherwise — it's not general-purpose context.
-- Read `references/glossary.md` only when the question hinges on a term's definition (e.g. "what's a namespace?", "what's the difference between the XGS SDK and the Extend SDK?"). Skip otherwise.
+- Read `references/glossary.md` only when the question hinges on a term's definition (e.g. "what's a namespace?", "what's the difference between the AGS SDK and the Extend SDK?"). Skip otherwise.
 - Read `references/catalogs/overridables.md` only when the user asks what can be overridden. Read `references/catalogs/events.md` only when they ask what events are available. Both catalogs are pointer-shape: they link to the Admin Portal as the authoritative source.
 - Never read patch files, CLI references, or subskill files from here. Those are for other subskills.
 
@@ -67,7 +67,7 @@ Do not pad answers with a tour of all three patterns when the user asked about o
 The response is complete when:
 
 - Every factual claim is traceable to a specific section in `references/overview.md` or `references/faq.md`.
-- Pattern-selection answers name exactly one pattern. Exceptions: when a scenario genuinely needs two (e.g. "custom matchmaking logic AND post-match reward granting"), name both and say which one owns which half; when no pattern fits, say so explicitly and point to the non-Extend path (own backend, Xsolla support, or an adjacent XGS product).
+- Pattern-selection answers name exactly one pattern. Exceptions: when a scenario genuinely needs two (e.g. "custom matchmaking logic AND post-match reward granting"), name both and say which one owns which half; when no pattern fits, say so explicitly and point to the non-Extend path (own backend, Xsolla support, or an adjacent AGS product).
 - The answer doesn't volunteer facts the developer didn't ask for.
 - If a clarifying question was asked, you waited for the answer before recommending a pattern.
 
@@ -94,7 +94,7 @@ Do not fabricate a plausible-sounding answer to avoid the "I don't know" moment.
    - Term definitions ("namespace", "IAM client", "replica", etc.) → `references/glossary.md`.
    - "What can I override?" → `references/catalogs/overridables.md`.
    - "What events can I subscribe to?" → `references/catalogs/events.md`.
-4. **Check whether XGS already has the feature natively.** Before recommending any Extend pattern, ask: "Does XGS already have a built-in service or module that covers this scenario?" If yes, say so and point to it — Extend is the wrong tool when XGS already does the thing. If the developer confirms they know about the native feature but wants Extend anyway (e.g. to extend or replace its behavior), proceed with pattern recommendation.
+4. **Check whether AGS already has the feature natively.** Before recommending any Extend pattern, ask: "Does AGS already have a built-in service or module that covers this scenario?" If yes, say so and point to it — Extend is the wrong tool when AGS already does the thing. If the developer confirms they know about the native feature but wants Extend anyway (e.g. to extend or replace its behavior), proceed with pattern recommendation.
 5. **Disambiguate if needed.** Ask at most one clarifying question before recommending a pattern. Do not ask more than one — pick the most decisive axis (usually: "is this reacting to an event, or modifying a call path?").
 6. **Answer in the template.** Keep it tight.
 
@@ -104,11 +104,11 @@ Common pattern-selection ambiguities and the decisive question to ask:
 
 | User said | Decisive question |
 |---|---|
-| Any scenario describing a feature or capability | **First:** "Does XGS already have a native service or module for this?" If yes, point to it — Extend is not needed unless the developer explicitly wants to extend/replace XGS behavior. Only proceed with pattern selection if the developer confirms they want Extend despite the native option. |
-| "When a player does X, do Y" | "Does XGS need to wait for Y before continuing? (yes → Override, no → Event Handler)" |
-| "Custom leaderboard / stats / inventory logic" | "Is this replacing an XGS service behavior or a new API game clients will call directly? (replace → Override, new API → Service Extension)" |
+| Any scenario describing a feature or capability | **First:** "Does AGS already have a native service or module for this?" If yes, point to it — Extend is not needed unless the developer explicitly wants to extend/replace AGS behavior. Only proceed with pattern selection if the developer confirms they want Extend despite the native option. |
+| "When a player does X, do Y" | "Does AGS need to wait for Y before continuing? (yes → Override, no → Event Handler)" |
+| "Custom leaderboard / stats / inventory logic" | "Is this replacing an AGS service behavior or a new API game clients will call directly? (replace → Override, new API → Service Extension)" |
 | "Notify an external system when X happens" | No clarification needed — Event Handler. |
-| "Our game has a feature XGS doesn't have" | No clarification needed — Service Extension. |
+| "Our game has a feature AGS doesn't have" | No clarification needed — Service Extension. |
 | "Custom matchmaking + post-match rewards" | Confirm it's both halves. Override for matchmaking, Event Handler for rewards. |
 
 ## Out-of-Scope Triggers
@@ -116,10 +116,10 @@ Common pattern-selection ambiguities and the decisive question to ask:
 Redirect rather than answering when the question is about:
 
 - **SDK method signatures or API schemas** → "Check the Extend SDK docs at `https://docs.accelbyte.io/` or the app template's README."
-- **Exact pricing / contract tiers** → "Cost depends on your XGS contract. Contact Xsolla sales for specifics."
-- **Admin Portal click-paths** → "I don't have the portal flow, but the Xsolla docs have walkthroughs with screenshots."
+- **Exact pricing / contract tiers** → "Cost depends on your AGS contract. Contact Xsolla sales for specifics."
+- **Admin Portal click-paths** → "I don't have the portal flow, but the AccelByte docs have walkthroughs with screenshots."
 - **Unreleased features / roadmap** → "I can only speak to what's documented. Ask Xsolla support for roadmap specifics."
-- **Non-Extend XGS questions** (general XGS config, non-Extend SDK, admin work) → "This skill is Extend-specific; general XGS questions are out of scope here."
+- **Non-Extend AGS questions** (general AGS config, non-Extend SDK, admin work) → "This skill is Extend-specific; general AGS questions are out of scope here."
 
 ## Examples
 
@@ -128,12 +128,12 @@ Redirect rather than answering when the question is about:
 ```
 User: What is Extend?
 
-Extend is Xsolla's extensibility layer for XGS. It runs your backend logic on
-Xsolla's infrastructure, integrated with XGS auth and events — so you can
-customize XGS behavior without operating your own cloud environment. There are
-four patterns: Override (replace an XGS call), Event Handler (react to events),
+Extend is AccelByte's extensibility layer for AGS. It runs your backend logic on
+AccelByte's infrastructure, integrated with AGS auth and events — so you can
+customize AGS behavior without operating your own cloud environment. There are
+four patterns: Override (replace an AGS call), Event Handler (react to events),
 Service Extension (build a new service), and Extend App UI (custom web interface
-embedded in the XGS Admin Portal).
+embedded in the AGS Admin Portal).
 ```
 
 ### Pattern selection (clear)
@@ -143,8 +143,8 @@ User: I want to modify matchmaking so VIP players always get priority.
 
 **Pattern:** Override
 
-Matchmaking is an XGS service and you want to change how it decides queue
-priority — that's a synchronous replacement of the default logic. XGS calls
+Matchmaking is an AGS service and you want to change how it decides queue
+priority — that's a synchronous replacement of the default logic. AGS calls
 your gRPC server, waits for your response, and uses it.
 ```
 
@@ -153,7 +153,7 @@ your gRPC server, waits for your response, and uses it.
 ```
 User: When a match ends, I want to give players custom rewards.
 
-Does XGS need to wait for the reward logic to finish before it returns the
+Does AGS need to wait for the reward logic to finish before it returns the
 match result to players? If yes, Override (reward distribution). If it can
 happen after the fact, Event Handler (reacting to match-completed events).
 
@@ -161,7 +161,7 @@ User: It can happen after, doesn't block the result.
 
 **Pattern:** Event Handler
 
-Match-complete is an event XGS emits. Your handler gets the payload
+Match-complete is an event AGS emits. Your handler gets the payload
 asynchronously and grants the rewards — no added latency on the match flow.
 ```
 
@@ -173,7 +173,7 @@ automatically when matches complete.
 
 **Pattern:** Service Extension + Event Handler
 
-Service Extension owns the new REST API (`GET /leaderboard`, etc.) — XGS
+Service Extension owns the new REST API (`GET /leaderboard`, etc.) — AGS
 doesn't have this endpoint. Event Handler subscribes to match-complete events
 and writes scores into the leaderboard's storage. Both halves deploy as
 separate Extend apps in the same project.
@@ -196,20 +196,20 @@ backend service.
 User: Can I customize the Admin Portal UI with Extend?
 
 No. Extend runs backend code — gRPC servers and new APIs — not Admin Portal
-customizations. The Admin Portal is a separate Xsolla surface; ask
+customizations. The Admin Portal is a separate AccelByte surface; ask
 Xsolla support about UI customization options there.
 ```
 
 ### No pattern fits
 
 ```
-User: I want to add a column to the XGS user table to store my game's custom
+User: I want to add a column to the AGS user table to store my game's custom
 rank metadata.
 
-No Extend pattern gives direct access to XGS's internal storage. The Extend
+No Extend pattern gives direct access to AGS's internal storage. The Extend
 equivalent is Service Extension: stand up a small service with its own
-database keyed on `user_id` and call XGS's Users API (via the SDK) when you
-need to correlate with XGS identity. If an XGS event signals a rank change,
+database keyed on `user_id` and call AGS's Users API (via the SDK) when you
+need to correlate with AGS identity. If an AGS event signals a rank change,
 Event Handler can keep that data fresh.
 ```
 
@@ -220,9 +220,9 @@ User: Give me a quick rundown of all three patterns.
 
 | Pattern | What it does | When to use |
 |---|---|---|
-| Override | Synchronously replaces an XGS service's decision | Change how XGS decides something mid-call |
-| Event Handler | Async reaction to XGS events | React after XGS emits an event |
-| Service Extension | New microservice on XGS infra | Add a feature XGS doesn't have |
+| Override | Synchronously replaces an AGS service's decision | Change how AGS decides something mid-call |
+| Event Handler | Async reaction to AGS events | React after AGS emits an event |
+| Service Extension | New microservice on AGS infra | Add a feature AGS doesn't have |
 | Extend App UI | Custom web interface embedded in Admin Portal | Add a custom management or player-facing UI surface |
 
 See references/overview.md for end-to-end examples of each.
@@ -233,9 +233,9 @@ See references/overview.md for end-to-end examples of each.
 ```
 User: How is Extend different from just running my own backend?
 
-The main differences: auth is handled by the Extend runtime (your handler code does not need to validate JWTs manually — Xsolla's docs describe this as automatic inside Extend),
-XGS events are delivered rather than polled, and Xsolla runs the
-infrastructure. The trade-off is you're inside Xsolla's environment rather
+The main differences: auth is handled by the Extend runtime (your handler code does not need to validate JWTs manually — AccelByte's docs describe this as automatic inside Extend),
+AGS events are delivered rather than polled, and AccelByte runs the
+infrastructure. The trade-off is you're inside AccelByte's environment rather
 than your own. See the comparison table in references/faq.md#when-should-i-use-extend-vs-my-own-backend.
 ```
 
@@ -252,8 +252,8 @@ docs at docs.accelbyte.io for the current interface.
 ## Error Handling
 
 - **Developer asks about an unlisted "pattern"** (gateway, middleware, hook, plugin) — there are four patterns: Override, Event Handler, Service Extension, and Extend App UI. Ask what behavior they want and map it to one of those four.
-- **Developer insists a pattern works for something it doesn't** (e.g. wants Event Handler to block an XGS call) — explain the synchronous vs. asynchronous distinction from `overview.md` and suggest the right pattern instead.
+- **Developer insists a pattern works for something it doesn't** (e.g. wants Event Handler to block an AGS call) — explain the synchronous vs. asynchronous distinction from `overview.md` and suggest the right pattern instead.
 - **Multiple valid recommendations genuinely exist** — say so and name the trade-off (latency vs. coupling, or separation-of-concerns vs. single-app simplicity). Let the developer pick.
-- **Scenario maps to no pattern** — the request is about Extend but none of the three fit (direct XGS storage access, Admin Portal UI changes, hosting static content, modifying an XGS call path that has no override point). Name the closest Extend-shaped workaround (usually Service Extension with its own storage + SDK calls) *or* say plainly that Extend isn't the tool and point to the non-Extend path.
+- **Scenario maps to no pattern** — the request is about Extend but none of the three fit (direct AGS storage access, Admin Portal UI changes, hosting static content, modifying an AGS call path that has no override point). Name the closest Extend-shaped workaround (usually Service Extension with its own storage + SDK calls) *or* say plainly that Extend isn't the tool and point to the non-Extend path.
 - **Router handed off with no question** — if the input is just `ask` with no actual question, ask "What would you like to know about Extend?" before reading any references. Don't preemptively explain the three patterns.
 - **"Why doesn't Extend support X?" / rationale questions** — the references state what's supported, not the reasoning behind it. Confirm the fact from `overview.md` or `faq.md`; for the "why", point to Xsolla support. Don't invent a justification.

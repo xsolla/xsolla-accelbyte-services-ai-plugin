@@ -66,7 +66,7 @@ Output is a three-block diagnosis:
 **Causes (in order):**
 1. **No ready-state servers available** (high) — buffer ran out. Check claim failure rate in Grafana Fleet Overview. Increase buffer; see `/xgs ams fleet`.
 2. **Claim key mismatch** (high) — session template claim key doesn't exactly match the fleet's claim key (case-sensitive, no whitespace). Verify both in Admin Portal.
-3. **QoS not enabled for the region** (medium) — XGS won't route players to a region without QoS. Enable QoS in Admin Portal for each target region.
+3. **QoS not enabled for the region** (medium) — AGS won't route players to a region without QoS. Enable QoS in Admin Portal for each target region.
 4. **Requested regions don't match fleet regions** (medium) — session asks for a region the fleet doesn't cover. Check Session & Party History for `RequestedRegions` and compare to fleet region config.
 5. **Max Servers at capacity** (low) — fleet hit its Max Servers ceiling. Monitor Grafana; increase Max Servers if needed.
 
@@ -82,7 +82,7 @@ Output is a three-block diagnosis:
 **Causes (in order):**
 1. **Insufficient resources (OOM or CPU starve)** (high) — monitor Grafana AMS DS Metrics for CPU and memory spikes. Switch to a larger instance type or fix memory leaks.
 2. **DS not handling drain correctly** (medium) — AMS sends drain, DS crashes instead of exiting gracefully. Check drain handler implementation via `/xgs ams sdk`.
-3. **External dependency failure** (medium) — if the DS calls XGS APIs or external services and those fail, it may crash. Check XGS API status and connection handling.
+3. **External dependency failure** (medium) — if the DS calls AGS APIs or external services and those fail, it may crash. Check AGS API status and connection handling.
 
 ### DS not exiting after session ends
 
@@ -96,7 +96,7 @@ Check: look for blocking cleanup code (waiting on a network call, stuck in a loo
 
 ### IP whitelisting issues (third-party integrations)
 
-Bare metal servers have static IPs; cloud instances have dynamic IPs from AWS/GCP/Azure. Third-party services that require IP whitelisting cannot whitelist cloud DS instances reliably. **Fix:** use an XGS Extend service as a proxy — it has a stable IP — to forward requests to third-party services. See `/xgs-extend`.
+Bare metal servers have static IPs; cloud instances have dynamic IPs from AWS/GCP/Azure. Third-party services that require IP whitelisting cannot whitelist cloud DS instances reliably. **Fix:** use an AGS Extend service as a proxy — it has a stable IP — to forward requests to third-party services. See `/xgs-extend`.
 
 ## Workflow
 
@@ -133,5 +133,5 @@ Name exactly one next step. Support fallback to include:
 | Developer asks doctor to run a command | Stop. "This subskill is read-only. The relevant subskill is /xgs ams {fleet|observe|sdk|session}." |
 | Developer asks doctor to change fleet config | Stop. "I diagnose, don't configure. Run /xgs ams fleet for configuration changes." |
 | Symptoms don't map to any known pattern | Use empty result recovery: list what was checked, point to Xsolla support with namespace + fleet + symptom. |
-| "Is Xsolla down?" | Direct to Xsolla support or status page. Not a diagnosable pattern. |
+| "Is AccelByte down?" | Direct to Xsolla support or status page. Not a diagnosable pattern. |
 | No symptoms given | Ask: "What's the symptom? (fleet state, claim failure rate, specific error, player-visible behavior)" |

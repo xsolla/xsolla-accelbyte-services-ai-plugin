@@ -1,6 +1,6 @@
 ---
 name: teammate-detector-auth-token-safety
-description: Secrets and tokens handled unsafely for a shipped XGS client. Static
+description: Secrets and tokens handled unsafely for a shipped AGS client. Static
   signals, the finding each produces, severity, and grounding.
 last-verified: 2026-07-26
 sources:
@@ -36,7 +36,7 @@ looks for is therefore bounded by the table below, and a clean result means
 | Found in code (grep for) | Finding | Why it is unsafe |
 |---|---|---|
 | A confidential client secret in a game/client target — `ACCELBYTE_CLIENT_SECRET`, a `clientSecret=` value in client config/`.ini`, a secret literal in a client build | `confidential-secret-in-client` | A secret shipped in the client is extractable from the build; anyone can impersonate the client. |
-| Web SDK (`@xsolla/sdk-iam`) writing tokens to `localStorage` / `sessionStorage` | `web-token-in-localstorage` | Web-storage tokens are exfiltratable by any XSS; the web flow should be PKCE. |
+| Web SDK (`@accelbyte/sdk-iam`) writing tokens to `localStorage` / `sessionStorage` | `web-token-in-localstorage` | Web-storage tokens are exfiltratable by any XSS; the web flow should be PKCE. |
 | Client-authoritative stat updates — `updateUserStatItems`, `IncrementUserStatItems` / `incrementUserStatItems` (the client-side Statistics write), or "Set By: client" on competitive, ranked, or economy stats | `client-authoritative-stats` | A client that writes its own ranked/economy stats is trivially cheatable; these need server authority. |
 | A dev-looking namespace against a prod base URL (or the reverse) in `.env` / `DefaultEngine.ini` / client config | `namespace-env-mismatch` | A token minted for one environment against another's URL fails silently on the first real call. |
 
@@ -84,7 +84,7 @@ against the page at scan time, exactly as Grounding below describes it.
 - Confidential vs Public IAM clients — and with them "never ship a confidential
   secret in the client" — are grounded in the
   [access-control docs](https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authorization/manage-access-control-for-applications/).
-  Cite that page for the client-kind claim. The internal XGS overview pin backs the
+  Cite that page for the client-kind claim. The internal AGS overview pin backs the
   narrower game-client / game-server / admin **role split**, not the client-kind
   distinction — do not cite it for the secret rule. The `xgs` skill owns this rule in its security
   preflight reference (`xgs/references/security/iam-authorization-preflight.md` —

@@ -69,15 +69,15 @@ image-upload:
   before_script:
     - cd $APP_DIR
     - |
-      # Install xgs. Pin the version in prod; this uses latest for simplicity.
+      # Install ags. Pin the version in prod; this uses latest for simplicity.
       # 0.5.0+ publishes accelbyte-ags-cli-<target>.tar.xz, extracting into a
       # directory named after the archive (not the archive root) — resolve the
       # asset name from release metadata rather than hardcoding it.
       apt-get update && apt-get install -y curl jq xz-utils
       asset=$(curl -fsSL https://api.github.com/repos/AccelByte/accelbyte-ags-cli/releases/latest \
         | jq -r '.assets[].name | select(test("^accelbyte-ags-cli-x86_64-unknown-linux-gnu\\.tar\\.xz$"))')
-      curl -fsSL "https://github.com/AccelByte/accelbyte-ags-cli/releases/latest/download/${asset}" -o /tmp/xgs.tar.xz
-      tar -xJf /tmp/xgs.tar.xz -C /tmp
+      curl -fsSL "https://github.com/AccelByte/accelbyte-ags-cli/releases/latest/download/${asset}" -o /tmp/ags.tar.xz
+      tar -xJf /tmp/ags.tar.xz -C /tmp
       mv "/tmp/${asset%.tar.xz}/ags" /usr/local/bin/ags
       chmod +x /usr/local/bin/ags
       command -v ags && ags --version
@@ -110,8 +110,8 @@ deploy:
     - |
       asset=$(curl -fsSL https://api.github.com/repos/AccelByte/accelbyte-ags-cli/releases/latest \
         | jq -r '.assets[].name | select(test("^accelbyte-ags-cli-x86_64-unknown-linux-gnu\\.tar\\.xz$"))')
-      curl -fsSL "https://github.com/AccelByte/accelbyte-ags-cli/releases/latest/download/${asset}" -o /tmp/xgs.tar.xz
-      tar -xJf /tmp/xgs.tar.xz -C /tmp
+      curl -fsSL "https://github.com/AccelByte/accelbyte-ags-cli/releases/latest/download/${asset}" -o /tmp/ags.tar.xz
+      tar -xJf /tmp/ags.tar.xz -C /tmp
       mv "/tmp/${asset%.tar.xz}/ags" /usr/local/bin/ags
       chmod +x /usr/local/bin/ags
   script:
@@ -204,7 +204,7 @@ The pipeline above assumes GitLab.com's shared runners. If you're on self-hosted
 
 - Docker-in-docker may be pre-configured on the runner (ask your infra team).
 - You may need to set tags on each job to route to the right runner: `tags: [docker, extend]`.
-- Network egress from the runner must reach Xsolla's image registry.
+- Network egress from the runner must reach AccelByte's image registry.
 
 ## Hardening
 

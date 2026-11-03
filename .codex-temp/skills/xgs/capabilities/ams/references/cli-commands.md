@@ -27,12 +27,12 @@ Authoritative reference for AMS CLI (`ams`) and AMS Simulator (`amssim`) command
 
 | Binary | URL |
 |---|---|
-| `ams` (Linux x64) | `https://gamingservices.xsolla.com/linux_amd64/ams` |
-| `ams` (macOS ARM) | `https://gamingservices.xsolla.com/darwin_arm64/ams` |
-| `ams` (Windows) | `https://gamingservices.xsolla.com/windows_amd64/ams.exe` |
-| `amssim` (Linux x64) | `https://gamingservices.xsolla.com/ams-sim/linux_amd64/amssim` |
-| `amssim` (macOS ARM) | `https://gamingservices.xsolla.com/ams-sim/darwin_arm64/amssim` |
-| `amssim` (Windows) | `https://gamingservices.xsolla.com/ams-sim/windows_amd64/amssim.exe` |
+| `ams` (Linux x64) | `https://cdn.prod.ams.accelbyte.io/linux_amd64/ams` |
+| `ams` (macOS ARM) | `https://cdn.prod.ams.accelbyte.io/darwin_arm64/ams` |
+| `ams` (Windows) | `https://cdn.prod.ams.accelbyte.io/windows_amd64/ams.exe` |
+| `amssim` (Linux x64) | `https://cdn.prod.ams.accelbyte.io/ams-sim/linux_amd64/amssim` |
+| `amssim` (macOS ARM) | `https://cdn.prod.ams.accelbyte.io/ams-sim/darwin_arm64/amssim` |
+| `amssim` (Windows) | `https://cdn.prod.ams.accelbyte.io/ams-sim/windows_amd64/amssim.exe` |
 
 Download the latest version before each major upload session — the tools receive periodic bug fixes.
 
@@ -54,7 +54,7 @@ ams upload [flags]
 
 | Flag | Long form | Description |
 |---|---|---|
-| `-H` | `--hostURL` | XGS environment base URL **without** the `https://` prefix (e.g. `gamingservices.xsolla.com`) |
+| `-H` | `--hostURL` | AGS environment base URL **without** the `https://` prefix (e.g. `gamingservices.xsolla.com`) |
 | `-c` | `--clientId` | IAM client ID (must have `AMS:UPLOAD` permission) |
 | `-n` | `--imageName` | Name to give this server image in AMS |
 | `-p` | `--path` | Local directory containing all DS files |
@@ -72,7 +72,8 @@ ams upload [flags]
 **Example:**
 
 ```bash
-ams upload \gamingservices.xsolla.com \
+ams upload \
+  -H gamingservices.xsolla.com \
   -c abc123 \
   -s supersecretvalue \
   -n my-game-server-1.2.0 \
@@ -104,27 +105,27 @@ Emulates the AMS watchdog process locally. The DS connects to it as if it were a
 
 For version-specific command and interactive-mode behavior (for example `amssim --help`, `amssim generate-config`, and interactive `ds` controls), see `synthetic/amssim-command-reference.md`.
 
-**Basic (no XGS connection):**
+**Basic (no AGS connection):**
 
 ```bash
 amssim run
 ```
 
-Listens at `ws://localhost:5555/watchdog`. No XGS credentials needed. The DS connects using its normal watchdog address and the simulator logs the protocol messages. <!-- nosemgrep: detect-insecure-websocket -- AMS Simulator local watchdog intentionally uses loopback ws://. -->
+Listens at `ws://localhost:5555/watchdog`. No AGS credentials needed. The DS connects using its normal watchdog address and the simulator logs the protocol messages. <!-- nosemgrep: detect-insecure-websocket -- AMS Simulator local watchdog intentionally uses loopback ws://. -->
 
-**With XGS namespace registration (`config.json`):**
+**With AGS namespace registration (`config.json`):**
 
 ```bash
 amssim run --configPath config.json
 ```
 
-Registers the local DS with a real XGS namespace so it appears in the Admin Portal (AMS → Local Servers) and can be claimed by XGS Session.
+Registers the local DS with a real AGS namespace so it appears in the Admin Portal (AMS → Local Servers) and can be claimed by AGS Session.
 
 **`config.json` fields:**
 
 | Field | Type | Description |
 |---|---|---|
-| `AGSEnvironmentURL` | string | XGS environment URL (no `https://`) |
+| `AGSEnvironmentURL` | string | AGS environment URL (no `https://`) |
 | `AGSNamespace` | string | Target namespace |
 | `LocalDSHost` | string | IP or hostname reachable by game clients (often `localhost` when testing client and server on the same machine) |
 | `LocalDSPort` | int | Game port exposed by the DS |
@@ -198,7 +199,7 @@ When running locally (via `amssim run` or `amssim run --configPath <path-to-conf
 ./my-ds-binary -dsid ds_local_test -port 7777
 ```
 
-`-watchdog_url` is not needed for local testing — the XGS SDK has `ws://localhost:5555/watchdog` baked in as the default. Only specify it if `amssim` is configured to listen on a non-default port. <!-- nosemgrep: detect-insecure-websocket -- AMS Simulator local watchdog intentionally uses loopback ws://. -->
+`-watchdog_url` is not needed for local testing — the AGS SDK has `ws://localhost:5555/watchdog` baked in as the default. Only specify it if `amssim` is configured to listen on a non-default port. <!-- nosemgrep: detect-insecure-websocket -- AMS Simulator local watchdog intentionally uses loopback ws://. -->
 
 ---
 

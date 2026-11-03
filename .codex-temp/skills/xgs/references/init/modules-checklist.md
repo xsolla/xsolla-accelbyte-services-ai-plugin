@@ -10,7 +10,7 @@ see-also:
 
 # Init — Modules Checklist
 
-Decision aid for picking which XGS modules to enable for a new project. Used by `subskills/wizard.md` to drive the interview, and by `subskills/integrate.md` to plan the wiring order.
+Decision aid for picking which AGS modules to enable for a new project. Used by `subskills/wizard.md` to drive the interview, and by `subskills/integrate.md` to plan the wiring order.
 
 ---
 
@@ -37,15 +37,15 @@ Start with the game shape:
 6. **Dedicated game servers?**
    - Yes → Sessions + AMS. Hand off the AMS operational work to `/xgs ams`.
 
-7. **Custom backend logic XGS doesn't provide natively?**
+7. **Custom backend logic AGS doesn't provide natively?**
    - Yes → Extend. Hand off to `/xgs-extend ask` to confirm pattern, then `/xgs-extend init` to scaffold.
 
 8. **Build distribution / crash reporting / playtest tooling?**
-   - Yes → ADT. Hand off to `/adt`. Standalone product; not part of XGS.
+   - Yes → ADT. Hand off to `/adt`. Standalone product; not part of AGS.
 
 ## Required vs. optional
 
-- **Required for any XGS integration:** IAM. Everything else is optional.
+- **Required for any AGS integration:** IAM. Everything else is optional.
 - **Required for multiplayer:** Lobby + Matchmaking + Sessions.
 - **Required for any IAP-backed game:** Store + Entitlements.
 
@@ -60,7 +60,7 @@ Start with the game shape:
 
 _(Community estimates — confirm with Xsolla PS team for project-specific timelines.)_
 
-The biggest variable across all sizes is **platform certification** — that's mostly independent of XGS and interleaves with IAM platform binding work.
+The biggest variable across all sizes is **platform certification** — that's mostly independent of AGS and interleaves with IAM platform binding work.
 
 ## Where this checklist hands off
 

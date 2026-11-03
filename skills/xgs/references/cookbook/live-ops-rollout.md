@@ -10,7 +10,7 @@ see-also:
 
 # Cookbook — Live-Ops Rollout
 
-Pattern for rolling out an XGS-backed feature (a new Store item, a new Achievement, a new Leaderboard season, a balance change) safely. The pattern is generic; the XGS-specific bits are which knobs you turn in the Admin Portal vs. which you wire through code.
+Pattern for rolling out an AGS-backed feature (a new Store item, a new Achievement, a new Leaderboard season, a balance change) safely. The pattern is generic; the AGS-specific bits are which knobs you turn in the Admin Portal vs. which you wire through code.
 
 ---
 
@@ -38,11 +38,11 @@ Pattern for rolling out an XGS-backed feature (a new Store item, a new Achieveme
 
 ## Cohort / staged rollout patterns
 
-XGS doesn't ship a built-in "rollout to 5% of players" mechanism. Studios use these patterns:
+AGS doesn't ship a built-in "rollout to 5% of players" mechanism. Studios use these patterns:
 
 - **Per-namespace gating** — keep a "production-canary" namespace for early-access features, promote to the main prod namespace once validated.
 - **Custom-attribute gating** — tag players with a cohort attribute via IAM; gate Store item visibility or access where the attribute model supports it. Achievement criteria don't support attribute expressions — use an Extend Override to intercept the unlock trigger for attribute-based achievement gating.
-- **Extend Override gating** — for finer control, an Override on the relevant XGS service can read a feature-flag service and gate behavior. Keep external flag lookups fast (cache locally); Override calls are synchronous and their latency adds directly to the XGS API response time. That's an Extend conversation; route to `/xgs-extend ask`.
+- **Extend Override gating** — for finer control, an Override on the relevant AGS service can read a feature-flag service and gate behavior. Keep external flag lookups fast (cache locally); Override calls are synchronous and their latency adds directly to the AGS API response time. That's an Extend conversation; route to `/xgs-extend ask`.
 
 ## Observability during rollout
 

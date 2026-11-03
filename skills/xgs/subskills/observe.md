@@ -1,6 +1,6 @@
 ---
 name: xgs-observe
-description: Pull read-only signals from a deployed XGS namespace. Use when the user
+description: Pull read-only signals from a deployed AGS namespace. Use when the user
   wants to understand live namespace state, IAM client activity, session state, command
   availability, auth health, or connectivity.
 allowed-tools: Read Bash Glob
@@ -18,9 +18,9 @@ see-also:
 - '[doctor.md](doctor.md)'
 ---
 
-# XGS Live Namespace Observability
+# AGS Live Namespace Observability
 
-Read-only observability over a live XGS namespace. Apply the shared `xsolla` tool policy: prefer XGS API MCP for overlapping remote namespace/API signals, and use the XGS CLI (`xgs`) for CLI health, diagnostics, local command discovery, or when MCP is unavailable or lacks the required capability. Use the Admin Portal event browser where neither selected tool exposes the requested signal directly.
+Read-only observability over a live AGS namespace. Apply the shared `xsolla` tool policy: prefer AGS API MCP for overlapping remote namespace/API signals, and use the AGS CLI (`ags`) for CLI health, diagnostics, local command discovery, or when MCP is unavailable or lacks the required capability. Use the Admin Portal event browser where neither selected tool exposes the requested signal directly.
 
 This subskill **never modifies state**. For mutating fixes based on what observation surfaces, route to `subskills/debug.md` or `subskills/connect-portal.md` after.
 
@@ -34,8 +34,8 @@ CLI commands trace to `references/observe/cli-commands.md`. Event-catalog claims
 
 <tool_usage_rules>
 
-- `Bash` for the XGS CLI's read-only commands (`ags auth status`, `ags doctor`, `ags describe`, generated list/get/show commands). Never use it for state-changing operations here.
-- XGS API MCP `search-apis` / `describe-apis` / `run-apis` for read-only remote operations. Never use write methods here.
+- `Bash` for the AGS CLI's read-only commands (`ags auth status`, `ags doctor`, `ags describe`, generated list/get/show commands). Never use it for state-changing operations here.
+- AGS API MCP `search-apis` / `describe-apis` / `run-apis` for read-only remote operations. Never use write methods here.
 - `Read` for `references/observe/*.md`.
 - Don't read other subskills.
 
@@ -45,7 +45,7 @@ CLI commands trace to `references/observe/cli-commands.md`. Event-catalog claims
 
 Before observing:
 
-1. Identify the requested signal and select the path with the shared `xsolla` policy. Prefer XGS API MCP for overlapping remote operations; select CLI for CLI-specific health/diagnostics or when MCP is unavailable or lacks the required capability.
+1. Identify the requested signal and select the path with the shared `xsolla` policy. Prefer AGS API MCP for overlapping remote operations; select CLI for CLI-specific health/diagnostics or when MCP is unavailable or lacks the required capability.
 2. Verify the selected path's availability and authentication with a lightweight read-only check. If it has an auth, authorization, consent, or confirmation failure, stop on that path instead of switching tools.
 3. The namespace name is known from project runtime config for game projects, or from explicit user input for pure ops contexts. Do not use memory, previous sessions, or CLI defaults as the namespace source of truth.
 
@@ -109,7 +109,7 @@ What does the user want to know?
 
 If the signal isn't supported through the selected path, use the allowed fallback. If neither tool exposes it, point at the Admin Portal.
 
-Time-series questions ("when did it start", "is it getting worse", "how many per minute") are metrics questions, and neither the CLI nor the XGS API MCP answers them. On **Private Cloud** with a Grafana MCP server connected, query it with that server's read-only discovery and query tools — read `references/observe/grafana-mcp.md` first, and discover live metric names before trusting any documented one. Public Cloud has no XGS service metrics; say so rather than offering a setup that cannot work.
+Time-series questions ("when did it start", "is it getting worse", "how many per minute") are metrics questions, and neither the CLI nor the AGS API MCP answers them. On **Private Cloud** with a Grafana MCP server connected, query it with that server's read-only discovery and query tools — read `references/observe/grafana-mcp.md` first, and discover live metric names before trusting any documented one. Public Cloud has no AGS service metrics; say so rather than offering a setup that cannot work.
 
 ### Step 3: Run the query
 
@@ -131,7 +131,7 @@ If observation reveals an issue:
 
 - Auth-related -> `/xgs debug` or `references/debug/auth-failures.md`.
 - IAM client misconfiguration -> `/xgs connect-portal`.
-- XGS-side incident pattern -> Xsolla support.
+- AGS-side incident pattern -> Xsolla support.
 - Operational AMS issue -> `/xgs ams`.
 - Matchmaking-side issue -> `/xgs matchmaking`.
 - Extend app issue -> `/xgs-extend observe`.
@@ -188,10 +188,10 @@ Skill: OK ags describe session game-sessions list
 ```
 User: /xgs observe - check CLI health
 
-Skill: CLI health is a CLI-specific signal, and XGS CLI is not installed.
+Skill: CLI health is a CLI-specific signal, and AGS CLI is not installed.
        Run /xgs install-cli first.
 
-       For remote namespace/API signals, a configured XGS API MCP server can
+       For remote namespace/API signals, a configured AGS API MCP server can
        be used without installing the CLI.
 ```
 
@@ -199,5 +199,5 @@ Skill: CLI health is a CLI-specific signal, and XGS CLI is not installed.
 
 - **Selected path rate-limited** - back off, retry. Don't loop-hammer the service.
 - **Namespace not found** - surface the typo or wrong-portal-auth scenario.
-- **CLI returned an opaque 5xx** - try once more with `--verbose`; if still 5xx, suggest checking the Xsolla status page.
-- **User asks for a metric neither live tool exposes** - point at the Admin Portal or Xsolla's analytics export pipeline.
+- **CLI returned an opaque 5xx** - try once more with `--verbose`; if still 5xx, suggest checking the AccelByte status page.
+- **User asks for a metric neither live tool exposes** - point at the Admin Portal or AccelByte's analytics export pipeline.

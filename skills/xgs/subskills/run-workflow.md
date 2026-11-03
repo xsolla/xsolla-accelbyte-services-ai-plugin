@@ -1,6 +1,6 @@
 ---
 name: xgs-run-workflow
-description: Execute a registered XGS CLI workflow (e.g. competitive-multiplayer)
+description: Execute a registered AGS CLI workflow (e.g. competitive-multiplayer)
   via `ags workflow run`, always using the fullscreen TUI input mode (--ui fullscreen).
   This is a thin CLI-execution wrapper, distinct from /xgs matchmaking plan, which
   produces a player-facing game-integration plan rather than running CLI scaffolding.
@@ -15,9 +15,9 @@ see-also:
 - '[install-cli.md](install-cli.md)'
 ---
 
-# XGS CLI Workflow Execution
+# AGS CLI Workflow Execution
 
-Run a registered XGS CLI multi-step workflow (currently `competitive-multiplayer`) via the standalone `ags workflow run <id>` command. This subskill only operates the CLI's workflow scaffolding — it does not plan or write game-integration code. For a full player-facing matchmaking integration plan (game code, session join, travel/connect behavior), route to `capabilities/matchmaking/plan.md` instead; that subskill is for planning a feature end to end, this one is for executing an existing registered CLI workflow.
+Run a registered AGS CLI multi-step workflow (currently `competitive-multiplayer`) via the standalone `ags workflow run <id>` command. This subskill only operates the CLI's workflow scaffolding — it does not plan or write game-integration code. For a full player-facing matchmaking integration plan (game code, session join, travel/connect behavior), route to `capabilities/matchmaking/plan.md` instead; that subskill is for planning a feature end to end, this one is for executing an existing registered CLI workflow.
 
 This subskill is workflow-agnostic: it handles whatever ids `ags workflow list` returns, discovering each one's flags fresh from `--help` rather than hardcoding a specific workflow. `competitive-multiplayer` is currently the only registered workflow, so it's the only concrete example in this file — nothing below should be read as a special case beyond what is genuinely true only for it (mainly its `--resource-prefix` flag and the resources it provisions).
 
@@ -43,7 +43,7 @@ Discover the workflow id and its exact flag contract live — `ags workflow list
 
 Before running a workflow, confirm:
 
-1. The XGS CLI is installed and authenticated (`ags --version`, `ags auth status --format json`). If not, route to `/xgs install-cli`.
+1. The AGS CLI is installed and authenticated (`ags --version`, `ags auth status --format json`). If not, route to `/xgs install-cli`.
 2. The target namespace is known — from project runtime config for game projects (Unreal `Config/DefaultEngine.ini`, Unity SDK config asset/json, Web/custom `.env`), or explicit user input for pure ops contexts. If project config and CLI profile disagree, stop and ask.
 3. The workflow id is confirmed against the live `ags workflow list --format json` output, not assumed from this skill's docs. Workflow registration can change across CLI versions.
 
@@ -65,7 +65,7 @@ Before running a workflow, confirm:
 End with a result block:
 
 ```text
-XGS CLI workflow run
+AGS CLI workflow run
 
   Workflow id:   <id>
   Namespace:     <namespace>
@@ -142,7 +142,7 @@ Direct the user to the "Post-run verification" section of `references/cli/workfl
 ### Running the competitive-multiplayer workflow
 
 ```
-User: /xgs configure matchmaking workflow on XGS — set up competitive multiplayer for myteam-dev.
+User: /xgs configure matchmaking workflow on AGS — set up competitive multiplayer for myteam-dev.
 
 Skill: OK ags auth status --format json
        OK ags workflow list --format json -> found "competitive-multiplayer"
@@ -184,7 +184,7 @@ Skill: Opening a new console window for the real run with --ui fullscreen —
 
        That window closed — let me verify what got created.
 
-       XGS CLI workflow run
+       AGS CLI workflow run
 
          Workflow id:         competitive-multiplayer
          Namespace:           myteam-dev
@@ -202,10 +202,10 @@ Skill: Opening a new console window for the real run with --ui fullscreen —
 ### Ambiguous between CLI scaffold and full integration plan
 
 ```
-User: /xgs configure matchmaking workflow on XGS
+User: /xgs configure matchmaking workflow on AGS
 
 Skill: Two things could match "configure matchmaking workflow":
-       1. Run the registered XGS CLI workflow (competitive-multiplayer) to
+       1. Run the registered AGS CLI workflow (competitive-multiplayer) to
           scaffold backend resources — this subskill.
        2. Plan full player-facing matchmaking integration (game code, session
           join, travel/connect) — /xgs matchmaking plan.

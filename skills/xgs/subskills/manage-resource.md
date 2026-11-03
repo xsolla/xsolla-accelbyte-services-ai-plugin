@@ -1,7 +1,7 @@
 ---
 name: xgs-manage-resource
-description: Create, update, or delete a single XGS backend resource via the generated
-  XGS CLI service commands (e.g. ags social stats create, ags leaderboard configs
+description: Create, update, or delete a single AGS backend resource via the generated
+  AGS CLI service commands (e.g. ags social stats create, ags leaderboard configs
   create, ags platform items create) — not a registered multi-step workflow, not an
   IAM/OAuth permission change, and not namespace/IAM-client/login onboarding. Discovers
   the exact command/body live, auto-fills what's known, and hands off to ui-execution.md
@@ -18,31 +18,31 @@ see-also:
 - '[install-cli.md](install-cli.md)'
 ---
 
-# XGS Backend Resource Management
+# AGS Backend Resource Management
 
-Create, update, or delete a **single** XGS backend resource via a generated `xgs <service> <resource> <method>` CLI command — a stat configuration, a leaderboard config, a store item, and similar standalone admin/ops mutations. This is distinct from three other subskills that look similar but aren't:
+Create, update, or delete a **single** AGS backend resource via a generated `ags <service> <resource> <method>` CLI command — a stat configuration, a leaderboard config, a store item, and similar standalone admin/ops mutations. This is distinct from three other subskills that look similar but aren't:
 
 - `run-workflow.md` — a *registered, multi-step* CLI workflow (`ags workflow run <id>`) that orchestrates several resources as one scaffold. If the request matches a registered workflow id, that's the right subskill, not this one.
 - `manage-permissions.md` — IAM/OAuth client *permission* changes specifically. If the resource in question is a permission, scope, or role on an existing client, that's the right subskill.
 - `connect-portal.md` — namespace/IAM-client/login-method *onboarding* for a new project. If the resource is the namespace, the IAM client, or a login method as part of bootstrapping a project, that's the right subskill.
 
-This subskill is for everything else shaped like "create/update/delete a `<resource>`" — a single, standalone XGS backend object — where the intent is admin/ops backend configuration, not player-facing game-code wiring (that's `workflows/online-game-flow.md` / `subskills/integrate.md`).
+This subskill is for everything else shaped like "create/update/delete a `<resource>`" — a single, standalone AGS backend object — where the intent is admin/ops backend configuration, not player-facing game-code wiring (that's `workflows/online-game-flow.md` / `subskills/integrate.md`).
 
 ## Behavior Constraints
 
 <grounding_rules>
 
-Follow `references/observe/cli-commands.md`'s rules of engagement for LLMs — `ags describe`, `--skeleton`, `--dry-run`, `--format json`, confirm mutations, never hardcode guessed service/resource/method/flag/body values — don't restate them here. Discover the exact `<service> <resource> <method>` triple and its body/flag contract live; never guess a command name from a similar-sounding resource or another XGS version.
+Follow `references/observe/cli-commands.md`'s rules of engagement for LLMs — `ags describe`, `--skeleton`, `--dry-run`, `--format json`, confirm mutations, never hardcode guessed service/resource/method/flag/body values — don't restate them here. Discover the exact `<service> <resource> <method>` triple and its body/flag contract live; never guess a command name from a similar-sounding resource or another AGS version.
 
 </grounding_rules>
 
 <tool_usage_rules>
 
-- `Bash` for discovery (`ags describe`, `xgs <service> --help`, `--skeleton`, `--dry-run`) and the read-back verification (`list`/`get`).
+- `Bash` for discovery (`ags describe`, `ags <service> --help`, `--skeleton`, `--dry-run`) and the read-back verification (`list`/`get`).
 - PowerShell tool and `AskUserQuestion` strictly via `references/cli/ui-execution.md` for the execution choice — don't reinvent the fullscreen/plain mechanic here. `AskUserQuestion` is also used for an ambiguous `<service>`/`<resource>` match (Step 2).
 - `Glob` only if the target namespace must come from a game project's runtime config on disk.
 - `Read` for `references/observe/cli-commands.md`, `references/cli/ui-execution.md`, and (when redirecting) the subskill being handed off to.
-- No `Write`/`Edit` — this subskill mutates XGS-side state only, never project files.
+- No `Write`/`Edit` — this subskill mutates AGS-side state only, never project files.
 
 </tool_usage_rules>
 
@@ -50,7 +50,7 @@ Follow `references/observe/cli-commands.md`'s rules of engagement for LLMs — `
 
 Before mutating anything, confirm:
 
-1. The XGS CLI is installed and authenticated (`ags --version`, `ags auth status --format json`). If not, route to `/xgs install-cli` and stop.
+1. The AGS CLI is installed and authenticated (`ags --version`, `ags auth status --format json`). If not, route to `/xgs install-cli` and stop.
 2. The target namespace is known — from project runtime config for game projects, or explicit user input for pure ops contexts. If project config and CLI profile disagree, stop and ask.
 3. The exact `<service> <resource> <method>` triple is confirmed to exist via live `ags describe`/`--help` output, not guessed from the user's phrasing.
 
@@ -58,7 +58,7 @@ Before mutating anything, confirm:
 
 <action_safety>
 
-Treat create, update, and delete as mutations on live XGS-side state:
+Treat create, update, and delete as mutations on live AGS-side state:
 
 - **Don't steal scope from a more specific subskill.** If discovery reveals the request actually matches a registered workflow, an IAM permission change, or namespace/IAM-client/login onboarding, stop and hand off to `run-workflow.md`, `manage-permissions.md`, or `connect-portal.md` respectively instead of proceeding here.
 - **The execution-mode choice.** Follow `references/cli/ui-execution.md` for the fullscreen-vs-plain choice and execution — never pick silently between them.
@@ -74,7 +74,7 @@ Treat create, update, and delete as mutations on live XGS-side state:
 End with a result block:
 
 ```text
-XGS resource mutation
+AGS resource mutation
 
   Service/resource/method: <service> <resource> <method>
   Namespace:                <namespace>
@@ -108,7 +108,7 @@ Run `dependency_checks`. If the CLI isn't installed or authenticated, route to `
 
 ### Step 2: Resolve the exact service/resource/method triple
 
-Parse the user's resource noun and verb (e.g. "create a statistic configuration" implies a create method on a stats/configs-shaped resource) against live `ags describe <service>` / `xgs <service> --help` / `xgs <service> <resource> --help` output — never guessed from memory or a similar-sounding resource in another context.
+Parse the user's resource noun and verb (e.g. "create a statistic configuration" implies a create method on a stats/configs-shaped resource) against live `ags describe <service>` / `ags <service> --help` / `ags <service> <resource> --help` output — never guessed from memory or a similar-sounding resource in another context.
 
 If more than one service or resource plausibly matches, use `AskUserQuestion` with the live candidates as options rather than guessing or asking an open-ended question.
 
@@ -184,7 +184,7 @@ Skill: [follows references/cli/ui-execution.md's plain path: attempts
        ✓ Created. Verifying with a read-back —
          ags social stat-configs get --namespace myteam-dev --stat-code player-kills
 
-       XGS resource mutation
+       AGS resource mutation
 
          Service/resource/method: social stat-configs create
          Namespace:                myteam-dev
@@ -203,7 +203,7 @@ User: /xgs set up leaderboard
 Skill: A few things could match "set up leaderboard":
        1. Create one leaderboard configuration as a standalone backend
           resource — this subskill.
-       2. Run a registered XGS CLI workflow that scaffolds a leaderboard as
+       2. Run a registered AGS CLI workflow that scaffolds a leaderboard as
           part of a larger setup, if one exists for your installed CLI
           version — /xgs run-workflow.
        3. Wire a leaderboard widget/feature into your game's code — /xgs

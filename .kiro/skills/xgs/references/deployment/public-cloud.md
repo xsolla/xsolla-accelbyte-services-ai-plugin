@@ -12,15 +12,15 @@ see-also:
 
 # Deployment — Public Cloud
 
-The default XGS deployment model. Xsolla-managed multi-tenant cloud. **Most studios start here.**
+The default AGS deployment model. AccelByte-managed multi-tenant cloud. **Most studios start here.**
 
-> Previously called **Shared Cloud**. Same tier, renamed — older Xsolla documentation and support threads still use the old name.
+> Previously called **Shared Cloud**. Same tier, renamed — older AccelByte documentation and support threads still use the old name.
 
 ---
 
 ## What it is
 
-A multi-tenant, Xsolla-operated cloud deployment that hosts namespaces for many studios on shared infrastructure. The studio gets a namespace (or several) and an Admin Portal URL; Xsolla runs the underlying infra, scaling, upgrades, security, and ops.
+A multi-tenant, AccelByte-operated cloud deployment that hosts namespaces for many studios on shared infrastructure. The studio gets a namespace (or several) and an Admin Portal URL; AccelByte runs the underlying infra, scaling, upgrades, security, and ops.
 
 ## When it's the right answer
 
@@ -35,15 +35,15 @@ A multi-tenant, Xsolla-operated cloud deployment that hosts namespaces for many 
 - **Enterprise SLA needs** — when a contract demands stricter uptime guarantees than the standard tier provides.
 - **Dedicated infra ask** — explicit isolation requirements (regulatory, customer concerns).
 - **Scale economics** — at high PCCU, dedicated infra can become more cost-effective than shared.
-- **The Legal & Privacy (GDPR/CCPA) module itself** — this is a separate reason from data residency above. XGS's built-in account-deletion / data-access module **is not supported on Public Cloud at all**, regardless of where the studio's players are located. A studio can have zero residency requirements and still need Private Cloud purely to get this module. See `../modules/legal.md`.
+- **The Legal & Privacy (GDPR/CCPA) module itself** — this is a separate reason from data residency above. AGS's built-in account-deletion / data-access module **is not supported on Public Cloud at all**, regardless of where the studio's players are located. A studio can have zero residency requirements and still need Private Cloud purely to get this module. See `../modules/legal.md`.
 
 The next step is **Private Cloud** (`references/deployment/private-cloud.md`) or **BYOC** (`references/deployment/byoc.md`).
 
 ## Operational shape
 
-- **Upgrades** — Xsolla's release cadence; managed maintenance windows. Studios don't control when upgrades happen but get advance notice.
+- **Upgrades** — AccelByte's release cadence; managed maintenance windows. Studios don't control when upgrades happen but get advance notice.
 - **Support tier** — Discord Community for self-serve; higher-tier support is contract-dependent.
-- **Region choices** — limited to the regions XGS already operates in. Adding a region is an Xsolla-side decision, not a customer-side one.
+- **Region choices** — limited to the regions AGS already operates in. Adding a region is an AccelByte-side decision, not a customer-side one.
 
 ## CCU quota
 
@@ -51,8 +51,8 @@ Default 25,000 concurrent players per game. New logins above the quota return HT
 
 ## Pricing implications
 
-PCCU-based, with starter / free tiers covering early development. See `references/pricing/tiers.md`. Always direct customers to `https://gamingservices.xsolla.com/pricing` for current numbers.
+PCCU-based, with starter / free tiers covering early development. See `references/pricing/tiers.md`. Always direct customers to `https://accelbyte.io/pricing` for current numbers.
 
 ## Where to look in the docs
 
-- Xsolla deployment docs: `https://docs.accelbyte.io/`
+- AccelByte deployment docs: `https://docs.accelbyte.io/`

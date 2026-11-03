@@ -40,7 +40,7 @@ not a promise the model keeps.
 A citation is `{ source, note? }` where `source` is a **resolvable provenance
 target**:
 
-- `https://…` — an Xsolla documentation URL (or another authoritative page)
+- `https://…` — an AccelByte documentation URL (or another authoritative page)
   that directly backs the claim. Never invent a plausible-looking docs URL, and
   never assemble one from a path you infer: reach the page by navigating from a
   known-good index, then cite the URL you actually landed on. **Nothing downstream
@@ -49,7 +49,7 @@ target**:
   Confirming reachability is this skill's job, not the tool's: fetch every URL you
   are about to cite, and drop or re-source any that does not resolve.
 - `internal://<path>` — an **internal provenance marker only.** It records which
-  curated Xsolla-internal fact a claim came from; it does **not** resolve to
+  curated AccelByte-internal fact a claim came from; it does **not** resolve to
   anything you or a Report's reader can open, so it cannot be the grounding a
   shipped finding rests on. `validate` accepts the scheme, which means an `internal://`-only
   finding passes the tool and still reaches a reader with nothing they can check.
@@ -120,14 +120,14 @@ Every citation traces to a source that *owns* the fact, queried at scan time —
 to the model's memory. The [grounding-sources.md](grounding-sources.md) map says
 which source grounds which detector. In order of preference:
 
-1. **The authoritative XGS source for the fact.** A server/admin deprecation comes
+1. **The authoritative AGS source for the fact.** A server/admin deprecation comes
    from the Extend SDK MCP (the structured deprecation flag, offline, no
-   credentials); a client SDK deprecation from the XGS release notes or from the SDK
+   credentials); a client SDK deprecation from the AGS release notes or from the SDK
    source at the version the project has — an `[Obsolete]` marker at the ref the
    manifest pins on Unity, a `[[deprecated]]` attribute or a doc comment in the
    vendored plugin copy on Unreal; best-practices
    from the module docs ([grounding-sources.md](grounding-sources.md)). A live read
-   of the namespace through the XGS API MCP is **not** on this list: it is evidence
+   of the namespace through the AGS API MCP is **not** on this list: it is evidence
    about the code, so it moves `confidence` and refutes candidates, but it is not a
    target a Report's reader can open. Cite exactly what the source
    returns — for a server deprecation, the SDK source link the MCP hands back.
@@ -156,7 +156,7 @@ which source grounds which detector. In order of preference:
    path — it works with no MCP installed.
 3. **The curated Wiki corpus.** When the grounding tools are present,
    `wiki_search` / `wiki_read` ground cross-cutting best-practice prose against
-   Xsolla's global, public documentation corpus**
+   **AccelByte's global, public documentation corpus**
    ([memory-contract.md](memory-contract.md)). It is a secondary, optional
    layer — the authoritative deprecation flags live in the SDK and specs
    (source 1), not here. When those tools are absent, the scan **degrades
@@ -169,13 +169,13 @@ which source grounds which detector. In order of preference:
 
    | Tools | What answers | May ground a finding |
    |---|---|---|
-   | `wiki_search` / `wiki_read` / `wiki_read_source` / `wiki_list` | Xsolla's global, public documentation, one deployment for everyone | **Yes** — Xsolla owns these facts |
+   | `wiki_search` / `wiki_read` / `wiki_read_source` / `wiki_list` | AccelByte's global, public documentation, one deployment for everyone | **Yes** — AccelByte owns these facts |
    | `wiki_studio_*` | your studio's own memory, rewritten as pages | **No** |
    | `wiki_memory_*` | your studio's own memory, raw | **No** |
 
    Your studio's **memory** — reports, history, activity, and the pages written
    from them — is a different body of text entirely, and it is **never a
-   grounding source for a finding**: a claim about Xsolla behaviour is not
+   grounding source for a finding**: a claim about AccelByte behaviour is not
    made true by your own notes asserting it, and it is not made true by those
    same notes rewritten as a page. Memory orients a run; sources ground it.
    Losing one does not degrade the other, which is why the toolsets are asked

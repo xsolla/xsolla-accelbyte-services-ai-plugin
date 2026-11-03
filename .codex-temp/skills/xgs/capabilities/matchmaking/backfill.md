@@ -8,9 +8,9 @@ see-also:
 - '[overview.md](references/overview.md)'
 ---
 
-# XGS Matchmaking — Backfill Designer
+# AGS Matchmaking — Backfill Designer
 
-Design and configure XGS Matchmaking backfill — the mechanism that fills empty slots in a running game session when a player leaves or the initial match was short. Covers auto vs manual mode, proposal lifecycle, `new_session_only` opt-out, and the server-side integration.
+Design and configure AGS Matchmaking backfill — the mechanism that fills empty slots in a running game session when a player leaves or the initial match was short. Covers auto vs manual mode, proposal lifecycle, `new_session_only` opt-out, and the server-side integration.
 
 ## Behavior Constraints
 

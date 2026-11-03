@@ -9,9 +9,9 @@ see-also:
 - '[rollout.md](../references/production/rollout.md)'
 ---
 
-# XGS Extend Deployer
+# AGS Extend Deployer
 
-Build and deploy one or more Extend apps from a local project to XGS. Walks four steps: discover app dirs on disk, verify prerequisites, confirm scope with the user, then `image-upload` + `deploy` per app.
+Build and deploy one or more Extend apps from a local project to AGS. Walks four steps: discover app dirs on disk, verify prerequisites, confirm scope with the user, then `image-upload` + `deploy` per app.
 
 ## Behavior Constraints
 
@@ -26,7 +26,7 @@ Build and deploy one or more Extend apps from a local project to XGS. Walks four
 
 <tool_usage_rules>
 
-- Use `Bash` only for `xgs` / `ags extend` commands, app discovery (`test -f`, `ls */Makefile`), tool version checks, and `docker` checks.
+- Use `Bash` only for `ags` / `ags extend` commands, app discovery (`test -f`, `ls */Makefile`), tool version checks, and `docker` checks.
 - Use `Read` for `.env` files and reference files.
 - Use `Glob` to enumerate Extend app dirs (`*/Makefile` siblings) when invoked from a parent directory.
 - **Never** modify source files, `.env`, or any file in the repo. Deploy is a read-and-run subskill.
@@ -177,7 +177,7 @@ Deploy which? (all / 1,3 / 1 / none)
 If the user picks `all` or includes an app with issues:
 
 - Missing Dockerfile → cannot deploy. Exclude from the selection and say so.
-- Placeholder credentials → "Deploying `{app}` with placeholder credentials will fail when the app tries to talk to XGS. Proceed anyway? (yes/no)"
+- Placeholder credentials → "Deploying `{app}` with placeholder credentials will fail when the app tries to talk to AGS. Proceed anyway? (yes/no)"
 - Prod-looking namespace → "Target namespace `{namespace}` looks like production. Proceed? (yes/no)"
 
 Do not proceed past Step 3 without a clear yes.
@@ -227,10 +227,10 @@ Print the final output block (see `output_contract`).
 | Image push fails with `unauthorized: authentication required` | The CLI's own session is missing or expired (this is the deployer's login, not the app's identity). Ask user for `AGS_BASE_URL` if not already set, then have them run `ags auth login` (browser flow) OR re-export `AGS_CLIENT_ID`/`AGS_CLIENT_SECRET`. See `references/deploy/cli-commands.md#authentication`. Ask the user first before running anything. |
 | Image push fails with `failed to solve: no such file or directory` | A referenced file is missing in the build context — usually a proto not regenerated. Suggest `make proto` in the app dir. |
 | Image push fails with `no space left on device` | Docker disk is full. Suggest `docker system prune` (show but don't auto-run). |
-| Image push fails with registry timeout | Network hiccup or XGS registry degraded. Suggest retrying the single app after a minute. |
+| Image push fails with registry timeout | Network hiccup or AGS registry degraded. Suggest retrying the single app after a minute. |
 | Deploy fails with `app not found` | App isn't registered in the Admin Portal yet. Direct user to the Portal to register it, then retry deploy (not image-upload — the image is already pushed). |
 | Deploy fails with `namespace not found` / 403 | Wrong namespace or insufficient permissions. Double-check `.env`; verify the OAuth client's permissions. |
-| Deploy times out | XGS may still be starting the app. Run `/xgs-extend observe` after 1–2 minutes to see if it reached Running. |
+| Deploy times out | AGS may still be starting the app. Run `/xgs-extend observe` after 1–2 minutes to see if it reached Running. |
 | Deploy fails with `resource limit exceeded` | The app's resource configuration exceeds what the namespace allows. `ags extend create-app`'s `--json` payload accepts `cpu`/`memory` fields as initial values at creation time, but `deploy-app` does not accept resource fields at all — once the app exists, resource changes happen in the Admin Portal (app detail → resource configuration) or via the CSM API. See `references/deploy/cli-commands.md` for the per-subcommand flag breakdown and `references/init/resource-defaults.md` for hard limits. User must lower the per-app values in the Admin Portal, or raise the namespace allocation. |
 | Mid-sequence failure (app 2 of 3 fails) | Ask: "Continue with app 3, or stop?" |
 | User Ctrl-C during image-upload | The in-flight image may still push — warn that a dangling image could exist at the registry. Offer `/xgs-extend observe` to check. |
@@ -326,7 +326,7 @@ User: 1
 
 Skill: match-event-handler has placeholder credentials. Deploying will push
        the image successfully, but the app will fail to authenticate with
-       XGS when it starts. Proceed anyway? (yes/no)
+       AGS when it starts. Proceed anyway? (yes/no)
 
 User: no
 

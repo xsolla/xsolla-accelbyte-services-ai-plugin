@@ -20,7 +20,7 @@ Common Lobby disconnect symptoms and their usual root causes. Used by `subskills
 
 Check:
 
-1. Lobby ping/heartbeat — XGS SDK auto-reconnect handles reconnection automatically (60s window; error 4042 when exhausted). Confirm the SDK reconnection loop is not blocked on the main thread.
+1. Lobby ping/heartbeat — AGS SDK auto-reconnect handles reconnection automatically (60s window; error 4042 when exhausted). Confirm the SDK reconnection loop is not blocked on the main thread.
 2. NAT / firewall idle timeouts — corporate networks and some mobile carriers reap idle TCP connections aggressively. Increase heartbeat frequency or accept brief reconnects.
 3. The token's `exp` claim — token expiry behavior varies by SDK version; check SDK release notes or test manually to confirm whether token expiry triggers a disconnect in your version.
 
@@ -59,29 +59,29 @@ Fix: implement clean foreground/background lifecycle hooks. Don't fight the OS �
 
 ## Symptom: Server-side reset / kicked
 
-**Likely cause:** XGS-side incident, ban, or namespace-level disruption.
+**Likely cause:** AGS-side incident, ban, or namespace-level disruption.
 
 Check:
 
 1. Player's account status (banned / suspended).
 2. Namespace-level events / maintenance windows.
-3. Xsolla status page.
+3. AccelByte status page.
 
 Fix: depends on cause. If the player is banned, that's a Trust & Safety conversation. If the namespace is in maintenance, communicate via in-game UI; reconnect after maintenance ends.
 
 ## Symptom: Random disconnects, no pattern
 
-**Likely cause:** something in the studio's stack between the game client and XGS — load balancer, CDN, custom proxy.
+**Likely cause:** something in the studio's stack between the game client and AGS — load balancer, CDN, custom proxy.
 
 Check:
 
 1. Are players going through any studio-side proxy / CDN?
 2. Logs on the proxy showing WebSocket reset events.
 
-Fix: usually proxy configuration. XGS WebSocket connections want stable end-to-end paths.
+Fix: usually proxy configuration. AGS WebSocket connections want stable end-to-end paths.
 
 ## When to escalate
 
-- Multiple players reporting disconnects within a short window → check Xsolla status and namespace events.
+- Multiple players reporting disconnects within a short window → check AccelByte status and namespace events.
 - Disconnects only in production after a recent SDK update → SDK version regression; pin to last-known-good and open a support ticket.
 - Performance issues at scale (thousands of disconnects/min) → Xsolla support; bring traces, timestamps, and namespace identifier.

@@ -15,15 +15,15 @@ How to ship Extend app changes safely. The mechanics (`ags extend image-upload` 
 
 ## The deploy primitive
 
-`ags extend deploy-app` rolls new replicas into XGS for the target app. XGS manages the deploy lifecycle after deploy-app is called; the exact rollout mechanism is not publicly documented — treat as a black-box platform operation. The caller doesn't orchestrate it; the CLI call kicks it off.
+`ags extend deploy-app` rolls new replicas into AGS for the target app. AGS manages the deploy lifecycle after deploy-app is called; the exact rollout mechanism is not publicly documented — treat as a black-box platform operation. The caller doesn't orchestrate it; the CLI call kicks it off.
 
 Practically this means:
 
-- **No built-in blue/green.** XGS controls the rollout; you don't get to point traffic at "the new version" while keeping "the old version" warm.
+- **No built-in blue/green.** AGS controls the rollout; you don't get to point traffic at "the new version" while keeping "the old version" warm.
 - **No built-in canary.** You can't say "5% of traffic to v2." See *Canary approximations* below.
 - **No per-replica pinning.** You can't deploy to one replica and leave the others alone.
 
-This is tighter than Kubernetes; the tradeoff is that XGS handles the infra, you handle the code.
+This is tighter than Kubernetes; the tradeoff is that AGS handles the infra, you handle the code.
 
 ## Waiting for a rollout to finish
 
@@ -66,14 +66,14 @@ For AAA with continuous deployment:
 
 Pick the flow your testing rigor supports. Automated promotion without canary tests is how you ship a regression to every player.
 
-## Canary approximations for XGS
+## Canary approximations for AGS
 
-Since XGS doesn't natively support canary:
+Since AGS doesn't natively support canary:
 
-**Option A: Parallel app.** Deploy the change as a second app (different `--app` name). Use XGS routing config (if available) to direct a fraction of calls to it. Clean up after validation.
+**Option A: Parallel app.** Deploy the change as a second app (different `--app` name). Use AGS routing config (if available) to direct a fraction of calls to it. Clean up after validation.
 
 - Works best for Service Extensions (route at ingress) and some Event Handlers (second consumer on the same topic, dedup on commit — note: Event Handler messaging internals, consumer group behavior, and dedup semantics are not publicly documented; treat this as an inferred pattern).
-- Harder for Override — XGS picks one override per call; you can't easily fan out.
+- Harder for Override — AGS picks one override per call; you can't easily fan out.
 
 **Option B: Separate staging namespace.** Not quite canary — more "pre-prod." Good enough when the risk of staging ≠ prod is low.
 
@@ -119,7 +119,7 @@ ags extend deploy-app --namespace <ns> --app <app-name> --json '{"imageTag":"<pr
 
 If you tag prod deploys with an image tag (recommended), you can skip `image-upload` for a rollback — just redeploy the previous tag. But the CLI's `deploy` flow may require the current image-upload image; verify by running `ags extend get-app-info --namespace {ns} --app {app} --format json | jq -r .deploymentImageTag` after deploy to confirm which version is live.
 
-**How fast is a rollback?** Typical XGS rollout is minutes, not seconds. If your SLOs require second-scale recovery, pre-plan: stage two apps, or use feature flags so rollback is flipping a flag, not redeploying.
+**How fast is a rollback?** Typical AGS rollout is minutes, not seconds. If your SLOs require second-scale recovery, pre-plan: stage two apps, or use feature flags so rollback is flipping a flag, not redeploying.
 
 ## Post-deploy verification
 
@@ -136,7 +136,7 @@ If any is off, rollback first — debug after the fire is out.
 
 - **New env var not set in prod.** Handler crashes on first call. Mitigation: fail fast at startup if required env var missing; don't lazy-load.
 - **Schema migration required before deploy.** New code expects a DB column that doesn't exist. Mitigation: migrations run *before* deploy, not in the handler.
-- **SDK version mismatch with XGS.** Deploying a v2 handler against a v1-only XGS namespace. Mitigation: coordinate with Xsolla if upgrading across major versions.
+- **SDK version mismatch with AGS.** Deploying a v2 handler against a v1-only AGS namespace. Mitigation: coordinate with AccelByte if upgrading across major versions.
 - **Bigger image, slower cold start.** If image size balloons, cold-start warmup exceeds health-check tolerance. Mitigation: trim images; verify cold start in staging.
 
 ## Continuous deployment considerations
@@ -152,7 +152,7 @@ Most studios below AAA scale should *not* auto-deploy to prod. Auto-deploy to st
 
 ## Coordinating with Xsolla
 
-Some changes — especially SDK major bumps or proto contract changes — require coordination with Xsolla support. See `references/upgrade/proto-changes.md#coordinating-with-upstream`. Don't deploy a v2 handler before confirming XGS has rolled v2.
+Some changes — especially SDK major bumps or proto contract changes — require coordination with Xsolla support. See `references/upgrade/proto-changes.md#coordinating-with-upstream`. Don't deploy a v2 handler before confirming AGS has rolled v2.
 
 ## Deploy checklist (short form)
 

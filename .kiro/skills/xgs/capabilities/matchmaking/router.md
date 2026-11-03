@@ -7,9 +7,9 @@ see-also:
 - '[doctor.md](doctor.md)'
 ---
 
-# XGS Matchmaking Capability Router
+# AGS Matchmaking Capability Router
 
-This router owns native XGS Matchmaking work inside the canonical `/xgs` skill.
+This router owns native AGS Matchmaking work inside the canonical `/xgs` skill.
 
 ## Route Order
 
@@ -26,7 +26,7 @@ This router owns native XGS Matchmaking work inside the canonical `/xgs` skill.
 ## Cross-Service Gates
 
 - If a matchmaking request includes multiple player-facing game integration slices, stop and route to `../../workflows/online-game-flow.md` before reading deeper capability files.
-- Do not inspect matchmaking rules, pools, SDK code, or XGS state for multi-slice game integration until the first slice is confirmed.
+- Do not inspect matchmaking rules, pools, SDK code, or AGS state for multi-slice game integration until the first slice is confirmed.
 - Player-facing matchmaking implementation must use `../../workflows/online-game-flow.md` before game-code edits.
 - Skill-based matchmaking must read `../../references/modules/statistics.md`; player-facing implementation must satisfy `../../workflows/online-game-flow.md` before code edits.
 - Dedicated-server matchmaking must coordinate `../ams/router.md` and `../../references/modules/session.md`; player-facing implementation must satisfy `../../workflows/online-game-flow.md` before code edits.

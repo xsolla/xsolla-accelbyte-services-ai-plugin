@@ -1,7 +1,7 @@
 ---
 name: xgs-connect-portal
-description: Bootstrap or repair XGS namespace/IAM client/login-method config for
-  a project. Uses XGS live tooling to discover existing namespace state, create or
+description: Bootstrap or repair AGS namespace/IAM client/login-method config for
+  a project. Uses AGS live tooling to discover existing namespace state, create or
   select IAM clients, enable required login methods when exposed, and write .env /
   engine config.
 allowed-tools: Read Write Edit Bash Glob
@@ -23,15 +23,15 @@ see-also:
 - '[install-sdk.md](install-sdk.md)'
 ---
 
-# XGS Portal Connector
+# AGS Portal Connector
 
-Bootstrap the connection between an Xsolla namespace and a project on disk: discover or create the IAM client, enable required login methods when the selected live tool exposes those operations, write the project-specific runtime config, and confirm the SDK is pointing at the right URLs and namespace. **Does not create production namespaces on its own.** Namespace creation and tier upgrades stay in the Admin Portal with an authorized human in the loop.
+Bootstrap the connection between an AccelByte namespace and a project on disk: discover or create the IAM client, enable required login methods when the selected live tool exposes those operations, write the project-specific runtime config, and confirm the SDK is pointing at the right URLs and namespace. **Does not create production namespaces on its own.** Namespace creation and tier upgrades stay in the Admin Portal with an authorized human in the loop.
 
 ## Behavior Constraints
 
 <grounding_rules>
 
-Operate against information the user provides, files on disk, selected live-tool results, and `references/platforms/auth-provider-configuration.md`. Don't fabricate namespace names, IAM client IDs, secrets, XGS URLs, login-method state, command shapes, platform App IDs, platform client secrets, platform keys, redirect URIs, issuer URLs, or platform-holder configuration. Select the live path with the shared `xsolla` policy. For MCP, use `search-apis` / `describe-apis` before `run-apis`. For CLI, follow `references/observe/cli-commands.md#rules-of-engagement-for-llms`: use `ags describe`, plus `--skeleton` / `--dry-run` where available, before mutating XGS; use `--help` only when `describe` does not cover the command family.
+Operate against information the user provides, files on disk, selected live-tool results, and `references/platforms/auth-provider-configuration.md`. Don't fabricate namespace names, IAM client IDs, secrets, AGS URLs, login-method state, command shapes, platform App IDs, platform client secrets, platform keys, redirect URIs, issuer URLs, or platform-holder configuration. Select the live path with the shared `xsolla` policy. For MCP, use `search-apis` / `describe-apis` before `run-apis`. For CLI, follow `references/observe/cli-commands.md#rules-of-engagement-for-llms`: use `ags describe`, plus `--skeleton` / `--dry-run` where available, before mutating AGS; use `--help` only when `describe` does not cover the command family.
 
 When the handoff comes from an authorization preflight, follow `references/security/iam-authorization-preflight.md`: game clients use Public IAM clients for login/bootstrap and user-token calls; game server / backend / trusted tooling uses a Confidential IAM client; permission changes must be based on selected live-tool discovery or explicit user/Admin Portal evidence, not guessed strings.
 
@@ -41,8 +41,8 @@ When the handoff comes from an authorization preflight, follow `references/secur
 
 - `Read` / `Glob` to find existing config files.
 - `Write` / `Edit` only for project-side files (`.env`, SDK config, `.gitignore` updates).
-- `Bash` for the XGS CLI when it's installed and authenticated. Use read-only discovery freely; use state-changing commands only after showing the command/body and receiving explicit confirmation.
-- When the XGS API MCP server is configured for this environment, prefer its `search-apis` / `describe-apis` / `run-apis` tools for overlapping remote IAM client and permission operations. Use CLI when MCP is unavailable or lacks the required capability. Treat `run-apis` write operations (`POST` / `PUT` / `PATCH` / `DELETE`) as mutations under the same confirmation gate as CLI mutations; the tool itself also prompts for consent.
+- `Bash` for the AGS CLI when it's installed and authenticated. Use read-only discovery freely; use state-changing commands only after showing the command/body and receiving explicit confirmation.
+- When the AGS API MCP server is configured for this environment, prefer its `search-apis` / `describe-apis` / `run-apis` tools for overlapping remote IAM client and permission operations. Use CLI when MCP is unavailable or lacks the required capability. Treat `run-apis` write operations (`POST` / `PUT` / `PATCH` / `DELETE`) as mutations under the same confirmation gate as CLI mutations; the tool itself also prompts for consent.
 - If choosing the MCP path, make a lightweight read-only MCP call before local project scans or plan drafting. If auth is expired, unauthenticated, consent-blocked, or requires re-auth, stop immediately and ask the user to re-authenticate/reload the MCP server.
 - If the selected CLI path has an authentication or authorization failure, missing consent, or required confirmation, stop on that path. Do not switch tools to bypass the gate.
 - `Read` `references/platforms/auth-provider-configuration.md` before configuring any platform/login provider such as Steam, Epic, PSN, Xbox, Apple, Google, Google Play Games, Facebook, Discord, Twitch, Snapchat, Oculus, Microsoft, OIDC, AWS Cognito, Nintendo, or Device ID.
@@ -56,9 +56,9 @@ Before writing anything, confirm:
 
 1. Select the live access path with the shared `xsolla` policy, then confirm it is healthy before deeper work:
    - Prefer MCP for overlapping remote IAM operations. Use CLI when MCP is unavailable or lacks the required capability, or for CLI-specific diagnostics.
-   - CLI path: XGS CLI is installed (`ags --version` or `ags describe`; use `ags --help` only as a fallback) and authenticated to the right Admin Portal (`ags auth status`). If not, route to `/xgs install-cli` or point at `ags auth login` and stop here.
-   - MCP path: XGS API MCP server is configured for the environment and a cheap read-only MCP call succeeds. If it reports expired auth, unauthenticated, consent required, or re-auth needed, stop and ask the user to re-authenticate/reload the MCP server.
-2. The target namespace and base URL are known from the project runtime config when this is a game project. For Unreal, read `Config/DefaultEngine.ini` first. For Unity, read the Xsolla Gaming Services SDK config asset/json first. For Web/custom projects, read `.env` or app config first. Use CLI profile/config only to verify or fill missing values; do not let CLI defaults override project config.
+   - CLI path: AGS CLI is installed (`ags --version` or `ags describe`; use `ags --help` only as a fallback) and authenticated to the right Admin Portal (`ags auth status`). If not, route to `/xgs install-cli` or point at `ags auth login` and stop here.
+   - MCP path: AGS API MCP server is configured for the environment and a cheap read-only MCP call succeeds. If it reports expired auth, unauthenticated, consent required, or re-auth needed, stop and ask the user to re-authenticate/reload the MCP server.
+2. The target namespace and base URL are known from the project runtime config when this is a game project. For Unreal, read `Config/DefaultEngine.ini` first. For Unity, read the AccelByte SDK config asset/json first. For Web/custom projects, read `.env` or app config first. Use CLI profile/config only to verify or fill missing values; do not let CLI defaults override project config.
 3. The project target is known (game client, dedicated server, web/admin tool) so the IAM client kind and login methods can be chosen.
 4. The project type is known (Unreal / Unity / Godot / Roblox / Web / custom engine). If this subskill is invoked from `/xgs init`, use the project type detected in Stage 1 and confirmed by the wizard. Do not ask again or fall back to generic `.env` behavior when the project type is already known.
 5. For third-party provider login, the provider-specific prerequisites in `references/platforms/auth-provider-configuration.md` are satisfied or explicitly handed off to the user.
@@ -69,7 +69,7 @@ If any of those are missing, stop and surface the gap before doing work.
 
 <action_safety>
 
-This subskill writes to disk and can call Xsolla Gaming Services APIs. Specifically:
+This subskill writes to disk and can call AccelByte APIs. Specifically:
 
 - **Writes the `.env` file** — confirm with the user before overwriting an existing `.env`.
 - **Updates `.gitignore`** to ensure `.env` isn't committed — confirm with the user.
@@ -98,7 +98,7 @@ Portal connection ready
   IAM client:       <client-id> (<public / confidential>)
   Project config:   <path>  (<engine config / .env / SDK config>)
   .env:             <path or not written>  (added to .gitignore when written)
-  Live path:        <XGS API MCP / XGS CLI / Admin Portal manual>
+  Live path:        <AGS API MCP / AGS CLI / Admin Portal manual>
   Auth verified:    <yes / blocked / not applicable>
 
 Next step: /xgs install-sdk
@@ -139,7 +139,7 @@ ags describe iam clients list
 Use the actual CLI command surface. For existing game projects, inspect project runtime config before choosing a namespace:
 
 - Unreal: `Config/DefaultEngine.ini`, especially `[/Script/AccelByteUe4Sdk.AccelByteSettings]` and server settings.
-- Unity: the project's Xsolla Gaming Services SDK settings asset/json.
+- Unity: the project's AccelByte SDK settings asset/json.
 - Web/custom: `.env` or app config.
 
 If `ags config get base-url` / `ags config get namespace` or equivalent is available, use it only as a consistency check against project config. If project config and CLI profile disagree, stop and ask which target to use before running namespace-scoped commands.
@@ -158,10 +158,10 @@ If the target is backend service, CI automation, dedicated server tooling, or an
 For platform login methods in game clients, required setup is:
 
 - Public IAM client for the game client.
-- The attempted platform/login method configured for the game namespace or IAM client, depending on the current XGS API shape. Examples include `device`, Steam, Epic, PSN, and Xbox.
+- The attempted platform/login method configured for the game namespace or IAM client, depending on the current AGS API shape. Examples include `device`, Steam, Epic, PSN, and Xbox.
 - No client secret stored in the game client.
 
-For any third-party platform or social login method, read `references/platforms/auth-provider-configuration.md` now and apply its provider stop point before continuing. If the requested provider requires user-owned values such as Steam App ID, Steam Publisher Web API Key, Epic client secret, Apple private key, Google OAuth client secret, or OIDC issuer/JWKS URLs, ask for those values and stop. Do not continue with placeholder XGS configuration, CLI mutation, or game login code until the values are available.
+For any third-party platform or social login method, read `references/platforms/auth-provider-configuration.md` now and apply its provider stop point before continuing. If the requested provider requires user-owned values such as Steam App ID, Steam Publisher Web API Key, Epic client secret, Apple private key, Google OAuth client secret, or OIDC issuer/JWKS URLs, ask for those values and stop. Do not continue with placeholder AGS configuration, CLI mutation, or game login code until the values are available.
 
 ### Step 3: Discover existing namespace and IAM state
 
@@ -181,7 +181,7 @@ ags describe iam clients
 
 If the generated CLI exposes login-method, platform, identity-provider, or namespace auth-settings resources, inspect them with `--format json` before deciding to create/update anything.
 
-### Step 4: Create or update XGS resources
+### Step 4: Create or update AGS resources
 
 If the user wants to create a new client and the selected live path is authenticated:
 
@@ -200,9 +200,9 @@ If a required platform/login method is disabled or missing and the selected live
 
 If the selected path lacks the needed mutation, use the allowed capability fallback. If neither live tool exposes it, stop and give the exact Admin Portal action. Do not leave placeholder config and continue as if runtime verification can succeed.
 
-If the authorization preflight identified missing permissions for an XGS API call during this bootstrap, apply the fix here. For a standalone permission change on a client that already exists outside a setup flow, `/xgs manage-permissions` is the dedicated path; this in-flow handling mirrors it.
+If the authorization preflight identified missing permissions for an AGS API call during this bootstrap, apply the fix here. For a standalone permission change on a client that already exists outside a setup flow, `/xgs manage-permissions` is the dedicated path; this in-flow handling mirrors it.
 
-1. Discover the exact IAM client read/update operation and its request body. Use `ags describe` first and generated help only as a fallback, or — when the XGS API MCP server is configured for this environment — its `search-apis` / `describe-apis` tools against the IAM admin client and permission endpoints (`POST` / `PUT` `/iam/v3/admin/namespaces/{namespace}/clients/{clientId}/permissions`, `DELETE .../permissions/{resource}/{action}`).
+1. Discover the exact IAM client read/update operation and its request body. Use `ags describe` first and generated help only as a fallback, or — when the AGS API MCP server is configured for this environment — its `search-apis` / `describe-apis` tools against the IAM admin client and permission endpoints (`POST` / `PUT` `/iam/v3/admin/namespaces/{namespace}/clients/{clientId}/permissions`, `DELETE .../permissions/{resource}/{action}`).
 2. Show the current client kind and permission gap.
 3. For game server / backend / trusted tooling, require a confidential IAM client before any permission update.
 4. Show the permission change and request body. Use `--skeleton` and `--dry-run` (CLI) where available.
@@ -211,11 +211,11 @@ If the authorization preflight identified missing permissions for an XGS API cal
 
 #### Platform credential runbook
 
-Use this path when the integration reaches XGS and login returns HTTP 400 `invalid_request` with a platform-config error such as "platform client not found".
+Use this path when the integration reaches AGS and login returns HTTP 400 `invalid_request` with a platform-config error such as "platform client not found".
 
-First hypothesis: the attempted platform/login method is not configured in IAM. Identify the exact XGS platform ID from the SDK/OSS login path or CLI shape, such as `device`, `steam`, `epicgames`, `psn` (some XGS versions use `ps4`/`ps5` separately — verify the exact ID with `ags describe iam`), or `xbox`.
+First hypothesis: the attempted platform/login method is not configured in IAM. Identify the exact AGS platform ID from the SDK/OSS login path or CLI shape, such as `device`, `steam`, `epicgames`, `psn` (some AGS versions use `ps4`/`ps5` separately — verify the exact ID with `ags describe iam`), or `xbox`.
 
-Then read `references/platforms/auth-provider-configuration.md` and use the matching provider's "ask the user for" list as a hard gate before any XGS-side mutation or game-code work.
+Then read `references/platforms/auth-provider-configuration.md` and use the matching provider's "ask the user for" list as a hard gate before any AGS-side mutation or game-code work.
 
 Do **not** use `check-availability` as the deciding check:
 
@@ -238,11 +238,11 @@ If the platform credential is missing, show the portal-equivalent action:
 
 If provider-owned values are missing, stop here and ask for them. Include the official setup reference from `references/platforms/auth-provider-configuration.md`. Examples:
 
-- Steam: ask for Steam App ID and Steam Publisher Web API Key; use `http://127.0.0.1` for in-game redirect unless the user's XGS version says otherwise.
+- Steam: ask for Steam App ID and Steam Publisher Web API Key; use `http://127.0.0.1` for in-game redirect unless the user's AGS version says otherwise.
 - Epic: ask for Epic client ID and client secret; use `http://127.0.0.1` for in-game redirect.
 - Google / Google Play Games: ask for Google OAuth client ID and client secret; for Google Play Games, also ask for Android package/signing and Games App ID details when Unreal Android is in scope.
 - Apple: ask for Apple Service ID, base64 `.p8` private key, Team ID, and Key ID.
-- PSN / Xbox / Nintendo: public setup details are not available in the XGS docs; stop and ask the user to provide the confidential Xsolla/platform-holder setup outputs.
+- PSN / Xbox / Nintendo: public setup details are not available in the AGS docs; stop and ask the user to provide the confidential AccelByte/platform-holder setup outputs.
 - Device ID: no external provider credentials; ask whether this is development-only or an intentional production flow with account-upgrade/linking mitigation.
 
 Do not treat a CLI skeleton as permission to invent provider values. The skeleton can tell you the request shape; the user or provider console must supply the values.
@@ -308,11 +308,11 @@ ACCELBYTE_CLIENT_SECRET=<client-secret>
 
 If a `.env` already exists, **show the diff and confirm** before overwriting. Don't silently merge.
 
-For Unreal, `.env` is optional and primarily useful for local scripts or later non-Unreal tooling. The Unreal runtime must still receive its XGS values in `Config/DefaultEngine.ini`.
+For Unreal, `.env` is optional and primarily useful for local scripts or later non-Unreal tooling. The Unreal runtime must still receive its AGS values in `Config/DefaultEngine.ini`.
 
 ### Step 7: Update engine SDK config when applicable
 
-For Unreal, write real values into `Config/DefaultEngine.ini` only after the XGS values are known. Do not add empty placeholders for:
+For Unreal, write real values into `Config/DefaultEngine.ini` only after the AGS values are known. Do not add empty placeholders for:
 
 - `ClientId`
 - `ClientSecret`
@@ -322,7 +322,7 @@ For Unreal, write real values into `Config/DefaultEngine.ini` only after the XGS
 
 For a public game client, omit `ClientSecret` or leave it absent unless the current SDK docs require a blank key. Never put a confidential client secret into a game client config.
 
-If the file already contains Xsolla settings, show the before/after diff and confirm whether to update the existing section. Preserve unrelated Unreal settings. If there is no Xsolla section, add the minimal section required by the installed Unreal SDK / OSS configuration pattern rather than inventing unrelated keys.
+If the file already contains AccelByte settings, show the before/after diff and confirm whether to update the existing section. Preserve unrelated Unreal settings. If there is no AccelByte section, add the minimal section required by the installed Unreal SDK / OSS configuration pattern rather than inventing unrelated keys.
 
 Unreal URL-like string values in `DefaultEngine.ini` must be double-quoted. In particular, write `RedirectURI` and `BaseUrl` with quotes; unquoted values can fail SDK config parsing.
 
@@ -330,8 +330,8 @@ Minimal public game-client example:
 
 ```ini
 [OnlineSubsystem]
-DefaultPlatformService=Xsolla
-NativePlatformService=Xsolla
+DefaultPlatformService=AccelByte
+NativePlatformService=AccelByte
 
 [OnlineSubsystemAccelByte]
 bAutoLobbyConnectAfterLoginSuccess=false
@@ -363,7 +363,7 @@ Per `output_contract`.
 User: /xgs connect-portal
 
 Skill: Confirming preconditions:
-       OK XGS CLI installed (ags 0.1.0)
+       OK AGS CLI installed (ags 0.1.0)
        OK CLI authenticated (`ags auth status`)
        ? Namespace name?
 
@@ -391,10 +391,10 @@ Skill: ✓ Created client. ID: a1b2c3d4...
 
          Namespace:         myteam-dev
          Environment:       dev
-         Base URL:          https://xsolla.example.com
+         Base URL:          https://accelbyte.example.com
          IAM client:        a1b2c3d4 (public)
          .env:              ./.env  (in .gitignore)
-         Live path:          XGS CLI
+         Live path:          AGS CLI
          Auth verified:      yes
 
        Next step: /xgs install-sdk
@@ -406,7 +406,7 @@ Skill: ✓ Created client. ID: a1b2c3d4...
 User: /xgs connect-portal
 
 Skill: Confirming preconditions:
-       XGS CLI not installed.
+       AGS CLI not installed.
 
        Run /xgs install-cli first, then re-run /xgs connect-portal.
 
@@ -437,7 +437,7 @@ User: <pasted>
 
 Skill: ? Base URL for staging?
 
-User: https://xsolla.example.com
+User: https://accelbyte.example.com
 
 Skill: ✓ Wrote .env
        ✓ Added .env to .gitignore

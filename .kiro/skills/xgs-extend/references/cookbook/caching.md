@@ -21,7 +21,7 @@ Don't cache if:
 - The answer must be strictly fresh (account balance in a financial flow).
 - The key space is unbounded and access is uniform — every call is a cold miss.
 
-For XGS Override, good caching candidates: VIP status, user tier, config lookups. Bad candidates: anything that changes per request.
+For AGS Override, good caching candidates: VIP status, user tier, config lookups. Bad candidates: anything that changes per request.
 
 ## Two tiers: per-replica + shared
 
@@ -178,7 +178,7 @@ Add L1 in front for hot keys.
 Options:
 
 - **TTL-only.** Stale data goes away when TTL expires. Accept the staleness window.
-- **Event-driven.** If XGS emits an event when the cached value changes, subscribe (via an Event Handler that pushes into the shared cache). Adds complexity.
+- **Event-driven.** If AGS emits an event when the cached value changes, subscribe (via an Event Handler that pushes into the shared cache). Adds complexity.
 - **Version fetch.** Fetch a cheap "version" from upstream; if it changed, invalidate. Adds latency.
 
 TTL-only is the right default. Event-driven invalidation is for high-value, slow-changing data where staleness is costly.

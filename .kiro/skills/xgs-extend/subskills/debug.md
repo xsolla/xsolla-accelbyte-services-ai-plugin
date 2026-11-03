@@ -7,7 +7,7 @@ see-also:
 - '[test-guide.md](../references/debug/test-guide.md)'
 ---
 
-# XGS Extend Local Debugger
+# AGS Extend Local Debugger
 
 Run an Extend app locally and guide the developer through invoking it to verify it works — before they commit, before they deploy. Four steps: identify the app, check prerequisites, start the local server, walk through testing.
 
@@ -16,7 +16,7 @@ Run an Extend app locally and guide the developer through invoking it to verify 
 <grounding_rules>
 
 - Read `references/debug/local-run.md` for startup commands, default ports, and ready-signal patterns. The commands there are per-pattern and per-language — do not reuse a Go command for a Python app.
-- Read `references/debug/test-guide.md` for invocation strategies (gRPC with grpcurl, REST with curl, simulating XGS events, tunneling via ngrok for Override).
+- Read `references/debug/test-guide.md` for invocation strategies (gRPC with grpcurl, REST with curl, simulating AGS events, tunneling via ngrok for Override).
 - Do not invent startup commands, ports, or env vars not in the reference files. If something is missing, tell the user to check the app's own README.
 
 </grounding_rules>
@@ -127,7 +127,7 @@ lsof -i :8000 2>/dev/null | head -2
 ls {app-path}/.env 2>/dev/null
 ```
 
-Read `.env` if present. Check `AB_BASE_URL` and `AB_NAMESPACE`. Anything like `"<fill in>"`, empty, or literally `TBD` is a warning (not a blocker — the server will start, but any outbound call to XGS will fail).
+Read `.env` if present. Check `AB_BASE_URL` and `AB_NAMESPACE`. Anything like `"<fill in>"`, empty, or literally `TBD` is a warning (not a blocker — the server will start, but any outbound call to AGS will fail).
 
 Report:
 
@@ -137,7 +137,7 @@ Prerequisites for matchmaking-override (override, go):
   ✓ docker running                (skip if no docker-compose.yaml)
   ✓ ports 6565, 8080 free
   ✓ .env found
-  ⚠ AB_BASE_URL = "<fill in>"     — set this to your XGS base URL, or calls to XGS will fail
+  ⚠ AB_BASE_URL = "<fill in>"     — set this to your AGS base URL, or calls to AGS will fail
   ⚠ AB_NAMESPACE = ""
 ```
 
@@ -162,7 +162,7 @@ Ready to start matchmaking-override locally.
   Command:     go run main.go
   Ports:       6565 (gRPC), 8080 (metrics)
 
-To connect this to real XGS traffic, tunnel the port with ngrok and register
+To connect this to real AGS traffic, tunnel the port with ngrok and register
 the endpoint in the Admin Portal — see the "Option A" flow in
 references/debug/test-guide.md. Otherwise use grpcurl locally (Option B).
 
@@ -235,7 +235,7 @@ What next?
 | App logs `SIGSEGV` or immediate container crash | Same as above — stop and surface the raw log. These are usually runtime mismatches or corrupted binary. |
 | `docker-compose up` fails pulling an image | Surface the error. If it's an auth issue with `ghcr.io`, suggest `docker login ghcr.io`. |
 | User tries to test before ready signal | Say: "Server isn't ready yet — wait for the `{ready-pattern}` line." |
-| User asks to "connect this to real XGS" | Explain the Override-specific ngrok + Admin Portal flow from `references/debug/test-guide.md` Option A. For Event Handler, explain that triggering the real XGS action is the way to test. For Service Extension, point out that it can be called directly without XGS routing. |
+| User asks to "connect this to real AGS" | Explain the Override-specific ngrok + Admin Portal flow from `references/debug/test-guide.md` Option A. For Event Handler, explain that triggering the real AGS action is the way to test. For Service Extension, point out that it can be called directly without AGS routing. |
 | Test command (grpcurl/curl) fails with `connection refused` | Server may not be ready or may have exited. Check the log stream. |
 
 ## Examples
@@ -271,9 +271,9 @@ Skill: [launches]
          grpcurl -plaintext localhost:6565 list
          # Call a method
          grpcurl -plaintext -d '{"request_id":"test"}' localhost:6565 \
-           xsolla.extend.matchmaking.MatchmakingOverride/GetPriority
+           accelbyte.extend.matchmaking.MatchmakingOverride/GetPriority
 
-       To connect this to real XGS traffic, see Option A in
+       To connect this to real AGS traffic, see Option A in
        references/debug/test-guide.md.
 
        To stop: Ctrl+C
@@ -309,7 +309,7 @@ User: yes
 Skill: [runs cp]
        ✓ .env created
        ⚠ AB_BASE_URL, AB_NAMESPACE, AB_CLIENT_ID, AB_CLIENT_SECRET all have placeholder values.
-         The server will start, but calls to XGS will fail. Fill them in if you want to test against real XGS.
+         The server will start, but calls to AGS will fail. Fill them in if you want to test against real AGS.
 
        Start now? (yes/no)
 ```

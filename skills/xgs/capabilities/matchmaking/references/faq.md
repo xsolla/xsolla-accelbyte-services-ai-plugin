@@ -4,9 +4,9 @@ sources:
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/matchmaking/
 ---
 
-# XGS Matchmaking — FAQ
+# AGS Matchmaking — FAQ
 
-Common questions and decisions that come up when designing, building, or operating XGS Matchmaking. Subskills read this alongside `overview.md` for scope, trade-off, and "should I?" questions.
+Common questions and decisions that come up when designing, building, or operating AGS Matchmaking. Subskills read this alongside `overview.md` for scope, trade-off, and "should I?" questions.
 
 ---
 
@@ -15,11 +15,11 @@ Common questions and decisions that come up when designing, building, or operati
 **Q: Can native matchmaking rules handle all use cases?**
 Native rules cover: numeric distance matching (MMR, score), exact attribute partitioning (game mode, region, version), role-based composition, time-based flexing, rebalancing, and region-latency-first selection. If the matching algorithm itself needs to be replaced — custom team-formation logic, external ELO service calls, proprietary grouping algorithms — that requires an Extend Override. Start with native rules; only move to Extend Override if native rules can't express what's needed.
 
-**Q: Does XGS Matchmaking work for games without persistent skill ratings?**
+**Q: Does AGS Matchmaking work for games without persistent skill ratings?**
 Yes. Matchmaking doesn't require an MMR attribute. You can match purely by game mode, party size, or region. Add MMR (or a proxy like "matches played") once you have enough data. Start simple.
 
 **Q: How many concurrent players does matchmaking scale to?**
-XGS Matchmaking scales with your player base on Public Cloud. There are no documented per-pool concurrency limits in the public documentation. For very large-scale launches (>10,000 concurrent), contact Xsolla support to discuss capacity planning.
+AGS Matchmaking scales with your player base on Public Cloud. There are no documented per-pool concurrency limits in the public documentation. For very large-scale launches (>10,000 concurrent), contact Xsolla support to discuss capacity planning.
 
 **Q: Can I have multiple pools for the same game mode?**
 Yes. Multiple pools can use the same ruleset. Common patterns: a pool for each region, a pool for different skill bands (new-player pool, veteran pool), a ranked vs casual split.
@@ -35,7 +35,7 @@ The reference docs don't prescribe a value — it's game-specific. A starting po
 `distance` is the documented criterion type for ruleset matching. For discrete categorical attributes (game mode, region lock, version), set a `reference` of 0 — only tickets with the identical value will group. For continuous numeric attributes (MMR, score, level), set a tolerance that reflects acceptable skill spread: a player at 1000 MMR matches someone at 1100 if `reference` is 150.
 
 **Q: Should I put region in matching_rule or use the latency_method on the pool?**
-Use the latency_method on the pool (latency-based region selection) rather than putting region in matching_rule as an exact match. Latency-based selection finds the best common region across all tickets in a candidate match — exact region matching would prevent players in overlapping regions from grouping. For hard region locks (e.g. regional tournaments), use a region-restriction attribute in `party_attributes` — verify the exact attribute name against current XGS docs.
+Use the latency_method on the pool (latency-based region selection) rather than putting region in matching_rule as an exact match. Latency-based selection finds the best common region across all tickets in a candidate match — exact region matching would prevent players in overlapping regions from grouping. For hard region locks (e.g. regional tournaments), use a region-restriction attribute in `party_attributes` — verify the exact attribute name against current AGS docs.
 
 **Q: How many flexing_rule entries is too many?**
 There's no documented limit below 20, but more than 3–4 phases is unusual. Each phase should represent a meaningful wait-time milestone (30 s, 60 s, 120 s). More phases than players notice wait milestones just adds complexity.
@@ -95,4 +95,4 @@ The pool falls back to... no match — tickets stall and eventually expire. Ther
 4. Is the prod player population large enough for the ruleset's requirements? A ruleset tuned for dev (small team tests) may be too strict for early production.
 
 **Q: How do I test matchmaking without real players?**
-Use the XGS Admin Portal "Create Ticket" tool (Admin Portal → Matchmaking → Tickets → Create) to submit test tickets manually. Create multiple tickets with known attributes to verify rules are working as expected. Use X-Ray to trace the results.
+Use the AGS Admin Portal "Create Ticket" tool (Admin Portal → Matchmaking → Tickets → Create) to submit test tickets manually. Create multiple tickets with known attributes to verify rules are working as expected. Use X-Ray to trace the results.

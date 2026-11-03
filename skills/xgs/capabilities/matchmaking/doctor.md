@@ -9,9 +9,9 @@ see-also:
 - '[faq.md](references/faq.md)'
 ---
 
-# XGS Matchmaking — Doctor
+# AGS Matchmaking — Doctor
 
-Read-only symptom-driven diagnosis for XGS Matchmaking problems. Ingests the developer's description, cross-references known failure patterns from the references, and names the most likely cause. Does not modify rulesets, pools, or client code. This subskill's job is to narrow the search space and hand the developer to the right subskill for the fix.
+Read-only symptom-driven diagnosis for AGS Matchmaking problems. Ingests the developer's description, cross-references known failure patterns from the references, and names the most likely cause. Does not modify rulesets, pools, or client code. This subskill's job is to narrow the search space and hand the developer to the right subskill for the fix.
 
 ## Behavior Constraints
 
@@ -229,5 +229,5 @@ Run `/xgs matchmaking ruleset` to review and correct the ruleset.
 | Developer asks doctor to fix something | "I diagnose, I don't mutate. Here's the likely cause and which subskill runs the fix." |
 | Symptoms contradict each other | Note the contradiction: "app is matching players quickly but matches are lopsided — matching criteria work, but rebalance doesn't. Focus on isForBalancing and rebalance method." |
 | No symptoms given (just "/xgs matchmaking doctor") | "What's the symptom? (user-visible behavior, X-Ray finding, error message, metric that changed)." One question. |
-| Symptom is about the XGS platform itself (outage, quota) | "The references don't cover platform health. Check Xsolla's status page or contact support." |
+| Symptom is about the AGS platform itself (outage, quota) | "The references don't cover platform health. Check Xsolla's status page or contact support." |
 | Custom match function behavior | "Custom match functions (Extend Override) are a black box to the matchmaking docs. Check the Extend app's Grafana logs via `/xgs-extend observe`, then run `/xgs-extend doctor` if the issue is in the handler." |

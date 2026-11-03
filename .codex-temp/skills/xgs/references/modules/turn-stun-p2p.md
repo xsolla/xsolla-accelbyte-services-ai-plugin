@@ -17,9 +17,9 @@ see-also:
 
 # Module - TURN, STUN, And P2P Connectivity
 
-Use this reference whenever a request mentions XGS P2P, peer-to-peer networking, STUN, TURN, ICE, NAT traversal, relay servers, WebRTC, `libjuice`, or "connect players directly."
+Use this reference whenever a request mentions AGS P2P, peer-to-peer networking, STUN, TURN, ICE, NAT traversal, relay servers, WebRTC, `libjuice`, or "connect players directly."
 
-XGS P2P is based on WebRTC-style connectivity concepts: ICE, STUN, and TURN. The XGS P2P docs describe XGS as handling handshake negotiation, secure address exchange through STUN, NAT traversal, and fallback to TURN relay when a direct peer connection is not possible.
+AGS P2P is based on WebRTC-style connectivity concepts: ICE, STUN, and TURN. The AGS P2P docs describe AGS as handling handshake negotiation, secure address exchange through STUN, NAT traversal, and fallback to TURN relay when a direct peer connection is not possible.
 
 ## What STUN Does
 
@@ -31,20 +31,20 @@ If STUN succeeds and the NAT/firewall path allows it, peers can communicate dire
 
 TURN is the relay fallback. When peers cannot establish a direct path because of NAT, carrier-grade NAT, firewall policy, or other network restrictions, traffic can be relayed through a TURN server.
 
-In XGS P2P, TURN is not a separate gameplay server model like AMS. TURN exists to keep peer connectivity working when direct peer-to-peer traffic fails.
+In AGS P2P, TURN is not a separate gameplay server model like AMS. TURN exists to keep peer connectivity working when direct peer-to-peer traffic fails.
 
-## How XGS Fits
+## How AGS Fits
 
-XGS can provide the P2P backend pieces around NAT traversal and TURN fallback, but the game still needs a client-side networking implementation. Session and Matchmaking decide who should be connected. **Lobby carries the signaling**: the XGS P2P docs place the signaling server inside XGS Lobby, and peers exchange offers, answers, and ICE candidates as `signalingP2PNotif` messages on the Lobby WebSocket, addressed by the recipient's user ID. Xsolla's Unreal and Unity P2P libraries do this for you; a browser or custom-engine client sends the message itself (see `../sdks/web/webrtc-p2p.md` for its shape). Session storage and attributes are not a signaling channel. STUN/TURN/ICE establish the network path between the peers.
+AGS can provide the P2P backend pieces around NAT traversal and TURN fallback, but the game still needs a client-side networking implementation. Session and Matchmaking decide who should be connected. **Lobby carries the signaling**: the AGS P2P docs place the signaling server inside AGS Lobby, and peers exchange offers, answers, and ICE candidates as `signalingP2PNotif` messages on the Lobby WebSocket, addressed by the recipient's user ID. AccelByte's Unreal and Unity P2P libraries do this for you; a browser or custom-engine client sends the message itself (see `../sdks/web/webrtc-p2p.md` for its shape). Session storage and attributes are not a signaling channel. STUN/TURN/ICE establish the network path between the peers.
 
-For XGS Session, P2P is represented as a game session with server type `P2P`. Do not assume AMS allocation for P2P sessions. AMS is for dedicated-server outcomes.
+For AGS Session, P2P is represented as a game session with server type `P2P`. Do not assume AMS allocation for P2P sessions. AMS is for dedicated-server outcomes.
 
 ## Platform Responsibilities
 
 - **Unreal** - use the Unreal OSS P2P path and AccelByte Network Utilities. Read `../sdks/game-engine/unreal-p2p.md`.
-- **Unity** - use the XGS P2P networking library path documented for Unity, then verify the exact package and API against the current Unity SDK docs.
+- **Unity** - use the AGS P2P networking library path documented for Unity, then verify the exact package and API against the current Unity SDK docs.
 - **Browser / web game** - use native WebRTC APIs. Read `../sdks/web/webrtc-p2p.md`.
-- **Custom engine without XGS P2P library support** - identify what transport library will consume ICE/STUN/TURN details. Do not assume Unreal, Unity, or `libjuice` APIs exist.
+- **Custom engine without AGS P2P library support** - identify what transport library will consume ICE/STUN/TURN details. Do not assume Unreal, Unity, or `libjuice` APIs exist.
 
 ## WebRTC, ICE, STUN, And TURN Vocabulary
 
@@ -57,19 +57,19 @@ For browser games, the relevant APIs are usually `RTCPeerConnection`, `RTCDataCh
 
 ## Design Checklist
 
-Before implementing an XGS P2P flow, capture:
+Before implementing an AGS P2P flow, capture:
 
 - How players are grouped: party, Session, Matchmaking, custom invite, or another flow.
 - Which session template uses server type `P2P`.
 - Which peer is host, or whether peers are symmetric.
-- How signaling data reaches the other peer — Lobby `signalingP2PNotif`, done by the XGS P2P library or by your own client code.
+- How signaling data reaches the other peer — Lobby `signalingP2PNotif`, done by the AGS P2P library or by your own client code.
 - How the client obtains ICE server configuration or TURN credentials.
 - What happens when direct ICE fails and TURN relay is selected.
 - What evidence proves the connection path worked: direct candidate, relay candidate, data channel open, in-game state sync, or engine-specific travel success.
 
 ## Common Mistakes
 
-- **Assuming P2P means no backend** - XGS still coordinates auth, sessions, matchmaking, and P2P negotiation support.
+- **Assuming P2P means no backend** - AGS still coordinates auth, sessions, matchmaking, and P2P negotiation support.
 - **Assuming TURN is a dedicated server** - TURN relays packets for peer connectivity; it does not run the gameplay simulation.
 - **Assuming Unreal/Unity guidance applies to web games** - browser games use WebRTC APIs, not AccelByte Network Utilities or Unity P2P packages.
 - **Skipping signaling** - WebRTC peers still need a way to exchange offers, answers, and ICE candidates unless the platform integration abstracts that away.
@@ -78,6 +78,6 @@ Before implementing an XGS P2P flow, capture:
 
 ## Where to look in the docs
 
-- XGS Peer-to-Peer overview: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/`
+- AGS Peer-to-Peer overview: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/`
 - TURN server autoscaling: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/configure-turn-server-autoscale/`
 - P2P matchmaking with TURN Server QoS: `https://docs.accelbyte.io/gaming-services/modules/multiplayer/peer-to-peer/configure-P2P-matchmaking-oss/`

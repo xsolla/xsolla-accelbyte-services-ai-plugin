@@ -12,9 +12,9 @@ see-also:
 - '[glossary.md](references/glossary.md)'
 ---
 
-# XGS Matchmaking Advisor
+# AGS Matchmaking Advisor
 
-Answer conceptual questions about XGS Matchmaking — what it is, how the ticket lifecycle works, how rulesets relate to pools, which matching approach fits a scenario, and when native matchmaking reaches its limits (prompting an Extend Override).
+Answer conceptual questions about AGS Matchmaking — what it is, how the ticket lifecycle works, how rulesets relate to pools, which matching approach fits a scenario, and when native matchmaking reaches its limits (prompting an Extend Override).
 
 ## Behavior Constraints
 
@@ -102,10 +102,10 @@ If the question turned out to be operational, not conceptual, end with a routing
 
 ## Examples
 
-### "What is XGS Matchmaking?"
+### "What is AGS Matchmaking?"
 
 ```
-XGS Matchmaking is a rule-based service that groups players into matches based on
+AGS Matchmaking is a rule-based service that groups players into matches based on
 configured criteria — MMR range, game mode, party size, region latency. Players
 submit tickets; the service evaluates tickets against a ruleset attached to a match
 pool and emits a match when the alliance and attribute constraints are satisfied.

@@ -62,7 +62,7 @@ When a requested integration depends on a missing or unclear stat configuration,
 
 ## Smoke tests
 
-Statistics is wired only when a real XGS call proves the target stat can be used end-to-end:
+Statistics is wired only when a real AGS call proves the target stat can be used end-to-end:
 
 - **Client-authoritative stat** - authenticated player updates the stat, then reads the value back.
 - **Server-authoritative stat** - trusted server path updates a user's stat, using batch/bulk update when the gameplay flow writes multiple stat items, then reads the value back from the server API.

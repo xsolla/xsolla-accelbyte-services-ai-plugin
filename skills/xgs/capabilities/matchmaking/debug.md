@@ -9,9 +9,9 @@ see-also:
 - '[grafana-mcp.md](../../references/observe/grafana-mcp.md)'
 ---
 
-# XGS Matchmaking — Debugger
+# AGS Matchmaking — Debugger
 
-Debug XGS Matchmaking problems using the X-Ray tool and known diagnostic patterns. Helps developers trace why tickets aren't matching, why wait times are spiking, and why matches are lopsided. Read-only guidance — this subskill directs to the Admin Portal and does not modify rulesets or pools.
+Debug AGS Matchmaking problems using the X-Ray tool and known diagnostic patterns. Helps developers trace why tickets aren't matching, why wait times are spiking, and why matches are lopsided. Read-only guidance — this subskill directs to the Admin Portal and does not modify rulesets or pools.
 
 On **Private Cloud**, with a Grafana MCP server connected, matchmaking metrics can be queried directly. Use them to bound the window and narrow the cause, then use X-Ray for the per-ticket detail. See `../../references/observe/grafana-mcp.md`.
 
@@ -25,7 +25,7 @@ On **Private Cloud**, with a Grafana MCP server connected, matchmaking metrics c
 - Do not recommend modifying rulesets or pool configuration from this subskill — point to `/xgs matchmaking ruleset` or `/xgs matchmaking pool` for changes.
 - If the symptom is DS matchmaking with a local DS that is not claimable, first distinguish matchmaking-rule failures from local DS readiness failures. If `amssim` has not shown DS connected, ready received, and heartbeat, route to `/xgs ams debug` before analyzing X-Ray rule criteria.
 - Read `../../references/observe/grafana-mcp.md` before writing any PromQL or naming any matchmaking metric or label. Metric names and labels are internal and change — do not restate them from memory, and discover the live set before concluding a service is down.
-- Metrics are **Private Cloud only**. Public Cloud has no XGS service metrics and no way to authenticate a client, so X-Ray is the only path there. BYOC is a separate deployment model and is not covered — do not treat "not Public Cloud" as "eligible". Say this plainly rather than letting the user find out through a failed setup.
+- Metrics are **Private Cloud only**. Public Cloud has no AGS service metrics and no way to authenticate a client, so X-Ray is the only path there. BYOC is a separate deployment model and is not covered — do not treat "not Public Cloud" as "eligible". Say this plainly rather than letting the user find out through a failed setup.
 
 </grounding_rules>
 
@@ -143,7 +143,7 @@ Read `references/overview.md` (ticket lifecycle, X-Ray views) and `references/fa
 
 ### Step 2b — Metric preflight, when metrics are available
 
-Skip this step and go straight to Step 3 unless **both** hold: the tenant is Private Cloud, and a Grafana MCP server is connected. Public Cloud has no XGS service metrics and no way to authenticate a client — say so in one line rather than silently falling through as though metrics were never an option.
+Skip this step and go straight to Step 3 unless **both** hold: the tenant is Private Cloud, and a Grafana MCP server is connected. Public Cloud has no AGS service metrics and no way to authenticate a client — say so in one line rather than silently falling through as though metrics were never an option.
 
 Read `../../references/observe/grafana-mcp.md` before querying. Two rules from it decide whether the answers mean anything:
 

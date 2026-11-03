@@ -2,7 +2,7 @@
 last-verified: 2026-09-22
 sources:
 - https://docs.accelbyte.io/gaming-services/services/extend/
-- https://github.com/Xsolla
+- https://github.com/AccelByte
 - https://github.com/AccelByte/accelbyte-api-proto
 see-also:
 - '[templates.md](../references/init/templates.md)'
@@ -13,13 +13,13 @@ see-also:
 - '[overridables.md](../references/catalogs/overridables.md)'
 ---
 
-# XGS Extend Wizard
+# AGS Extend Wizard
 
 Scaffold a new Extend app: interview the developer on what they're building, clone the correct template, apply integration patches so the starting project has the right plumbing (database, messaging, task scheduler), then draft an `IMPLEMENTATION_PLAN.md` the developer reviews before any business logic is written.
 
 **Scope boundary.** The wizard interviews, clones, patches, and plans. It does **not** write business logic, generate proto files, fill out handler bodies, or edit existing source files beyond what a listed patch step explicitly requires. Producing `IMPLEMENTATION_PLAN.md` (Step 7) is the furthest it goes — the developer (or a follow-up subskill) implements from there.
 
-**No `extend-project.yaml`.** No Xsolla tool consumes such a file today. The wizard does not create one. The deliverable is the cloned template directory plus `IMPLEMENTATION_PLAN.md` at its root.
+**No `extend-project.yaml`.** No AccelByte tool consumes such a file today. The wizard does not create one. The deliverable is the cloned template directory plus `IMPLEMENTATION_PLAN.md` at its root.
 
 ## Behavior Constraints
 
@@ -27,7 +27,7 @@ Scaffold a new Extend app: interview the developer on what they're building, clo
 
 - Read `references/init/templates.md` before cloning. Use repo names exactly as listed. Do not invent or normalize template names — if a combination isn't in that file, it doesn't exist yet.
 - Read `references/patches/{slug}-{language}.md` before applying any integration patch. Follow only the Steps listed in that file. Do not improvise extra steps, reorder them, or skip "Verify" blocks.
-- **Never invent proto schemas.** Do not infer field names, field numbers, or types for any XGS event payload, override request/response, or XGS API message. The authoritative source is `github.com/AccelByte/accelbyte-api-proto`.
+- **Never invent proto schemas.** Do not infer field names, field numbers, or types for any AGS event payload, override request/response, or AGS API message. The authoritative source is `github.com/AccelByte/accelbyte-api-proto`.
 - **The Event Handler template ships with exactly one example proto** (currently `pkg/proto/accelbyte-asyncapi/iam/account/v1/account.proto`). Real handlers almost always target a *different* event. When the chosen event isn't already in the cloned template's `pkg/proto/` tree, the user must fetch the matching `.proto` from `github.com/AccelByte/accelbyte-api-proto` and place it under `pkg/proto/` before any handler code is written. Surface this as an explicit open prerequisite in `IMPLEMENTATION_PLAN.md` — list the exact event name, the expected proto path inside `accelbyte-api-proto`, and the destination path inside the template.
 - Do not write or generate proto files from this subskill. `make proto` (run by `/xgs-extend proto`) is the only sanctioned regen path, and it operates on `.proto` files that are already on disk.
 - Read `references/init/resource-defaults.md` only if the user asks about CPU / memory / replica sizing during the plan-drafting step. Do not write resource numbers into a manifest — there is no manifest to write.
@@ -52,7 +52,7 @@ Never offer an integration whose slug isn't compatible with the chosen pattern. 
 <tool_usage_rules>
 
 - Use `Bash` for `git clone` and any shell steps inside patch files.
-- The template repos are public, so the clone-failure rows in **Error Handling** apply first. For the general repo-acquisition ladder — authentication on other hosts, or a user-provided local copy when a clone can't be reached — see the Xsolla preflight's git-acquisition guidance.
+- The template repos are public, so the clone-failure rows in **Error Handling** apply first. For the general repo-acquisition ladder — authentication on other hosts, or a user-provided local copy when a clone can't be reached — see the AccelByte preflight's git-acquisition guidance.
 - Use `Read` to load the templates reference, patch files, and anything the patch instructs you to read first.
 - Use `Edit` and `Write` for file modifications — always read a file before editing it. Never overwrite a file you haven't read.
 - Use `Glob` to locate files inside the cloned template when a patch step references a path that isn't exact.
@@ -99,7 +99,7 @@ Ask the developer what they're building and extract three fields:
 | **Language** | Go / Python / Java / C# |
 | **App name** | kebab-case string (becomes the directory name) |
 
-If the pattern is ambiguous — the user said "react to" but also mentioned "block the XGS call," or described a feature XGS might already cover — ask **one** clarifying question. See `subskills/ask.md#ambiguity-resolution` for the decisive questions to use. Do not ask more than one.
+If the pattern is ambiguous — the user said "react to" but also mentioned "block the AGS call," or described a feature AGS might already cover — ask **one** clarifying question. See `subskills/ask.md#ambiguity-resolution` for the decisive questions to use. Do not ask more than one.
 
 If the user didn't give an app name, pick a descriptive kebab-case default (e.g. `matchmaking-override`, `match-event-handler`, `leaderboard-extension`) and ask them to confirm or replace it.
 
@@ -180,7 +180,7 @@ Integrations applied to {app-name}:
 Before drafting, read the pattern-appropriate references:
 
 - **Event Handler** → read `references/catalogs/events.md` (event name, proto provenance, idempotency requirements) and `references/cookbook/idempotency.md`
-- **Override** → read `references/catalogs/overridables.md` (which override point, which XGS API surface it intercepts, where its proto lives)
+- **Override** → read `references/catalogs/overridables.md` (which override point, which AGS API surface it intercepts, where its proto lives)
 - **Service Extension** → read `references/proto/conventions.md` and `references/proto/workflow.md` (you own the proto contract)
 
 Then draft `IMPLEMENTATION_PLAN.md` as a markdown checklist covering:
@@ -189,7 +189,7 @@ Then draft `IMPLEMENTATION_PLAN.md` as a markdown checklist covering:
 2. **Proto provenance.** Exact source path inside `github.com/AccelByte/accelbyte-api-proto` for each proto the app depends on, and the destination path inside the cloned template. The Event Handler template ships with one example proto — for any other event, list it as a copy-from-api-proto prerequisite. Never infer the schema; if you can't name the file in `accelbyte-api-proto`, the plan blocks until the user can.
 3. **Files to create.** New files the implementation will add (handler bodies, service impls, helper packages), with a one-line description of each.
 4. **Files to modify.** Existing files the implementation will edit, with the specific edit (e.g. "register new handler in `main.go` line ~42").
-5. **External XGS APIs called.** Each XGS service + endpoint + auth requirement (which OAuth permission strings the app's client will need).
+5. **External AGS APIs called.** Each AGS service + endpoint + auth requirement (which OAuth permission strings the app's client will need).
 6. **Open prerequisites.** A bullet list of everything that must be resolved *before* coding starts. Common entries: missing proto files to copy from `accelbyte-api-proto`, OAuth client to provision, namespace event subscription to register, env vars to obtain. Flag every prerequisite explicitly even if it feels obvious.
 7. **Out of scope.** Anything the user mentioned that this app will *not* handle, so a follow-up isn't accidentally implied.
 
@@ -213,7 +213,7 @@ Next steps:
     (most commonly: copy the right .proto from github.com/AccelByte/accelbyte-api-proto
      into pkg/proto/, then run /xgs-extend proto to regenerate)
   • /xgs-extend install-dep — install project dependencies
-  • /xgs-extend install-cli — install the XGS CLI (before deploying)
+  • /xgs-extend install-cli — install the AGS CLI (before deploying)
   • /xgs-extend install-mcp — wire MCP servers into your AI IDE (optional)
   • /xgs-extend debug — run and test it locally
 ```
@@ -229,7 +229,7 @@ If the wizard was invoked from inside `init`, skip the "Next steps" block — `i
 | `git clone` fails with "repository not found" | Show the URL you tried. Ask the user to verify at `https://github.com/AccelByte` — template naming may have changed; update `references/init/templates.md` if so. |
 | `git clone` fails with "destination already exists" | Ask whether to pick a different name or delete the existing directory first. Require a second explicit yes for delete. |
 | Clone succeeded but the directory is empty or missing `Dockerfile` | The template may have moved its canonical branch. Check for `main` vs `master`, and look for subdirectory templates. |
-| Patch file not found for `{slug}-{language}` | Tell the user that combination isn't supported yet. Offer: (a) skip this integration, (b) apply equivalent patches in another language, or (c) stop and raise it with Xsolla. |
+| Patch file not found for `{slug}-{language}` | Tell the user that combination isn't supported yet. Offer: (a) skip this integration, (b) apply equivalent patches in another language, or (c) stop and raise it with AccelByte. |
 | Patch Step fails partway | Show the failing step, the raw error, and the files modified so far. Ask whether to roll back (git checkout) or continue manually. |
 | Patch Verify step fails | Show the verify command and its output. Common causes: proto not regenerated, missing dependency (suggest `install-dep`), leftover CloudSave imports (show `grep` command to find them). |
 | User requests an integration not listed for their pattern | Explain the compatibility constraint (e.g. "Task Scheduler is Service Extension only because it needs the sidecar model"). Suggest the pattern that supports it, or a workaround (e.g. for "scheduled work in an Event Handler," use an external scheduler that publishes a message). |
@@ -310,7 +310,7 @@ Skill: [reads references/proto/conventions.md and workflow.md since this is
        - `pkg/proto/guild/v1/guild.proto` — owned by this project; will be
          authored as part of implementation. Must follow conventions in
          `references/proto/conventions.md`.
-       - No XGS-emitted protos consumed (this Service Extension does not
+       - No AGS-emitted protos consumed (this Service Extension does not
          react to events; it serves its own API).
 
        ## Files to create
@@ -323,7 +323,7 @@ Skill: [reads references/proto/conventions.md and workflow.md since this is
        - `Makefile` — confirm `proto` target picks up the new proto path
          (it should — `proto.sh` walks `pkg/proto/` recursively).
 
-       ## External XGS APIs called
+       ## External AGS APIs called
        - IAM `/iam/v3/oauth/userinfo` — confirm caller identity for
          JoinGuild / LeaveGuild. Permission: NAMESPACE:USER:* [READ].
 
@@ -361,7 +361,7 @@ Skill: Wrote ./guild-service/IMPLEMENTATION_PLAN.md.
 User: /xgs-extend wizard — I want to grant a one-time bonus when a player
       logs in for the first time. Go.
 
-Skill: That's an Event Handler (you're reacting to login events; XGS doesn't
+Skill: That's an Event Handler (you're reacting to login events; AGS doesn't
        need to wait). Default name "first-login-bonus" okay?
 
 User: yes
@@ -403,9 +403,9 @@ Skill: OK, no patches. Now drafting the implementation plan.
          but the exact event name and field shape MUST be confirmed in
          `github.com/AccelByte/accelbyte-api-proto` before coding.
        - If a separate userLoggedIn proto exists in accelbyte-api-proto,
-         copy `asyncapi/xsolla/{path}` from the repo into
+         copy `asyncapi/accelbyte/{path}` from the repo into
          `pkg/proto/accelbyte-asyncapi/{path}` in this template
-         (strip the repo's `asyncapi/xsolla/` prefix; use
+         (strip the repo's `asyncapi/accelbyte/` prefix; use
          `accelbyte-asyncapi/` as the target prefix so `make proto` finds it),
          then run `/xgs-extend proto` to regenerate.
 
@@ -418,7 +418,7 @@ Skill: OK, no patches. Now drafting the implementation plan.
          (location depends on the template's main.go shape — read it
          during implementation).
 
-       ## External XGS APIs called
+       ## External AGS APIs called
        - Entitlement service — `POST /platform/v1/admin/namespaces/.../users/.../entitlements`.
          Permission: NAMESPACE:{namespace}:USER:*:ENTITLEMENT [CREATE].
 
@@ -464,7 +464,7 @@ Skill: Wrote ./first-login-bonus/IMPLEMENTATION_PLAN.md.
 User: /xgs-extend wizard — I want something that gives players bonus XP
       when they finish a match
 
-Skill: Does XGS need to wait for the bonus XP logic to finish before the
+Skill: Does AGS need to wait for the bonus XP logic to finish before the
        match result returns to players? (yes → Override, no → Event Handler)
 
 User: no, it can happen after
@@ -492,7 +492,7 @@ Skill: Task Scheduler is Service Extension only — it needs the sidecar
        model that Overrides don't run with. Options:
          1. Build this as a Service Extension instead (exposes a new API).
          2. Keep the Override and trigger scheduled work from an external
-            system that calls into XGS.
+            system that calls into AGS.
          3. Pair an Override with a separate Service Extension that owns
             the scheduled tasks (two apps in one project).
 
@@ -518,9 +518,9 @@ Skill: [clones]
 
        You asked for Key-Value Store. I don't have a kvs-java patch on disk
        yet — that combination isn't scaffolded by this skill today. Options:
-         1. Skip kvs for now; add it by hand later using the Xsolla docs.
+         1. Skip kvs for now; add it by hand later using the AccelByte docs.
          2. Pick a language with a kvs patch (Go).
-         3. Stop and surface the gap to Xsolla.
+         3. Stop and surface the gap to AccelByte.
 
 User: skip
 

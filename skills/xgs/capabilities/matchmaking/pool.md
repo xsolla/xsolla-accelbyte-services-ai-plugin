@@ -7,9 +7,9 @@ see-also:
 - '[faq.md](references/faq.md)'
 ---
 
-# XGS Matchmaking — Match Pool Configurator
+# AGS Matchmaking — Match Pool Configurator
 
-Configure XGS Match Pools — the objects that link a ruleset to a session template, set timing parameters, choose a latency method, and control backfill and cross-play behavior. Produces a Pool Summary the user can use to configure the pool in the Admin Portal.
+Configure AGS Match Pools — the objects that link a ruleset to a session template, set timing parameters, choose a latency method, and control backfill and cross-play behavior. Produces a Pool Summary the user can use to configure the pool in the Admin Portal.
 
 ## Behavior Constraints
 

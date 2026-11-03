@@ -1,8 +1,8 @@
 ---
 name: teammate-detector-error-resilience
-description: An XGS call on a critical path with no failure path — no retry, no reconnect,
+description: An AGS call on a critical path with no failure path — no retry, no reconnect,
   no error branch, or a call rate that trips the studio's own limit. How the signal
-  set is discovered from Xsolla's own practice index, the disposition each finding
+  set is discovered from AccelByte's own practice index, the disposition each finding
   carries, and its grounding.
 last-verified: 2026-07-30
 sources:
@@ -29,10 +29,10 @@ see-also:
 
 # Detector: error resilience
 
-**`detector_id: error-resilience`.** Flags an XGS call on a **critical path** that
+**`detector_id: error-resilience`.** Flags an AGS call on a **critical path** that
 has no path for the call failing — no retry underneath it, no reconnect after the
 socket drops, no branch for the error the SDK hands back, or a call rate that
-trips Xsolla's own limit. Channel A (static). Every finding here is about code
+trips AccelByte's own limit. Channel A (static). Every finding here is about code
 that works on a good network and stops working on a bad one, so the thing to state
 is the **player-facing consequence under load**, not the missing construct.
 
@@ -46,10 +46,10 @@ handler that exists with no failure branch belongs to this one.
 
 **Signal set bounded by:** a source index, walked at scan time.
 
-**The tables below are not the signal set.** The signal set is what Xsolla
+**The tables below are not the signal set.** The signal set is what AccelByte
 states a game must do under
 [graceful disruption handling](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/),
-read at scan time. That section is where Xsolla writes down, for every service
+read at scan time. That section is where AccelByte writes down, for every service
 at once, what a game owes when a call fails — so it owns this detector's subject
 the way the OpenAPI flags own a deprecation. A list copied out of it here would
 be a parallel corpus that goes stale the next time they publish (ADR-0004).
@@ -90,7 +90,7 @@ something a repo can be missing. Reading a page and finding nothing owed is the
 ordinary case, not a reason to leave it out of the count.
 
 Two sources this detector also cites sit **outside** that index and are not
-discovered — the [XGS best practices](https://docs.accelbyte.io/gaming-services/knowledge-base/best-practices/)
+discovered — the [AGS best practices](https://docs.accelbyte.io/gaming-services/knowledge-base/best-practices/)
 page and the [rate-limit policy](https://docs.accelbyte.io/policies/rate-limit/).
 Read both every run.
 
@@ -131,12 +131,12 @@ finding. It ships at the default, stated under [Findings](#findings).
 
 | Found in code (grep for) | Finding | Why it fails under load |
 |---|---|---|
-| An SDK pinned below the version that made HTTP retry automatic — Unity below **15.17.0**, Unreal below **9.0.0**, Unreal OSS below **0.1.0** — with no hand-rolled retry around XGS calls (read the pin from `Packages/manifest.json` or the `.uplugin`) | `sdk-below-auto-retry` | Every retryable status the backend returns (429, 449, 500, 502, 503, 504) reaches the player as a hard failure on the first try. |
-| An XGS call inside `Update` / `FixedUpdate` / `LateUpdate`, a `while` loop, or `InvokeRepeating` with a sub-second interval — most often a stat update | `xgs-call-per-frame` | Rate limits are per-minute and count at the **studio** level as well as the user level, so one hot loop in one title can throttle players who never ran this code. |
+| An SDK pinned below the version that made HTTP retry automatic — Unity below **15.17.0**, Unreal below **9.0.0**, Unreal OSS below **0.1.0** — with no hand-rolled retry around AGS calls (read the pin from `Packages/manifest.json` or the `.uplugin`) | `sdk-below-auto-retry` | Every retryable status the backend returns (429, 449, 500, 502, 503, 504) reaches the player as a hard failure on the first try. |
+| An AGS call inside `Update` / `FixedUpdate` / `LateUpdate`, a `while` loop, or `InvokeRepeating` with a sub-second interval — most often a stat update | `ags-call-per-frame` | Rate limits are per-minute and count at the **studio** level as well as the user level, so one hot loop in one title can throttle players who never ran this code. |
 | `Lobby.Connect` / `Chat.Connect` present with no disconnect handling — no `Disconnected` / `OnConnectionClosed` subscriber, no reconnect entry point, no UI for the dropped state | `no-websocket-recovery` | The player looks online and is not: party, friends and matchmaking all fail silently until the game is restarted. |
 | Matchmaking started with no error branch on the step callbacks and no ticket-expiry subscriber (Unity `MatchmakingV2TicketExpired`) | `matchmaking-no-failure-path` | A ticket that expires or a step that errors leaves the player on a matchmaking spinner with nothing to press. |
 | A `Result` / `Result<T>` callback on a login, session, matchmaking or store path whose body reads `.Value` with no `IsError` branch | `unchecked-result-callback` | The SDK reports failure through that callback, so a body with no error branch treats an outage as a successful empty answer. |
-| A critical XGS path with no telemetry or log line around it | `no-critical-path-telemetry` | Nothing distinguishes "nobody bought anything" from "checkout has been broken for six hours". |
+| A critical AGS path with no telemetry or log line around it | `no-critical-path-telemetry` | Nothing distinguishes "nobody bought anything" from "checkout has been broken for six hours". |
 
 Read the pin, not the lockfile prose: a repo that floats the SDK on a branch has
 no version to compare, and that is a *not readable* signal, not a finding.
@@ -145,12 +145,12 @@ no version to compare, and that is a *not readable* signal, not a finding.
 
 | Finding | Severity | Confidence (code-only) | The fix direction |
 |---|---|---|---|
-| `sdk-below-auto-retry` | high | high | Upgrade to a version that retries automatically, or wrap XGS calls in exponential backoff with jitter and a total timeout. |
+| `sdk-below-auto-retry` | high | high | Upgrade to a version that retries automatically, or wrap AGS calls in exponential backoff with jitter and a total timeout. |
 | `no-websocket-recovery` | high | medium | Subscribe to the disconnect delegate, show the dropped state, and offer a manual reconnect. On Unity there is no reconnecting delegate to subscribe to, so the in-flight state cannot be shown — the dropped state and the manual affordance still can. |
-| `xgs-call-per-frame` | high | medium | Batch. The rate-limit policy's own example is stat updates every 10 seconds rather than every second. |
+| `ags-call-per-frame` | high | medium | Batch. The rate-limit policy's own example is stat updates every 10 seconds rather than every second. |
 | `matchmaking-no-failure-path` | medium | medium | Branch on each step's error, subscribe to ticket expiry, and disable matchmaking while the lobby connection is down. |
 | `unchecked-result-callback` | medium | medium | Branch on `IsError` and surface a message the player can act on; return to the main menu rather than continuing on an empty value. |
-| `no-critical-path-telemetry` | low | low — **suppressed in both modes**, because no public page states that critical paths must be instrumented (see Grounding) | Send a Game Telemetry event, or at minimum log, on both branches of each critical XGS call. |
+| `no-critical-path-telemetry` | low | low — **suppressed in both modes**, because no public page states that critical paths must be instrumented (see Grounding) | Send a Game Telemetry event, or at minimum log, on both branches of each critical AGS call. |
 
 **A discovered obligation with no row above ships at `medium` / `medium`.** That
 is the default disposition, and it is a constant, not a judgment: do not raise it
@@ -169,7 +169,7 @@ Severity is what the gap costs when the network is bad rather than when it is
 good. `sdk-below-auto-retry` and `no-websocket-recovery` are **high** because they
 fail for everyone at once and fail invisibly — a transient backend blip becomes a
 player-visible error, and a dropped socket becomes a session that looks fine and
-does nothing. `xgs-call-per-frame` is **high** for a reason none of the others
+does nothing. `ags-call-per-frame` is **high** for a reason none of the others
 share: the blast radius is not this player. Throttling is measured against the
 studio's total request rate as well as the individual user's, so a loop shipped in
 one title spends a budget other players are drawing on. The remaining two are
@@ -206,7 +206,7 @@ and only a human noticing that absence can add one.
 
 | Row | Trigger | If it fires |
 |---|---|---|
-| `no-critical-path-telemetry` | A login, session, matchmaking or store path calls XGS with no telemetry event and no log line on either branch | Emit, `suppressed: true`, `confidence: low`, no citation |
+| `no-critical-path-telemetry` | A login, session, matchmaking or store path calls AGS with no telemetry event and no log line on either branch | Emit, `suppressed: true`, `confidence: low`, no citation |
 
 **The observability gap is discharged here as a suppression, never as a finding
 that ships.** Its absence from the shipped list is not the detector failing to
@@ -240,10 +240,10 @@ look.
   restating the number. Quote `14005` only from a page that states it; main menu
   states the symbol and never the number.
 
-  **An Unreal repo on the XGS OSS cannot check it at all**, and that is stated on
-  the same page: *"If the game uses the XGS OSS SDK instead, it won't have control
+  **An Unreal repo on the AGS OSS cannot check it at all**, and that is stated on
+  the same page: *"If the game uses the AGS OSS SDK instead, it won't have control
   over the HTTP retry behavior"*, because *"the HTTP retry timeout can only be
-  detected when using the Unreal Engine SDK directly, without the XGS OSS SDK."*
+  detected when using the Unreal Engine SDK directly, without the AGS OSS SDK."*
   So read the page for the integration the repo actually has, not only for its
   engine — the `sdk-below-auto-retry` row covers Unreal OSS, and on an OSS repo
   the missing construct is a graceful failure path, never a branch on this symbol.
@@ -255,14 +255,14 @@ look.
   the 429 body reads *"You have exceeded the allowed request limit. Please try
   again later."* The page's own mitigation is batching, with stat updates every 10
   seconds instead of every second as the worked example. Cite it for
-  `xgs-call-per-frame`, including the studio-level half — that is where the
+  `ags-call-per-frame`, including the studio-level half — that is where the
   severity comes from, and it is stated on the page rather than inferred.
 - **WebSocket recovery** is grounded in
   [Lobby WebSocket recovery](https://docs.accelbyte.io/gaming-services/knowledge-base/graceful-disruption-handling/lobby-websocket-recovery/),
   which states that *"the websocket reconnection strategy support was implemented
-  by default"* and names the releases it shipped in — Unreal Engine XGS SDK
-  **26.3.0** and Unreal Engine XGS OSS **0.12.26** — and that support for a
-  **reconnecting delegate** is *"not yet available in the XGS Unity SDK"*. It also
+  by default"* and names the releases it shipped in — Unreal Engine AGS SDK
+  **26.3.0** and Unreal Engine AGS OSS **0.12.26** — and that support for a
+  **reconnecting delegate** is *"not yet available in the AGS Unity SDK"*. It also
   states what the game owes even where reconnection is automatic: a clear
   notification when the connection is lost, and handling for the case where the
   reconnection reaches its timeout — *"a notification popup, game level auto or
@@ -304,7 +304,7 @@ look.
   manual retry at each step — and names the Unity `MatchmakingV2TicketExpired`
   callback. Cite it for `matchmaking-no-failure-path`.
 - **The general connection-disruption obligation** is stated in the
-  [XGS best practices](https://docs.accelbyte.io/gaming-services/knowledge-base/best-practices/):
+  [AGS best practices](https://docs.accelbyte.io/gaming-services/knowledge-base/best-practices/):
   *"Handle websocket connection disruption"*, and *"Handle WebSocket (Lobby and
   Chat) connection errors and reconnect conditions. Handle internet connection loss
   error."* That is a claim about the **transport**, so it backs a disruption
@@ -373,7 +373,7 @@ ships in a config-aware run at exactly its code-only disposition.
 
 Row by row: `sdk-below-auto-retry` compares two version numbers, both already in
 hand — the repo supplies the pin and the docs page the threshold, so a live read
-adds no term. `xgs-call-per-frame`, `no-websocket-recovery` and
+adds no term. `ags-call-per-frame`, `no-websocket-recovery` and
 `unchecked-result-callback` are client code shapes.
 `no-critical-path-telemetry` is missing a page, and a namespace produces no page,
 so it ships suppressed in a config-aware run exactly as it does in a code-only
@@ -421,7 +421,7 @@ unavailable.
   redundant, and worth a sentence, but it is not a resilience gap.
 - **A missing error branch on a cosmetic or fire-and-forget call.** The finding is
   about critical paths: login, session, matchmaking, and store.
-- **An obligation the repo has no occasion to owe.** The walk finds what Xsolla
+- **An obligation the repo has no occasion to owe.** The walk finds what AccelByte
   states for all games; this repo is one game. A page about the friend list is not
   a finding in a game with no friend list, and a page about a game server is not
   one in a client-only repo. Match against the call map, never against the page.

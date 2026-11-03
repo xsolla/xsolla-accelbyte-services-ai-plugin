@@ -3,7 +3,7 @@ last-verified: 2026-05-09
 sources:
 - https://docs.accelbyte.io/
 - https://docs.gamingservices.xsolla.com/gaming-services/services/getting-started/
-- https://gamingservices.xsolla.com/gaming-services
+- https://accelbyte.io/gaming-services
 see-also:
 - '[glossary.md](glossary.md)'
 - '[faq.md](faq.md)'
@@ -11,11 +11,11 @@ see-also:
 - '[extend.md](ecosystem/extend.md)'
 ---
 
-# XGS — Overview
+# AGS — Overview
 
-Xsolla Gaming Services (XGS) is a managed, cloud-hosted game backend platform. Studios integrate XGS instead of building and operating their own backend services for identity, social, multiplayer, economy, and analytics. XGS runs as a multi-tenant SaaS by default, with private-cloud and bring-your-own-cloud options for enterprise customers with data-residency or dedicated-infrastructure requirements.
+AccelByte Gaming Services (AGS) is a managed, cloud-hosted game backend platform. Studios integrate AGS instead of building and operating their own backend services for identity, social, multiplayer, economy, and analytics. AGS runs as a multi-tenant SaaS by default, with private-cloud and bring-your-own-cloud options for enterprise customers with data-residency or dedicated-infrastructure requirements.
 
-The platform is **modular** — studios adopt the modules they need and pay for actual usage, metered as Peak Concurrent Users (PCCU) per day. XGS is the core platform; **Extend** adds custom backend logic on top of it; **AMS** (Xsolla Multiplayer Servers) hosts dedicated game servers and integrates natively with XGS matchmaking and sessions; **ADT** (AccelByte Development Toolkit) handles build distribution, crash reporting, and playtesting; **Access** provides standalone cross-platform identity for studios that aren't ready for full XGS.
+The platform is **modular** — studios adopt the modules they need and pay for actual usage, metered as Peak Concurrent Users (PCCU) per day. AGS is the core platform; **Extend** adds custom backend logic on top of it; **AMS** (AccelByte Multiplayer Servers) hosts dedicated game servers and integrates natively with AGS matchmaking and sessions; **ADT** (AccelByte Development Toolkit) handles build distribution, crash reporting, and playtesting; **Access** provides standalone cross-platform identity for studios that aren't ready for full AGS.
 
 ---
 
@@ -42,10 +42,10 @@ Each module exposes both REST APIs (with OpenAPI specs) and SDK methods. Game cl
 
 | Model | Description | Best for |
 |---|---|---|
-| **Public Cloud** | Xsolla-managed, multi-tenant | Indie / mid-market studios; early titles before launch |
-| **Private Cloud** | Dedicated infrastructure, single-tenant, Xsolla-managed | Enterprise studios with data-residency, compliance, or SLA requirements |
+| **Public Cloud** | AccelByte-managed, multi-tenant | Indie / mid-market studios; early titles before launch |
+| **Private Cloud** | Dedicated infrastructure, single-tenant, AccelByte-managed | Enterprise studios with data-residency, compliance, or SLA requirements |
 | **Bring Your Own Cloud (BYOC)** | Deployed into the customer's own AWS environment | Publishers with existing cloud commitments or cost agreements |
-| **Bare Metal / Hybrid** | AMS on bare metal or hybrid; XGS still managed | High-performance, cost-sensitive multiplayer titles |
+| **Bare Metal / Hybrid** | AMS on bare metal or hybrid; AGS still managed | High-performance, cost-sensitive multiplayer titles |
 
 For day-to-day development, all four models look similar from the SDK's perspective. The differences show up in onboarding (Admin Portal URL, SLA, who runs the upgrade window) rather than in API surface.
 
@@ -53,15 +53,15 @@ For day-to-day development, all four models look similar from the SDK's perspect
 
 ## SDKs and integration surface
 
-XGS ships three SDK families:
+AGS ships three SDK families:
 
-- **Game Engine SDKs** — for the game itself (clients and dedicated servers). Currently: **Unreal Engine, Unity, Godot, Roblox**. This is what most studios reach for when they say "the XGS SDK."
-- **TypeScript SDK for Web Apps** — a standalone library for web apps that talk to XGS: admin / live-ops dashboards, web companion apps, browser-based tooling. Sits alongside the Game Engine SDKs as a sibling, not a subset.
-- **Extend SDKs** — Go, Python, C#, Java. These are *not* game-client SDKs; they're the libraries Extend apps use to talk to XGS from inside Xsolla's infrastructure. Owned by the `/xgs-extend` skill, not this one.
+- **Game Engine SDKs** — for the game itself (clients and dedicated servers). Currently: **Unreal Engine, Unity, Godot, Roblox**. This is what most studios reach for when they say "the AGS SDK."
+- **TypeScript SDK for Web Apps** — a standalone library for web apps that talk to AGS: admin / live-ops dashboards, web companion apps, browser-based tooling. Sits alongside the Game Engine SDKs as a sibling, not a subset.
+- **Extend SDKs** — Go, Python, C#, Java. These are *not* game-client SDKs; they're the libraries Extend apps use to talk to AGS from inside AccelByte's infrastructure. Owned by the `/xgs-extend` skill, not this one.
 
 Underneath all three families:
 
-- **REST + OpenAPI** — every XGS service has a REST surface with OpenAPI specs. Custom engines (anything outside the four supported game engines) integrate via REST directly. The SDKs are thin wrappers over this surface.
+- **REST + OpenAPI** — every AGS service has a REST surface with OpenAPI specs. Custom engines (anything outside the four supported game engines) integrate via REST directly. The SDKs are thin wrappers over this surface.
 - **OAuth 2.0** — all client and server access is OAuth-mediated. Game clients use Public IAM clients; game servers and backend services use Confidential IAM clients. Admin tools and web apps also use Public clients with appropriate redirect URIs.
 - **Crossplay-ready** — single persistent player identity across PC, console, and mobile. Players keep one account regardless of where they log in.
 
@@ -71,26 +71,26 @@ See `references/sdks/game-engine/` for per-engine specifics, `references/sdks/we
 
 ## Pricing shape
 
-XGS is metered on **Peak Concurrent Users (PCCU) per day** — the maximum number of players hitting Xsolla Gaming Services APIs in a given day. Pricing tiers down at higher volumes; starter/free tiers cover early development.
+AGS is metered on **Peak Concurrent Users (PCCU) per day** — the maximum number of players hitting AccelByte APIs in a given day. Pricing tiers down at higher volumes; starter/free tiers cover early development.
 
-Detailed bands and tier descriptions are in `references/pricing/pccu-bands.md` and `references/pricing/tiers.md`. Current numbers live at `https://gamingservices.xsolla.com/pricing` — quote those rather than the in-repo bands when answering customers, since the in-repo numbers are illustrative and may go stale.
+Detailed bands and tier descriptions are in `references/pricing/pccu-bands.md` and `references/pricing/tiers.md`. Current numbers live at `https://accelbyte.io/pricing` — quote those rather than the in-repo bands when answering customers, since the in-repo numbers are illustrative and may go stale.
 
 ---
 
-## Where XGS fits, and what's separate
+## Where AGS fits, and what's separate
 
 The AccelByte product picture is simpler than the marketing pages make it look. There are really **two products**:
 
-1. **XGS** (this skill) — the core game backend platform. Includes IAM, Lobby, Sessions, Leaderboards, Achievements, Store/Entitlements, Analytics, Social, plus three deeper areas with dedicated routes:
+1. **AGS** (this skill) — the core game backend platform. Includes IAM, Lobby, Sessions, Leaderboards, Achievements, Store/Entitlements, Analytics, Social, plus three deeper areas with dedicated routes:
    - **Matchmaking** — rule-based matchmaking. Deep work routes through `/xgs matchmaking`.
-   - **AMS** (Xsolla Multiplayer Servers) — dedicated game-server hosting integrated with Matchmaking and Sessions. Deep work routes through `/xgs ams`.
+   - **AMS** (AccelByte Multiplayer Servers) — dedicated game-server hosting integrated with Matchmaking and Sessions. Deep work routes through `/xgs ams`.
    - **Extend** — extensibility layer (Override / Event Handler / Service Extension / App UI). Deep enough to live in `/xgs-extend`.
-2. **ADT** (AccelByte Development Toolkit) — build distribution + crash reporting + playtest tooling. Originally BlackBox; rebranded under Xsolla. Standalone product with its own skill `/adt`.
+2. **ADT** (AccelByte Development Toolkit) — build distribution + crash reporting + playtest tooling. Originally BlackBox; rebranded under AccelByte. Standalone product with its own skill `/adt`.
 
-**Access** is not a separate product — it's the XGS IAM slice sold on its own for studios that only need cross-platform identity. Adopting full XGS later is enabling more modules, not migrating.
+**Access** is not a separate product — it's the AGS IAM slice sold on its own for studios that only need cross-platform identity. Adopting full AGS later is enabling more modules, not migrating.
 
 ```
-   ┌──────────────────────────────── XGS ────────────────────────────────────┐
+   ┌──────────────────────────────── AGS ────────────────────────────────────┐
    │                                                                         │
    │   IAM   Lobby   Sessions   Leaderboards   Achievements   Store          │
    │     Analytics   Social    + standalone packaging "Access" (IAM only)    │
@@ -110,30 +110,30 @@ The AccelByte product picture is simpler than the marketing pages make it look. 
    └──────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **AMS and Matchmaking** are part of XGS and route through nested `/xgs` capabilities because their workflows are deep. **Extend** is also part of XGS but keeps its own lifecycle skill.
-- **ADT** is a true sibling product. XGS customers can route ADT crash data into XGS analytics, but ADT works without XGS.
-- **Access** is a strict subset of XGS IAM. Same SDKs, same Admin Portal flows, fewer modules turned on.
+- **AMS and Matchmaking** are part of AGS and route through nested `/xgs` capabilities because their workflows are deep. **Extend** is also part of AGS but keeps its own lifecycle skill.
+- **ADT** is a true sibling product. AGS customers can route ADT crash data into AGS analytics, but ADT works without AGS.
+- **Access** is a strict subset of AGS IAM. Same SDKs, same Admin Portal flows, fewer modules turned on.
 
 See `references/ecosystem/` for the "when do I add this" decision triggers per capability, skill, or product.
 
 ---
 
-## What XGS is *not*
+## What AGS is *not*
 
-- **Not a game engine** — it's a backend platform. Use Unreal, Unity, or your own engine; XGS sits behind it.
+- **Not a game engine** — it's a backend platform. Use Unreal, Unity, or your own engine; AGS sits behind it.
 - **Not a server-hosting solution by itself** — for dedicated game servers, use AMS or another fleet provider.
 - **Not a build/asset/QA tool** — that's ADT.
-- **Not infinitely customizable in core** — when XGS's defaults don't fit, the answer is **Extend**, not forking the core. Forking XGS isn't supported and the SDK assumes the canonical service contracts.
+- **Not infinitely customizable in core** — when AGS's defaults don't fit, the answer is **Extend**, not forking the core. Forking AGS isn't supported and the SDK assumes the canonical service contracts.
 
 ---
 
-## Why studios choose XGS
+## Why studios choose AGS
 
 - **Reduces backend headcount risk** — engineers don't have to build or operate identity, lobby, matchmaking, store, etc., in-house.
 - **Faster time-to-market** — modules ship fully-formed with well-known SDK surfaces; no cold-start period rebuilding plumbing.
 - **Predictable scaling** — PCCU-based pricing matches cost to actual demand; the platform absorbs traffic spikes without studio-side work.
 - **Multiplatform out of the box** — Steam, PSN, Xbox, Epic Games, mobile, with crossplay handled at the IAM layer.
-- **Extensibility without forking** — Extend adds custom logic that runs alongside core XGS services, isolated from version updates.
+- **Extensibility without forking** — Extend adds custom logic that runs alongside core AGS services, isolated from version updates.
 
 ---
 
@@ -144,7 +144,7 @@ See `references/ecosystem/` for the "when do I add this" decision triggers per c
 | Indie / mid-market, building first online title | Public cloud + Foundations modules (IAM + a few of Lobby / Achievements / Store) |
 | Mid-market with multiplayer focus | Public cloud + Foundations + Matchmaking + Sessions; AMS later |
 | AAA / publisher | Private cloud + full module set; Extend for studio-specific behavior; ADT for build pipeline |
-| Existing EOS studio outgrowing defaults | XGS overlay on EOS via headless account linking; Extend for the gaps EOS doesn't cover |
-| Studio wanting only cross-platform identity | Access (standalone) — upgrade to full XGS later if needed |
+| Existing EOS studio outgrowing defaults | AGS overlay on EOS via headless account linking; Extend for the gaps EOS doesn't cover |
+| Studio wanting only cross-platform identity | Access (standalone) — upgrade to full AGS later if needed |
 
-`/xgs wizard` walks a studio through this decision; `/xgs handoff` covers the "should I bring in Extend / AMS / ADT" questions once XGS is in place.
+`/xgs wizard` walks a studio through this decision; `/xgs handoff` covers the "should I bring in Extend / AMS / ADT" questions once AGS is in place.

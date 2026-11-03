@@ -1,14 +1,14 @@
 ---
 last-verified: 2026-05-09
 sources:
-- https://gamingservices.xsolla.com/development-toolkit
+- https://accelbyte.io/development-toolkit
 see-also:
 - '[handoff.md](../../subskills/handoff.md)'
 ---
 
 # Ecosystem — ADT (AccelByte Development Toolkit)
 
-Pointer reference. ADT is a **standalone** AccelByte product — entirely separate from XGS — and has its own peer skill (`/adt`). This file describes what ADT is and when an XGS conversation should hand off to `/adt`.
+Pointer reference. ADT is a **standalone** AccelByte product — entirely separate from AGS — and has its own peer skill (`/adt`). This file describes what ADT is and when an AGS conversation should hand off to `/adt`.
 
 **Routing rule.** Anything ADT-specific (build distribution, crash reporting, playtest, ADT SDKs, ADT CLI, BlackBox) belongs in `/adt`. `/xgs` only covers conceptual "what is ADT?" / "should I add ADT?" questions. Once the answer is "yes, let's set it up," the user should be in `/adt`.
 
@@ -16,7 +16,7 @@ Pointer reference. ADT is a **standalone** AccelByte product — entirely separa
 
 ## What ADT is
 
-ADT is a developer-tools suite for build distribution, crash reporting, and playtest coordination. It replaces the fragmented zip-and-share / unmanaged-access / hard-to-reproduce-crashes workflow with a single platform purpose-built for fast game development. Originally launched as **BlackBox** (a crash-reporting tool with video capture); rebranded under Xsolla in March 2023.
+ADT is a developer-tools suite for build distribution, crash reporting, and playtest coordination. It replaces the fragmented zip-and-share / unmanaged-access / hard-to-reproduce-crashes workflow with a single platform purpose-built for fast game development. Originally launched as **BlackBox** (a crash-reporting tool with video capture); rebranded under AccelByte in March 2023.
 
 ## Three core modules
 
@@ -59,7 +59,7 @@ Web portal for tracking crashes and errors.
 | ADT Unity SDK | Unity |
 | Custom C / C++ engine support | Build distribution only |
 
-## Measured impact (from Xsolla materials)
+## Measured impact (from AccelByte materials)
 
 - **400 TB** of data saved using Smart Builds (across the customer base).
 - **10x** reduction in end-to-end build delivery time.
@@ -67,7 +67,7 @@ Web portal for tracking crashes and errors.
 
 ---
 
-## When to suggest ADT during an XGS conversation
+## When to suggest ADT during an AGS conversation
 
 Strong signals:
 
@@ -81,7 +81,7 @@ Soft signals:
 
 - Studio mentions Perforce Helix or in-house build tooling pain.
 - Studio mentions Sentry or Backtrace for crash reporting (ADT competes with these on integration depth, not just on crash reporting).
-- Studio is using XGS analytics and considers wiring ADT crash data into the same pipeline.
+- Studio is using AGS analytics and considers wiring ADT crash data into the same pipeline.
 
 ## When ADT isn't the right answer
 
@@ -91,13 +91,13 @@ Soft signals:
 
 ---
 
-## Relationship to XGS and Extend
+## Relationship to AGS and Extend
 
-ADT is independent but plays nicely with XGS:
+ADT is independent but plays nicely with AGS:
 
-- XGS customers can route ADT crash and issue data into XGS analytics pipelines.
+- AGS customers can route ADT crash and issue data into AGS analytics pipelines.
 - Extend's **Event Handler** pattern can route ADT crash events to external systems (Slack, PagerDuty, custom dashboards). The skill for that work is `/xgs-extend`, not `/xgs`.
-- ADT's AI Assistant uses the same MCP model as XGS's MCP servers (`install-mcp` in both `/xgs` and `/xgs-extend`).
+- ADT's AI Assistant uses the same MCP model as AGS's MCP servers (`install-mcp` in both `/xgs` and `/xgs-extend`).
 
 ---
 
@@ -109,6 +109,6 @@ ADT is independent but plays nicely with XGS:
 
 For broader context outside this repo:
 
-- Xsolla ADT product page: `https://gamingservices.xsolla.com/development-toolkit`.
-- Xsolla ADT docs: `https://docs.accelbyte.io/`.
+- AccelByte ADT product page: `https://accelbyte.io/development-toolkit`.
+- AccelByte ADT docs: `https://docs.accelbyte.io/`.
 - Xsolla sales for licensing and console DevKit setup.

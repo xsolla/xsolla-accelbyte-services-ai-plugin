@@ -19,11 +19,11 @@ Every Extend pattern scales horizontally. That requires handlers to be stateless
 
 - No per-request data in memory that persists across calls.
 - Any caching is bounded and safe to lose (LRU with TTLs, not "the truth").
-- Authoritative state lives in a database, XGS itself, or shared cache (Redis, DocumentDB).
+- Authoritative state lives in a database, AGS itself, or shared cache (Redis, DocumentDB).
 
 Patterns to avoid:
 
-- **In-memory session tracking.** "The player is in match X" stored in a `map[userID]matchID` on the replica. Replica dies / player lands on a different replica → lost. Put in Redis or XGS's session service.
+- **In-memory session tracking.** "The player is in match X" stored in a `map[userID]matchID` on the replica. Replica dies / player lands on a different replica → lost. Put in Redis or AGS's session service.
 - **Counter accumulated locally, flushed periodically.** `replica-local count += 1; flush every minute`. Double-counts during rollouts, undercounts on crash. Use atomic increments on shared storage.
 - **Per-replica file writes.** The filesystem is ephemeral.
 
@@ -31,14 +31,14 @@ Patterns to avoid:
 
 Hard limit: 60 replicas per app, any pattern (from `overview.md#infrastructure`).
 
-At 60 replicas running at a cumulative P50 of 10ms, a single Override can sustain roughly 6000 concurrent calls (60 × 1/0.01). In practice XGS also has ingress queues, so sustained RPS may be lower. Plan headroom.
+At 60 replicas running at a cumulative P50 of 10ms, a single Override can sustain roughly 6000 concurrent calls (60 × 1/0.01). In practice AGS also has ingress queues, so sustained RPS may be lower. Plan headroom.
 
 If you're designing for >60 replicas' worth of load, rethink:
 
 - **Can the work be batched?** If each handler call processes one item, batching 10 items per call cuts replica demand 10x.
 - **Can the work be cached?** Most Override calls for "VIP tier for user X" return the same answer for minutes at a time. In-memory TTL cache with shared-cache fallback, sized per replica, reduces upstream load.
-- **Can the work be async?** If XGS doesn't strictly need the answer on the critical path, Event Handler instead of Override.
-- **Can you split the app?** Two Overrides doing different things in one app → two apps scaling independently. XGS deploys each.
+- **Can the work be async?** If AGS doesn't strictly need the answer on the critical path, Event Handler instead of Override.
+- **Can you split the app?** Two Overrides doing different things in one app → two apps scaling independently. AGS deploys each.
 
 ## Load shapes to design for
 
@@ -46,24 +46,24 @@ If you're designing for >60 replicas' worth of load, rethink:
 
 **Diurnal.** Peaks at player-friendly hours, troughs at night. Autoscale if replicas can warm up in seconds (Event Handler, Service Extension); fixed at peak size if cold start is slow (Override on the critical path).
 
-**Event-driven spike.** Event Handlers see bursts when XGS emits many events at once (game ends, season rollover). Replicas consuming from Kafka parallelize; throughput scales near-linearly up to the replica ceiling.
+**Event-driven spike.** Event Handlers see bursts when AGS emits many events at once (game ends, season rollover). Replicas consuming from Kafka parallelize; throughput scales near-linearly up to the replica ceiling.
 
 **Launch day.** Entire player base hits at once. Size for 5–10x typical peak. Accept that you'll over-provision during the calm days after launch and tune down.
 
 ## Autoscaling
 
-XGS scales Extend replicas between a min and max configured per-app in the XGS Admin Portal (Extend → [app] → Settings → Auto Scaling Policy). `ags extend` does not accept `--min-replicas` or `--max-replicas` as flags on any subcommand — `create-app`'s `--json` payload can set initial `replica.minReplica`/`replica.maxReplica` bounds at creation time, but for an existing app the bounds are read-only via the CLI (`get-app-info`) and editable only in the Admin Portal or via the CSM API — see `references/deploy/cli-commands.md` for the full replica-related notes. Adjust `Min Replicas` and `Max Replicas` in the Portal (or via the CSM API) and redeploy to pick up the new bounds.
+AGS scales Extend replicas between a min and max configured per-app in the AGS Admin Portal (Extend → [app] → Settings → Auto Scaling Policy). `ags extend` does not accept `--min-replicas` or `--max-replicas` as flags on any subcommand — `create-app`'s `--json` payload can set initial `replica.minReplica`/`replica.maxReplica` bounds at creation time, but for an existing app the bounds are read-only via the CLI (`get-app-info`) and editable only in the Admin Portal or via the CSM API — see `references/deploy/cli-commands.md` for the full replica-related notes. Adjust `Min Replicas` and `Max Replicas` in the Portal (or via the CSM API) and redeploy to pick up the new bounds.
 
 Setting `min == max` disables autoscale (fixed size). The autoscale trigger is CPU utilization, configurable per-app (30–90%, default 50%) via Admin Portal → [app] → Settings → Auto Scaling Policy.
 
-For workloads that need more scaling control than XGS exposes:
+For workloads that need more scaling control than AGS exposes:
 
 - Use Event Handler / Service Extension instead of Override where possible — more latitude on latency means more tolerance of cold starts.
 - Keep handlers fast so a single replica does more work per unit of CPU; reduces pressure on replica count.
 
 ## Warm capacity vs. burst capacity
 
-For Override, cold-start matters because XGS is blocked. If you need burst capacity:
+For Override, cold-start matters because AGS is blocked. If you need burst capacity:
 
 - Raise the min-replica floor in the Admin Portal (Extend → [app] → Settings → Auto Scaling Policy) above steady-state demand. Warm replicas serve immediately.
 - Keep handler code small. A 10 MB binary starts faster than a 100 MB one.
@@ -92,7 +92,7 @@ Signs you need a faster handler (not more replicas):
 
 REST/gRPC endpoints scale like any HTTP service:
 
-- **Connection pooling to downstream (XGS, your DB).** Each replica opens a pool. At 60 replicas × 10 connections = 600 connections to your DB — verify your DB handles it.
+- **Connection pooling to downstream (AGS, your DB).** Each replica opens a pool. At 60 replicas × 10 connections = 600 connections to your DB — verify your DB handles it.
 - **Shared state (cache, DB)** becomes the bottleneck at high replica count. Sharding or read replicas on the DB side often matter more than more handler replicas.
 - **Stateful features (WebSocket, server-streaming)** complicate horizontal scaling. A client stuck to one replica means losing that replica drops the connection. Design for reconnect.
 
@@ -100,11 +100,11 @@ REST/gRPC endpoints scale like any HTTP service:
 
 Extend apps deploy within a namespace's region. If your players are global:
 
-- XGS offers multi-namespace setups; an Extend app in each region serves local traffic.
+- AGS offers multi-namespace setups; an Extend app in each region serves local traffic.
 - Your app is typically the replica of itself — multiple deploys of the same code, one per region, each with its own data store or a globally-replicated one.
 - Design storage access for region locality. Cross-region DB calls add latency that makes Override infeasible.
 
-This is a topic larger than the Extend layer itself; the actual multi-region architecture is an Xsolla / XGS decision, not an Extend configuration.
+This is a topic larger than the Extend layer itself; the actual multi-region architecture is an AccelByte / AGS decision, not an Extend configuration.
 
 ## When scaling has gone wrong
 

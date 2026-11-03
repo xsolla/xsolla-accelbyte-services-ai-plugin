@@ -2,7 +2,7 @@
 name: teammate-resource-signals-ams-server
 description: The cause classes `why-did-it-die` names for one dead AMS dedicated server
   — what each fires on, which read settles it, what it is worth, and the public page
-  behind every claim about Xsolla. Read before the detect stage.
+  behind every claim about AccelByte. Read before the detect stage.
 last-verified: 2026-09-04
 sources:
 - https://docs.accelbyte.io/gaming-services/modules/multiplayer/multiplayer-servers/create-ams-fleet/
@@ -32,7 +32,7 @@ adding one means adding it in all three places in one change.
 
 **Signal set bounded by:** the signals written into this file.
 
-No Xsolla index enumerates the ways a dedicated server can end. The pages
+No AccelByte index enumerates the ways a dedicated server can end. The pages
 below state them inside prose about how a fleet is configured and how a server
 is troubleshot, so there is nothing to walk, and a clean result from this
 playbook means *none of these six* rather than *this server ended normally*
@@ -322,5 +322,5 @@ any severity above.
   CPU or memory. Those rows say `no-operation` and cite the dashboards page as
   where the studio reads them — including for the OOM this playbook can name from
   an exit code but cannot quantify.
-- **No cost figure.** The Cost Usage dashboard is an estimate Xsolla labels as
+- **No cost figure.** The Cost Usage dashboard is an estimate AccelByte labels as
   one, and this check cannot read it.

@@ -20,7 +20,7 @@ How to interpret app statuses and log patterns from deployed Extend apps.
 | `starting` | A new version is being rolled out (Portal UI: "Deploying") | Recent deploy in progress |
 | `error` | App running but unhealthy (Portal UI: "Degraded") | App crashes, bad config, or unhandled panics |
 | `stopped` | App is not running | Manual stop, failed deploy, or resource limit hit |
-| `deployment failed` | Deploy attempt failed (Portal UI: "Failed") | Build error, image push failure, or XGS-side error |
+| `deployment failed` | Deploy attempt failed (Portal UI: "Failed") | Build error, image push failure, or AGS-side error |
 
 ## Healthy Log Signals
 
@@ -38,9 +38,9 @@ There is **no** `gRPC server listening on :8080` line. The gRPC server binds `:6
 
 | Pattern | Likely Meaning |
 |---|---|
-| `retry attempt` | A downstream call to XGS failed and is being retried |
-| `context deadline exceeded` | A request timed out — could be XGS latency or the app's processing time |
-| `connection refused` | App can't reach XGS or a dependency — check `AB_BASE_URL` and network |
+| `retry attempt` | A downstream call to AGS failed and is being retried |
+| `context deadline exceeded` | A request timed out — could be AGS latency or the app's processing time |
+| `connection refused` | App can't reach AGS or a dependency — check `AB_BASE_URL` and network |
 | `token refresh failed` | OAuth token expired and refresh failed — check `AB_CLIENT_ID` / `AB_CLIENT_SECRET` |
 
 ## Error Signals
@@ -49,10 +49,10 @@ There is **no** `gRPC server listening on :8080` line. The gRPC server binds `:6
 |---|---|---|
 | `panic:` / `runtime error` | Unhandled nil pointer or out-of-bounds in the app code | Check the stack trace in the log; fix the nil check in the handler |
 | `SIGSEGV` | Segfault — usually a language runtime issue | Redeploy; if recurring, check for memory issues in the code |
-| `OOMKilled` | App exceeded its memory limit | Raise the memory limit in the XGS Admin Portal (app detail → resource configuration), then redeploy with `ags extend deploy-app` (see `references/deploy/cli-commands.md`) |
-| `permission denied` (calling XGS API) | OAuth client lacks a required XGS permission | Add the missing permission to the OAuth client in the Admin Portal (IAM → Clients → {client} → Permissions), then redeploy |
-| `invalid argument` / `unknown field` | Payload schema mismatch — app received unexpected input | Check if XGS updated the proto contract; regen protos if needed |
-| `failed to connect to XGS` | `AB_BASE_URL` is wrong or unreachable, or the CLI didn't see its own base URL | Verify `AB_BASE_URL` is set for the deployed app in the XGS Admin Portal (app detail → environment variables). For the CLI itself, ask the user for `AGS_BASE_URL` if it's not already resolvable — the CLI has no `.env` file support; it resolves via `--base-url` → the `AGS_BASE_URL` environment variable → its own config → an interactive prompt. |
+| `OOMKilled` | App exceeded its memory limit | Raise the memory limit in the AGS Admin Portal (app detail → resource configuration), then redeploy with `ags extend deploy-app` (see `references/deploy/cli-commands.md`) |
+| `permission denied` (calling AGS API) | OAuth client lacks a required AGS permission | Add the missing permission to the OAuth client in the Admin Portal (IAM → Clients → {client} → Permissions), then redeploy |
+| `invalid argument` / `unknown field` | Payload schema mismatch — app received unexpected input | Check if AGS updated the proto contract; regen protos if needed |
+| `failed to connect to AGS` | `AB_BASE_URL` is wrong or unreachable, or the CLI didn't see its own base URL | Verify `AB_BASE_URL` is set for the deployed app in the AGS Admin Portal (app detail → environment variables). For the CLI itself, ask the user for `AGS_BASE_URL` if it's not already resolvable — the CLI has no `.env` file support; it resolves via `--base-url` → the `AGS_BASE_URL` environment variable → its own config → an interactive prompt. |
 
 ## Reading a Panic Stack Trace
 

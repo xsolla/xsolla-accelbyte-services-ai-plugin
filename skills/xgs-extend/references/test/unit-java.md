@@ -139,6 +139,6 @@ The `build.gradle` needs to declare the source set; templates usually do this al
 | Gradle daemon flakiness | Run `./gradlew --stop` then retry; stale daemons cause spurious "out of memory" or "class not found" errors. |
 | Tests pass locally, fail in CI | Locale / timezone difference, or relying on a file path that only exists locally. |
 
-## When handlers call XGS
+## When handlers call AGS
 
-Inject the XGS SDK client as a constructor parameter (or via a DI container if the project uses Spring / Micronaut). Tests pass a fake that implements the same interface. Real XGS calls belong in integration tests.
+Inject the AGS SDK client as a constructor parameter (or via a DI container if the project uses Spring / Micronaut). Tests pass a fake that implements the same interface. Real AGS calls belong in integration tests.

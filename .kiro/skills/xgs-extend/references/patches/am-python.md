@@ -14,9 +14,9 @@ see-also:
 
 # Async Messaging — Python
 
-> **Alpha feature** — verify availability with your AccelByte account team before using in production.
+> **Alpha feature** — verify availability with your Xsolla account team before using in production.
 
-Adds an Async Messaging consumer to a cloned Python Event Handler template. Xsolla delivers messages to your app via gRPC — you define which topics to subscribe to in the proto file and implement `OnMessage` to process them.
+Adds an Async Messaging consumer to a cloned Python Event Handler template. AccelByte delivers messages to your app via gRPC — you define which topics to subscribe to in the proto file and implement `OnMessage` to process them.
 
 ## Compatibility
 
@@ -40,7 +40,7 @@ Create `proto/async_messaging/consumer_service.proto`:
 ```proto
 syntax = "proto3";
 
-package xsolla.extend.async_messaging;
+package accelbyte.extend.async_messaging;
 
 import "google/protobuf/empty.proto";
 import "google/protobuf/descriptor.proto";

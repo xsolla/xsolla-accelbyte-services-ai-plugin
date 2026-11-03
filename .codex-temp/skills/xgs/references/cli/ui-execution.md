@@ -5,19 +5,19 @@ see-also:
 - '[run-workflow.md](../../subskills/run-workflow.md)'
 ---
 
-# XGS CLI Fullscreen/Plain Execution
+# AGS CLI Fullscreen/Plain Execution
 
-A reusable procedure for executing an XGS CLI command, once a subskill has already built a resolved (possibly partial) `xgs <command> ...` invocation. `--ui` is a **global** XGS CLI flag — confirmed in top-level `ags --help`'s Flags section (`--ui <ui> Presentation backend for human output [auto|plain|inline|fullscreen]`), inherited by every standalone command and every `<service> <resource> <method>` combination. It does not appear in any individual command's own `--help` output (global flags aren't re-listed per-subcommand there), but it always applies. Originally written for `ags workflow run <id>`, and directly confirmed working on other commands too (e.g. `ags iam clients create --ui fullscreen`) — treat `--ui` as universal, not something to re-verify per command.
+A reusable procedure for executing an AGS CLI command, once a subskill has already built a resolved (possibly partial) `ags <command> ...` invocation. `--ui` is a **global** AGS CLI flag — confirmed in top-level `ags --help`'s Flags section (`--ui <ui> Presentation backend for human output [auto|plain|inline|fullscreen]`), inherited by every standalone command and every `<service> <resource> <method>` combination. It does not appear in any individual command's own `--help` output (global flags aren't re-listed per-subcommand there), but it always applies. Originally written for `ags workflow run <id>`, and directly confirmed working on other commands too (e.g. `ags iam clients create --ui fullscreen`) — treat `--ui` as universal, not something to re-verify per command.
 
 `auto` is the default value (used when `--ui` is omitted entirely) — it picks plain-equivalent rendering when stdout/stderr aren't a real terminal, which is exactly the agent's sandboxed tool environment.
 
 ## When to use this
 
-Any subskill that has resolved an `xgs <command> ...` invocation (some flags known/auto-filled, possibly some left open) should follow this procedure to execute it, instead of inventing its own execution-mode handling.
+Any subskill that has resolved an `ags <command> ...` invocation (some flags known/auto-filled, possibly some left open) should follow this procedure to execute it, instead of inventing its own execution-mode handling.
 
 ## The TTY problem
 
-`--ui fullscreen` is a real terminal UI — cursor control, screen redraws, live keyboard input. It needs a real TTY. The agent's own `Bash`/PowerShell tool calls don't provide one (they read from a pipe), so running a fullscreen command inline through them produces garbled output or an apparent hang. This is universal fullscreen-TUI behavior, not a bug in `xgs-cli` — nothing about the CLI itself needs fixing. `--ui plain` doesn't have this problem: it's a one-prompt-per-line mode with no cursor control, so it runs fine through a pipe.
+`--ui fullscreen` is a real terminal UI — cursor control, screen redraws, live keyboard input. It needs a real TTY. The agent's own `Bash`/PowerShell tool calls don't provide one (they read from a pipe), so running a fullscreen command inline through them produces garbled output or an apparent hang. This is universal fullscreen-TUI behavior, not a bug in `ags-cli` — nothing about the CLI itself needs fixing. `--ui plain` doesn't have this problem: it's a one-prompt-per-line mode with no cursor control, so it runs fine through a pipe.
 
 ## The choice: ask, every time — even when nothing is missing
 
@@ -58,7 +58,7 @@ Selecting an option **is** the user's confirmation to execute — proceed straig
 4. Once every flag is known (parsed-missing values filled in by the user, or nothing was missing to begin with), show the fully-resolved command for visibility and run it for real — don't ask another "confirm? (y/n)" unless a command-specific safety gate applies:
 
    ```sh
-   xgs <command> --ui plain --<every flag> <value> ...
+   ags <command> --ui plain --<every flag> <value> ...
    ```
 
 5. **If the attempt fails for any other reason** (auth error, API/validation error, network error — anything not matching the non-interactive-refusal shapes above), that's a normal command failure, not a missing-input prompt. Surface it as-is and hand it back to the calling subskill's own error handling — don't try to interpret it as something to ask about in chat.
@@ -75,7 +75,7 @@ Skill: [AskUserQuestion: "How should I run this?" — Fullscreen (separate
 
 User selects: Plain (run here)
 
-Skill: [attempts `xgs <command> --dry-run --<known flags>`, no explicit --ui]
+Skill: [attempts `ags <command> --dry-run --<known flags>`, no explicit --ui]
 
        ✕ Cannot run this workflow non-interactively:
          workflow input 'fleetRegion' is required ...
@@ -88,7 +88,7 @@ Skill: [attempts `xgs <command> --dry-run --<known flags>`, no explicit --ui]
 User: [provides the missing values]
 
 Skill: Running it now — no separate window needed for plain mode:
-         xgs <command> --ui plain --<every flag> <value> ...
+         ags <command> --ui plain --<every flag> <value> ...
 
        [runs inline via Bash/PowerShell tool, captures output]
 ```
@@ -98,10 +98,10 @@ Skill: Running it now — no separate window needed for plain mode:
 ```
 User selects: Plain (run here)
 
-Skill: [attempts `xgs <command> --dry-run --<known flags>`, no explicit --ui]
+Skill: [attempts `ags <command> --dry-run --<known flags>`, no explicit --ui]
 
        That went through — nothing was missing, so I'm running it for real:
-         xgs <command> --ui plain --<every flag> <value> ...
+         ags <command> --ui plain --<every flag> <value> ...
 
        [runs inline via Bash/PowerShell tool, captures output]
 ```
@@ -130,7 +130,7 @@ Skill: [user chose fullscreen; spawns the partial command in a new window]
 User: [provides the missing values]
 
 Skill: Resolved command:
-         xgs <command> --ui fullscreen --<every flag> <value> ...
+         ags <command> --ui fullscreen --<every flag> <value> ...
        Confirm? (y/n)
 
 User: y

@@ -67,7 +67,7 @@ See `signal-guide.md` for interpreting log patterns once an app is running.
 
 ## Grafana Cloud (Logs and Metrics)
 
-The CLI does **not** have `status` or `list` subcommands. LogQL log search (30 days of logs), metrics, and dashboards are through **Grafana Cloud**, provided by Xsolla as part of the Extend package. For the full walkthrough — access by deployment tier, how Grafana is organized, LogQL filters, and a "find the last error" recipe — see `grafana-guide.md`. The essentials:
+The CLI does **not** have `status` or `list` subcommands. LogQL log search (30 days of logs), metrics, and dashboards are through **Grafana Cloud**, provided by AccelByte as part of the Extend package. For the full walkthrough — access by deployment tier, how Grafana is organized, LogQL filters, and a "find the last error" recipe — see `grafana-guide.md`. The essentials:
 
 ### Access
 
@@ -79,7 +79,7 @@ Open Grafana Cloud from the Extend app's detail page in the Admin Portal → cli
 
 **Service metrics:** gRPC total requests, requests per status code, request latency, error rates; HTTP total requests, 2xx/4xx/5xx counts, request latency; incoming Kafka events (Event Handler); app creation and deployment duration.
 
-**Logs:** your app's stdout is forwarded to Grafana Cloud automatically — but **asynchronously**, so lines lag the app by seconds to a couple of minutes (longer right after a deploy). Use the Explore section in Grafana with the Loki logs data source (`log-<studio>`, or `grafanacloud-logs` in Xsolla's central Grafana), scoped by the `app_name` label. An empty view is usually too-soon or too-narrow a time range, not broken logging — widen and refresh first. See `grafana-guide.md`.
+**Logs:** your app's stdout is forwarded to Grafana Cloud automatically — but **asynchronously**, so lines lag the app by seconds to a couple of minutes (longer right after a deploy). Use the Explore section in Grafana with the Loki logs data source (`log-<studio>`, or `grafanacloud-logs` in AccelByte's central Grafana), scoped by the `app_name` label. An empty view is usually too-soon or too-narrow a time range, not broken logging — widen and refresh first. See `grafana-guide.md`.
 
 ### Retention
 

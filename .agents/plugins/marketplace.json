@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "xsolla-ai-plugins",
-      "description": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services.",
+      "description": "AI coding agents, skills, and MCP servers for AccelByte Gaming Services (AGS) on Xsolla.",
       "source": {
         "source": "local",
         "path": "./.codex-temp"

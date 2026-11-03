@@ -151,6 +151,6 @@ Run with `dotnet test --filter "Category!=Integration"` to skip, `--filter "Cate
 | Async test that never completes | Returning `async void` instead of `async Task`; xUnit can't await it. |
 | Tests pass locally, fail in CI | Culture/locale differences, or relying on timezone-specific behavior without fixing it via a clock abstraction. |
 
-## When handlers call XGS
+## When handlers call AGS
 
-Inject the XGS client via constructor (or DI container — Microsoft.Extensions.DependencyInjection is the default). Tests pass a fake that implements the same interface. Real XGS calls belong in integration tests.
+Inject the AGS client via constructor (or DI container — Microsoft.Extensions.DependencyInjection is the default). Tests pass a fake that implements the same interface. Real AGS calls belong in integration tests.

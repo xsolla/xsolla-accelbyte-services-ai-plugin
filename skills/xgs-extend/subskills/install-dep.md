@@ -9,7 +9,7 @@ see-also:
 - '[init.md](init.md)'
 ---
 
-# XGS Extend Dependency Installer
+# AGS Extend Dependency Installer
 
 Detect the language runtime for each Extend app on disk, then run the per-language dependency command (`go mod tidy`, `pip install`, `dotnet restore`, `./gradlew dependencies`) in each app directory. Detect-only on runtimes — never install them.
 
@@ -20,7 +20,7 @@ Detect the language runtime for each Extend app on disk, then run the per-langua
 - Identify Extend app directories by the presence of `Makefile` + `Dockerfile` together (in the current directory or, for multi-app projects, as `*/Makefile` + `*/Dockerfile` siblings one level down). There is no project-level manifest — each app is its own directory.
 - Detect language per app from on-disk files: `go.mod` → Go, `requirements.txt` or `pyproject.toml` → Python, `*.csproj` → C#, `build.gradle` / `pom.xml` → Java.
 - Do not run a dependency command for a language whose runtime isn't detected. Report and skip instead.
-- Runtime minimums: Go 1.21 (platform floor; official Xsolla sample repos require 1.24 — recommend 1.24+), Python 3.10, .NET 8, JDK 17. A version below the minimum is a failure, not a warning.
+- Runtime minimums: Go 1.21 (platform floor; official AccelByte sample repos require 1.24 — recommend 1.24+), Python 3.10, .NET 8, JDK 17. A version below the minimum is a failure, not a warning.
 
 </grounding_rules>
 

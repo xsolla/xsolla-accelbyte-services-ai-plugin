@@ -15,7 +15,7 @@ see-also:
 
 # SQL (PostgreSQL / Aurora) — Go
 
-Replaces the CloudSave storage backend in a Go Service Extension template with PostgreSQL. Xsolla's managed SQL offering is Amazon Aurora PostgreSQL-compatible. The connection string format differs between local development (plain PostgreSQL) and production (Aurora with TLS), so the wiring reads an optional CA cert path from the environment to switch modes.
+Replaces the CloudSave storage backend in a Go Service Extension template with PostgreSQL. AccelByte's managed SQL offering is Amazon Aurora PostgreSQL-compatible. The connection string format differs between local development (plain PostgreSQL) and production (Aurora with TLS), so the wiring reads an optional CA cert path from the environment to switch modes.
 
 ## Compatibility
 
@@ -187,7 +187,7 @@ SQLDB_DATABASE_NAME=<your_database_name>
 SQLDB_CA_CERT_FILE_PATH=
 ```
 
-`SQLDB_CA_CERT_FILE_PATH` is empty for local development. In production (Aurora), set it to the CA certificate path provided by Xsolla.
+`SQLDB_CA_CERT_FILE_PATH` is empty for local development. In production (Aurora), set it to the CA certificate path provided by AccelByte.
 
 ### 5. Update `docker-compose.yaml`
 
@@ -247,7 +247,7 @@ Replace `guild_service` with the customer's database name.
 
 ## Production notes
 
-- **TLS is required** for Aurora connections. Set `SQLDB_CA_CERT_FILE_PATH` to the CA certificate provided by Xsolla. The connection string appends `?sslmode=require&sslrootcert=<path>` when the cert path is set.
+- **TLS is required** for Aurora connections. Set `SQLDB_CA_CERT_FILE_PATH` to the CA certificate provided by AccelByte. The connection string appends `?sslmode=require&sslrootcert=<path>` when the cert path is set.
 - **Connection pooling** — `pgxpool` manages the pool internally. Default pool sizes are usually fine; tune via `pgxpool.ParseConfig` options if needed.
 - **Local tunnel** — use `ags extend database-tunnel --resource-name <name> --namespace <ns> --local-port <port>` (see `references/deploy/cli-commands.md`) to connect to the managed Aurora instance from your local machine for debugging.
 - **Provisioning** — request SQL database access via Admin Portal → Development Utilities → Extend Database Integration.

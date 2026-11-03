@@ -1,5 +1,5 @@
 ---
-description: Install or scaffold the XGS Unreal SDK in an Unreal Engine project. Installs
+description: Install or scaffold the AGS Unreal SDK in an Unreal Engine project. Installs
   xsolla-accelbyte-services-unreal-sdk (XsollaAccelByteSdk plus the embedded OnlineSubsystemAccelByte,
   AccelByteUe4Sdk, and AccelByteNetworkUtilities) and the Xsolla Login plugin, with
   pinned official sources and OSS identity verification.
@@ -19,14 +19,14 @@ see-also:
 - '[connect-portal.md](../../../../subskills/connect-portal.md)'
 ---
 
-# XGS Unreal SDK Install Reference
+# AGS Unreal SDK Install Reference
 
-Detailed install flow for `/xgs install-sdk` when the detected target is an Unreal Engine project. Install the XGS Unreal SDK and verify that the project can authenticate against XGS.
+Detailed install flow for `/xgs install-sdk` when the detected target is an Unreal Engine project. Install the AGS Unreal SDK and verify that the project can authenticate against AGS.
 
-The Unreal SDK ships as one repo, `xsolla-accelbyte-services-unreal-sdk`. It contains the `XsollaAccelByteSdk` plugin (the Xsolla account login bridge) and embeds the XGS plugins as Git submodules:
+The Unreal SDK ships as one repo, `xsolla-accelbyte-services-unreal-sdk`. It contains the `XsollaAccelByteSdk` plugin (the Xsolla account login bridge) and embeds the AGS plugins as Git submodules:
 
-- `AccelByteUe4Sdk` — the XGS Unreal SDK
-- `OnlineSubsystemAccelByte` — the XGS Unreal Online Subsystem
+- `AccelByteUe4Sdk` — the AGS Unreal SDK
+- `OnlineSubsystemAccelByte` — the AGS Unreal Online Subsystem
 - `AccelByteNetworkUtilities` — networking helpers used by the OSS
 
 `XsollaAccelByteSdk` also depends on the Xsolla Login plugin (`Xsolla`, from `store-ue4-sdk`), so both repos are installed.
@@ -55,8 +55,8 @@ Before installing:
 
 1. An Unreal `.uproject` exists and the user confirms this is the target project.
 2. The project's Unreal Engine version is 5.2 or newer — the SDK repo's stated minimum. For an older engine, stop and tell the user; do not fall back to a different SDK source.
-3. XGS config values are useful for config and verification, but they are not required to install the plugins. If base URL, namespace, or client ID are missing from the project's chosen config source, still install the plugins, then stop before XGS config/login verification and route to `/xgs connect-portal`, which can use the XGS CLI to create/select IAM clients and enable login methods.
-4. Unreal engine tooling exists well enough to regenerate or compile project files after installation. Do not run a baseline compile to infer whether XGS plugins are "discoverable through the engine install"; they are project plugins for this workflow.
+3. AGS config values are useful for config and verification, but they are not required to install the plugins. If base URL, namespace, or client ID are missing from the project's chosen config source, still install the plugins, then stop before AGS config/login verification and route to `/xgs connect-portal`, which can use the AGS CLI to create/select IAM clients and enable login methods.
+4. Unreal engine tooling exists well enough to regenerate or compile project files after installation. Do not run a baseline compile to infer whether AGS plugins are "discoverable through the engine install"; they are project plugins for this workflow.
 
 </dependency_checks>
 
@@ -66,11 +66,11 @@ Before installing:
 - Check whether the target Unreal project is inside a Git worktree before choosing the install method.
 - For Git-backed game projects, recommend `git submodule add` so the official repos are tracked as external dependencies in `.gitmodules`.
 - For non-Git projects, use a pinned recursive `git clone` into `Plugins/`.
-- The SDK repo's XGS plugins are Git submodules. A source archive or a non-recursive clone leaves `AccelByteUe4Sdk/`, `OnlineSubsystemAccelByte/`, and `AccelByteNetworkUtilities/` empty — always initialize submodules recursively.
+- The SDK repo's AGS plugins are Git submodules. A source archive or a non-recursive clone leaves `AccelByteUe4Sdk/`, `OnlineSubsystemAccelByte/`, and `AccelByteNetworkUtilities/` empty — always initialize submodules recursively.
 - Never copy plugins from arbitrary local checkouts or another workspace.
 - Never search whole local drives (`D:\`, `E:\`, home directories, engine source trees, or other workspaces) for missing plugin directories. A missing plugin directory or a missing `.uproject` plugin dependency means "install from official source", not "discover a local copy".
 - If network access is restricted, ask for permission to run the official `git submodule add` or `git clone` command. Do not replace the network install with local-drive discovery.
-- If a `git submodule add` or `git clone` fails to authenticate against a private or invite-only repo, authenticate via `gh` or an SSH key and retry. A private repo reports this as `Repository not found` — that is an access problem, not a missing repo, a wrong URL, or a cue to search local drives. The Xsolla preflight's git-acquisition guidance covers the full ladder.
+- If a `git submodule add` or `git clone` fails to authenticate against a private or invite-only repo, authenticate via `gh` or an SSH key and retry. A private repo reports this as `Repository not found` — that is an access problem, not a missing repo, a wrong URL, or a cue to search local drives. The AccelByte preflight's git-acquisition guidance covers the full ladder.
 - Do not delete existing plugin directories without explicit user confirmation (see Step 1).
 - Show config/code diffs before applying project edits.
 
@@ -96,7 +96,7 @@ Install two official repos:
 - `https://github.com/xsolla/xsolla-accelbyte-services-unreal-sdk.git` → `Plugins/xsolla-accelbyte-services-unreal-sdk`
 - `https://github.com/xsolla/store-ue4-sdk.git` → `Plugins/store-ue4-sdk` (provides the `Xsolla` plugin that `XsollaAccelByteSdk` depends on)
 
-The embedded XGS plugins are pinned by the SDK repo's own submodule commits — do not re-pin them separately.
+The embedded AGS plugins are pinned by the SDK repo's own submodule commits — do not re-pin them separately.
 
 Resolve each repo's tag:
 
@@ -151,7 +151,7 @@ Do not run `git submodule add` in a non-Git Unreal project; it will fail because
 
 After either path, confirm `Plugins/xsolla-accelbyte-services-unreal-sdk/{AccelByteUe4Sdk,OnlineSubsystemAccelByte,AccelByteNetworkUtilities}` each contain a `.uplugin`. An empty directory means the submodules were not initialized — run `git submodule update --init --recursive` inside the SDK repo.
 
-The SDK repo's `.gitmodules` points its three XGS submodules at SSH URLs (`git@github.com:Xsolla/…`), even though those repos are public. Without a GitHub SSH key, the recursive init fails with `Permission denied (publickey)` — an access problem, not a missing repo. Retry the init once over HTTPS, from the project root, without changing any git configuration:
+The SDK repo's `.gitmodules` points its three AGS submodules at SSH URLs (`git@github.com:AccelByte/…`), even though those repos are public. Without a GitHub SSH key, the recursive init fails with `Permission denied (publickey)` — an access problem, not a missing repo. Retry the init once over HTTPS, from the project root, without changing any git configuration:
 
 ```bash
 git -c url."https://github.com/".insteadOf=git@github.com: submodule update --init --recursive
@@ -184,9 +184,9 @@ PublicDependencyModuleNames.AddRange(new string[]
 });
 ```
 
-Configure XGS in `Config/DefaultEngine.ini` using the keys the installed SDK README documents: `[OnlineSubsystem]` `DefaultPlatformService=AccelByte`, `[OnlineSubsystemAccelByte]` `bEnabled=true`, and the SDK settings under `[/Script/AccelByteUe4Sdk.AccelByteSettings]` (client) and `[/Script/AccelByteUe4Sdk.AccelByteServerSettings]` (dedicated server) — client ID, namespace, publisher namespace, redirect URI, and base URL. Configure the Xsolla Login plugin (login project ID and related settings) through Project Settings or its `DefaultEngine.ini` section as its README documents; it is needed only for Xsolla account login.
+Configure AGS in `Config/DefaultEngine.ini` using the keys the installed SDK README documents: `[OnlineSubsystem]` `DefaultPlatformService=AccelByte`, `[OnlineSubsystemAccelByte]` `bEnabled=true`, and the SDK settings under `[/Script/AccelByteUe4Sdk.AccelByteSettings]` (client) and `[/Script/AccelByteUe4Sdk.AccelByteServerSettings]` (dedicated server) — client ID, namespace, publisher namespace, redirect URI, and base URL. Configure the Xsolla Login plugin (login project ID and related settings) through Project Settings or its `DefaultEngine.ini` section as its README documents; it is needed only for Xsolla account login.
 
-If XGS settings are missing from the project's chosen config source, do only the plugin enable/build-file edits that do not require namespace/client values. Then stop with:
+If AGS settings are missing from the project's chosen config source, do only the plugin enable/build-file edits that do not require namespace/client values. Then stop with:
 
 ```text
 Unreal SDK plugins installed
@@ -194,15 +194,15 @@ Unreal SDK plugins installed
   Engine:           Unreal Engine <version>
   SDK version:      <pinned SDK tag> (+ Xsolla Login plugin tag)
   Install path:     ./Plugins/xsolla-accelbyte-services-unreal-sdk/
-  XGS config:       missing
-  Verification:     skipped; XGS config missing
+  AGS config:       missing
+  Verification:     skipped; AGS config missing
 
 Next step: /xgs connect-portal, then rerun /xgs install-sdk to configure and verify login
 ```
 
 Do not fall back to integration code or device ID login wiring before the plugin install step is complete.
 
-Do not add empty placeholder values to `Config/DefaultEngine.ini`. If XGS values are missing, hand off to `/xgs connect-portal`; that subskill owns using the XGS CLI to create/select a public IAM client, enable Device ID login when exposed by the CLI, and write real config values into the project's chosen config source.
+Do not add empty placeholder values to `Config/DefaultEngine.ini`. If AGS values are missing, hand off to `/xgs connect-portal`; that subskill owns using the AGS CLI to create/select a public IAM client, enable Device ID login when exposed by the CLI, and write real config values into the project's chosen config source.
 
 ### Step 5: Verify
 
@@ -210,7 +210,7 @@ Use the OSS identity path for the test login, including device ID login. Confirm
 
 #### Optional: Xsolla account login
 
-When the user wants players to sign in with an Xsolla account, `XsollaAccelByteSdk` exposes the login in two styles — pick the one that matches how the rest of the project talks to XGS. The delegate types (`FOnXsollaAccelByteLoginSuccess`, cancelled, failed) are the same in both.
+When the user wants players to sign in with an Xsolla account, `XsollaAccelByteSdk` exposes the login in two styles — pick the one that matches how the rest of the project talks to AGS. The delegate types (`FOnXsollaAccelByteLoginSuccess`, cancelled, failed) are the same in both.
 
 OSS style — logs in through `IOnlineIdentityPtr`, so `FXsollaAccelByteLoginResult` carries `LocalUserNum` / `UserNetId`:
 
@@ -243,7 +243,7 @@ SDK installed
   Engine:           Unreal Engine <version>
   SDK version:      <pinned SDK tag> (+ Xsolla Login plugin tag)
   Install path:     ./Plugins/xsolla-accelbyte-services-unreal-sdk/
-  XGS config:       present
+  AGS config:       present
   Verification:     OSS identity login OK
 
 Next step: /xgs integrate (start with IAM)

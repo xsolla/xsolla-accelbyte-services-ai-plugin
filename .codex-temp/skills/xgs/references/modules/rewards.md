@@ -212,7 +212,7 @@ Use lowercase kebab-case for a reward's `rewardCode`: lowercase ASCII words
 separated by hyphens, for example `daily-login-bonus`.
 
 This is a measured platform constraint, not a regex published in the available
-public XGS documentation. A reproduction against a live XGS environment
+public AGS documentation. A reproduction against a live AGS environment
 recorded these results:
 
 - Created successfully: `test-reward-4`, `test-reward-code-abc`, and
@@ -262,7 +262,7 @@ closest supported thing, and the list of supported events is the list.
 ## Verification
 
 For a live creation workflow, discover the current Rewards request schema and
-dry-run or submit the exact candidate through the selected XGS environment.
+dry-run or submit the exact candidate through the selected AGS environment.
 Preserve the response status and body when a name is rejected; HTTP 422 alone
 does not identify which field failed.
 

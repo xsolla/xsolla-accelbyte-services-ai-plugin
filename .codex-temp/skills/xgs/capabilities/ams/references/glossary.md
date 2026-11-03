@@ -19,15 +19,15 @@ AMS terms grouped by the order a developer usually encounters them.
 
 ## Product and architecture
 
-**AMS** — Xsolla Multiplayer Servers. XGS's dedicated game-server fleet manager. Studios upload a DS binary; AMS handles fleet provisioning, scaling, health monitoring, and regional routing.
+**AMS** — AccelByte Multiplayer Servers. AGS's dedicated game-server fleet manager. Studios upload a DS binary; AMS handles fleet provisioning, scaling, health monitoring, and regional routing.
 
-**XGS** — Xsolla Gaming Services. The platform AMS runs on top of. AMS integrates natively with XGS Matchmaking and Session Management.
+**AGS** — AccelByte Gaming Services. The platform AMS runs on top of. AMS integrates natively with AGS Matchmaking and Session Management.
 
 **AMS account** — the billing and resource-sharing entity. One AMS account can be linked to multiple game namespaces. Linked namespaces share uploaded images, metrics, and billing.
 
-**Namespace** — XGS tenancy boundary. AMS operates within a game namespace. Separate environments (dev, staging, prod) each have their own namespace.
+**Namespace** — AGS tenancy boundary. AMS operates within a game namespace. Separate environments (dev, staging, prod) each have their own namespace.
 
-**Admin Portal** — Xsolla's web UI. Most AMS configuration (fleets, sessions, artifacts) is done here.
+**Admin Portal** — AccelByte's web UI. Most AMS configuration (fleets, sessions, artifacts) is done here.
 
 ---
 
@@ -43,7 +43,7 @@ AMS terms grouped by the order a developer usually encounters them.
 
 **Drain signal** — message from watchdog to DS (`{"drain": {}}`) telling the DS to finish and exit. DS should: ignore if In Session (finish session first), exit immediately if idle.
 
-**Self-claim** — DS sends `{"claim": {"sessionId": "..."}}` to claim itself. Used when the DS creates sessions independently (not via XGS Matchmaking).
+**Self-claim** — DS sends `{"claim": {"sessionId": "..."}}` to claim itself. Used when the DS creates sessions independently (not via AGS Matchmaking).
 
 **DS states:** Creating → Ready → In Session → Drain → Unresponsive
 
@@ -99,7 +99,7 @@ AMS terms grouped by the order a developer usually encounters them.
 
 **Build configuration (build config)** — dev-fleet construct: a named DS image + command-line args pair. When a dev fleet receives a claim request, it looks for running DS launched with a matching build config name. If none exist, starts one on demand.
 
-**On-demand DS start** — dev fleet behavior: when a build config is claimed for the first time, AMS starts a DS on demand. The first claim typically fails unless the DS starts within 8 seconds; XGS Session retries after 60 seconds.
+**On-demand DS start** — dev fleet behavior: when a build config is claimed for the first time, AMS starts a DS on demand. The first claim typically fails unless the DS starts within 8 seconds; AGS Session retries after 60 seconds.
 
 ---
 

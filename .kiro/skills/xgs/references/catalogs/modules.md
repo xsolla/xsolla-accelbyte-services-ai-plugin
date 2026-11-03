@@ -20,7 +20,7 @@ see-also:
 - '[marketing-to-service.md](marketing-to-service.md)'
 ---
 
-# Catalog — XGS Modules (Quick Lookup)
+# Catalog — AGS Modules (Quick Lookup)
 
 One-line description per module, plus a pointer to the full reference. Use as a fast scan when you need to confirm a module exists and find the right place to dive in.
 
@@ -45,7 +45,7 @@ One-line description per module, plus a pointer to the full reference. Use as a 
 
 ## Marketing names ↔ service names
 
-The customer-facing XGS docs use marketing names (Foundations / Online / Multiplayer; Identity & Access; Wallets & Payments; etc.). The SDKs and OpenAPI specs use **service names** (`iam`, `platform`, `lobby`, etc.) — the same names you see in the API Explorer and on `accelbyte-go-sdk/spec/*.json`. Extend SDKs use service names today; Game Engine SDKs are migrating in that direction. When a question crosses the two vocabularies (e.g. "where does Friends live in the SDK?", "what is `social.json`?"), see `references/catalogs/marketing-to-service.md`.
+The customer-facing AGS docs use marketing names (Foundations / Online / Multiplayer; Identity & Access; Wallets & Payments; etc.). The SDKs and OpenAPI specs use **service names** (`iam`, `platform`, `lobby`, etc.) — the same names you see in the API Explorer and on `accelbyte-go-sdk/spec/*.json`. Extend SDKs use service names today; Game Engine SDKs are migrating in that direction. When a question crosses the two vocabularies (e.g. "where does Friends live in the SDK?", "what is `social.json`?"), see `references/catalogs/marketing-to-service.md`.
 
 ## Modules with peer skills
 
@@ -59,14 +59,14 @@ The customer-facing XGS docs use marketing names (Foundations / Online / Multipl
 
 - **Access** — IAM only, packaged as its own product. See `references/ecosystem/access.md`.
 
-## Modules that aren't XGS
+## Modules that aren't AGS
 
 - **ADT** (build distribution / crash reporting / playtest) — separate AccelByte product. See `references/ecosystem/adt.md` and `/adt`.
 
 ## Deployment-restricted modules
 
-- **Legal & Privacy (GDPR/CCPA data requests)** — not supported on XGS Public Cloud, full stop, independent of any data-residency reasoning. Private Cloud / BYOC only. See `references/modules/legal.md` for the operation-type breakdown and `references/deployment/public-cloud.md` / `private-cloud.md` for the deployment-model story.
+- **Legal & Privacy (GDPR/CCPA data requests)** — not supported on AGS Public Cloud, full stop, independent of any data-residency reasoning. Private Cloud / BYOC only. See `references/modules/legal.md` for the operation-type breakdown and `references/deployment/public-cloud.md` / `private-cloud.md` for the deployment-model story.
 
 ## Potentially Deprecated
 
-- **AIS (Xsolla Intelligence Service)** — listed as active in current docs (as of 2026-05-08 audit); deprecation status unconfirmed. Verify with the AccelByte product team before advising customers. Studios with serious analytics needs typically use XGS Analytics + their own BI stack regardless.
+- **AIS (AccelByte Intelligence Service)** — listed as active in current docs (as of 2026-05-08 audit); deprecation status unconfirmed. Verify with the AccelByte product team before advising customers. Studios with serious analytics needs typically use AGS Analytics + their own BI stack regardless.

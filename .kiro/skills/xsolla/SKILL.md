@@ -1,20 +1,20 @@
 ---
 name: xsolla
-description: "Use before working with Xsolla skills or when a request mentions Xsolla, XGS, AMS, Extend, Matchmaking, ADT, IAM, namespaces, SDKs, Xsolla CLI, or Xsolla MCP servers. Establishes Xsolla skill routing, grounding rules, and host-native progress tracking across harnesses."
+description: "Use before working with AccelByte skills or when a request mentions AccelByte, AGS, AMS, Extend, Matchmaking, ADT, IAM, namespaces, SDKs, AccelByte CLI, or AccelByte MCP servers. Establishes AccelByte skill routing, grounding rules, and host-native progress tracking across harnesses. Also use when a request mentions Xsolla or XGS (the former name of AGS)."
 ---
 
-# Using Xsolla Skills
+# Using AccelByte Skills
 
-Use this as the Xsolla skill-family preflight. Keep it small: route to the right product skill, keep claims grounded, and translate ordered workflow tracking to the current harness.
+Use this as the AccelByte skill-family preflight. Keep it small: route to the right product skill, keep claims grounded, and translate ordered workflow tracking to the current harness.
 
 ## Skill Routing
 
-- Player-facing XGS game flows, including login -> matchmaking -> session/DS travel, route to `/xgs`.
-- General XGS, IAM, namespace, SDK, store, lobby, statistics, leaderboards, achievements, social, analytics, or "what should I use?" questions -> `/xgs`.
+- Player-facing AGS game flows, including login -> matchmaking -> session/DS travel, route to `/xgs`.
+- General AGS, IAM, namespace, SDK, store, lobby, statistics, leaderboards, achievements, social, analytics, or "what should I use?" questions -> `/xgs`.
 - Matchmaking rulesets, pools, MMR, tickets, region routing, backfill, and X-Ray debugging route to `/xgs matchmaking`.
 - AMS, dedicated server fleet, server binary upload, watchdog, warmed pool, claim keys, or local DS lifecycle route to `/xgs ams`.
 - Extend, Override, Event Handler, Service Extension, Extend App UI, or Extend SDK work -> `/xgs-extend`.
-- Reviewing an Xsolla integration that already exists, or checking one named AMS fleet or Extend app — "check my integration", "any deprecated APIs", "what breaks if we upgrade the SDK", "is this AMS fleet or Extend app sized right", "check my prod-eu fleet", "are servers on this fleet crashing", "is my Extend app healthy", "why is my Extend app not running", "why did this dedicated server die", "my app went down after the last deploy" — routes to `/teammate`. It scans and reports; it does not teach a module or wire one up, so a "how do I add X" question stays with `/xgs`.
+- Reviewing an AccelByte integration that already exists, or checking one named AMS fleet or Extend app — "check my integration", "any deprecated APIs", "what breaks if we upgrade the SDK", "is this AMS fleet or Extend app sized right", "check my prod-eu fleet", "are servers on this fleet crashing", "is my Extend app healthy", "why is my Extend app not running", "why did this dedicated server die", "my app went down after the last deploy" — routes to `/teammate`. It scans and reports; it does not teach a module or wire one up, so a "how do I add X" question stays with `/xgs`.
 - Handing over a document to keep — a technical design, a milestone plan, meeting notes, a postmortem — "remember this technical design", "add these notes to memory" — also routes to `/teammate`. It files the text as given and never summarises it, and it needs the teammate memory server.
 
 ## Tool Selection and Fallback
@@ -28,28 +28,28 @@ Route to the product skill before choosing a tool. Within that product skill:
 
 ## Grounding
 
-- Read the selected Xsolla skill and its selected subskill before acting.
+- Read the selected AccelByte skill and its selected subskill before acting.
 - Prefer bundled references over memory for product facts, CLI commands, SDK behavior, and setup contracts.
 - When a step fetches a git repository (clone, submodule, or a package manager resolving a git URL) and the naive command fails, follow `references/git.md` — try the command, then authenticate via `gh` or SSH, then a user-provided local copy — before falling back to manual steps.
-- If a live XGS namespace, CLI, MCP server, or project file is required, inspect it directly or state the blocker.
+- If a live AGS namespace, CLI, MCP server, or project file is required, inspect it directly or state the blocker.
 
 ## Terminology
 
-**Shared Cloud is now called Public Cloud.** Same deployment tier, renamed — the Xsolla-managed multi-tenant offering, as distinct from Private Cloud and BYOC.
+**Shared Cloud is now called Public Cloud.** Same deployment tier, renamed — the AccelByte-managed multi-tenant offering, as distinct from Private Cloud and BYOC.
 
 - Write **Public Cloud** in every answer, even when the user says "Shared Cloud".
-- Treat "Shared Cloud" in a user's message, an older Xsolla doc, a screenshot, or a support thread as meaning Public Cloud. Don't ask which they mean, and don't treat it as an unknown tier.
+- Treat "Shared Cloud" in a user's message, an older AccelByte doc, a screenshot, or a support thread as meaning Public Cloud. Don't ask which they mean, and don't treat it as an unknown tier.
 - Say the old name once, in passing, only when the user used it — enough to confirm you understood them ("Public Cloud, formerly Shared Cloud"). Don't correct them, and don't repeat it after the first mention.
-- The rename does not apply to `:::sharedCloud…` admonition markers in Xsolla documentation source. Those are markup, not the product name; leave them as they are.
+- The rename does not apply to `:::sharedCloud…` admonition markers in AccelByte documentation source. Those are markup, not the product name; leave them as they are.
 
 ## Live Auth Preflight
 
-Before starting work that will depend on a live Xsolla environment, perform the cheapest read-only auth freshness check for the tool you intend to use. Do this before long codebase scans, generated plans, or multi-step edits so expired credentials do not waste the user's time.
+Before starting work that will depend on a live AccelByte environment, perform the cheapest read-only auth freshness check for the tool you intend to use. Do this before long codebase scans, generated plans, or multi-step edits so expired credentials do not waste the user's time.
 
-- If using an Xsolla MCP server, make one lightweight read-only MCP call first, such as a tool/capability discovery call or a harmless describe/search/read operation relevant to the task. If it returns an unauthenticated, expired token, login required, consent required, or re-auth needed response, stop immediately and ask the user to re-authenticate or reload/restart the MCP server before continuing.
-- If using the XGS CLI, run `ags auth status` before other XGS CLI work. If it is unauthenticated, expired, pointed at the wrong portal/profile, or otherwise cannot prove a valid session, stop and ask the user to run `ags auth login` or select the correct profile before continuing.
+- If using an AccelByte MCP server, make one lightweight read-only MCP call first, such as a tool/capability discovery call or a harmless describe/search/read operation relevant to the task. If it returns an unauthenticated, expired token, login required, consent required, or re-auth needed response, stop immediately and ask the user to re-authenticate or reload/restart the MCP server before continuing.
+- If using the AGS CLI, run `ags auth status` before other AGS CLI work. If it is unauthenticated, expired, pointed at the wrong portal/profile, or otherwise cannot prove a valid session, stop and ask the user to run `ags auth login` or select the correct profile before continuing.
 - If both MCP and CLI are available, check the one you plan to rely on for live data or mutations. Do not burn time gathering deep local context first when the next required live call would be blocked by auth.
-- For conceptual answers or local-only source edits that do not need live XGS data, skip this preflight and say when live verification was not required.
+- For conceptual answers or local-only source edits that do not need live AGS data, skip this preflight and say when live verification was not required.
 
 ## Host-Native Progress Tracking
 

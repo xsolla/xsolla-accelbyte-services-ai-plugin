@@ -15,9 +15,9 @@ see-also:
 
 # NoSQL (MongoDB / DocumentDB) — Go
 
-> **Closed Alpha** — Extend NoSQL requires namespace allowlisting before provisioning. Contact your AccelByte account team to request access.
+> **Closed Alpha** — Extend NoSQL requires namespace allowlisting before provisioning. Contact your Xsolla account team to request access.
 
-Replaces the CloudSave storage backend in a Go Service Extension template with MongoDB. Xsolla's managed NoSQL offering is DocumentDB (MongoDB-compatible). The connection string format differs slightly between local development (plain MongoDB) and production (DocumentDB with TLS), so the wiring reads an optional CA cert path from the environment to switch modes.
+Replaces the CloudSave storage backend in a Go Service Extension template with MongoDB. AccelByte's managed NoSQL offering is DocumentDB (MongoDB-compatible). The connection string format differs slightly between local development (plain MongoDB) and production (DocumentDB with TLS), so the wiring reads an optional CA cert path from the environment to switch modes.
 
 ## Compatibility
 

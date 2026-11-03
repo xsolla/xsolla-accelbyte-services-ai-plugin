@@ -15,7 +15,7 @@ see-also:
 
 # 5xx Diagnosis
 
-Use this reference before diagnosing, explaining, or "fixing" any unexplained `5xx` response from an XGS API call — `500`, `501`, `502`, `503`, `504`, or a body/log that says "internal server error", "bad gateway", "service unavailable", or "gateway timeout". This is a cross-cutting rule, not a separate subskill.
+Use this reference before diagnosing, explaining, or "fixing" any unexplained `5xx` response from an AGS API call — `500`, `501`, `502`, `503`, `504`, or a body/log that says "internal server error", "bad gateway", "service unavailable", or "gateway timeout". This is a cross-cutting rule, not a separate subskill.
 
 ## Core Rule
 
@@ -40,8 +40,8 @@ If any of these are missing, ask for them before diagnosing rather than filling 
 ## Procedure
 
 1. **Collect the evidence checklist above.**
-2. **Check for a documented deployment-model restriction.** Some XGS features are flatly unavailable on certain deployment models regardless of namespace state — for example, the GDPR/data-deletion module documented in `../modules/legal.md` is not supported on Public Cloud at all. If the endpoint belongs to a module with a documented restriction and the evidence confirms the deployment model it applies to, that's a grounded explanation — cite the source (docs page or in-repo reference) directly.
-3. **Check whether the endpoint/method itself is real and current.** Before asserting an endpoint was renamed, deprecated, or needs to change, confirm it against a live source: XGS API MCP (`search-apis` / `describe-apis`), XGS CLI (`ags describe`), the XGS Extend SDK MCP (for Extend SDK code), or the official docs/OpenAPI spec. If none of these are available or none confirm the claim, say the endpoint change is unverified — do not present it as complete or correct.
+2. **Check for a documented deployment-model restriction.** Some AGS features are flatly unavailable on certain deployment models regardless of namespace state — for example, the GDPR/data-deletion module documented in `../modules/legal.md` is not supported on Public Cloud at all. If the endpoint belongs to a module with a documented restriction and the evidence confirms the deployment model it applies to, that's a grounded explanation — cite the source (docs page or in-repo reference) directly.
+3. **Check whether the endpoint/method itself is real and current.** Before asserting an endpoint was renamed, deprecated, or needs to change, confirm it against a live source: AGS API MCP (`search-apis` / `describe-apis`), AGS CLI (`ags describe`), the AGS Extend SDK MCP (for Extend SDK code), or the official docs/OpenAPI spec. If none of these are available or none confirm the claim, say the endpoint change is unverified — do not present it as complete or correct.
 4. **If step 2 or 3 produces a confirmed, source-backed explanation, state it and cite the source.**
 5. **If nothing confirms a cause, say so explicitly** — "this doesn't match a documented cause; I can't confirm why this namespace/environment is returning a 5xx here" — **and recommend Xsolla Support before offering any hypothesis.** Package the evidence checklist above as what to hand Support.
 
@@ -54,9 +54,9 @@ If any of these are missing, ask for them before diagnosing rather than filling 
 | Don't | Do instead |
 |---|---|
 | "This 501 means the GDPR service isn't provisioned for your namespace." | "A 501 alone doesn't tell us why. Official docs do confirm the GDPR service isn't supported on Public Cloud at all — is this namespace on Public or Private Cloud? That's the first thing to rule in or out." |
-| "I've updated the endpoint from `/gdpr/s2s/...` to `/gdpr/admin/...` — that resolves it." | "I can't confirm that path change is correct without checking it against the live API spec. Let me verify via XGS API MCP / XGS CLI before treating it as a fix." |
+| "I've updated the endpoint from `/gdpr/s2s/...` to `/gdpr/admin/...` — that resolves it." | "I can't confirm that path change is correct without checking it against the live API spec. Let me verify via AGS API MCP / AGS CLI before treating it as a fix." |
 | Recommending Xsolla Support only after walking through an unconfirmed diagnosis | Recommending Xsolla Support (with the evidence bundle) as soon as no documented/confirmed cause is found — before speculating further |
-| "5xx on this endpoint usually means an XGS-side incident" stated as the cause | Naming incident/rate-limit as *one untested hypothesis among several*, after the support recommendation, and only if evidence (status page, volume of calls) actually points that way |
+| "5xx on this endpoint usually means an AGS-side incident" stated as the cause | Naming incident/rate-limit as *one untested hypothesis among several*, after the support recommendation, and only if evidence (status page, volume of calls) actually points that way |
 
 ## Where this applies
 

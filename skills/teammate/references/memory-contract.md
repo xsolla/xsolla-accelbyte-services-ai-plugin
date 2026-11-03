@@ -13,7 +13,7 @@ see-also:
 
 The teammate persists to and reads from a **memory surface** from day one. One
 deployment answers to the six memory tool names: a multi-tenant service, one per
-XGS environment, that derives your scope from XGS IAM. This file is the contract
+AGS environment, that derives your scope from AGS IAM. This file is the contract
 it answers to. Locked: the schema, the `exclude_self` filter semantics,
 retention, and the namespace→studioId mapping.
 
@@ -21,9 +21,9 @@ retention, and the namespace→studioId mapping.
 six `wiki_memory_*` tools are the **memory** surface — your studio's own
 reports, suppressions, history and activity. `wiki_search` / `wiki_read` /
 `wiki_read_source` / `wiki_list` are the **grounding** surface — prose the scan
-cites from, out of Xsolla's global, public documentation corpus, one
+cites from, out of AccelByte's global, public documentation corpus, one
 deployment shared by every studio. `wiki_studio_*` is the third: your studio's
-own memory rewritten as pages, per XGS environment, which orients a run and
+own memory rewritten as pages, per AGS environment, which orients a run and
 grounds nothing. They are described together here because a run has to ask
 about all three and has to ask about each one separately: each is its **own
 service** and they fail independently (ADR-0026, ADR-0035).
@@ -76,8 +76,8 @@ never a positional list:
 | `wiki_memory_append({ kind, entry })` | Append-only: access log, feedback, and activity. |
 | `wiki_memory_rollup({ topic?, key_prefix? })` | Group your stored reports and return counts plus **complete** evidence keys. Computed for this call and never stored, so there is no saved summary and no prose — you write the sentence. Returns `{ groups, over }`; `over` says what the numbers were taken over. See [history-rollup.md](history-rollup.md). |
 | `wiki_memory_topics({ key_prefix? })` | Which rollup topics have data in your scope, with a count each. Ask it when you do not already know what the records carry — the topic set is not a fixed enum. |
-| `wiki_search` / `wiki_read` / `wiki_read_source` / `wiki_list` *(existing)* | The **grounding** surface, not memory: cross-cutting best-practice prose the scan may cite from Xsolla's global, public documentation corpus (a secondary layer — deprecations are grounded from the SDK/specs and the XGS release notes, not here). Listed here because a run has to tell it apart from memory rather than because it arrives with it; it is its own service, and everything else in this table is memory. |
-| `wiki_studio_*` *(existing)* | Your studio's own memory rewritten as pages, per XGS environment. Pages only — that half holds no raw and has no source read on it, so the record a page was written from is a memory record, read with the memory tools above and reachable nowhere else. **Neither memory nor grounding**, and this skill calls none of them: reuse, suppressions and activity come from the six tools above, and a finding is grounded on Xsolla's corpus or not at all. Listed so that seeing these tools answer is not mistaken for either of the other two toolsets. |
+| `wiki_search` / `wiki_read` / `wiki_read_source` / `wiki_list` *(existing)* | The **grounding** surface, not memory: cross-cutting best-practice prose the scan may cite from AccelByte's global, public documentation corpus (a secondary layer — deprecations are grounded from the SDK/specs and the AGS release notes, not here). Listed here because a run has to tell it apart from memory rather than because it arrives with it; it is its own service, and everything else in this table is memory. |
+| `wiki_studio_*` *(existing)* | Your studio's own memory rewritten as pages, per AGS environment. Pages only — that half holds no raw and has no source read on it, so the record a page was written from is a memory record, read with the memory tools above and reachable nowhere else. **Neither memory nor grounding**, and this skill calls none of them: reuse, suppressions and activity come from the six tools above, and a finding is grounded on AccelByte's corpus or not at all. Listed so that seeing these tools answer is not mistaken for either of the other two toolsets. |
 
 **`scope` is not an argument to any of these.** The server derives it from the
 caller's verified identity and stamps it onto the stored record; nothing a client
@@ -447,7 +447,7 @@ suppression.
 ## Surface records
 
 A `surface` record is the call-site index one health check derived at one
-commit: which XGS capabilities that project calls, and at what `file:line`. It
+commit: which AGS capabilities that project calls, and at what `file:line`. It
 is the same object the Report carries as its `surface` field
 ([report-schema.md](report/report-schema.md) § Integration surface), stored on
 its own so a later run — and a question about a *different* repository — can
@@ -735,10 +735,10 @@ actors, and timestamps are never model-composed.
 ## Pointing at your studio's memory service
 
 The memory service is what makes a colleague nudge possible at all: it derives
-your scope from XGS IAM rather than from anything you configure, and stamps each
+your scope from AGS IAM rather than from anything you configure, and stamps each
 entry's actor from the token that made the call. Every studio's is its own
-deployment, one per XGS environment, so what you configure is an entry carrying
-that environment's URL, and every call carries an XGS token.
+deployment, one per AGS environment, so what you configure is an entry carrying
+that environment's URL, and every call carries an AGS token.
 
 With no such entry configured, the skill degrades to no-memory: it still scans
 and reports, it just cannot reuse a prior report or surface colleague activity.
@@ -752,7 +752,7 @@ studio's raw records under `wiki_memory_*`. A per-environment wiki serves the
 pages written from those records, under `wiki_studio_*` — the pages and not the
 records, which stay with memory and are read with the memory tools:
 `wiki_memory_get` for the keyed document kinds, and `wiki_memory_list` for the
-`activity` and `feedback` records, which have no key. Xsolla's global,
+`activity` and `feedback` records, which have no key. AccelByte's global,
 public documentation corpus — the grounding half — is a third deployment shared
 by every studio, and it keeps the four bare names. They are deployed
 separately, so they can be reachable separately: one being down implies nothing
@@ -762,8 +762,8 @@ so far, which starts empty.
 
 **The two wikis answer to different tool names on purpose.** Your studio's pages
 are `wiki_studio_*` precisely so a run can tell from the name of the tool it is
-calling which body of text answered: a claim about Xsolla behaviour is
-grounded on Xsolla's corpus or it is not grounded, and your own notes do not
+calling which body of text answered: a claim about AccelByte behaviour is
+grounded on AccelByte's corpus or it is not grounded, and your own notes do not
 become evidence by being rewritten as a page
 ([grounding-rules.md](grounding-rules.md)). Nothing about the schema, the six
 memory tool names or the degradation rules changes with the split — only how

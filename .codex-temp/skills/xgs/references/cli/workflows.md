@@ -9,11 +9,11 @@ see-also:
 - '[ui-execution.md](ui-execution.md)'
 ---
 
-# XGS CLI Workflows
+# AGS CLI Workflows
 
-The XGS CLI includes a standalone `workflow` command for registered multi-step templates. Workflows are different from generated service commands: `ags describe workflow` does not describe them. Discover workflows with `ags workflow list` and concrete workflow input contracts with `ags workflow run <workflow-id> --help`.
+The AGS CLI includes a standalone `workflow` command for registered multi-step templates. Workflows are different from generated service commands: `ags describe workflow` does not describe them. Discover workflows with `ags workflow list` and concrete workflow input contracts with `ags workflow run <workflow-id> --help`.
 
-Use this reference when a user asks about XGS CLI workflow templates, competitive multiplayer setup, or the "competitive matchmaking" setup path.
+Use this reference when a user asks about AGS CLI workflow templates, competitive multiplayer setup, or the "competitive matchmaking" setup path.
 
 ## Current observed workflow
 
@@ -45,7 +45,7 @@ The concrete workflow declares its own flags. For `competitive-multiplayer`, the
 
 | Flag | Purpose |
 |---|---|
-| `--namespace` | Target XGS game namespace. Same value as the global namespace override. |
+| `--namespace` | Target AGS game namespace. Same value as the global namespace override. |
 | `--players-per-team` | Players on each team. With two teams, `4` creates a 4v4 setup. |
 | `--team-count` | Number of teams. Defaults to 2; higher values support FFA-like layouts. |
 | `--fleet-image-id` | AMS image UUID for the uploaded dedicated-server build. |
@@ -56,7 +56,7 @@ The concrete workflow declares its own flags. For `competitive-multiplayer`, the
 
 ## Input modes
 
-`--ui` is a **global** XGS CLI flag — confirmed in top-level `ags --help`'s Flags section, not something specific to `workflow run`. It's inherited by every standalone command and every `<service> <resource> <method>` combination, and doesn't appear in any individual command's own `--help` output (global flags aren't re-listed per-subcommand there).
+`--ui` is a **global** AGS CLI flag — confirmed in top-level `ags --help`'s Flags section, not something specific to `workflow run`. It's inherited by every standalone command and every `<service> <resource> <method>` combination, and doesn't appear in any individual command's own `--help` output (global flags aren't re-listed per-subcommand there).
 
 | Mode | Flag | Behavior |
 |---|---|---|
@@ -102,7 +102,7 @@ The named input(s) in this error are the authoritative "what's actually missing"
 
 Before proposing `ags workflow run competitive-multiplayer`, confirm:
 
-1. The XGS CLI is installed and authenticated.
+1. The AGS CLI is installed and authenticated.
 2. The target namespace comes from project runtime config or explicit user input.
 3. An AMS image already exists for the dedicated-server build, or the user knows they must upload one before running the workflow.
 4. The target AMS region and instance type are known from the user's AMS account.

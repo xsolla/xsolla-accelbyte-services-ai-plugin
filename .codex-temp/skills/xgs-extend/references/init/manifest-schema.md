@@ -11,7 +11,7 @@ see-also:
 
 # extend-project.yaml Schema (DESIGN PROPOSAL — not yet implemented)
 
-> **Status (2026-09-22):** No Xsolla tool currently reads or writes `extend-project.yaml`. `ags extend` operates on per-app inputs (Dockerfile + flags + env vars) — see `references/deploy/cli-commands.md`. Cloned templates (`extend-event-handler-go`, `extend-service-extension-go`, etc.) ship without any project-level manifest.
+> **Status (2026-09-22):** No AccelByte tool currently reads or writes `extend-project.yaml`. `ags extend` operates on per-app inputs (Dockerfile + flags + env vars) — see `references/deploy/cli-commands.md`. Cloned templates (`extend-event-handler-go`, `extend-service-extension-go`, etc.) ship without any project-level manifest.
 >
 > This file documents a forward-looking schema for *eventual* tooling consolidation. **Do not generate `extend-project.yaml` from any subskill today.** Subskills that mention reading or writing it have stale guidance — fall back to per-app discovery (locate `Makefile` + `Dockerfile` in the working dir or one level up).
 >
@@ -24,8 +24,8 @@ The proposed `extend-project.yaml` manifest would live at the project root and d
 ```yaml
 project:
   name: string         # Project name, kebab-case. Matches the project directory name.
-  namespace: string    # XGS namespace this project targets (e.g. my-studio-prod)
-  base_url: string     # XGS environment base URL (e.g. https://gamingservices.xsolla.com)
+  namespace: string    # AGS namespace this project targets (e.g. my-studio-prod)
+  base_url: string     # AGS environment base URL (e.g. https://gamingservices.xsolla.com)
 
 apps:
   - name: string       # App name, kebab-case. Matches its subdirectory name.
@@ -42,7 +42,7 @@ apps:
       nosql_db: boolean  # true = this app needs Extend NoSQL Database. Closed alpha as of 2026-04.
 
     permissions:
-      - string           # XGS permission strings required by this app. User fills in after scaffolding.
+      - string           # AGS permission strings required by this app. User fills in after scaffolding.
                          # Example: "ADMIN:NAMESPACE:{namespace}:USER:*:STATITEM [READ]"
 
     env:

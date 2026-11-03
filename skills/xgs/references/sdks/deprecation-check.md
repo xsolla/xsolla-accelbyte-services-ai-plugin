@@ -20,7 +20,7 @@ see-also:
 
 # SDKs — Checking a method before you call it
 
-Applies to every XGS SDK family: the Game Engine SDKs, the TypeScript Web SDK,
+Applies to every AGS SDK family: the Game Engine SDKs, the TypeScript Web SDK,
 and the Extend SDKs.
 
 ## Why a signature is not enough
@@ -29,11 +29,11 @@ Picking a method by searching the SDK's type surface — a `.d.ts` file, a C++
 header, a package's public class list — finds you a name and a signature. It
 does not tell you whether that method is still the one to use.
 
-Across the XGS SDKs, deprecation is carried in **documentation attached to the
+Across the AGS SDKs, deprecation is carried in **documentation attached to the
 declaration**, and in most of them it is not something a compiler enforces. A
 deprecated call therefore typechecks, builds clean, and raises no editor
 warning. The failure surfaces later — against a live namespace, or when the
-operation is removed in a subsequent XGS release. So:
+operation is removed in a subsequent AGS release. So:
 
 - A clean build is **not** evidence that a method is current.
 - A search over signatures can match a declaration whose own documentation says
@@ -128,14 +128,14 @@ method name.
 
 ## Where the answer comes from
 
-Use what Xsolla publishes. Do not rely on a remembered list of deprecated
+Use what AccelByte publishes. Do not rely on a remembered list of deprecated
 methods, and do not build one.
 
-- **Server, Extend, and admin operations** — the Xsolla Extend SDK MCP
+- **Server, Extend, and admin operations** — the AccelByte Extend SDK MCP
   server, which searches and describes SDK symbols across the Extend SDK
   languages. A deprecated symbol states that the endpoint is being deprecated,
   names the substitute, and returns a source link.
-- **Client SDK calls (Unreal, Unity)** — the XGS release notes. Each release
+- **Client SDK calls (Unreal, Unity)** — the AGS release notes. Each release
   publishes a "Deprecated and removed features" section naming the affected
   engine-SDK interface and the version it is removed in. That per-version page
   is the citation.
@@ -147,6 +147,6 @@ methods, and do not build one.
 ## Auditing code that already exists
 
 This reference is for choosing a method before the call is written. To sweep a
-repository that already calls XGS — deprecated APIs among incomplete
+repository that already calls AGS — deprecated APIs among incomplete
 integrations, token handling, and error paths — run `/teammate`, which reports
 findings against these same sources.

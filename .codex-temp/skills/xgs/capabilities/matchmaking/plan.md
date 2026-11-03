@@ -12,13 +12,13 @@ see-also:
 - '[integrate.md](integrate.md)'
 ---
 
-# XGS Matchmaking - Full Integration Planner
+# AGS Matchmaking - Full Integration Planner
 
-Create an end-to-end matchmaking integration plan for a concrete game-facing feature request, such as "add casual matchmaking to the game", "add ranked 2v2 to the game", or "make a solo-testable 4-player queue in Unreal". This subskill plans XGS-side configuration, game-code integration, and the user-visible flow through match-found, session join, and travel/connect behavior. It does not execute the plan.
+Create an end-to-end matchmaking integration plan for a concrete game-facing feature request, such as "add casual matchmaking to the game", "add ranked 2v2 to the game", or "make a solo-testable 4-player queue in Unreal". This subskill plans AGS-side configuration, game-code integration, and the user-visible flow through match-found, session join, and travel/connect behavior. It does not execute the plan.
 
 This subskill overrides the agent's normal implementation autonomy. Even if the user's wording says "add", "implement", "build", or "wire", the first `/xgs matchmaking` invocation must stop at a plan draft and approval question. Actual file edits and builds happen only in `/xgs matchmaking integrate` after an approved plan exists.
 
-Use this when the user already chose **XGS + game integration** or clearly asks to add/wire matchmaking to the game. Do not use this for XGS config-only requests unless the user chooses the XGS + game integration scope. Do not add a separate feature subskill; "feature" is the workflow this plan describes, and execution belongs to `integrate`.
+Use this when the user already chose **AGS + game integration** or clearly asks to add/wire matchmaking to the game. Do not use this for AGS config-only requests unless the user chooses the AGS + game integration scope. Do not add a separate feature subskill; "feature" is the workflow this plan describes, and execution belongs to `integrate`.
 
 ## Behavior Constraints
 
@@ -26,7 +26,7 @@ Use this when the user already chose **XGS + game integration** or clearly asks 
 
 - Read `references/overview.md` before writing the plan. Ruleset schema, pool fields, ticket lifecycle, SDK integration surface, and region/backfill behavior are grounded there.
 - Read `../../workflows/online-game-flow.md` before planning any player-facing matchmaking, session join, or DS/P2P travel flow.
-- A complete matchmaking feature includes XGS configuration, game code, and the post-match session handoff unless the user explicitly asks for config-only work.
+- A complete matchmaking feature includes AGS configuration, game code, and the post-match session handoff unless the user explicitly asks for config-only work.
 - Do not treat ruleset/pool creation as "done" if no game code submits tickets, handles cancellation, receives match-found notification, joins the created session, and reports join/travel/connect success or failure to the player.
 - Do not treat backend matchmaking/session/AMS evidence as completion unless the plan also identifies the player-facing trigger and the game-flow evidence required to verify it.
 - Matchmaking produces a session outcome. Before drafting the implementation plan, identify the intended session type: **None**, **DS**, or **P2P**. If the user did not specify it, ask and stop.
@@ -35,13 +35,13 @@ Use this when the user already chose **XGS + game integration** or clearly asks 
 - If DS matchmaking targets a local DS, the plan must include a section named **AMS local DS debug checklist**. This is the handoff contract for `/xgs ams debug`; do not leave the AMS side as a generic "run debug" note. The checklist must specify:
   - Local server identity: AMSSim `config.json` `ServerName`, client `server_name`, Unreal `SETTING_GAMESESSION_SERVERNAME` when Unreal is used, and any project-specific DS server-name launch arg if the project reads one.
   - Claim routing: session template name, preferred/client-version/fallback claim keys, local `ClaimKeys`, and the expected exact match between template/fleet/local-server keys.
-  - Launch commands and DS launch args: `amssim run --configPath <path-to-config.json>` for XGS-backed local registration or `amssim run` for watchdog-only testing; the DS command shape with `-dsid`, `-watchdog_url`, `-port`, and any project-specific server-name arg; and a note that the `ds_<uuid>` value must come from the current `amssim info` output.
+  - Launch commands and DS launch args: `amssim run --configPath <path-to-config.json>` for AGS-backed local registration or `amssim run` for watchdog-only testing; the DS command shape with `-dsid`, `-watchdog_url`, `-port`, and any project-specific server-name arg; and a note that the `ds_<uuid>` value must come from the current `amssim info` output.
   - Evidence expectations: AMSSim session id/log path, timestamps or log lines for DS connected, ready received, heartbeat after ready, and a post-ready claim attempt or equivalent Admin Portal/session evidence for claimability.
   - Reporting state: `configured but unverified` or `claim verified`.
 - If the session type is **P2P** or **None**, no AMS dependency is required unless the project has an existing AMS/session requirement.
 - Ask whether the user wants UI for the current active session, showing at least session ID and members. If yes, inspect the game code deeper for session/member UI entry points and ask the user to confirm the plan before writing it.
-- For game projects, namespace comes from project runtime config, not memory or CLI defaults. Unreal: `Config/DefaultEngine.ini`. Unity: Xsolla Gaming Services SDK config asset/json. Web/custom: `.env` or app config.
-- Before proposing XGS backend create/update work, inspect current backend state through the live path selected by the shared `xsolla` policy. Prefer XGS API MCP for overlapping remote inspection; use `/xgs observe` or a standalone `/xgs-cli` skill when MCP is unavailable or lacks the required capability. Do not invent API or CLI commands from memory.
+- For game projects, namespace comes from project runtime config, not memory or CLI defaults. Unreal: `Config/DefaultEngine.ini`. Unity: AccelByte SDK config asset/json. Web/custom: `.env` or app config.
+- Before proposing AGS backend create/update work, inspect current backend state through the live path selected by the shared `xsolla` policy. Prefer AGS API MCP for overlapping remote inspection; use `/xgs observe` or a standalone `/ags-cli` skill when MCP is unavailable or lacks the required capability. Do not invent API or CLI commands from memory.
 - Backend inspection is read-only in this subskill. Check whether the requested ruleset, match pool, session template, or related matchmaking configuration already exists before planning new creation work. Stop on authentication, authorization, consent, or confirmation failures for the selected path. If neither path has the required capability or namespace context is missing, record that gap and route to `/xgs install-mcp`, `/xgs install-cli`, `/xgs observe`, or `/xgs connect-portal` instead of guessing.
 - If the request needs post-match session template or AMS work, include it as a dependency/risk and point to `/xgs` or `/xgs ams`; do not pretend native matchmaking alone provisions fleets.
 - The plan must include a "full integration flow" from player action to active session:
@@ -60,12 +60,12 @@ Use this when the user already chose **XGS + game integration** or clearly asks 
 
 <tool_usage_rules>
 
-- Use `Read` and `Glob` to inspect project shape, existing XGS config, existing menu/session/lobby/matchmaking code, and existing docs/config payloads.
+- Use `Read` and `Glob` to inspect project shape, existing AGS config, existing menu/session/lobby/matchmaking code, and existing docs/config payloads.
 - Use `Write` only to save the approved plan under `docs/xgs/matchmaking/`.
-- Use XGS API MCP only for read-only remote backend inspection when it is the selected path.
-- Use `Bash` only for read-only project inspection commands and read-only XGS CLI checks routed through `/xgs observe` or `/xgs-cli` when CLI is the selected path. Do not call XGS CLI mutations from this subskill.
-- Do not edit game source code, XGS JSON config, Blueprints, project settings, build files, or generated files. Do not use `Edit`, `apply_patch`, shell redirection, code generators, or scripts that write project files.
-- Do not run builds, tests, formatters, Unreal header generation, SDK code generation, or XGS CLI mutations from this subskill. Verification commands that compile or mutate state belong to `integrate`.
+- Use AGS API MCP only for read-only remote backend inspection when it is the selected path.
+- Use `Bash` only for read-only project inspection commands and read-only AGS CLI checks routed through `/xgs observe` or `/ags-cli` when CLI is the selected path. Do not call AGS CLI mutations from this subskill.
+- Do not edit game source code, AGS JSON config, Blueprints, project settings, build files, or generated files. Do not use `Edit`, `apply_patch`, shell redirection, code generators, or scripts that write project files.
+- Do not run builds, tests, formatters, Unreal header generation, SDK code generation, or AGS CLI mutations from this subskill. Verification commands that compile or mutate state belong to `integrate`.
 - Do not implement "just the entry point", "a small C++ surface", "a quick config file", or any other partial slice during planning. Code execution belongs to `integrate`.
 - Do not read other subskills except `ruleset.md`, `pool.md`, and `integrate.md` when needed to shape the plan.
 
@@ -80,8 +80,8 @@ Produce:
    - Goal and non-goals
    - Confirmed session outcome: `None`, `DS`, or `P2P`
    - Active-session UI decision: yes/no, and if yes, the planned session ID/member display entry point
-   - XGS backend inspection: which live path verified the state, what already exists, what is missing, and any capability/auth/context blocker
-   - XGS backend/config work: ruleset, pool, session template dependency, region/backfill assumptions
+   - AGS backend inspection: which live path verified the state, what already exists, what is missing, and any capability/auth/context blocker
+   - AGS backend/config work: ruleset, pool, session template dependency, region/backfill assumptions
    - Full integration flow: player action, QoS/attributes, ticket lifecycle, match-found notification, session join, travel/connect behavior, active-session display if in scope
    - Game-flow completion target: expected final status using `Smoke-verified`, `Game-flow integrated`, or `Complete`, plus the service evidence and game-flow evidence required
    - Session work: session template, join/travel/connect behavior, member visibility, and `/xgs ams` dependency for DS
@@ -97,7 +97,7 @@ Produce:
 6. End with:
 
 ```text
-XGS matchmaking plan written.
+AGS matchmaking plan written.
 
   Plan:       docs/xgs/matchmaking/<yyyy-mm-dd>-<slug>-plan.md
   Feature:    <feature>
@@ -113,7 +113,7 @@ Planning is complete when:
 - The current backend state has been checked through the selected live path, or a capability/auth/context blocker is explicitly recorded with the required prerequisite skill.
 - Session type has been confirmed as `None`, `DS`, or `P2P`.
 - Active-session UI scope has been confirmed as yes or no.
-- The plan covers XGS config, session outcome, game-code integration, and match-found-to-session-join/travel behavior.
+- The plan covers AGS config, session outcome, game-code integration, and match-found-to-session-join/travel behavior.
 - DS plans include a required `/xgs ams` workstream or explicit prerequisite.
 - Local DS plans include an **AMS local DS debug checklist** with the exact identifiers, launch args, and evidence expectations needed by `/xgs ams debug`.
 - The user approves the plan.
@@ -145,17 +145,17 @@ Read `references/overview.md`. Inspect project files enough to identify:
 
 - Engine/runtime: Unreal, Unity, or unknown.
 - Project runtime config and namespace.
-- XGS SDK/plugin presence.
+- AGS SDK/plugin presence.
 - Existing UI/menu/session/lobby/matchmaking files.
-- Existing XGS config payloads under `Config/XGS/`, `docs/xgs/matchmaking/`, a legacy matchmaking plan directory, or similar.
+- Existing AGS config payloads under `Config/AGS/`, `docs/xgs/matchmaking/`, a legacy matchmaking plan directory, or similar.
 
 ### Step 2 - Inspect backend state through the selected live tool
 
 Before drafting backend work, inspect the namespace resolved from project runtime config through the live path selected by the shared `xsolla` policy:
 
-- Prefer XGS API MCP for overlapping remote inspection. Use `/xgs observe` in this bundle, or a dedicated `/xgs-cli` skill, when MCP is unavailable or lacks the required capability.
+- Prefer AGS API MCP for overlapping remote inspection. Use `/xgs observe` in this bundle, or a dedicated `/ags-cli` skill, when MCP is unavailable or lacks the required capability.
 - Verify availability, auth, and context on the selected path first. Stop on authentication, authorization, consent, or confirmation failures instead of switching tools. If neither path has the capability or namespace context cannot be determined, record the prerequisite route: `/xgs install-mcp`, `/xgs install-cli`, `/xgs observe`, or `/xgs connect-portal`.
-- Use MCP `search-apis` / `describe-apis`, or the XGS CLI skill/reference and `ags describe`, to discover exact read-only operations. Do not fabricate commands from memory.
+- Use MCP `search-apis` / `describe-apis`, or the AGS CLI skill/reference and `ags describe`, to discover exact read-only operations. Do not fabricate commands from memory.
 - Check whether the requested matchmaking ruleset, match pool, session template, and related config already exist before proposing creation or updates.
 - Summarize the result in the plan as "exists", "missing", or "blocked" for each backend item.
 
@@ -198,9 +198,9 @@ If the user gave enough feature detail, draft the plan. If not, use `empty_resul
 
 ### Step 6 - Draft the multi-step plan
 
-The plan must include both XGS and game sides. For large scopes, produce a multi-step plan grouped into workstreams instead of a single flat plan:
+The plan must include both AGS and game sides. For large scopes, produce a multi-step plan grouped into workstreams instead of a single flat plan:
 
-- XGS-side: read-only backend inspection result, ruleset, pool, session template, AMS/DS dependency if relevant, region/backfill choices.
+- AGS-side: read-only backend inspection result, ruleset, pool, session template, AMS/DS dependency if relevant, region/backfill choices.
 - Full integration flow: player action, QoS/attributes, ticket submission, cancellation, match-found notification, session join, travel/connect, and success/failure UI.
 - Session outcome: `None`, `DS`, or `P2P`, including join/travel/connect/member visibility behavior.
 - AMS-side: only when session type is `DS`; route this workstream to `/xgs ams`.

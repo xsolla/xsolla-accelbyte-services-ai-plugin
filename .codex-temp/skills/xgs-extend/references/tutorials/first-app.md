@@ -12,11 +12,11 @@ see-also:
 
 # Your First Extend App
 
-A narrated end-to-end walkthrough. Builds a Service Extension in Go (the lowest-friction pattern for a first-timer — it stands up locally without registering against XGS). Ends when you've got a local REST endpoint you can `curl`.
+A narrated end-to-end walkthrough. Builds a Service Extension in Go (the lowest-friction pattern for a first-timer — it stands up locally without registering against AGS). Ends when you've got a local REST endpoint you can `curl`.
 
 **Prerequisites:**
 
-- An XGS environment you have access to (for credentials; you can finish the local portion without hitting production).
+- An AGS environment you have access to (for credentials; you can finish the local portion without hitting production).
 - Go 1.24 or newer (`go version`).
 - Docker (for later — not needed for the local-run portion).
 - Git.
@@ -29,9 +29,9 @@ A narrated end-to-end walkthrough. Builds a Service Extension in Go (the lowest-
 
 The three patterns differ in how they're invoked:
 
-- **Override** — XGS calls you synchronously. To see it working, XGS has to reach your local machine (ngrok or deployed).
-- **Event Handler** — XGS delivers events via Kafka Connect. To see it working, XGS must fire an event and your subscription must be registered.
-- **Service Extension** — a standalone REST+gRPC service. You call it yourself. No XGS round-trip needed to verify it runs.
+- **Override** — AGS calls you synchronously. To see it working, AGS has to reach your local machine (ngrok or deployed).
+- **Event Handler** — AGS delivers events via Kafka Connect. To see it working, AGS must fire an event and your subscription must be registered.
+- **Service Extension** — a standalone REST+gRPC service. You call it yourself. No AGS round-trip needed to verify it runs.
 
 First app should be the one where "did my code run?" is answered by `curl`. That's Service Extension.
 
@@ -91,9 +91,9 @@ AB_CLIENT_ID=
 AB_CLIENT_SECRET=
 ```
 
-For this tutorial, leave them blank or put placeholders — you're not calling XGS from the handler yet. The app will start; anything that tries to call XGS will fail with a credential error, and that's fine for now.
+For this tutorial, leave them blank or put placeholders — you're not calling AGS from the handler yet. The app will start; anything that tries to call AGS will fail with a credential error, and that's fine for now.
 
-If you *do* have credentials from your XGS environment, fill them in — later steps of the tutorial will use them.
+If you *do* have credentials from your AGS environment, fill them in — later steps of the tutorial will use them.
 
 ---
 
@@ -157,7 +157,7 @@ If you get connection refused: the server isn't running — check the other term
 
 If you get 404: the endpoint name doesn't match the template's example. Read the proto or the template's README for the actual path.
 
-If you get a 500: an internal error inside the handler. Look at the server's logs in the other terminal. If it's a credential error, skip to Step 9 to add credentials, or change the example handler to not call XGS.
+If you get a 500: an internal error inside the handler. Look at the server's logs in the other terminal. If it's a credential error, skip to Step 9 to add credentials, or change the example handler to not call AGS.
 
 ---
 
@@ -181,9 +181,9 @@ Congratulations — you've shipped a handler change. (Shipped in the "it runs lo
 
 ---
 
-## Step 9 — (Optional) Call XGS from the handler
+## Step 9 — (Optional) Call AGS from the handler
 
-If your `.env` has real credentials, you can use the XGS SDK inside the handler to call XGS APIs. The template will have an example import of the SDK — look for `accelbyte-go-sdk`. Skip this step if you don't have credentials yet.
+If your `.env` has real credentials, you can use the AGS SDK inside the handler to call AGS APIs. The template will have an example import of the SDK — look for `accelbyte-go-sdk`. Skip this step if you don't have credentials yet.
 
 The minimum to make a call:
 
@@ -193,7 +193,7 @@ import "github.com/AccelByte/accelbyte-go-sdk/services-api/pkg/factory"
 // inside your handler...
 config := factory.NewConfigRepository()
 // ... create an SDK client with config ...
-// ... call the XGS API you want ...
+// ... call the AGS API you want ...
 ```
 
 Exact signatures live in the SDK README. If the SDK call fails with `401 unauthorized`, your credentials or the IAM client's permissions are wrong. See `references/faq.md#credentials-and-permissions`.
@@ -208,7 +208,7 @@ You've got a locally-running Service Extension. In order of what most developers
 2. **Add persistence.** If you need a database, the wizard's `nosql-go` patch sets up MongoDB for local (via docker-compose) + DocumentDB for production. Re-run `/xgs-extend wizard` on this repo or apply the patch manually.
 3. **Write tests.** Use `/xgs-extend test` for unit tests, `/xgs-extend test integration` for end-to-end against a real dev namespace.
 4. **Install the CLI.** `/xgs-extend install-cli` so you can `image-upload` and `deploy`.
-5. **Deploy.** `/xgs-extend deploy` — this requires credentials and a target namespace. It's the first step that actually touches XGS infrastructure.
+5. **Deploy.** `/xgs-extend deploy` — this requires credentials and a target namespace. It's the first step that actually touches AGS infrastructure.
 6. **Wire CI.** `/xgs-extend ci` — generate a GitHub Actions or GitLab pipeline so you don't deploy from your laptop.
 
 For anything confusing along the way, `/xgs-extend ask` for concept questions and `/xgs-extend doctor` when something's off but you can't name what.
@@ -221,4 +221,4 @@ For anything confusing along the way, `/xgs-extend ask` for concept questions an
 - **Ports 6565 / 8000 / 8080 already in use** — some other server is running locally. Find it (`lsof -iTCP:6565 -sTCP:LISTEN`) and kill it, or set alternate ports if the template supports it.
 - **"Reading env: file not found"** — you didn't create `.env` from `.env.template`. See Step 3.
 - **Everything seems fine but no endpoints respond** — you're curling the wrong port. Service Extension REST lives on `8000` (under the base path); `6565` is raw gRPC and `8080` is the Prometheus metrics endpoint, neither of which serves your REST routes.
-- **Template is a different pattern than you wanted** — the template you cloned is the pattern you get. For Override, `extend-override-go`; for Event Handler, `extend-event-handler-go`. Service Extension is the recommended starter because it doesn't need XGS round-tripping to verify.
+- **Template is a different pattern than you wanted** — the template you cloned is the pattern you get. For Override, `extend-override-go`; for Event Handler, `extend-event-handler-go`. Service Extension is the recommended starter because it doesn't need AGS round-tripping to verify.

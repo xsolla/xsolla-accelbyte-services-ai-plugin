@@ -3,7 +3,7 @@ name: xgs-handoff
 description: Decide whether `/xgs` is the right skill, or whether the user should
   be in a nested capability (`/xgs ams`, `/xgs matchmaking`), adjacent skill (`/xgs-extend`,
   `/adt`), or talking to Xsolla sales. Use when the user asks 'should I add Extend
-  / AMS / ADT / Access?' or 'is XGS even right for this?'
+  / AMS / ADT / Access?' or 'is AGS even right for this?'
 allowed-tools: Read Glob
 model: sonnet
 last-verified: 2026-05-09
@@ -17,7 +17,7 @@ see-also:
 - '[access.md](../references/ecosystem/access.md)'
 ---
 
-# XGS Handoff Advisor
+# AGS Handoff Advisor
 
 Read-only routing decisions: should this conversation continue in `/xgs`, move to a nested capability (`/xgs ams`, `/xgs matchmaking`), move to an adjacent skill (`/xgs-extend`, `/adt`), or go to Xsolla sales / docs? Cuts wasted iteration when the user is in the wrong skill for what they actually need.
 
@@ -33,7 +33,7 @@ Customer citations follow `docs/internal/accelbyte-customer-roster.md` rules —
 
 <tool_usage_rules>
 
-- Read `references/overview.md` once per response. It carries the XGS / peer-skill / sibling-product picture.
+- Read `references/overview.md` once per response. It carries the AGS / peer-skill / sibling-product picture.
 - Read the relevant `references/ecosystem/<name>.md` based on which peer skill / product the user is asking about:
   - Extend questions → `references/ecosystem/extend.md`
   - AMS questions → `references/ecosystem/ams.md`
@@ -54,7 +54,7 @@ Match the answer shape to the question shape:
 | "Should I add AMS?" / "Do I need AMS?" | Same pattern. |
 | "Should I add ADT?" | Same pattern. |
 | "Should I move to private cloud?" | Same pattern, plus a note about contacting sales. |
-| "Is XGS even right for this?" | Honest yes / no / depends, with the alternative if "no". |
+| "Is AGS even right for this?" | Honest yes / no / depends, with the alternative if "no". |
 | "Which skill should I be in for X?" | One-sentence answer pointing at the right skill. |
 
 Recommendation template:
@@ -69,7 +69,7 @@ Next step: invoke `/<peer-skill>` (or contact Xsolla sales for tier
 upgrades).
 ```
 
-Don't pad. Don't restate the XGS pitch. Don't volunteer recommendations the user didn't ask about.
+Don't pad. Don't restate the AGS pitch. Don't volunteer recommendations the user didn't ask about.
 
 </output_contract>
 
@@ -78,7 +78,7 @@ Don't pad. Don't restate the XGS pitch. Don't volunteer recommendations the user
 The response is complete when:
 
 - The recommendation is concrete (yes / no / depends, with what to do next).
-- The reasoning ties to the user's stated signals or game shape, not to generic XGS marketing.
+- The reasoning ties to the user's stated signals or game shape, not to generic AGS marketing.
 - The routing destination is named (which peer skill, or sales, or docs).
 - If signals are missing, you asked one clarifying question before recommending.
 
@@ -105,7 +105,7 @@ Don't fabricate signals to justify a recommendation.
    | Dedicated game servers, fleet, warmed pools, server hosting | AMS |
    | Matchmaking rule design, MMR tuning, ticket lifecycle, debugging match formation | Matchmaking |
    | Build distribution, crash reporting, playtest tooling, BlackBox | ADT |
-   | Standalone identity / login, only need IAM, not ready for full XGS | Access |
+   | Standalone identity / login, only need IAM, not ready for full AGS | Access |
 
 3. **Read the relevant `references/ecosystem/<name>.md`.** It contains the upsell-signal table and the "when not to add" guidance.
 4. **Compare the user's signals against the table.** Be honest — sometimes the answer is "no, not yet" or "no, not the right tool".
@@ -126,7 +126,7 @@ AMS?
 Three signals from the ecosystem reference: running own fleet, ops
 burden complaints, cold-start latency at expansion. AMS's warmed pools
 directly address the latency; the watchdog removes the fleet-ops
-overhead; native XGS matchmaking integration eliminates the XGS↔fleet
+overhead; native AGS matchmaking integration eliminates the AGS↔fleet
 glue you'd otherwise be writing.
 
 Next step: invoke `/xgs ams` for fleet config, sizing, and rollout.
@@ -136,14 +136,14 @@ For pricing and contract scope, Xsolla sales / your Delivery Manager.
 ### Soft yes (some signals)
 
 ```
-User: We've been writing webhooks to push XGS events into Snowflake.
+User: We've been writing webhooks to push AGS events into Snowflake.
 Is Extend worth looking at?
 
 **Recommendation:** Add Extend — likely yes
 
-The "writing our own webhooks to glue XGS to other systems" pattern is a
+The "writing our own webhooks to glue AGS to other systems" pattern is a
 classic Extend Event Handler signal. Running those webhooks inside
-Xsolla infra (vs. your own Lambdas) gives you isolation from XGS
+AccelByte infra (vs. your own Lambdas) gives you isolation from AGS
 upgrades and removes the ops burden of maintaining the glue.
 
 Next step: invoke `/xgs-extend ask` to confirm Event Handler is the
@@ -158,7 +158,7 @@ Extend Service Extension?
 
 **Recommendation:** Don't reach for Extend — no
 
-XGS's native Store / Entitlements module supports custom currencies
+AGS's native Store / Entitlements module supports custom currencies
 out of the box. Configure it in the Admin Portal; no Extend needed.
 If you hit a specific limitation later (e.g. dynamic pricing rules
 that the native model can't express), that's the time to revisit
@@ -200,7 +200,7 @@ Next step: invoke `/xgs matchmaking` and bring your current rule set.
 
 ## Error handling
 
-- **User insists they need a peer skill but the signals don't support it** — say so honestly. "Adding Extend now would mean operating a custom service for a problem XGS already covers. Recommend revisiting once X actually breaks."
-- **User asks about pricing or tier upgrades** — point at `https://gamingservices.xsolla.com/pricing` and Xsolla sales / Delivery Manager. Don't quote in-repo numbers as authoritative.
-- **User asks "should I migrate from XGS to <competitor>?"** — out of scope for this skill. Frame as trade-offs and point at Xsolla support / sales for the conversation.
+- **User insists they need a peer skill but the signals don't support it** — say so honestly. "Adding Extend now would mean operating a custom service for a problem AGS already covers. Recommend revisiting once X actually breaks."
+- **User asks about pricing or tier upgrades** — point at `https://accelbyte.io/pricing` and Xsolla sales / Delivery Manager. Don't quote in-repo numbers as authoritative.
+- **User asks "should I migrate from AGS to <competitor>?"** — out of scope for this skill. Frame as trade-offs and point at Xsolla support / sales for the conversation.
 - **Router handed off with no question** — ask "What's the decision you're trying to make?" before reading any references.

@@ -15,7 +15,7 @@ see-also:
 
 Single source of truth for one failure mode: an MCP client cached an IAM client ID created through Dynamic Client Registration (DCR), and that IAM client no longer exists on the authorization server. Routed from the `install-mcp` subskills (setup-time auth check and recovery) and `doctor` subskills (symptom-to-cause diagnosis) of both the `xgs` and `xgs-extend` skills.
 
-Applies to Xsolla MCP servers: the **XGS API MCP server** (`xgs-api`) and the **Extend SDK MCP server**. Do not generalize these steps to other OAuth failures — reach the recovery action only after the evidence below points at a stale registration, not any time sign-in fails.
+Applies to AccelByte MCP servers: the **AGS API MCP server** (`xgs-api`) and the **Extend SDK MCP server**. Do not generalize these steps to other OAuth failures — reach the recovery action only after the evidence below points at a stale registration, not any time sign-in fails.
 
 ## What happens
 
@@ -55,11 +55,11 @@ State this before recommending any clear/logout action, so the user knows what t
 
 ## Recovery by client
 
-Clear the cached authentication for the affected Xsolla MCP server, then sign in again:
+Clear the cached authentication for the affected AccelByte MCP server, then sign in again:
 
 - **Claude Code:** run `/mcp`, select the affected server (`xgs-api` or the configured Extend SDK MCP server), and choose **Clear authentication**. Then reconnect (via `/mcp` or by restarting the IDE) to trigger a new sign-in and a fresh DCR registration.
-- **Codex:** run `codex mcp logout <server-name>`, then `codex mcp login <server-name>`. For the XGS API MCP's standard name, that is `codex mcp logout xgs-api`, then `codex mcp login xgs-api`.
-- **`mcp-remote` clients:** the cached registration lives under `~/.mcp-auth/`. See the XGS API MCP `README.md` troubleshooting FAQ for clearing it — note that clearing that cache signs you out of **every** `mcp-remote` server, not just this one.
+- **Codex:** run `codex mcp logout <server-name>`, then `codex mcp login <server-name>`. For the AGS API MCP's standard name, that is `codex mcp logout xgs-api`, then `codex mcp login xgs-api`.
+- **`mcp-remote` clients:** the cached registration lives under `~/.mcp-auth/`. See the AGS API MCP `README.md` troubleshooting FAQ for clearing it — note that clearing that cache signs you out of **every** `mcp-remote` server, not just this one.
 
 Do **not** tell the user to reinstall or remove the MCP server, and do **not** wipe all MCP credentials globally unless the client offers no way to clear a single server on its own.
 
@@ -71,4 +71,4 @@ If it still fails, check *which* client ID is now in use before concluding. If t
 
 ## Reference
 
-The XGS API MCP server documents the same recovery in its troubleshooting FAQ, which stays the source of truth for server-side behavior: [Authentication fails with "Invalid Request", "invalid client ID", or "client ID not found"](https://github.com/AccelByte/ags-api-mcp-server#authentication-fails-with-invalid-request-invalid-client-id-or-client-id-not-found).
+The AGS API MCP server documents the same recovery in its troubleshooting FAQ, which stays the source of truth for server-side behavior: [Authentication fails with "Invalid Request", "invalid client ID", or "client ID not found"](https://github.com/AccelByte/ags-api-mcp-server#authentication-fails-with-invalid-request-invalid-client-id-or-client-id-not-found).

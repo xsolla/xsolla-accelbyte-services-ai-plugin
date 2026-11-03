@@ -42,7 +42,7 @@ developer, and when. The last two only orient.
 | `FReport::LogDeprecated` in the `.cpp` | a `UE_LOG(…, Warning, …)` in the implementation | **Unreal**: that the developer's log says it at **run time**, even where the header is silent |
 | `Deprecated*` `UFUNCTION`/`UPROPERTY` meta | Unreal Header Tool metadata | **Unreal**: that a **Blueprint** caller gets a build warning; a C++ caller gets nothing |
 | `CHANGELOG.md` | the release's own prose summary | orientation only |
-| XGS release notes | the announcement, with a removal version | orientation, and the migration route |
+| AGS release notes | the announcement, with a removal version | orientation, and the migration route |
 
 **Whether it still builds is settled by presence, and by nothing else.** An
 annotation never makes a call site stop compiling; it decides which of the
@@ -56,11 +56,11 @@ Three cases, each of which defeats a different shortcut. All three were measured
 on the Unity SDK; the two Unreal sections after them say what changes when there
 are several markers and the compiler-read one is rare.
 
-**The marker is gone by the time the removal is.** The XGS 3.78.0 release notes
+**The marker is gone by the time the removal is.** The AGS 3.78.0 release notes
 say it plainly:
 
 > Deprecated the Api.TurnManager.GetClosestTurnServer interface, which will be
-> removed in XGS version 3.81
+> removed in AGS version 3.81
 
 In the SDK the marker is present from 17.0.0 through 17.4.0, and at no tag
 outside that range. At 16.25.4 — the tag immediately before 17.0.0 — the method
@@ -165,7 +165,7 @@ backwards. Look for the attribute. Do not assume its absence.
 
 The prose markers come in at least five spellings. One header at 28.9.0 carries
 four of them by itself — `@deprecated`, `[DEPRECATED]`, `DEPRECATED:`, and a
-bracketed form carrying an XGS calendar version, the last at
+bracketed form carrying an AGS calendar version, the last at
 [`AccelByteUserApi.h:1352`](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin/blob/28.9.0/Source/AccelByteUe4Sdk/Public/Api/AccelByteUserApi.h#L1352),
 whose `@brief` opens "[DEPRECATED - Will be removed in 2026.5]". A fifth is a
 trailing `// DEPRECATED` on the declaration line. None of those is the attribute:
@@ -287,7 +287,7 @@ nested `AccelByteUe4Sdk.uplugin`), at any depth under the wrapper. Then:
 Name the wrapper in the output — which package embeds the SDK and where — so a
 reader can see why the manifest held no SDK entry.
 
-**Current, on Unreal, is not a ref at all.** Xsolla's
+**Current, on Unreal, is not a ref at all.** AccelByte's
 [install instructions](https://docs.gamingservices.xsolla.com/gaming-services/services/getting-started/unreal-sdk/)
 have you download a release, extract it, and copy the folder into
 `[YourProject]/Plugins/`; the `.uproject` then names the module and nothing else
@@ -370,7 +370,7 @@ Two limits on that:
   similar name — a near-match is how a rename and a redesign get confused.
 - **A deadline in a message is in whatever scheme its author chose**, and some
   of those schemes name no version at all. At one tag the removal deadlines
-  include an XGS calendar version, a bare service name with no version attached,
+  include an AGS calendar version, a bare service name with no version attached,
   and
   [`ISwitchImp.cs`](https://github.com/AccelByte/accelbyte-unity-sdk/blob/17.16.1/Runtime/ThirdParties/Nintendo%20Switch/ISwitchImp.cs#L12),
   which says "This interface will be removed on August release." — a month with
@@ -383,7 +383,7 @@ attribute carries a message exactly as `[Obsolete]` does — and a third one is
 sharper. A doc comment is unstructured prose, so there is no field to read and no
 guarantee a replacement is named at all: some entries name one, some say only
 that the method "will be removed in the future". And the deadlines that do carry
-a number are usually in XGS's calendar scheme, not the SDK's — `GetInputValidations`
+a number are usually in AGS's calendar scheme, not the SDK's — `GetInputValidations`
 says "removed in version 2026.5" in both its comment and its attribute, while the
 SDK's own tags at that time are `28.x`. Those two number lines never meet, so
 reading the deadline as a statement about an SDK tag produces a comparison

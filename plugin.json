@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "xsolla-ai-plugins",
-  "version": "0.10.3",
-  "description": "AI coding agents, skills, and MCP servers for Xsolla Gaming Services.",
+  "version": "0.10.5",
+  "description": "AI coding agents, skills, and MCP servers for AccelByte Gaming Services (AGS) on Xsolla.",
   "author": {
     "name": "Xsolla",
     "url": "https://gamingservices.xsolla.com"

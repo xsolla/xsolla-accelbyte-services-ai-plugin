@@ -1,40 +1,42 @@
 # xsolla-ai-plugins
 
-![version](https://img.shields.io/badge/version-0.10.3-blue)
+![version](https://img.shields.io/badge/version-0.10.5-blue)
 
-AI coding agents, skills, and MCP servers for Xsolla Gaming Services.
+AI coding agents, skills, and MCP servers for AccelByte Gaming Services (AGS) on Xsolla.
 
 ## How it works
 
-Once installed, skills activate automatically when your AI assistant recognizes a relevant Xsolla Gaming Services question — no special commands needed. You can also invoke any skill directly using its slash command.
+Once installed, skills activate automatically when your AI assistant recognizes a relevant AccelByte Gaming Services (AGS) question — no special commands needed. You can also invoke any skill directly using its slash command.
 
-For connecting your assistant to a live Xsolla Gaming Services environment, each skill can configure MCP servers on a per-project basis — your assistant will walk you through it when you're ready.
+For connecting your assistant to a live AGS environment, each skill can configure MCP servers on a per-project basis — your assistant will walk you through it when you're ready.
+
+Slash commands use the `xgs` prefix: `/xgs` for AGS work and `/xgs-extend` for Extend.
 
 
 ## Skills
 
 ### xsolla
 
-The `xsolla` skill is the main router for this plugin. It recognizes Xsolla-related prompts, sends XGS work to `/xgs`, sends Extend work to `/xgs-extend`, and keeps answers grounded in bundled references.
+The `xsolla` skill is the main router for this plugin. It recognizes AccelByte-related prompts, sends AGS work to `/xgs`, sends Extend work to `/xgs-extend`, and keeps answers grounded in bundled references.
 
-Use the XGS and Extend sections below for the actual start commands and workflow details.
+Use the AGS and Extend sections below for the actual start commands and workflow details.
 
 ### xgs
 
-Xsolla Gaming Services (XGS) is the managed backend that handles player accounts, sessions, matchmaking, leaderboards, achievements, the item store, wallet, and more — so you can focus on building your game.
+AccelByte Gaming Services (AGS) is the managed backend that handles player accounts, sessions, matchmaking, leaderboards, achievements, the item store, wallet, and more — so you can focus on building your game.
 
 > [!NOTE]
-> - **/xgs init** - start here for a clean-slate setup. It scans the current project, detects the engine or app type, and guides the setup for XGS configuration, SDKs, the XGS CLI, MCP servers, namespace access, and IAM client settings
+> - **/xgs init** - start here for a clean-slate setup. It scans the current project, detects the engine or app type, and guides the setup for AGS configuration, SDKs, the AGS CLI, MCP servers, namespace access, and IAM client settings
 > - **/xgs <prompt>** - use this for every question, goal, or symptom after that, such as `/xgs help me add login and matchmaking` or `/xgs debug why tickets are timing out`.
 
 #### What it covers
 
-The full XGS platform: player authentication (IAM), real-time lobby and presence, sessions and matchmaking, leaderboards, achievements, item store, wallet, entitlements, and namespace management.
+The full AGS platform: player authentication (IAM), real-time lobby and presence, sessions and matchmaking, leaderboards, achievements, item store, wallet, entitlements, and namespace management.
 
 #### Examples
 
 ```
-/xgs what XGS modules do I need for a co-op shooter?
+/xgs what AGS modules do I need for a co-op shooter?
 ```
 ```
 /xgs init
@@ -52,7 +54,7 @@ The full XGS platform: player authentication (IAM), real-time lobby and presence
 /xgs do I need AMS or Extend for this?
 ```
 ```
-/xgs add XGS login to this game
+/xgs add AGS login to this game
 ```
 ```
 /xgs set up matchmaking for a 4-player co-op mode
@@ -63,21 +65,21 @@ The full XGS platform: player authentication (IAM), real-time lobby and presence
 
 #### What `/xgs` can help with
 
-- **Understand XGS** - choose the right modules for auth, lobby, matchmaking, sessions, store, achievements, live ops, and more.
+- **Understand AGS** - choose the right modules for auth, lobby, matchmaking, sessions, store, achievements, live ops, and more.
 - **Set up a project** - bootstrap namespace access, IAM client config, SDK install, CLI setup, and optional MCP configuration.
-- **Integrate game features** - wire XGS into Unreal, Unity, Godot, Roblox, web, or a custom engine.
+- **Integrate game features** - wire AGS into Unreal, Unity, Godot, Roblox, web, or a custom engine.
 - **Debug issues** - trace auth failures, lobby disconnects, matchmaking timeouts, store problems, and namespace/config mistakes.
 - **Review safely** - inspect an existing namespace or diagnose a symptom before changing anything.
 - **Plan multiplayer depth** - design or troubleshoot matchmaking rules, ticket flow, region routing, sessions, and dedicated-server use.
-- **Decide boundaries** - know when to stay in XGS, use AMS, add Extend, consider ADT, or involve Xsolla support.
+- **Decide boundaries** - know when to stay in AGS, use AMS, add Extend, consider ADT, or involve Xsolla support.
 
 ### xgs-extend
 
-XGS Extend lets you run custom server-side game logic — matchmaking filters, leaderboard tiebreakers, anti-cheat hooks, custom statistics, and more — as lightweight services deployed on Xsolla's infrastructure, without managing your own servers.
+AGS Extend lets you run custom server-side game logic — matchmaking filters, leaderboard tiebreakers, anti-cheat hooks, custom statistics, and more — as lightweight services deployed on AccelByte's infrastructure, without managing your own servers.
 
 #### What it covers
 
-Picking the right Extend pattern, scaffolding a new service, defining its API, running it locally, deploying it to XGS, and debugging it in production.
+Picking the right Extend pattern, scaffolding a new service, defining its API, running it locally, deploying it to AGS, and debugging it in production.
 
 #### Examples
 
@@ -96,8 +98,8 @@ Picking the right Extend pattern, scaffolding a new service, defining its API, r
 - **Plan your service** — `/xgs-extend wizard` helps you pick the right pattern (Override, Custom Function, Event Handler) for your use case.
 - **Scaffold a project** — `/xgs-extend init` sets up a new service from an official template, with dependencies and tooling ready.
 - **Define the interface** — `/xgs-extend proto` helps you write the protobuf definition for your service's API.
-- **Run and test locally** — `/xgs-extend test` runs your service against a local XGS environment before you deploy.
-- **Deploy to XGS** — `/xgs-extend deploy` packages and pushes your service to your XGS namespace.
+- **Run and test locally** — `/xgs-extend test` runs your service against a local AGS environment before you deploy.
+- **Deploy to AGS** — `/xgs-extend deploy` packages and pushes your service to your AGS namespace.
 - **Check logs and health** — `/xgs-extend observe` and `/xgs-extend debug` trace what's happening once it's live.
 - **Set up CI** — `/xgs-extend ci` wires automated builds and deploys into your pipeline.
 
@@ -107,18 +109,18 @@ Picking the right Extend pattern, scaffolding a new service, defining its API, r
 2. **Planning a multi-app project?** `/xgs-extend design` helps you shape the architecture before writing a line of code (optional for single-service work).
 3. **Starting a service** — `/xgs-extend init` does the full setup: scaffolds a template, installs dependencies and the CLI, and optionally sets up MCP servers. Or step through it: `/xgs-extend wizard` → `/xgs-extend install-dep` → `/xgs-extend install-cli`.
 4. **Iterating** — `/xgs-extend proto` after SDK or contract changes, `/xgs-extend debug` to run locally, `/xgs-extend test` for unit, integration, and contract tests.
-5. **Ready to ship** — `/xgs-extend deploy` builds, pushes, and deploys to XGS. `/xgs-extend ci` wires it into GitHub Actions or GitLab CI.
+5. **Ready to ship** — `/xgs-extend deploy` builds, pushes, and deploys to AGS. `/xgs-extend ci` wires it into GitHub Actions or GitLab CI.
 6. **In production** — `/xgs-extend observe` for logs and health, `/xgs-extend doctor` if something's off, `/xgs-extend upgrade` for SDK or proto version bumps.
 
 ### teammate
 
-An AI colleague for your Xsolla integration. Point it at your game repo and
-it checks how your XGS integration is wired, then hands you a report where every
+An AI colleague for your AccelByte integration. Point it at your game repo and
+it checks how your AGS integration is wired, then hands you a report where every
 finding is backed by a citation or left out.
 
 #### What it covers
 
-Your repo's Xsolla Gaming Services SDK usage: incomplete integrations, deprecated APIs,
+Your repo's AccelByte SDK usage: incomplete integrations, deprecated APIs,
 unsafe token handling, and calls with no path for failing — surfaced as a report
 you can act on, held to a grounded-or-suppressed rule so no claim ships without a
 citation. It also answers two questions that are not about the code as it
@@ -160,7 +162,7 @@ so a later answer can reach what the team decided.
 
 #### What you can do
 
-- **Health check** — `/teammate health-check` — scan an Xsolla-integrated repo for integration gaps, deprecations, and auth-token-safety issues, and get a cited report.
+- **Health check** — `/teammate health-check` — scan an AccelByte-integrated repo for integration gaps, deprecations, and auth-token-safety issues, and get a cited report.
 - **Upgrade check** — `/teammate upgrade-check` — for a version bump of your engine SDK, see which of your own call sites break, each at `file:line`. It reads only.
 - **Sizing check** — `/teammate sizing-check` — for one named AMS fleet or Extend app, see what it is set to and what it should be, with each number labelled by what it rests on.
 - **Fleet check** — `/teammate fleet-check` — for one named AMS fleet, see what is misconfigured, what its image and artifact hygiene misses, what its last day of server history says about crashes, and what min, max and buffer each region should carry.
@@ -172,7 +174,7 @@ so a later answer can reach what the team decided.
 #### Intended workflow
 
 1. Install this skill (optionally add its memory MCP for report reuse and for `remember`).
-2. Open your Xsolla-integrated game repo.
+2. Open your AccelByte-integrated game repo.
 3. Run `/teammate health-check` to scan it.
 4. Review the report — every finding is cited or left out.
 5. Act on the findings, then re-run to confirm.
@@ -181,32 +183,32 @@ so a later answer can reach what the team decided.
 
 ## MCP Servers
 
-### XGS API MCP Server
+### AGS API MCP Server
 
-Connects your AI assistant directly to your live XGS environment. Instead of guessing, it can read your actual namespace config, check API responses, and give advice grounded in your real setup.
+Connects your AI assistant directly to your live AGS environment. Instead of guessing, it can read your actual namespace config, check API responses, and give advice grounded in your real setup.
 
 Useful when debugging a live integration or validating how your game's backend is actually configured.
 
 
-### XGS Extend SDK MCP Server
+### AGS Extend SDK MCP Server
 
-Gives your AI assistant direct access to Xsolla Extend SDK types, functions, and models while you code. Supports Go, Java, Python, and C#.
+Gives your AI assistant direct access to AccelByte Extend SDK types, functions, and models while you code. Supports Go, Java, Python, and C#.
 
 Instead of hallucinating API shapes, your assistant can look them up — making AI-generated Extend code significantly more accurate.
 
 
-### Xsolla Unity MCP
+### AccelByte Unity MCP
 
-Adds Unity-specific Xsolla tooling, starting with deterministic XGS uGUI prefab generation.
+Adds Unity-specific AccelByte tooling, starting with deterministic AGS uGUI prefab generation.
 
-Your assistant can discover project style, inspect XGS kit/spec drift, validate shared XGS recipes, resolve Unity prefab specs, and generate typed TMP/uGUI screens through the live editor bridge or Unity batch mode.
+Your assistant can discover project style, inspect AGS kit/spec drift, validate shared AGS recipes, resolve Unity prefab specs, and generate typed TMP/uGUI screens through the live editor bridge or Unity batch mode.
 
 
-### Xsolla Unreal SDK MCP Server
+### AccelByte Unreal SDK MCP Server
 
-Indexes the Xsolla Unreal SDK - classes, methods, code snippets, and ready-made Slate UI panels for Login, Achievements, and Matchmaking.
+Indexes the AccelByte Unreal SDK - classes, methods, code snippets, and ready-made Slate UI panels for Login, Achievements, and Matchmaking.
 
-Your assistant can search real SDK symbols and examples instead of guessing, making Unreal Engine integration with Xsolla significantly more reliable.
+Your assistant can search real SDK symbols and examples instead of guessing, making Unreal Engine integration with AccelByte significantly more reliable.
 
 
 
@@ -273,4 +275,4 @@ Fetch and follow instructions from https://raw.githubusercontent.com/xsolla/xsol
 
 ---
 
-Built with Xsolla External Marketplace compiler `v0.9.1`.
+Built with AccelByte External Marketplace compiler `v0.9.2`.

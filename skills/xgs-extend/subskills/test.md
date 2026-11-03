@@ -11,16 +11,16 @@ see-also:
 - '[contract.md](../references/test/contract.md)'
 ---
 
-# XGS Extend Tester
+# AGS Extend Tester
 
-Write or run tests for an Extend app. Three paths: unit tests (per-language patterns), integration tests (against a dev XGS namespace or an in-process fake), and contract tests (verifying generated proto code matches the contract). Picks the right path based on the user's intent and app language.
+Write or run tests for an Extend app. Three paths: unit tests (per-language patterns), integration tests (against a dev AGS namespace or an in-process fake), and contract tests (verifying generated proto code matches the contract). Picks the right path based on the user's intent and app language.
 
 ## Behavior Constraints
 
 <grounding_rules>
 
 - Read `references/test/unit-<language>.md` for the target app's language before writing or running unit tests.
-- Read `references/test/integration.md` when the user says "integration", "end-to-end", "against real XGS", or "test with a running server."
+- Read `references/test/integration.md` when the user says "integration", "end-to-end", "against real AGS", or "test with a running server."
 - Read `references/test/contract.md` only when the user's concern is "does my generated code match the proto."
 - Do not invent test frameworks or assertion libraries. Use what the template README or existing tests use (Go stdlib `testing`, Python `pytest`, JUnit 5, xUnit). If the project uses something else, use that.
 
@@ -78,7 +78,7 @@ Tests are "done" when:
 |---|---|
 | "test", "run tests", "unit test" | Unit tests |
 | "write a test for X" | Unit tests; Step 4 writes the file |
-| "integration", "end-to-end", "against XGS", "against the dev namespace" | Integration tests |
+| "integration", "end-to-end", "against AGS", "against the dev namespace" | Integration tests |
 | "does my generated code work" | Contract tests |
 | "coverage" | Unit tests with coverage reporting |
 
@@ -138,7 +138,7 @@ Next:
 |---|---|
 | No test files exist yet | Offer to write one for a named handler. Pull the signature from the handler source. Use the per-language template from `references/test/unit-<language>.md`. |
 | Tests fail to compile (Go/Java/C#) or collect (Python) | Surface the compiler error; this is usually a missing import, stale generated code (run `/xgs-extend proto`), or a type mismatch. |
-| Integration tests hit `401 unauthorized` | `.env` credentials are stale or the OAuth client lacks the needed XGS permissions. Point at `references/faq.md#credentials-and-permissions`. |
+| Integration tests hit `401 unauthorized` | `.env` credentials are stale or the OAuth client lacks the needed AGS permissions. Point at `references/faq.md#credentials-and-permissions`. |
 | Integration tests hit `connection refused` | `AB_BASE_URL` wrong, or the dev namespace's endpoint is unreachable from the test host. |
 | Tests fail only in CI | Usually env differences: secrets missing, docker-compose not up, timezone or locale difference. This subskill flags it; `/xgs-extend ci` handles CI-specific wiring. |
 | Coverage tool not installed | Print the install hint from the per-language reference; don't fabricate an alternative tool. |

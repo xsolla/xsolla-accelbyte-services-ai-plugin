@@ -1,7 +1,7 @@
 ---
 last-verified: 2026-04-21
 sources:
-- https://github.com/Xsolla
+- https://github.com/AccelByte
 - https://github.com/AccelByte/extend-service-extension-go
 - https://docs.accelbyte.io/gaming-services/services/extend/
 see-also:
@@ -11,7 +11,7 @@ see-also:
 
 # GitHub Templates
 
-Official Xsolla open-source template repositories for each Extend pattern and language combination.
+Official AccelByte open-source template repositories for each Extend pattern and language combination.
 
 ## Template URLs
 
@@ -48,7 +48,7 @@ Clone URL format: `https://github.com/{repository}`
 
 ## Sample Apps Directory
 
-Beyond starter templates, Xsolla maintains a directory of complete Extend sample apps:
-https://xsolla.github.io/extend-apps-directory/
+Beyond starter templates, AccelByte maintains a directory of complete Extend sample apps:
+https://accelbyte.github.io/extend-apps-directory/
 
 Useful for reference implementations before or after scaffolding.

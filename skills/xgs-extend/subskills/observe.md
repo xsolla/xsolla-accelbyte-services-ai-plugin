@@ -12,7 +12,7 @@ see-also:
 - '[grafana-mcp.md](../../xgs/references/observe/grafana-mcp.md)'
 ---
 
-# XGS Extend Observer
+# AGS Extend Observer
 
 Pull live signals for deployed Extend apps. Observability is split across these surfaces: the CLI's `get-app-info` (app status/metadata); live logs from `ags extend logs stream` or the Admin Portal's **Live app logs** card (recent and live container lines, including the previous container's crash text); the Admin Portal's **Download historical logs** card (a file of past logs, up to 7 days per export); and Grafana Cloud (LogQL log search, metrics, and dashboards). The CLI still does **not** have a `list` or per-app `status` subcommand. Read-only — never restarts, redeploys, or changes app state.
 
@@ -24,7 +24,7 @@ Pull live signals for deployed Extend apps. Observability is split across these 
 - Read `references/observe/signal-guide.md` for status meanings, log-pattern classification, and common fixes. Do not invent diagnostic advice.
 - The CLI observability commands are `ags extend get-app-info` and `ags extend logs stream`. There is no `list` and no per-app `status` subcommand. Before `logs stream`, follow [Presence and freshness check](../references/deploy/cli-commands.md#presence-and-freshness-check).
 - Read `references/observe/grafana-guide.md` before coaching the user on opening Grafana, finding logs, or writing a log query. Logs are forwarded to Grafana **asynchronously** — an empty log view right after a deploy or a request is almost always ingestion lag (or too-narrow a time range / wrong filter), not broken logging. Never tell a user their logging is broken until they've widened the time range, confirmed lines still aren't arriving, and ruled out no-traffic.
-- Grafana can be read two ways: the browser flow, or a Grafana MCP server backed by a brokered service-account token. The token path is **Private Cloud only** — never offer it to a Public Cloud user, where the broker rejects the tenant by design, and don't assume BYOC behaves like Private Cloud. That path is owned by `/ags`: read `../../xgs/references/observe/grafana-mcp.md` before describing the broker call or the MCP config, and don't restate either from memory.
+- Grafana can be read two ways: the browser flow, or a Grafana MCP server backed by a brokered service-account token. The token path is **Private Cloud only** — never offer it to a Public Cloud user, where the broker rejects the tenant by design, and don't assume BYOC behaves like Private Cloud. That path is owned by `/xgs`: read `../../xgs/references/observe/grafana-mcp.md` before describing the broker call or the MCP config, and don't restate either from memory.
 - Distinguish carefully between `Deploying`, `Degraded`, `Stopped`, and `Failed` — they imply different next actions. The signal guide has the mapping.
 
 </grounding_rules>
@@ -99,8 +99,8 @@ The CLI cannot enumerate apps, so there is no multi-app list shape. If the user 
 
 If the user asks to "follow", "tail", or "stream" logs:
 
-1. If the installed `xgs` has `logs stream` (`references/deploy/cli-commands.md#stream-app-logs`), give them the `ags extend logs stream --follow` command from that reference to run in their own terminal — it streams until Ctrl-C, so don't run it from here. Lines arrive directly from the container, with no Grafana ingestion lag. The Admin Portal's **Live app logs** card (app → **Logs** tab) is the same stream in the browser.
-2. If the check in `references/deploy/cli-commands.md#presence-and-freshness-check` finds no `logs` command, say so plainly. Send them to the Admin Portal's **Live app logs** card first (app → **Logs** tab) — it is the same stream, needs no install or update, and has no Grafana ingestion lag. Then tell them to update the XGS CLI to the latest release if they want it in the terminal. Use Grafana Explore (Admin Portal → app detail → Open Grafana Cloud → Explore with the Loki logs data source, scoped by the `app_name` label) only for search, metrics, or history.
+1. If the installed `ags` has `logs stream` (`references/deploy/cli-commands.md#stream-app-logs`), give them the `ags extend logs stream --follow` command from that reference to run in their own terminal — it streams until Ctrl-C, so don't run it from here. Lines arrive directly from the container, with no Grafana ingestion lag. The Admin Portal's **Live app logs** card (app → **Logs** tab) is the same stream in the browser.
+2. If the check in `references/deploy/cli-commands.md#presence-and-freshness-check` finds no `logs` command, say so plainly. Send them to the Admin Portal's **Live app logs** card first (app → **Logs** tab) — it is the same stream, needs no install or update, and has no Grafana ingestion lag. Then tell them to update the AGS CLI to the latest release if they want it in the terminal. Use Grafana Explore (Admin Portal → app detail → Open Grafana Cloud → Explore with the Loki logs data source, scoped by the `app_name` label) only for search, metrics, or history.
 3. For a file of past logs, use the Admin Portal's **Download historical logs** card (app → **Logs** tab; up to 7 days per export, each file downloadable once within 24 hours after you click **Export**). For searchable history or metrics, use Grafana. If a Grafana MCP server is already configured (Private Cloud), offer to query it directly (Step 3a) instead of sending them to the browser.
 4. Note: Grafana ingestion is asynchronous, so a freshly-deployed app's Grafana log view can start empty — have them wait 60–120s and widen the time range before concluding nothing is flowing. See `references/observe/grafana-guide.md`.
 
@@ -266,17 +266,17 @@ Based on the diagnosis:
 | App named in invocation isn't deployed | See `empty_result_recovery`. |
 | `get-app-info` runs but JSON is incomplete | CLI version mismatch. Suggest `/xgs-extend install-cli` to upgrade. Show the raw output. |
 | User wants logs (any status) | `ags extend logs stream` for recent, live, or previous-container lines; the Admin Portal's **Download historical logs** card for a file of past logs (up to 7 days); Grafana (MCP or browser) for LogQL search and metrics. |
-| `ags extend logs stream` is rejected as an unknown subcommand | The installed `xgs` has no `logs` subcommand. Say so, send them to the Admin Portal's **Live app logs** card first (same stream, no lag, nothing to install), and tell them to update the XGS CLI to the latest release (`/xgs-extend install-cli`) for the terminal. Grafana only for search and metrics. Don't suggest `extend-helper-cli`. |
+| `ags extend logs stream` is rejected as an unknown subcommand | The installed `ags` has no `logs` subcommand. Say so, send them to the Admin Portal's **Live app logs** card first (same stream, no lag, nothing to install), and tell them to update the AGS CLI to the latest release (`/xgs-extend install-cli`) for the terminal. Grafana only for search and metrics. Don't suggest `extend-helper-cli`. |
 | `ags extend logs stream` exits `3` | Read the `HTTP <status>` and follow `references/deploy/cli-commands.md#stream-app-logs`. `404` is a missing app or no running pods (`app-stopped`). `400` with `app is not streamable` is creating, undeployed, removing, removed, or remove timeout. Don't call every exit `3` a stream limit, and don't swap those two statuses. |
 | "You don't have permission to view these logs" (Portal) or `HTTP 403` from `logs stream` | Needs Extend app **read**. Listing **Recent exports** and downloading a file need **read** too. "You don't have permission to export logs" needs Extend app **create** to start the export. Don't swap them. |
 | Grafana MCP tools return 401 mid-session | The brokered token expired (~4h, no refresh). Say so, and point at `../../xgs/references/observe/grafana-mcp.md`. Don't diagnose it as an app fault. |
 | User on Public Cloud asks to query Grafana programmatically | Not available on that tier — the broker rejects it by design, and there is no workaround. Use the browser flow in Step 3b. |
 | Token broker call returns `406 Not Acceptable` | Missing `Content-Type: application/json` and a `{}` body — but brokering isn't done here. Route to `/xgs install-mcp`. |
-| User asks to set up the Grafana MCP server | Owned by `/ags` — hand off to `/xgs install-mcp`. Don't broker a token or edit MCP config from this subskill. |
+| User asks to set up the Grafana MCP server | Owned by `/xgs` — hand off to `/xgs install-mcp`. Don't broker a token or edit MCP config from this subskill. |
 | App status is `running` but user reports the feature broken | Likely a handler bug or downstream failure that the health check doesn't catch. Read recent lines with `logs stream` (or Grafana), then `/xgs-extend doctor` for symptom-driven diagnosis. |
 | App stuck `starting` or `deployment failed` for >5 min | Show the `get-app-info` JSON output. Read startup errors with `logs stream` (add `--previous` if the container restarted), or Grafana. |
-| Logs suggest OOMKilled | Surface it prominently. Suggested fix: raise the memory limit in the XGS Admin Portal (app detail → resource configuration), then redeploy via `/xgs-extend deploy` (see `references/init/resource-defaults.md` for hard limits). |
-| `connection refused` when CLI tries to reach XGS | The CLI can't reach `AGS_BASE_URL`. Check VPN / DNS / proxy, then verify `AGS_BASE_URL` is set correctly. |
+| Logs suggest OOMKilled | Surface it prominently. Suggested fix: raise the memory limit in the AGS Admin Portal (app detail → resource configuration), then redeploy via `/xgs-extend deploy` (see `references/init/resource-defaults.md` for hard limits). |
+| `connection refused` when CLI tries to reach AGS | The CLI can't reach `AGS_BASE_URL`. Check VPN / DNS / proxy, then verify `AGS_BASE_URL` is set correctly. |
 | Stack trace in logs is from a non-user package (grpc internals only) | Tell the user to look earlier in the log — the root cause is usually 10–30 lines before the stack dump. |
 
 ## Examples
@@ -325,7 +325,7 @@ Skill: [checks that `ags extend --help` lists `logs`]
 
        [If `ags extend --help` doesn't list `logs`, say so and send them to
        the Live app logs card first — same stream, no lag, nothing to
-       install — then tell them to update the XGS CLI for the terminal. Use
+       install — then tell them to update the AGS CLI for the terminal. Use
        Grafana Explore (or the Grafana MCP server on Private Cloud) only for
        search, metrics, or history.]
 ```

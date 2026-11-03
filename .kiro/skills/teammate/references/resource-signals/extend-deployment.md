@@ -2,7 +2,7 @@
 name: teammate-resource-signals-extend-deployment
 description: The cause classes `why-did-it-die` names for one Extend app deployment
   that failed or went down — what each fires on, which read settles it, what it is
-  worth, and the public page behind every claim about Xsolla. Read before the detect
+  worth, and the public page behind every claim about AccelByte. Read before the detect
   stage.
 last-verified: 2026-10-12
 sources:
@@ -34,7 +34,7 @@ adding one means adding it in all three places in one change.
 
 **Signal set bounded by:** the signals written into this file.
 
-No Xsolla index enumerates the ways a deployment can end. The pages below
+No AccelByte index enumerates the ways a deployment can end. The pages below
 state them inside prose about an app's lifecycle, its image limits, its alerts
 and its debug mode, so there is nothing to walk, and a clean result from this
 playbook means *none of these six* rather than *the deployment was fine*
@@ -85,8 +85,8 @@ bump. So of the six cause classes below, none fires on the commonest way an app
 A run that meets an app the caller says went down, with a clean deployment
 ledger and a healthy `appStatus`, has met exactly this: it prints the timeline,
 names no cause, and says the restart itself is not recorded anywhere it can
-read — never that nothing happened. Where the installed `xgs` lists `logs` in
-`ags extend --help` (if it doesn't, the reader updates the XGS CLI to the latest
+read — never that nothing happened. Where the installed `ags` lists `logs` in
+`ags extend --help` (if it doesn't, the reader updates the AGS CLI to the latest
 release), `ags extend logs stream --previous` is the one read that still holds
 the dead container's output, and it is where such a run goes next.
 
@@ -116,7 +116,7 @@ behaves, so it grounds nothing and owes no page, and it is not a condition a
 closed table can fire on. It is quoted under the cause it explains, and the read is recorded either way, because a
 tool that never answered, a tool that answers `--help` without listing a `logs`
 command, and a container that printed nothing are three different facts — the
-middle one is `errored`, and the report tells the reader to update the XGS CLI.
+middle one is `errored`, and the report tells the reader to update the AGS CLI.
 A fourth fact is an app with no container to stream.
 `HTTP 400` with `app is not streamable` is only `app-creating`,
 `app-undeployed`, `app-removing`, `app-removed`, and `app-remove-timeout`.
@@ -222,8 +222,8 @@ the bullet that covers it.
   `no-alert-subscribers`, not one here.
 - **At the image cap the oldest image is replaced, silently.**
   [extend-usage-limits](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/app-configuration/extend-usage-limits/):
-  "Up to 100 images can be uploaded for each Extend App by XGS Private Cloud
-  customers, and up to 50 images can be uploaded by XGS Public Cloud customers.
+  "Up to 100 images can be uploaded for each Extend App by AGS Private Cloud
+  customers, and up to 50 images can be uploaded by AGS Public Cloud customers.
   When this limit is reached, the oldest image will be replaced with the new
   one." That sentence is what `image-blocked` cites, and it is the reason the row
   exists: a deployment names an `imageTag`, and the tag it names can stop
@@ -283,7 +283,7 @@ severity above.
 
 - **A critical scan finding does not block a deployment.**
   [vulnerability-scanning](https://docs.accelbyte.io/gaming-services/modules/foundations/extend/performance-and-security/vulnerability-scanning/)
-  states what XGS does with one: "If XGS detects critical vulnerabilities in the
+  states what AGS does with one: "If AGS detects critical vulnerabilities in the
   current (latest deployed) image of an Extend app, a banner appears at the top
   of the app's details page", and an email where somebody subscribed. A banner
   and an email are not a gate, and no page here says a deployment is refused over

@@ -12,20 +12,20 @@ see-also:
 - '[grafana-guide.md](../../../xgs-extend/references/observe/grafana-guide.md)'
 ---
 
-# Querying XGS Through Grafana
+# Querying AGS Through Grafana
 
-This file owns Grafana MCP setup for every XGS skill. Both `/xgs` and `/xgs-extend` use it; `/xgs` owns it. The Extend logging guide covers reading Extend logs in the browser and defers here for programmatic access.
+This file owns Grafana MCP setup for every AGS skill. Both `/xgs` and `/xgs-extend` use it; `/xgs` owns it. The Extend logging guide covers reading Extend logs in the browser and defers here for programmatic access.
 
-On **Private Cloud**, XGS service metrics and logs live in the tenant's Grafana and can be queried directly instead of clicking through the Admin Portal. Most useful for matchmaking, where the alternative is reading three X-Ray charts by eye and correlating them manually.
+On **Private Cloud**, AGS service metrics and logs live in the tenant's Grafana and can be queried directly instead of clicking through the Admin Portal. Most useful for matchmaking, where the alternative is reading three X-Ray charts by eye and correlating them manually.
 
 ## Eligibility
 
 | | Public Cloud | Private Cloud |
 |---|---|---|
-| General XGS service metrics | Not available | Available |
+| General AGS service metrics | Not available | Available |
 | Programmatic token | Not available | Available |
 
-**Private Cloud only.** Public Cloud is not eligible on either count: there are no XGS service metrics to read, and the token broker rejects those tenants by design, per the endpoint's own description. BYOC is a separate deployment model and is not covered — do not treat "not Public Cloud" as "eligible".
+**Private Cloud only.** Public Cloud is not eligible on either count: there are no AGS service metrics to read, and the token broker rejects those tenants by design, per the endpoint's own description. BYOC is a separate deployment model and is not covered — do not treat "not Public Cloud" as "eligible".
 
 Don't offer this path to an ineligible tenant. Say it isn't available and use the Admin Portal instead, rather than letting the user discover it through a failed setup.
 
@@ -37,7 +37,7 @@ Eligibility is necessary but not sufficient: the broker has so far been confirme
 POST /observability-manager/v1/admin/namespace/{namespace}/grafana/token/broker
 ```
 
-`{namespace}` is the XGS game namespace. The caller needs `NAMESPACE:{namespace}:USER:* [READ]`. The actor is read from the access token. If an XGS API MCP server is configured, call `BrokerGrafanaTokenV1` through it rather than hand-rolling the request.
+`{namespace}` is the AGS game namespace. The caller needs `NAMESPACE:{namespace}:USER:* [READ]`. The actor is read from the access token. If an AGS API MCP server is configured, call `BrokerGrafanaTokenV1` through it rather than hand-rolling the request.
 
 > **Send `Content-Type: application/json` and a `{}` body.** The API description says there is no request body, but omitting the header and body returns `406 Not Acceptable` with an empty "Available representations" list. This reads as a broken endpoint and is not.
 
@@ -57,7 +57,7 @@ A `403` is ambiguous. It can mean the caller lacks `NAMESPACE:{namespace}:USER:*
 
 ## Step 2 — Configure the MCP server
 
-Add a `grafana` entry to the IDE's MCP config. **Always pass `--disable-write`**: the server advertises mutation tools (dashboards, annotations, datasources) by default, and every XGS skill that reads Grafana is read-only by contract. The Viewer token blocks most writes, but the contract shouldn't depend on the token.
+Add a `grafana` entry to the IDE's MCP config. **Always pass `--disable-write`**: the server advertises mutation tools (dashboards, annotations, datasources) by default, and every AGS skill that reads Grafana is read-only by contract. The Viewer token blocks most writes, but the contract shouldn't depend on the token.
 
 ```json
 {
@@ -101,7 +101,7 @@ Before trusting any name in this file:
 2. List label names for the metric you picked.
 3. List label values for the labels you intend to filter on.
 
-If a metric here returns nothing, that is evidence the name changed — not evidence the service is down. Never report an XGS problem on the basis of an undiscovered metric name.
+If a metric here returns nothing, that is evidence the name changed — not evidence the service is down. Never report an AGS problem on the basis of an undiscovered metric name.
 
 ## The label trap
 
@@ -109,7 +109,7 @@ Observed matchmaking metrics carry two namespace-ish labels, and the obvious one
 
 | Label | Value | Meaning |
 |---|---|---|
-| `game_namespace` | e.g. `my-studio-prod` | The XGS namespace. This is what the user means. |
+| `game_namespace` | e.g. `my-studio-prod` | The AGS namespace. This is what the user means. |
 | `namespace` | `justice` | The Kubernetes namespace. Constant across tenants. |
 
 Filtering on `namespace="<the user's namespace>"` silently returns nothing, and that empty result reads exactly like "no matchmaking activity" — a wrong and expensive conclusion. Scope with `game_namespace`.
@@ -121,7 +121,7 @@ Two more of the same kind:
 
 ## Observed matchmaking metrics
 
-Published by `xgs-multiplayer-go`. Confirm each against discovery before use.
+Published by `ags-multiplayer-go`. Confirm each against discovery before use.
 
 **`ab_mmv2_general_error_total` carries `method`, `path`, and `response_code` but has no `matchpool` or `game_namespace` label.** It answers "is the match2 API erroring", never "is this pool erroring" — read this before scoping anything below.
 

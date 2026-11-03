@@ -35,7 +35,7 @@ request to check an integration belongs in the health check instead.
 
 Read [ams-fleet.md](../references/resource-signals/ams-fleet.md) before Stage 3.
 It holds the thirteen signals, what each fires on, what each is worth, and the
-public page behind every claim about Xsolla — all of which this file assumes
+public page behind every claim about AccelByte — all of which this file assumes
 rather than repeats. Read [sizing-sources.md](../references/sizing-sources.md)
 before Stage 4 for the buffer arithmetic and the window rules, which this file
 also does not restate.
@@ -279,5 +279,5 @@ the answer, not an apology attached to it.
   number; naming the cause of a single termination is a different question, and
   it is [why-did-it-die.md](why-did-it-die.md)'s.
 - It does not read a repository, and a fleet question is not a health check.
-- It does not quote a cost. The Cost Usage dashboard is an estimate Xsolla
+- It does not quote a cost. The Cost Usage dashboard is an estimate AccelByte
   labels as one, and this check cannot read it.

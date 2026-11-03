@@ -20,9 +20,9 @@ Session lifecycle, server assignment, reconnection. The thing that wraps a match
 
 ## What it covers
 
-- **Session lifecycle states** — created, joined, in-game, finished (verify exact state names against current XGS Session SDK/API reference). Game clients move between these.
-- **Server assignment** — when a match confirms, Session Management triggers server allocation. XGS routes allocation to AMS by default.
-- **P2P sessions** — P2P game sessions are modeled in Session V2 with server type `P2P`. Read `references/modules/turn-stun-p2p.md` for the generic XGS STUN/TURN model. In Unreal OSS projects, the client-side setup lives in `references/sdks/game-engine/unreal-p2p.md`. In browser games, the client-side setup uses WebRTC; read `references/sdks/web/webrtc-p2p.md`.
+- **Session lifecycle states** — created, joined, in-game, finished (verify exact state names against current AGS Session SDK/API reference). Game clients move between these.
+- **Server assignment** — when a match confirms, Session Management triggers server allocation. AGS routes allocation to AMS by default.
+- **P2P sessions** — P2P game sessions are modeled in Session V2 with server type `P2P`. Read `references/modules/turn-stun-p2p.md` for the generic AGS STUN/TURN model. In Unreal OSS projects, the client-side setup lives in `references/sdks/game-engine/unreal-p2p.md`. In browser games, the client-side setup uses WebRTC; read `references/sdks/web/webrtc-p2p.md`.
 - **Game session vs. party session** — a party session is a group hanging out before/between matches; a game session is the in-progress game with a server. Related but tracked separately.
 - **Reconnection** — a dropped player remains in inactive state for the configured inactive timeout duration before being removed from the session.
 - **Roster management** — tracks who's in the session, who's left, who's been kicked.
@@ -48,10 +48,10 @@ For P2P sessions, do not assume AMS allocation. The game clients join the P2P ga
 
 ## Where Session ends
 
-- **Inside-match server logic** — Xsolla doesn't run your gameplay loop; Session manages the wrapper, not the game.
+- **Inside-match server logic** — AccelByte doesn't run your gameplay loop; Session manages the wrapper, not the game.
 - **Custom session-creation logic** that goes beyond default behavior is an Extend Override conversation. Route to `/xgs-extend ask`.
-- **Voice chat sessions** — handled by external services like Vivox or Agora. Studios typically integrate these as Extend Service Extensions. No official Xsolla Vivox extension found in current docs — verify before recommending.
+- **Voice chat sessions** — handled by external services like Vivox or Agora. Studios typically integrate these as Extend Service Extensions. No official AccelByte Vivox extension found in current docs — verify before recommending.
 
 ## Where to look in the docs
 
-- Xsolla Session Management docs: `https://docs.accelbyte.io/`
+- AccelByte Session Management docs: `https://docs.accelbyte.io/`

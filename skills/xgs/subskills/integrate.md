@@ -2,7 +2,7 @@
 name: xgs-integrate
 description: 'Module-by-module SDK wiring guide: auth, lobby, matchmaking, sessions,
   store, statistics, leaderboards, achievements, social, analytics. Use when the SDK
-  is installed and verified, and the user wants to actually wire XGS into their game
+  is installed and verified, and the user wants to actually wire AGS into their game
   / app code.'
 allowed-tools: Read Write Edit Bash Glob
 model: sonnet
@@ -36,9 +36,9 @@ see-also:
 - '[debug.md](debug.md)'
 ---
 
-# XGS Module Integration
+# AGS Module Integration
 
-Wire individual XGS modules into the project — IAM auth flow first, then everything else. Reads the per-module references and applies them to the user's specific engine and codebase.
+Wire individual AGS modules into the project — IAM auth flow first, then everything else. Reads the per-module references and applies them to the user's specific engine and codebase.
 
 If the user provides or references an approved wizard plan document from `docs/xgs-plans/`, execute that plan first. The wizard plan is the contract for the requested feature slice; the generic module order below is the fallback when no approved plan document is supplied.
 
@@ -46,9 +46,9 @@ For game-project integration, do not edit code until an approved Game Flow Plan 
 
 This subskill assumes the SDK is installed and the test login works. If not, route to `/xgs install-sdk`; it owns Unreal, Unity, Godot, Roblox, Web SDK, and custom-engine REST fallback.
 
-Do not satisfy this prerequisite by calling the Unreal SDK MCP server's `install_unreal_sdk` tool. The Unreal SDK MCP is for SDK symbol/snippet/example lookup during integration; XGS SDK installation flow control belongs to the XGS subskills.
+Do not satisfy this prerequisite by calling the Unreal SDK MCP server's `install_unreal_sdk` tool. The Unreal SDK MCP is for SDK symbol/snippet/example lookup during integration; AGS SDK installation flow control belongs to the AGS subskills.
 
-If XGS namespace/IAM settings are missing or placeholder-only, do not add code that merely fails more clearly. Route to `/xgs connect-portal`; it owns XGS CLI-backed namespace/IAM setup, login-method enablement, `.env`, and engine config values.
+If AGS namespace/IAM settings are missing or placeholder-only, do not add code that merely fails more clearly. Route to `/xgs connect-portal`; it owns AGS CLI-backed namespace/IAM setup, login-method enablement, `.env`, and engine config values.
 
 ## Behavior Constraints
 
@@ -58,7 +58,7 @@ Module behavior must trace to `references/modules/<name>.md`. Cross-module flows
 
 Read `../workflows/online-game-flow.md` for player-facing login, matchmaking, session join, or DS/P2P travel requests.
 
-Before implementing storage for player/game data, choose the most purpose-built XGS service first. Read `../references/catalogs/marketing-to-service.md` when the right service is not obvious, then prefer native modules such as Statistics, Leaderboards, Achievements, Store/Entitlements, Inventory, Rewards, Challenges, Legal, GDPR, Lobby/Friends/Presence, Session, Matchmaking, Analytics, UGC, or Chat when the requested behavior matches them. Treat Cloud Save as a generic key-value fallback for save blobs, player preferences, drafts, snapshots, or custom data that does not need native XGS behavior. Do not create Cloud Save records to emulate stats, rankings, achievements, legal agreements, inventory/economy state, rewards, matchmaking inputs, analytics events, social state, or session/lobby state unless you have first recorded why the native service cannot satisfy the requirement.
+Before implementing storage for player/game data, choose the most purpose-built AGS service first. Read `../references/catalogs/marketing-to-service.md` when the right service is not obvious, then prefer native modules such as Statistics, Leaderboards, Achievements, Store/Entitlements, Inventory, Rewards, Challenges, Legal, GDPR, Lobby/Friends/Presence, Session, Matchmaking, Analytics, UGC, or Chat when the requested behavior matches them. Treat Cloud Save as a generic key-value fallback for save blobs, player preferences, drafts, snapshots, or custom data that does not need native AGS behavior. Do not create Cloud Save records to emulate stats, rankings, achievements, legal agreements, inventory/economy state, rewards, matchmaking inputs, analytics events, social state, or session/lobby state unless you have first recorded why the native service cannot satisfy the requirement.
 
 Choosing the module is not the end of the service check. Once a module is selected, read its own reference for the trigger paths it exposes — event topics, conditions, and which other module raises the event — before deciding how the flow is driven. A module with no public client call may still be reachable through another module's public call: Rewards has no public claim endpoint, but a client-writable statistic update triggers it. When the flow turns out to be an event and a configured condition rather than a call, the supported events, the condition syntax and the event payload fields are in that module's reference — for Rewards they are in `references/modules/rewards.md` — so take them from there rather than fetching them during the session or writing a condition from the desired outcome. When the selected module turns out to be unreachable from the caller you have, look for that indirect path before switching modules or reaching for Extend; record why no native path exists if you conclude there is none.
 
@@ -68,7 +68,7 @@ When the detected project is Unreal and this subskill edits or verifies C++ file
 
 Auth integration is a specialization inside this subskill. For IAM work, always ground the flow in `references/modules/iam.md`, `references/integrate/auth-flow.md`, and, when login fails, `references/debug/auth-failures.md`.
 
-For every XGS API integration, read `references/security/iam-authorization-preflight.md` and complete the authorization preflight before code edits. Caller type decides the token/client strategy. Select live permission discovery with the shared `xsolla` policy: prefer XGS API MCP for overlapping remote discovery, and use XGS CLI when MCP is unavailable or lacks the required capability.
+For every AGS API integration, read `references/security/iam-authorization-preflight.md` and complete the authorization preflight before code edits. Caller type decides the token/client strategy. Select live permission discovery with the shared `xsolla` policy: prefer AGS API MCP for overlapping remote discovery, and use AGS CLI when MCP is unavailable or lacks the required capability.
 
 Don't fabricate SDK method signatures. When the user needs a specific signature, point at the SDK's docs / GitHub.
 
@@ -84,10 +84,10 @@ Do not declare game integration complete from SDK calls, backend state, CLI outp
 
 - `Read` references for the module being wired and the matching SDK reference.
 - `Read` any referenced wizard plan document under `docs/xgs-plans/` before reading module references.
-- `Glob` to locate the right files in the project (e.g. find the existing auth handler to wire XGS auth into).
+- `Glob` to locate the right files in the project (e.g. find the existing auth handler to wire AGS auth into).
 - `Edit` / `Write` for code changes - summarize the intended edit scope before applying. Show a full diff only when the user asks, a harness approval flow requires it, or the change is too broad to summarize safely.
-- XGS API MCP tools for overlapping remote authorization discovery when configured for the target environment.
-- `Bash` for read-only XGS CLI authorization discovery when CLI is the selected path, and for build / smoke-test commands the user explicitly approves (compile, run, hit a test endpoint).
+- AGS API MCP tools for overlapping remote authorization discovery when configured for the target environment.
+- `Bash` for read-only AGS CLI authorization discovery when CLI is the selected path, and for build / smoke-test commands the user explicitly approves (compile, run, hit a test endpoint).
 - Don't read other subskills.
 
 </tool_usage_rules>
@@ -96,7 +96,7 @@ Do not declare game integration complete from SDK calls, backend state, CLI outp
 
 Before wiring a module:
 
-1. The SDK is installed and the test login passes (the selected XGS SDK subskill completed).
+1. The SDK is installed and the test login passes (the selected AGS SDK subskill completed).
 2. The authorization preflight from `references/security/iam-authorization-preflight.md` is complete:
    - caller type is known (`game client`, `game server`, `backend service`, `trusted tool`, or `web app/admin UI`);
    - token source is known (`user access token` for game-client calls, service/server token for game server / backend / trusted tooling);
@@ -107,7 +107,7 @@ Before wiring a module:
    - each planned SDK method has been checked for a deprecation marker on its own declaration per `references/sdks/deprecation-check.md`, and any substitute adopted in place of a deprecated method has been run through this same caller/token check.
 3. The Service Selection check is recorded:
    - desired player/game state or behavior is named;
-   - the purpose-built XGS service is selected when one exists;
+   - the purpose-built AGS service is selected when one exists;
    - Cloud Save is selected only for generic key-value/save-blob storage, or when the native service is unavailable or insufficient and the reason is written down.
 4. If the flow is game server / backend / trusted tooling and the configured client is Public, stop before implementation and route to `/xgs connect-portal`.
 5. If the module depends on another (Sessions on Matchmaking on Lobby on IAM), confirm the dependency is wired first.
@@ -115,7 +115,7 @@ Before wiring a module:
 
 If a precondition fails, surface it and route appropriately (`/xgs connect-portal` for missing/placeholder IAM settings, login-method enablement, or IAM client scope changes; `/xgs install-sdk` if the SDK isn't healthy).
 
-When executing a wizard plan document, also confirm that the current code/config still matches the plan's `Confirmed Context`, `Affected Areas`, and `XGS Modules`. If the plan is stale, stop and ask whether to revise the plan with `/xgs wizard` before editing code.
+When executing a wizard plan document, also confirm that the current code/config still matches the plan's `Confirmed Context`, `Affected Areas`, and `AGS Modules`. If the plan is stale, stop and ask whether to revise the plan with `/xgs wizard` before editing code.
 
 </dependency_checks>
 
@@ -194,15 +194,15 @@ Use this flow when the user says to integrate from a wizard plan, references a f
    - `Goal`
    - `Non-Goals`
    - `Affected Areas`
-   - `XGS Modules`
+   - `AGS Modules`
    - `Implementation Steps`
    - `Verification`
    - `Risks And Open Questions`
 3. **Validate current prerequisites** against the plan:
    - SDK/plugin setup still exists.
-   - XGS config still contains real base URL, namespace, and client ID.
+   - AGS config still contains real base URL, namespace, and client ID.
    - The affected files/areas still exist or have clear replacements.
-   - Required XGS module references exist in this skill.
+   - Required AGS module references exist in this skill.
 4. **Mirror plan steps into the host-native progress tracker**:
    - Convert each item in `Implementation Steps` into a host-native progress tracker step. If the harness has no native tracker, keep the same steps as a visible checklist in the response.
    - Add one final verification step from the plan's `Verification` section if not already present.
@@ -246,7 +246,7 @@ If the plan includes multiple modules, execute only the approved feature slice u
   10. Analytics      (custom event emission)
 ```
 
-This order respects dependencies — IAM is the basis for everything; Matchmaking depends on Session (when a match is found, Matchmaking requests a game session from XGS Session), and Session depends on Lobby; Leaderboards depend on Statistics statcodes, while cycles apply only for seasonal leaderboards. Achievements depend on Statistics statcodes for incremental/global criteria.
+This order respects dependencies — IAM is the basis for everything; Matchmaking depends on Session (when a match is found, Matchmaking requests a game session from AGS Session), and Session depends on Lobby; Leaderboards depend on Statistics statcodes, while cycles apply only for seasonal leaderboards. Achievements depend on Statistics statcodes for incremental/global criteria.
 
 Cloud Save is intentionally absent from the default order. Add it only after the service-selection check proves the requested data is generic save data or a purpose-built module cannot model it. When in doubt, use this bias:
 
@@ -259,7 +259,7 @@ Cloud Save is intentionally absent from the default order. Add it only after the
 - Friends, blocks, presence, party state, notifications -> Lobby-backed social/multiplayer services.
 - Session membership, joinability, reconnect, server allocation -> Session, Matchmaking, or AMS.
 - Telemetry and product analytics -> Analytics / Game Telemetry.
-- Free-form save slots, local-game snapshots, player settings, unstructured drafts, or custom opaque JSON with no native XGS integration -> Cloud Save.
+- Free-form save slots, local-game snapshots, player settings, unstructured drafts, or custom opaque JSON with no native AGS integration -> Cloud Save.
 
 When the prompt combines progression, Statistics, and Achievements, wire Statistics as the source of progression first. For counter-style progression, prefer the native statistic-backed achievement path: configure or confirm an incrementing stat, update that stat from gameplay, then configure the achievement criterion to unlock from the stat value or threshold. Do not skip this option or route to custom achievement logic unless the requested rule cannot be represented by a statistic/cycle/event criterion.
 
@@ -269,13 +269,13 @@ For specific cross-module flows (Lobby → Matchmaking → Session → AMS), see
 
 When the requested module is IAM/auth/login, treat it as a focused auth integration inside this subskill:
 
-1. **Confirm required tool** — use the approved Game Flow Plan's XGS config/tooling result and the shared `xsolla` policy. Prefer XGS API MCP for overlapping remote IAM checks. Use XGS CLI when MCP is unavailable or lacks the required capability; when CLI is selected, verify `ags --version` or `ags describe` (`ags --help` only as a fallback) and route to `/xgs install-cli` if it is missing. Stop on auth, authorization, consent, or confirmation failures instead of switching paths.
-2. **Confirm related service** — IAM is the only XGS service in scope for the first auth slice. Defer Lobby, Matchmaking, Store, and other module wiring until login is verified.
+1. **Confirm required tool** — use the approved Game Flow Plan's AGS config/tooling result and the shared `xsolla` policy. Prefer AGS API MCP for overlapping remote IAM checks. Use AGS CLI when MCP is unavailable or lacks the required capability; when CLI is selected, verify `ags --version` or `ags describe` (`ags --help` only as a fallback) and route to `/xgs install-cli` if it is missing. Stop on auth, authorization, consent, or confirmation failures instead of switching paths.
+2. **Confirm related service** — IAM is the only AGS service in scope for the first auth slice. Defer Lobby, Matchmaking, Store, and other module wiring until login is verified.
 3. **Confirm SDK prerequisite** — use `/xgs install-sdk` for Unreal, Unity, Godot, Roblox, Web SDK, and custom-engine REST fallback. Do not call the Unreal SDK MCP `install_unreal_sdk` tool from this integration flow.
 4. **Read the auth docs** — read `references/modules/iam.md` and `references/integrate/auth-flow.md` before editing. If a login attempt already fails, also read `references/debug/auth-failures.md`.
-5. **Check platform credentials** — identify the requested login method (Steam, PSN, Xbox, Epic, Apple, Google, Google Play Games, Facebook, Discord, Twitch, Snapchat, Oculus, Microsoft, OIDC, AWS Cognito, Nintendo, device/headless, email/password, etc.), read `references/platforms/auth-provider-configuration.md`, then verify the namespace, public IAM client, login-method enablement, provider-owned values, redirect/config values, and engine config are real rather than placeholders. Route to `/xgs connect-portal` for missing or unclear XGS-side IAM setup. If provider-owned values are missing, stop and ask the user for the exact values listed in the provider reference instead of adding login code.
+5. **Check platform credentials** — identify the requested login method (Steam, PSN, Xbox, Epic, Apple, Google, Google Play Games, Facebook, Discord, Twitch, Snapchat, Oculus, Microsoft, OIDC, AWS Cognito, Nintendo, device/headless, email/password, etc.), read `references/platforms/auth-provider-configuration.md`, then verify the namespace, public IAM client, login-method enablement, provider-owned values, redirect/config values, and engine config are real rather than placeholders. Route to `/xgs connect-portal` for missing or unclear AGS-side IAM setup. If provider-owned values are missing, stop and ask the user for the exact values listed in the provider reference instead of adding login code.
 6. **Wire game login logic** — locate the existing login/bootstrap/auth handler, add the minimal SDK login call using the engine's idioms, and keep token/session handling aligned with the project.
-7. **Run the smoke test** — build or run the smallest available auth path. IAM is wired only when login returns an XGS token and a second authenticated call, such as current-user/profile lookup, succeeds.
+7. **Run the smoke test** — build or run the smallest available auth path. IAM is wired only when login returns an AGS token and a second authenticated call, such as current-user/profile lookup, succeeds.
 
 ### Per-module flow
 
@@ -320,7 +320,7 @@ Skill: [reads references/modules/iam.md and references/integrate/auth-flow.md;
         looks up the current Unreal SDK login API in the SDK's docs/repo]
        Located: Source/MyGame/Private/MyAuthHandler.cpp
 
-       Proposed XGS login wiring scope (using the current Unreal SDK
+       Proposed AGS login wiring scope (using the current Unreal SDK
        login signature — exact symbol pulled from the SDK's docs, not
        quoted in this skill since it varies by SDK version):
          + [include the Unreal SDK's User-API header]
@@ -363,4 +363,4 @@ Skill: That's matchmaking depth — wrong subskill. Stop /xgs integrate
 
 - **Test fails after applying a code edit** — surface the error; route to `subskills/debug.md` if it's not obvious.
 - **User wants to skip IAM and go straight to Lobby** — explain that without IAM, Lobby calls fail. Confirm IAM is at least minimally wired before continuing.
-- **Module the user names doesn't exist** (e.g. "wire Xsolla Voice") — say so; name the closest fit; route to Extend if applicable.
+- **Module the user names doesn't exist** (e.g. "wire AccelByte Voice") — say so; name the closest fit; route to Extend if applicable.

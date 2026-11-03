@@ -36,7 +36,7 @@ arithmetic — all of which this file assumes rather than repeats.
 
 Two halves, from two places:
 
-- **The setting** — what the service is configured with. The XGS API returns it.
+- **The setting** — what the service is configured with. The AGS API returns it.
 - **The usage** — what the workload actually consumed. Only the metrics backend
   has it.
 

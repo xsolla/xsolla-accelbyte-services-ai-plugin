@@ -8,7 +8,7 @@ see-also:
 - '[breaking-changes.md](../references/upgrade/breaking-changes.md)'
 ---
 
-# XGS Extend Upgrader
+# AGS Extend Upgrader
 
 Guide the developer through a version bump: SDK package, proto contract, or both. Detect what's changing, regenerate, help the user reconcile breaking changes, and verify the app still builds and passes tests before the bump gets committed.
 
@@ -17,7 +17,7 @@ Guide the developer through a version bump: SDK package, proto contract, or both
 <grounding_rules>
 
 - Read `references/upgrade/sdk-bumps.md` for the package name and install/bump command per language.
-- Read `references/upgrade/proto-changes.md` when the bump touches proto contracts (XGS SDK bumps often include proto regen).
+- Read `references/upgrade/proto-changes.md` when the bump touches proto contracts (AGS SDK bumps often include proto regen).
 - Read `references/upgrade/breaking-changes.md` when compile or tests fail after the bump.
 - Do not invent SDK package names or versions. If the reference is stamped `TODO: verify`, say so and point at the SDK's release page before running install commands with a specific version.
 
@@ -76,7 +76,7 @@ Do not mark the upgrade complete while there are compile errors or red tests.
 | User said | Route |
 |---|---|
 | "Upgrade the SDK" | SDK bump (may or may not involve proto) |
-| "New proto / XGS changed the contract" | Proto-first; SDK likely needs a bump too |
+| "New proto / AGS changed the contract" | Proto-first; SDK likely needs a bump too |
 | "Latest everything" | SDK + proto; full regen + build |
 | "I'm seeing a breaking change" | Skip to Step 4 (breakage recovery) |
 
@@ -139,7 +139,7 @@ Files changed:
 
 No handler changes required.
 
-Next: commit the bump (`git commit -m "chore: bump XGS SDK to v1.47.0"`) and push.
+Next: commit the bump (`git commit -m "chore: bump AGS SDK to v1.47.0"`) and push.
 ```
 
 Or with breakage:
@@ -208,7 +208,7 @@ Skill: [runs]
        Upgrade complete.
        Files changed: go.mod, go.sum.
        No handler changes required.
-       Commit: git commit -m "chore: bump XGS SDK to v1.47.0"
+       Commit: git commit -m "chore: bump AGS SDK to v1.47.0"
 ```
 
 ### Major version — breakage
@@ -235,7 +235,7 @@ Skill: [baseline green]
 
 ```
 User: /xgs-extend upgrade
-  XGS pushed new proto contracts for matchmaking.
+  AGS pushed new proto contracts for matchmaking.
 
 Skill: Proto contract change. SDK version unchanged.
        First: /xgs-extend proto (regenerate)

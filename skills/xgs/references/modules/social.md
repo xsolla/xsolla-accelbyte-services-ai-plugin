@@ -10,7 +10,7 @@ see-also:
 
 # Module — Social
 
-Friends, blocking, notifications. The relationship-graph layer of XGS — durable across sessions, surfaced in Lobby for presence and invitations.
+Friends, blocking, notifications. The relationship-graph layer of AGS — durable across sessions, surfaced in Lobby for presence and invitations.
 
 ---
 
@@ -25,18 +25,18 @@ Friends, blocking, notifications. The relationship-graph layer of XGS — durabl
 
 | Module | Relationship |
 |---|---|
-| **IAM** | Friend identity is XGS player identity; works across linked platform accounts |
+| **IAM** | Friend identity is AGS player identity; works across linked platform accounts |
 | **Lobby** | Lobby surfaces friend presence and routes friend invites |
 | **Achievements** | Some studios trigger achievements off social actions (e.g. "added 5 friends") |
 | **Group** | Clans and guilds are the native Group service (Guilds & Clans) — see `group.md` |
-| **Extend** | Custom relationship graphs XGS doesn't model natively are Extend Service Extension territory |
+| **Extend** | Custom relationship graphs AGS doesn't model natively are Extend Service Extension territory |
 
 ## Where Social ends
 
 - **Voice chat** — not in Social. Studios typically integrate a third-party voice SDK (e.g. Vivox, Agora) as an Extend Service Extension.
 - **Clan / guild systems** — not Social, but still native: the Group service (Guilds & Clans). See `group.md`.
-- **Cross-platform friends** — works because XGS identity is cross-platform. Players linked across PC + console + mobile share one friends graph.
+- **Cross-platform friends** — works because AGS identity is cross-platform. Players linked across PC + console + mobile share one friends graph.
 
 ## Where to look in the docs
 
-- Xsolla Social docs: `https://docs.accelbyte.io/`
+- AccelByte Social docs: `https://docs.accelbyte.io/`

@@ -15,7 +15,7 @@ see-also:
 
 # AMS Local Tester
 
-Test a dedicated server's AMS integration locally using the AMS Simulator (`amssim`) before uploading to production. The normal path is XGS-backed local server registration with `amssim run --configPath`; watchdog connection, ready, and heartbeat are required evidence inside that path.
+Test a dedicated server's AMS integration locally using the AMS Simulator (`amssim`) before uploading to production. The normal path is AGS-backed local server registration with `amssim run --configPath`; watchdog connection, ready, and heartbeat are required evidence inside that path.
 
 ## Behavior Constraints
 
@@ -25,7 +25,7 @@ Test a dedicated server's AMS integration locally using the AMS Simulator (`amss
 
 - Read `references/overview.md` — specifically the Watchdog Protocol section — before advising on what the DS should send/receive.
 - `amssim` is downloaded from the Admin Portal (AMS → Download Resource → AMS Simulator). It requires the DS to be built and runnable on the local OS.
-- Local server registration requires a real XGS namespace with AMS enabled. The DS must be running on a machine reachable from the internet (or via a tunnel).
+- Local server registration requires a real AGS namespace with AMS enabled. The DS must be running on a machine reachable from the internet (or via a tunnel).
 - Local DS registrations are capped at **10 per namespace**.
 - When an approved `docs/xgs/matchmaking/*-plan.md` or legacy `docs/xgs-matchmaking/*-plan.md` exists for a DS/local-DS matchmaking flow, read the plan before launching `amssim`. If the plan contains an **AMS local DS debug checklist**, use it as the run contract for `ServerName`, client `server_name`, Unreal `SETTING_GAMESESSION_SERVERNAME`, `ClaimKeys`, DS launch args, and evidence expectations. If any checklist value is missing or conflicts with local config, stop and report the mismatch before testing claimability.
 - AMS claim evidence alone does not prove a player-facing game flow. If this subskill only verifies watchdog/local registration/claim evidence, report only the AMS verification state and do not call the login -> matchmaking -> session -> DS travel journey `Complete`.
@@ -44,9 +44,9 @@ Test a dedicated server's AMS integration locally using the AMS Simulator (`amss
 
 <completion_contract>
 
-When the user asks for local DS, `amssim`, local server registration, local DS claimability, or a session/matchmaking flow that targets a local DS, configuration alone is not complete. Treat requests to fill or verify AMS environment config, register a local DS with XGS, or launch a client to confirm local DS join as XGS-backed local server registration.
+When the user asks for local DS, `amssim`, local server registration, local DS claimability, or a session/matchmaking flow that targets a local DS, configuration alone is not complete. Treat requests to fill or verify AMS environment config, register a local DS with AGS, or launch a client to confirm local DS join as AGS-backed local server registration.
 
-Do not offer a standalone DS-to-watchdog run as a substitute for local DS registration. Watchdog evidence is diagnostic until XGS registration and post-ready claim evidence exist.
+Do not offer a standalone DS-to-watchdog run as a substitute for local DS registration. Watchdog evidence is diagnostic until AGS registration and post-ready claim evidence exist.
 
 Local DS work is complete only when the agent has verified evidence from `amssim` output showing:
 1. The simulator started with the intended config.
@@ -67,7 +67,7 @@ Keep an evidence ledger for the current run and do not mix stale simulator outpu
 - `amssim` session id and session log path
 - exact `ds_<uuid>` copied from the current `amssim info` output
 - DS command line, including `-dsid`, `-watchdog_url`, game port, and any game-specific `-ServerName`
-- XGS-backed `config.json` values after redaction: namespace, `ServerName`, `ClaimKeys`, `LocalDSHost`, `LocalDSPort`, and IAM client id
+- AGS-backed `config.json` values after redaction: namespace, `ServerName`, `ClaimKeys`, `LocalDSHost`, `LocalDSPort`, and IAM client id
 - timestamps for DS connected, ready received, heartbeat after ready, and claim attempt
 
 If an old `session/<id>.log` contains a claim or ready transition, treat it as historical context only unless its timestamp is after the current DS launch and it uses the current DS id.
@@ -101,11 +101,11 @@ For full command flags and interactive command behavior, use `references/synthet
 
 ### Local server registration (end-to-end test)
 
-Use when you want to test the full claim flow — matchmaking → session → DS claim — against a real XGS namespace, including reruns after the user fills AMS environment config.
+Use when you want to test the full claim flow — matchmaking → session → DS claim — against a real AGS namespace, including reruns after the user fills AMS environment config.
 
-#### Preflight gate - XGS config and IAM permission required
+#### Preflight gate - AGS config and IAM permission required
 
-Before running `amssim run --configPath <path-to-config.json>` for XGS-backed local server registration, inspect the selected `config.json` and detected server/runtime IAM settings. Stop if any required field, the confidential IAM client, or `NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]` is missing, placeholder, public-client-only, or known-invalid. Do not launch registration or retry the same invalid config.
+Before running `amssim run --configPath <path-to-config.json>` for AGS-backed local server registration, inspect the selected `config.json` and detected server/runtime IAM settings. Stop if any required field, the confidential IAM client, or `NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]` is missing, placeholder, public-client-only, or known-invalid. Do not launch registration or retry the same invalid config.
 
 Detect the server runtime before asking for config changes. Use project shape and the active plan/checklist to classify the runtime as `Unreal`, `Unity`, `Godot`, or `unknown`. For Unreal, inspect `*.uproject`, `Config/DefaultEngine.ini`, and platform-local overrides when available. For Unity, inspect `ProjectSettings/ProjectVersion.txt`, `Packages/manifest.json`, and the project's server/runtime config source when available. For Godot, inspect `project.godot` and the project's exported/server config source when available. If the runtime is unknown, ask for the server runtime instead of naming an engine-specific settings file.
 
@@ -121,14 +121,14 @@ Required `config.json` fields:
 - `ServerName`
 - `ClaimKeys`
 
-The IAM client must be confidential and have `NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]` permission for the target namespace. If CLI access is available and the user wants XGS verification, check this before starting `amssim` with XGS registration. If the IAM client must be created or modified, hand off to `/xgs ams account` or ask for explicit approval before mutating XGS state.
+The IAM client must be confidential and have `NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]` permission for the target namespace. If CLI access is available and the user wants AGS verification, check this before starting `amssim` with AGS registration. If the IAM client must be created or modified, hand off to `/xgs ams account` or ask for explicit approval before mutating AGS state.
 
 Do not write a real IAM secret into tracked project config such as `DefaultEngine.ini`, sample files, docs, or final answers. If a local simulator config requires a secret, keep it in an ignored local file or environment variable. If a real secret is found in a tracked diff, stop and tell the user to rotate that client before committing.
 
-If the XGS-backed simulator config is missing or invalid, ask the user to fill the config file and wait. Include the exact config path when known, redact existing secrets, and name the required permission:
+If the AGS-backed simulator config is missing or invalid, ask the user to fill the config file and wait. Include the exact config path when known, redact existing secrets, and name the required permission:
 
 ```text
-XGS-backed local DS registration needs AMS Simulator config before I launch `amssim`, the DS, or the client.
+AGS-backed local DS registration needs AMS Simulator config before I launch `amssim`, the DS, or the client.
 
 Detected runtime: <Unreal|Unity|Godot|unknown>
 Config file: <path-to-config.json>
@@ -145,9 +145,9 @@ After updating the config, ask me to continue and I will run `amssim run --confi
 
 - AMS enabled on the target namespace
 - A confidential IAM client with `NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]` permission
-- The DS running on a machine reachable from XGS (or via a tunnel like ngrok)
+- The DS running on a machine reachable from AGS (or via a tunnel like ngrok)
 
-#### Step 1 — Configure the AMS Simulator for XGS connection
+#### Step 1 — Configure the AMS Simulator for AGS connection
 
 Create a `config.json`:
 
@@ -172,13 +172,13 @@ Create a `config.json`:
 ngrok tcp 7777   # use the generated hostname/port in LocalDSHost/LocalDSPort
 ```
 
-#### Step 2 — Start the simulator with XGS registration
+#### Step 2 — Start the simulator with AGS registration
 
 ```bash
 amssim run --configPath config.json
 ```
 
-The simulator connects to XGS, prints a valid local DS ID in `ds_<uuid>` format, and listens on `ws://localhost:5555/watchdog`. Use that current simulator-provided value for the DS `-dsid`; do not use a friendly server name as the DS ID.
+The simulator connects to AGS, prints a valid local DS ID in `ds_<uuid>` format, and listens on `ws://localhost:5555/watchdog`. Use that current simulator-provided value for the DS `-dsid`; do not use a friendly server name as the DS ID.
 
 Copy the complete DS ID carefully. Console line wrapping can split the UUID. Before launching the DS, verify it matches:
 
@@ -223,7 +223,7 @@ Local servers take **priority** over fleet servers in claim requests. To claim y
 
 Keep these identifiers distinct:
 - `-dsid` is the watchdog DS identity from `amssim`; it must be `ds_<uuid>`.
-- `ServerName` in `config.json` is the XGS local-server name used for targeted local DS claims.
+- `ServerName` in `config.json` is the AGS local-server name used for targeted local DS claims.
 - Client matchmaking/session attribute `server_name` must match `config.json` `ServerName` exactly when targeting a local DS.
 - `ClaimKeys` must match the DS session template or fleet claim key routing. A matching `server_name` does not fix a claim-key mismatch.
 - A game-specific DS command-line `-ServerName` only matters if that project reads it and forwards the same value into the client/session attribute. Do not assume it affects AMSSim registration unless the logs/config prove it.
@@ -243,14 +243,14 @@ If only `config.json` was created or the session template was updated, report "c
 ```
 Local testing complete.
   Local registration: claim verified
-  Evidence: amssim connected to XGS, DS connected, ready received, heartbeat received, and post-ready claim evidence exists
+  Evidence: amssim connected to AGS, DS connected, ready received, heartbeat received, and post-ready claim evidence exists
 
 Next: Run /xgs ams upload to upload the DS binary to AMS.
 ```
 
 ## Error Handling
 
-When `amssim` reports `no connected dedicated server`, verify `-dsid` uses the `ds_<uuid>` printed by `amssim`, the DS uses the simulator's watchdog URL, no stale DS process is running, and the DS has valid server-side XGS credentials/config.
+When `amssim` reports `no connected dedicated server`, verify `-dsid` uses the `ds_<uuid>` printed by `amssim`, the DS uses the simulator's watchdog URL, no stale DS process is running, and the DS has valid server-side AGS credentials/config.
 
 | Situation | Response |
 |---|---|
@@ -260,7 +260,7 @@ When `amssim` reports `no connected dedicated server`, verify `-dsid` uses the `
 | Heartbeat before ready | Treat this as a ready-path diagnostic, not a heartbeat success. Check whether the ready call is gated behind server registration, DSHub/session registration, manual-ready config, or project lifecycle code. |
 | Invalid DS ID | Relaunch the DS with the exact current `ds_<uuid>` from `amssim info`; console wrapping commonly drops or duplicates UUID characters. |
 | Drain causes DS crash | Implement drain handling in the DS. See `/xgs ams sdk` for the drain signal handler pattern. |
-| `amssim` reports `invalid_client` | Stop and treat the IAM preflight as failed. Do not retry with the same config. Ask the user to provide a valid confidential IAM client or approve creating/verifying one in XGS. Report the XGS registration state as "configured but unverified". |
+| `amssim` reports `invalid_client` | Stop and treat the IAM preflight as failed. Do not retry with the same config. Ask the user to provide a valid confidential IAM client or approve creating/verifying one in AGS. Report the AGS registration state as "configured but unverified". |
 | Local DS not appearing in Admin Portal | Check IAM client has `NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]` permission. Verify `config.json` values — URL, namespace, and network reachability. |
 | DS registers but session can't claim it | Verify the session template has a matching claim key or server name. Local DSes take priority but still require a matching claim key. |
 | 10 local DS registration limit reached | Maximum 10 per namespace. Remove old registrations in the Admin Portal before adding new ones. |

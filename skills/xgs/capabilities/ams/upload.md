@@ -38,7 +38,7 @@ Upload a dedicated server (DS) binary to AMS using the AMS CLI. Walks through pr
 
 <action_safety>
 
-The upload pushes a binary to Xsolla's infrastructure. Before running:
+The upload pushes a binary to AccelByte's infrastructure. Before running:
 
 - Confirm the image name is correct (it determines how the fleet references it).
 - Confirm the target namespace is correct.
@@ -82,7 +82,7 @@ Use `references/synthetic/ams-upload-iam-client.md`.
 
 Ask:
 
-1. **Target host** — XGS host URL without `https://`
+1. **Target host** — AGS host URL without `https://`
 2. **Target namespace / AMS account** — the game namespace this image belongs to
 3. **IAM client** — whether an upload IAM client already exists
 4. **Permission** — confirm the exact resource `AMS:UPLOAD` with Create + Update, not `NAMESPACE:{namespace}:AMS:UPLOAD`
@@ -90,7 +90,7 @@ Ask:
 
 If the upload IAM client does not exist, route to `/xgs connect-portal` or provide Admin Portal setup steps from `references/synthetic/ams-upload-iam-client.md`. Do not continue to `ams upload` until the client ID, secret source, target host, and namespace are known.
 
-When the user wants the agent to set up the IAM client, use the XGS CLI path in `references/synthetic/ams-upload-iam-client.md`: discover exact IAM commands with `ags describe` / help / skeleton or dry-run, show the planned client and exact `AMS:UPLOAD` permission change, then ask for explicit confirmation before mutating. Never substitute `NAMESPACE:{namespace}:AMS:UPLOAD`.
+When the user wants the agent to set up the IAM client, use the AGS CLI path in `references/synthetic/ams-upload-iam-client.md`: discover exact IAM commands with `ags describe` / help / skeleton or dry-run, show the planned client and exact `AMS:UPLOAD` permission change, then ask for explicit confirmation before mutating. Never substitute `NAMESPACE:{namespace}:AMS:UPLOAD`.
 
 ### Step 3 — Prepare or package the upload folder
 

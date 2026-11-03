@@ -12,7 +12,7 @@ see-also:
 
 Per-engine starter snippets for the **first call** after an SDK is installed. Used by `subskills/install-sdk.md` to verify the SDK is wired correctly before moving on to module integration.
 
-The "first call" is always: log a player in via the chosen platform identity provider, get an XGS token back. If that works, the rest of the integration is plumbing.
+The "first call" is always: log a player in via the chosen platform identity provider, get an AGS token back. If that works, the rest of the integration is plumbing.
 
 ---
 
@@ -34,7 +34,7 @@ The first-call shape varies per engine and follows that engine's idioms:
 |---|---|
 | **Unreal** | Delegate-based — success / error delegates passed into the User-API login call. |
 | **Unity** | Callback-based — a callback that yields a result holding the token data. |
-| **Godot** | Signal-based — connect to login-succeeded / login-failed signals on the XGS singleton. |
+| **Godot** | Signal-based — connect to login-succeeded / login-failed signals on the AGS singleton. |
 | **Roblox** | Coroutine / Promise-style — yields a token object. |
 | **TypeScript Web** | Promise-based — `await` returns a token object. |
 

@@ -11,7 +11,7 @@ see-also:
 - '[mcp-auth-recovery.md](../../xsolla/references/mcp-auth-recovery.md)'
 ---
 
-# XGS Extend Doctor
+# AGS Extend Doctor
 
 Read-only diagnosis for an Extend app that's misbehaving. Ingests the developer's symptoms, cross-references against log patterns, known errors, and architecture limits, and points at the most likely cause. Does not run mutating commands. Does not "fix" anything. This subskill's job is to reduce the search space so the developer knows what to read next.
 
@@ -142,7 +142,7 @@ Always include a support fallback after the primary next step: "If this doesn't 
 | Stale cached MCP registration fits the evidence | Diagnose it and hand off to `/xgs-extend install-mcp` (see `../../xsolla/references/mcp-auth-recovery.md`). Do not prescribe or run the clear/logout mutation here. |
 | Symptoms contradict each other | Note the contradiction in the diagnosis. Example: "app is `Running` and alarms are firing suggests the health check is green but the feature is broken — usually a backend/downstream failure that the health check doesn't observe." |
 | No symptoms given (just "/xgs-extend doctor") | Ask: "What's the symptom? (app status, log snippet, user-visible behavior, error message)." One question. |
-| "Is the Xsolla platform down?" | The references don't cover platform health. Direct to Xsolla's status page or support. |
+| "Is the AccelByte platform down?" | The references don't cover platform health. Direct to Xsolla's status page or support. |
 | Developer describes behavior that sounds like a bug in their own handler code | The docs map to the Extend platform, not the developer's logic. Diagnose at the platform edge ("your logs show `panic: nil pointer` at your main.go:42") and hand the code-level diagnosis to `/xgs-extend debug` or their own debugger. |
 | Diagnosis comes up empty across all references | Use `empty_result_recovery`. List what was checked; point at raw logs + support. Don't fabricate. |
 
@@ -272,7 +272,7 @@ Skill: ## Symptoms
 Region-scoped intermittent disconnects on a time-of-day cadence.
 
 ## Likely causes
-I can't match this to a documented pattern. The references cover platform-level symptoms (status, logs, deploy, local/prod drift) — a regional time-based disconnect could be upstream (ISP, XGS infrastructure region), downstream (game client behavior in that region), or something the Extend logs wouldn't show.
+I can't match this to a documented pattern. The references cover platform-level symptoms (status, logs, deploy, local/prod drift) — a regional time-based disconnect could be upstream (ISP, AGS infrastructure region), downstream (game client behavior in that region), or something the Extend logs wouldn't show.
 
 What the references did cover that I checked and ruled out:
   - Degraded app status (not mentioned)

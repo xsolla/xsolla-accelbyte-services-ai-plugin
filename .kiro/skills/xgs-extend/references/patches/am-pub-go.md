@@ -38,7 +38,7 @@ Create `pkg/proto/async_messaging/publisher_service.proto`:
 ```proto
 syntax = "proto3";
 
-package xsolla.extend.async_messaging;
+package accelbyte.extend.async_messaging;
 // Version v1.0.0
 
 import "google/protobuf/any.proto";
@@ -47,7 +47,7 @@ import "google/protobuf/struct.proto";
 import "google/protobuf/descriptor.proto";
 
 option csharp_namespace = "AccelByte.Extend.AsyncMessaging";
-option go_package = "xsolla.net/extend/asyncMessaging";
+option go_package = "accelbyte.net/extend/asyncMessaging";
 option java_multiple_files = true;
 option java_package = "net.accelbyte.extend.asyncMessaging";
 
