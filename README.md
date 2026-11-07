@@ -1,6 +1,6 @@
 # xsolla-ai-plugins
 
-![version](https://img.shields.io/badge/version-0.10.5-blue)
+![version](https://img.shields.io/badge/version-0.10.6-blue)
 
 AI coding agents, skills, and MCP servers for AccelByte Gaming Services (AGS) on Xsolla.
 

@@ -1,6 +1,6 @@
 {
   "name": "xsolla-ai-plugins",
-  "version": "0.10.5",
+  "version": "0.10.6",
   "description": "AI coding agents, skills, and MCP servers for AccelByte Gaming Services (AGS) on Xsolla.",
   "displayName": "xsolla",
   "shortDescription": "AI coding agents, skills, and MCP servers for AccelByte Gaming Services (AGS) on Xsolla.",
