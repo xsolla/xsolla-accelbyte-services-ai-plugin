@@ -1,4 +1,7 @@
 {
   "mcpServers": {
+    "xgs_extend_sdk": {
+      "url": "https://gamingservices.xsolla.com/extend-mcp/go"
+    }
   }
 }

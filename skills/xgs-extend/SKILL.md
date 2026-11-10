@@ -2,7 +2,6 @@
 name: xgs-extend
 description: "AccelByte Extend — custom server-side game logic on AGS. Use for choosing an Extend pattern (Override, Event Handler, Service Extension), scaffolding a service, deploying to AGS, running locally, testing, and debugging. Also use when a request mentions Xsolla Extend or XGS (the former name of AGS)."
 allowed-tools: Bash Read Write Edit Glob
-model: sonnet
 ---
 
 # AGS Extend

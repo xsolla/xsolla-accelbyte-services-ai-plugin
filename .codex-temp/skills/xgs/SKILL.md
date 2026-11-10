@@ -2,7 +2,6 @@
 name: xgs
 description: "AccelByte Gaming Services (AGS) — managed game backend. Covers player auth (IAM), lobby, sessions, matchmaking, leaderboards, achievements, rewards, store, wallet, entitlements, analytics, social, and more. Default landing skill for any AccelByte question not pinned to xgs-extend. Use whenever the user mentions AccelByte, AGS, IAM, OAuth clients, PCCU, namespaces, or any AGS module — even without saying 'AGS' explicitly. Also use when a request mentions Xsolla or XGS (the former name of AGS)."
 allowed-tools: Bash Read Write Edit Glob
-model: sonnet
 ---
 
 # AGS
