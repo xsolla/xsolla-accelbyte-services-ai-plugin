@@ -1,5 +1,5 @@
 ---
-last-verified: 2026-09-09
+last-verified: 2026-11-25
 sources:
 - https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/
 - https://docs.gamingservices.xsolla.com/gaming-services/services/login-integration/steam-identity/
@@ -19,6 +19,9 @@ sources:
 - https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/device-id-identity/
 - https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/apple-identity/
 - https://docs.accelbyte.io/gaming-services/modules/foundations/identity-access/authentication/google-play-identity/
+- https://docs.gamingservices.xsolla.com/gaming-services/services/login-integration/xsolla-id/
+- https://docs.gamingservices.xsolla.com/gaming-services/services/login-integration/xsolla-id/set-up-xsolla-id/
+- https://docs.gamingservices.xsolla.com/gaming-services/services/login-integration/xsolla-id/integrate-xsolla-id-with-the-sdk/
 see-also:
 - '[auth-flow.md](../integrate/auth-flow.md)'
 - '[auth-failures.md](../debug/auth-failures.md)'
@@ -314,6 +317,43 @@ configuration.
 - OIDC-side prerequisite: redirect URIs in the IdP must include the AGS
   authenticate and link URLs for the chosen Platform ID.
 - Stop if missing: auth type choice or any required URLs/claim mapping.
+
+### Xsolla ID
+
+- Xsolla ID is Xsolla's OIDC single sign-on (issuer `https://id.xsolla.com`)
+  and the successor to Xsolla Login. Platform ID: `xsollaid`.
+- Portal option: not under Auth & Account Linking. Open the game namespace,
+  then `Identity & Access > Xsolla Authentication`, select Xsolla ID, enter the
+  Client ID, and save. The change can take up to 5 minutes to apply.
+- One login method per game namespace: enabling Xsolla ID disables Xsolla
+  Login there, and AGS rejects Xsolla Login tokens with `403 access_denied`.
+  If the game is live on Xsolla Login, switch together with a game client
+  release; selecting Xsolla Login again switches back.
+- Ask the user for:
+  - Xsolla ID Client ID. Clients are not self-service: the user requests one
+    from their Xsolla account manager (public client, no secret; scopes
+    `openid profile email`).
+  - The redirect port registered for that client, for desktop games.
+- Xsolla-side prerequisite: the client registers
+  `http://127.0.0.1:<port>/callback` exactly. Xsolla ID matches the whole URI,
+  port included, and treats `127.0.0.1` and `localhost` as different URIs.
+- Runtime token: Xsolla ID `id_token`. The Xsolla AccelByte SDK (Unreal
+  2026.27+, Unity 2026.12+) provides:
+  - `LoginWithXsollaId`: runs the login in the system browser, then logs in
+    to AGS. Desktop only (Unity: standalone builds and the Editor).
+  - `LoginWithXsollaIdToken`: logs in with an `id_token` the game already has,
+    for example from a WebGL build or a launcher. If the token came from a
+    portal or launcher, configure that portal's Client ID for the namespace.
+  - `CancelXsollaIdLogin`: wire to a Cancel button; the SDK cannot tell the
+    player closed the browser tab, so the login otherwise waits for its
+    timeout (300 seconds by default).
+- SDK settings: Unreal reads `XsollaIdClientId` and `XsollaIdRedirectPort`
+  from `[/Script/XsollaAccelByteSdk.XsollaAccelByteSettings]` in
+  `Config/DefaultEngine.ini`; Unity takes an `XsollaIdOptions` with `ClientId`
+  and `RedirectPort` on each call. Always set the port: the default `0` picks a
+  random port, which Xsolla ID rejects.
+- Stop if missing: Client ID, or the registered redirect port for
+  `LoginWithXsollaId`.
 
 ### AWS Cognito
 
