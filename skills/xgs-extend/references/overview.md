@@ -108,7 +108,7 @@ AGS doesn't have a guild-crafting feature. The studio clones `extend-service-ext
 
 **Good fit when:**
 
-- You want operators or non-developer teammates to interact with your Extend app through a visual interface inside the Admin Portal.
+- You want operators or non-developer colleagues to interact with your Extend app through a visual interface inside the Admin Portal.
 - Your Service Extension has admin-facing workflows (content management, configuration, dashboards) that benefit from a dedicated UI.
 
 **Bad fit when:**

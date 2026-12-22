@@ -25,7 +25,7 @@ Some plugin settings, log messages, the permission resource and the API spec nam
 
 ## Not this router
 
-- A dedicated game server that crashed: `../ams/router.md`, or `/teammate` to explain why one server stopped.
+- A dedicated game server that crashed: `../ams/router.md`.
 - An Extend app that crashed: `/xgs-extend`.
 - Build distribution, crash video replay, playtests, the ADT Hub, the ADT CLI and SDKs, and the `BlackBoxSDK` plugin: `/adt`.
 - Crash reporting in ADT, when the user names ADT, its Health portal, the ADT Hub or the `BlackBoxSDK` plugin: `/adt`. The "ADT" inside the AGS Crash Reporter names above does not count, and a question that names the AGS Crash Reporter or `AccelByteCrashReporter` stays here.

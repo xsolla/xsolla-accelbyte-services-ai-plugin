@@ -329,7 +329,7 @@ Set **From** and **To** (default and maximum range: 7 days; **To** must be after
 | **Expired** | 24 hours have passed since **Export**. |
 | **Failed** | Export again. |
 
-By default, one namespace can have 3 exports in **Preparing** at the same time, and one user can start 10 exports per UTC day. The daily cap is that user's own exports. A teammate in the same namespace has a separate 10.
+By default, one namespace can have 3 exports in **Preparing** at the same time, and one user can start 10 exports per UTC day. The daily cap is that user's own exports. Another user in the same namespace has a separate 10.
 
 | Message after **Export** | Meaning | What to do |
 |---|---|---|

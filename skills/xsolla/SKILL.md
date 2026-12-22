@@ -16,8 +16,6 @@ Use this as the AccelByte skill-family preflight. Keep it small: route to the ri
 - AGS Crash Reporter setup (the `AccelByteCrashReporter` plugin) and game client crash investigation route to `/xgs`; crash reporting in ADT stays with `/adt`.
 - AMS Insights — why a dedicated server went over its memory budget, spiked or hitched in a capture, what takes the space in a server image, or which memory budget and CaptureSDK flags to set — routes to `/xgs ams`, even when the question names one server or fleet.
 - Extend, Override, Event Handler, Service Extension, Extend App UI, or Extend SDK work -> `/xgs-extend`.
-- Reviewing an AccelByte integration that already exists, or checking one named AMS fleet or Extend app — "check my integration", "any deprecated APIs", "what breaks if we upgrade the SDK", "is this AMS fleet or Extend app sized right", "check my prod-eu fleet", "are servers on this fleet crashing", "is my Extend app healthy", "why is my Extend app not running", "why did this dedicated server die", "my app went down after the last deploy" — routes to `/teammate`. It scans and reports; it does not teach a module or wire one up, so a "how do I add X" question stays with `/xgs`. A question about an AMS Insights capture or a server image's size is not teammate work: it routes to `/xgs ams`.
-- Handing over a document to keep — a technical design, a milestone plan, meeting notes, a postmortem — "remember this technical design", "add these notes to memory" — also routes to `/teammate`. It files the text as given and never summarises it, and it needs the teammate memory server.
 
 ## Tool Selection and Fallback
 

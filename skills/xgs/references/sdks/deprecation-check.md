@@ -147,6 +147,5 @@ methods, and do not build one.
 ## Auditing code that already exists
 
 This reference is for choosing a method before the call is written. To sweep a
-repository that already calls AGS — deprecated APIs among incomplete
-integrations, token handling, and error paths — run `/teammate`, which reports
-findings against these same sources.
+repository that already calls AGS, check each call against these same sources
+before changing it.
