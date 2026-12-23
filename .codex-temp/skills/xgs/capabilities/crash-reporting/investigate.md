@@ -1,5 +1,5 @@
 ---
-last-verified: 2026-12-08
+last-verified: 2026-12-09
 sources:
 - https://github.com/AccelByte/accelbyte-ags-cli
 - https://github.com/AccelByte/ags-api-mcp-server
@@ -88,4 +88,4 @@ ags crash-reporting crash-usage get --namespace '<namespace>'
 ags crash-reporting settings get --namespace '<namespace>'
 ```
 
-`crash-usage get` returns `crash_count`, `monthly_limit`, `limit_reached` and `resets_at` for the studio of the namespace; all its game namespaces share them. `settings get` returns `crash_reporting_enabled` and `retention_days`. Check both when expected crashes are missing.
+`crash-usage get` returns `crash_count`, `monthly_limit`, `limit_reached` and `resets_at` for the studio of the namespace; all its game namespaces share them. `settings get` returns `crash_reporting_enabled` and `retention_days`. `retention_days` is always 30: AGS keeps sessions and crashes 30 days, and the period can't be changed. Check both when expected crashes are missing.

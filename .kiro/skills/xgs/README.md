@@ -1,5 +1,5 @@
 ---
-last-verified: 2026-10-07
+last-verified: 2026-12-10
 sources:
 - https://docs.accelbyte.io/
 - https://docs.gamingservices.xsolla.com/gaming-services/services/getting-started/
@@ -10,7 +10,7 @@ see-also:
 
 # xgs
 
-The default landing skill for AccelByte Gaming Services (AGS). One entry point — `/xgs <subskill>` — covers everything from understanding what AGS is, to bootstrapping a namespace, integrating the SDK, debugging a live setup, planning Matchmaking, operating AMS fleets, and deciding whether you need to expand into Extend, ADT, or Access.
+The default landing skill for AccelByte Gaming Services (AGS). One entry point — `/xgs <subskill>` — covers everything from understanding what AGS is, to connecting a project to a namespace, integrating the SDK, debugging a live setup, planning Matchmaking, operating AMS fleets, and deciding whether you need to expand into Extend, ADT, or Access.
 
 For Extend-specific work (Override / Event Handler / Service Extension / App UI), use `/xgs-extend` instead. This skill defers the entire Extend lifecycle there.
 
@@ -32,7 +32,7 @@ For new Matchmaking and AMS work, use `/xgs matchmaking ...` and `/xgs ams ...`.
  0. ask            — understand what AGS is and which modules cover your needs
  1. explore        — read-only walkthrough of an existing namespace (optional)
  2. wizard         — interview → pick modules + SDK + target platforms
- 3. connect-portal — bootstrap a namespace + IAM client + .env
+ 3. connect-portal — connect the project to an existing namespace: IAM client + .env
  4. install-sdk    — detect SDK target and install Unreal, Unity, Godot, Roblox, Web SDK, or custom-engine REST fallback
     generate-ui    — detect engine and generate AGS UI where supported
  5. install-cli    — install the AGS CLI
@@ -44,7 +44,7 @@ For new Matchmaking and AMS work, use `/xgs matchmaking ...` and `/xgs ams ...`.
 11. handoff        — decide when to bring in xgs-extend, ADT, Access, or deeper AGS capabilities
 ```
 
-`init` runs steps 2–6 end-to-end for a clean-slate setup.
+`init` is the clean-slate setup checklist: project check, install-sdk, set up tools (the AGS CLI), connect-portal, the AGS API MCP URL, and a final summary. It does not run `wizard`.
 
 `ask`, `explore`, `doctor`, and `handoff` are read-only and can be invoked at any phase. `ask` answers concept questions; `explore` walks an existing namespace; `doctor` narrows symptoms to a cause and hands off to whatever subskill owns the fix; `handoff` decides whether `/xgs` is even the right skill, whether you should use `/xgs ams ...`, whether Access packaging under IAM fits, or whether you should be in `/xgs-extend`, `/adt`, or talking to Xsolla sales.
 
@@ -84,12 +84,12 @@ For new Matchmaking and AMS work, use `/xgs matchmaking ...` and `/xgs ams ...`.
 | `ask` | Answers questions about AGS — modules, deployment models, pricing shape, how it compares to EOS / PlayFab / DIY |
 | `explore` | Read-only walkthrough of a customer's existing namespace: which modules are enabled, which IAM clients exist, which environments are configured |
 | `wizard` | Interview-driven planning: which modules you need, which SDK fits your engine, which target platforms, and a starter integration plan |
-| `connect-portal` | Bootstraps a namespace + IAM client + `.env` file for a new project |
+| `connect-portal` | Finds or creates the IAM client in an existing namespace and writes the `.env` file or engine config; never creates a namespace |
 | `install-sdk` | Detects the target SDK and installs/scaffolds Unreal, Unity, Godot, Roblox, the standalone **TypeScript Web SDK**, or custom-engine REST fallback. Unreal and Unity specifics live in engine references under `references/sdks/game-engine/`. **Extend SDKs (Go, Python, C#, Java) are owned by `/xgs-extend`** — they're for Extend apps, not game clients. |
 | `generate-ui` | Detects the game engine and routes AGS UI generation to the engine-specific workflow. Unreal is supported through `AccelByteUITools`; Unity is supported through the AccelByte Unity MCP server; Godot is explicitly unsupported for now. |
 | `install-cli` | Installs the AGS CLI for namespace + IAM management |
 | `install-mcp` | Picks and applies the right AGS API MCP URL for the user's deployment. The `AGS API MCP Server` entry itself ships with this plugin; this subskill is the URL-customization conversation. |
-| `init` | End-to-end setup: runs wizard → connect-portal → install-sdk → install-cli → optional install-mcp |
+| `init` | Clean-slate setup checklist: project check, install-sdk, set up tools (the AGS CLI), connect-portal, optional AGS API MCP URL, final summary; it does not run `wizard` |
 | `integrate` | Module-by-module SDK wiring guide — auth, lobby, matchmaking, sessions, store, statistics, leaderboards, achievements, social, analytics |
 | `debug` | Runs a game locally against AGS and traces integration failures (auth errors, lobby disconnects, matchmaking timeouts) |
 | `observe` | Fetches logs, metrics, and event signals from a deployed namespace |

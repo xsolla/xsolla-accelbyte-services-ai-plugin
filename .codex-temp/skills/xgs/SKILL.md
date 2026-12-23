@@ -10,6 +10,8 @@ Single entry point for AccelByte Gaming Services — concept questions, namespac
 
 Before running this skill, apply `xsolla` when it is available.
 
+Read this skill's `README.md` before routing: its Intended Workflow lists the steps that may have to happen before the one the user asked for, for example the `init` checklist when the project has no AGS SDK or IAM client yet.
+
 Use the tool selection and fallback policy from `xsolla` after routing to a subskill; do not redefine it here.
 
 Never answer AGS concept questions, scaffold projects, run CLI commands, or describe Admin Portal flows from this file. All of that belongs inside a subskill, workflow, or capability router.

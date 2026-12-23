@@ -28,7 +28,7 @@ Route to the product skill before choosing a tool. Within that product skill:
 
 ## Grounding
 
-- Read the selected AccelByte skill and its selected subskill before acting.
+- Read the selected AccelByte skill's `README.md` (when the skill has one) and its `SKILL.md` before acting, then the selected subskill or capability file. The README lists the skill's steps and what each one sets up, so it names what may have to happen before the step the user asked for, such as `/xgs init` for a project that has no AGS SDK or IAM client yet.
 - Prefer bundled references over memory for product facts, CLI commands, SDK behavior, and setup contracts.
 - When a step fetches a git repository (clone, submodule, or a package manager resolving a git URL) and the naive command fails, follow `references/git.md` — try the command, then authenticate via `gh` or SSH, then a user-provided local copy — before falling back to manual steps.
 - If a live AGS namespace, CLI, MCP server, or project file is required, inspect it directly or state the blocker.
